@@ -1,0 +1,51 @@
+# NEPSE Public Data Archive (`data/`)
+
+Automated daily collection via `.github/workflows/collect.yml` (`cron: '15 10 * * 1-5'`, 10:15 UTC = 16:00 NPT, plus `workflow_dispatch`).
+Every run commits `DATA: YYYY-MM-DD` — even when nothing changed — so gaps remain visible in git history.
+No secrets are required; all endpoints are public.
+
+## Directory Layout & Schemas
+
+### 1. `data/prices/YYYY-MM-DD.json` (`scripts/fetch-prices.ts`)
+- Primary source: `https://sharehubnepal.com/live/api/v1/nepselive/live-nepse` (no auth).
+- Fallback source: `https://raw.githubusercontent.com/viking303/nepse-data/main/daily_price_data/data_YYYY-MM-DD_todays_price.csv`.
+- One row per scrip (~400 expected). Never written on failure; never partial, interpolated, or forward-filled.
+- Envelope fields: `date`, `fetched_at` (ISO UTC), `source_url`, `raw_sha256`, `schema_version`, `price_basis` (`"UNADJUSTED"`), `row_count`, `warnings[]`, `rows[]`.
+- Row fields: `symbol`, `security_id`, `name`, `date`, `open`, `high`, `low`, `close`, `ltp`, `prev_close`, `vwap`, `qty`, `turnover`, `transactions`, `pct_change`, `diff`, `range`, `diff_pct`, `range_pct`, `vwap_pct`, `conf`, `ma_120`, `ma_180`, `week_52_high`, `week_52_low`, `last_updated_at`.
+  - When a field is absent in the source (e.g., `close` in ShareHub live v1 or pre-`2026-07-23` CSV columns), it is `null`. Never aliased or backfilled.
+
+### 2. `data/meta/YYYY-MM-DD.json` (`scripts/fetch-prices.ts`)
+- Written on **both** success and failure (scripts exit `0` on failure so gaps are committed visibly).
+- Fields: `date`, `status` (`"ok"` | `"failed"`), `fetched_at` (ISO UTC), `source_url`, `http_status`, `row_count`, `raw_sha256`, `schema_version`, `price_basis`, `gaps[]`, `warnings[]`, `fallback_used`, `attempts[]`.
+- If `scripts/fetch-nav.ts` fails, it writes `data/meta/nav-YYYY-MM-DD.json` with failure metadata and exits `0`.
+
+### 3. `data/nav/YYYY-MM-DD.json` (`scripts/fetch-nav.ts`)
+- Source: `https://sharehubnepal.com/data/api/v1/mutual-fund/nav`.
+- Envelope fields: `date`, `fetched_at` (ISO UTC), `source_url`, `http_status`, `raw_sha256`, `schema_version`, `row_count`, `nav_date_advanced_count`, `nav_date_unchanged_count`, `nav_date_no_prior_count`, `gaps[]`, `warnings[]`, `funds[]`.
+- Records `nav_date` **AS PUBLISHED**. Closed-end = weekly (`weeklyDate`), open-end = daily (`dailyDate`).
+- Compares against the prior snapshot in `data/nav/*.json` and records `previous_nav_date` and `nav_date_advanced`. If `nav_date` has not advanced, that is recorded explicitly. Never synthesises a daily value.
+
+### 4. `data/calendar/corporate-actions.json` (`scripts/fetch-calendar.ts`)
+- Sources (public ShareHub v1 JSON endpoints):
+  - `https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100`
+  - `https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100`
+  - `https://sharehubnepal.com/data/api/v1/announcement?Page=1..3&Size=100`
+- Captures book-closure dates, rights subscription windows (`rights_opening`, `rights_closing`, `rights_extended_closing`), lock-in expiries, and dividend announcements.
+- **Append-only**: never overwrites or removes a past entry.
+- Each entry includes: `symbol`, `event_type`, `date`, `source_url`, `raw_sha256`, `fetched_at`.
+- Envelope carries `schema_version`, `updated_at`, `source_url`, `source_urls[]`, `raw_sha256`, `entry_count`, `warnings[]`, `last_run`, `entries[]`.
+
+## Mandatory Caveats
+
+- ShareHub isAdjust is NON-FUNCTIONAL. Prices are UNADJUSTED. Never label a series "adjusted".
+- time=ALL returns MONTHLY bars; time=5Y is max DAILY (~1156 bars).
+- Stock intraday timestamps = unix MILLISECONDS; index ticks = SECONDS.
+- Price schema CHANGED 2026-07-23. Before: Date,#,Symbol,LTP,%Change,High,Low,Open,Qty,Turnover. After adds Conf,Close,VWAP,Prev Close,Trans,Diff,Range,120/180-day MA,52wk H/L. Handle BOTH; record schema_version.
+- NO Close column across 2025-03-20..2025-09-23 (VWAP-close regime). Do not backfill Close for that window.
+- 2026-09-21 is a known gap (exchange ransomware). Record it.
+- viking303 and ShareHub share merolagani upstream — NOT independent corroboration.
+- Floorsheet is OUT OF SCOPE for this repo. Do not fetch it. Raw floorsheet is ~500 MB/year and would bloat git. Reference Kaggle/viking303 by URL only.
+
+## External Floorsheet References (URL Only — Do Not Fetch Into This Repo)
+- `https://github.com/viking303/nepse-data` (`nepse_daily_floorsheet/`)
+- Kaggle NEPSE floorsheet archives (search externally; do not commit raw floorsheet CSV/JSON here).

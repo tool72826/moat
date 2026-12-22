@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-11-28T16:54:50.199Z",
+  "db": "/home/z/my-project/db/custom.db",
+  "dataFloor": {
+    "barsLoaded": 51033,
+    "barsRejected": 36,
+    "rejectReasons": {
+      "businessDate is a Saturday": 17,
+      "close < low": 4,
+      "close > high": 15,
+      "high < low": 6
+    },
+    "strictValid": 44056,
+    "closeTierValid": 51033,
+    "closeTierOpenDefects": 6711,
+    "closeTierTurnoverDefects": 515,
+    "indexBars": 3861,
+    "events": 10105,
+    "floorsheetDays": 3,
+    "floorsheetRows": 104224,
+    "symbols": [
+      "BPCL",
+      "CHCL",
+      "CITY",
+      "CZBIL",
+      "EBL",
+      "GBIME",
+      "HBL",
+      "HURJA",
+      "LBBL",
+      "LICN",
+      "LSL",
+      "MEN",
+      "NABIL",
+      "NBL",
+      "NICA",
+      "NLIC",
+      "NMB",
+      "PHCL",
+      "RADHI",
+      "RSML",
+      "SAHAS",
+      "SANIMA",
+      "SCB",
+      "SGHC",
+      "UPPER"
+    ],
+    "firstDate": "2010-01-03",
+    "lastDate": "2026-11-27"
+  },
+  "cpcv": {
+    "groups": 6,
+    "testPerFold": 2,
+    "purge": 5,
+    "embargo": 5
+  },
+  "thresholds": {
+    "championDsr": 0.95,
+    "shadowDsr": 0.5
+  },
+  "families": [
+    {
+      "family": "momentum",
+      "trialId": "T-0001",
+      "registered": true,
+      "evaluated": true,
+      "nObs": 177,
+      "sr": -0.08061710156776865,
+      "srAnnualized": -0.2609131491654276,
+      "foldMeanSr": -0.08997166137442933,
+      "skew": -0.008813019916617548,
+      "kurt": 3.6450769991098646,
+      "psr": 0.1429,
+      "dsr": 0.1429,
+      "nTrials": 1,
+      "decision": "killed",
+      "notes": {
+        "months": 177,
+        "universeSymbols": 25,
+        "suspectExclusions": 19,
+        "avgCrossSection": 13.9
+      }
+    },
+    {
+      "family": "event-drift",
+      "trialId": "T-0002",
+      "registered": true,
+      "evaluated": true,
+      "nObs": 324,
+      "sr": -0.8145073767623203,
+      "srAnnualized": -3.5665612000653875,
+      "foldMeanSr": -0.8501625409877742,
+      "skew": -1.7336855924330312,
+      "kurt": 7.093988359581501,
+      "psr": 0,
+      "dsr": 0,
+      "nTrials": 2,
+      "decision": "killed",
+      "notes": {
+        "eventsUsed": 324,
+        "eventsSkipped": 2481,
+        "observation": "per-event cumulative excess log-return (hold=10 sessions)",
+        "attribution": "{\"bookCloseInsideWindow\":{\"n\":232,\"meanPct\":-7.92,\"sr\":-0.954},\"noBookCloseInWindow\":{\"n\":92,\"meanPct\":-2.45,\"sr\":-0.536},\"announcementsByMonth\":{\"10\":51,\"11\":58,\"12\":112,\"01\":16,\"02\":2,\"03\":4,\"04\":1,\"05\":1,\"06\":6,\"08\":3,\"09\":70}}"
+      }
+    },
+    {
+      "family": "flow",
+      "trialId": "T-0003",
+      "registered": true,
+      "evaluated": false,
+      "insufficientReason": "floorsheet depth 3 day(s) < 50 required — run the archive backfill on this machine, then re-run phase2",
+      "nObs": 0,
+      "sr": null,
+      "srAnnualized": null,
+      "foldMeanSr": null,
+      "skew": null,
+      "kurt": null,
+      "psr": null,
+      "dsr": null,
+      "nTrials": 3,
+      "decision": "registered (pending data depth)",
+      "notes": {
+        "floorsheetDays": 3,
+        "floorsheetSymbols": 367
+      }
+    },
+    {
+      "family": "event-drift-inverse",
+      "trialId": "T-0004",
+      "registered": true,
+      "evaluated": true,
+      "nObs": 324,
+      "sr": 0.8145073767623203,
+      "srAnnualized": 3.5665612000653875,
+      "foldMeanSr": 0.8501625409877742,
+      "skew": 1.7336855924330312,
+      "kurt": 7.093988359581501,
+      "psr": 1,
+      "dsr": 1,
+      "nTrials": 4,
+      "decision": "champion",
+      "notes": {
+        "eventsUsed": 324,
+        "eventsSkipped": 2481,
+        "observation": "per-event cumulative excess log-return (hold=10 sessions)",
+        "informedBy": "T-0002 kill (inverse)",
+        "attribution": "{\"bookCloseInsideWindow\":{\"n\":232,\"meanPct\":-7.92,\"sr\":-0.954},\"noBookCloseInWindow\":{\"n\":92,\"meanPct\":-2.45,\"sr\":-0.536},\"announcementsByMonth\":{\"10\":51,\"11\":58,\"12\":112,\"01\":16,\"02\":2,\"03\":4,\"04\":1,\"05\":1,\"06\":6,\"08\":3,\"09\":70}}"
+      }
+    }
+  ],
+  "killCriteria": {
+    "verdict": "PASS",
+    "verdictDetail": "event-drift-inverse cleared corrected DSR ≥ 0.95",
+    "verdictTrust": {
+      "trusted": false,
+      "status": "UNTRUSTED_ARTIFACT",
+      "reason": "T-0004 (event-drift-inverse, SR 0.8145, DSR 1.000) is NOT trusted while corporate-action price adjustment remains unresolved (RULINGS 8, 10, 18). Attribution shows the effect concentrates in bookCloseInsideWindow (n=232, mean -7.92%) using raw unadjusted closes, turning mechanical ex-date bonus/rights adjustments into apparent negative drift (T-0002) and inverse alpha (T-0004). Furthermore, cached bookClosureDate entries diverge from NEPSE Price Adjusted notices by 18–81 calendar days on several issuers, and the 25-symbol momentum universe is 100% active-survivor selected. db/engine/trials.jsonl remains unmodified; re-evaluation under corrected total-return accounting and survivorship-clean history must register a new trial.",
+      "auditRefs": [
+        "db/engine/audit/corporate-action-determination.md",
+        "db/engine/audit/survivorship-audit.md"
+      ]
+    }
+  },
+  "registry": {
+    "nTrials": 4,
+    "byStatus": {
+      "killed": 2,
+      "registered": 1,
+      "champion": 1
+    },
+    "graveyardCount": 2,
+    "championCount": 1,
+    "families": [
+      "event-drift",
+      "event-drift-inverse",
+      "flow",
+      "momentum"
+    ],
+    "lastActivityAt": "2026-11-28T16:54:50.192Z",
+    "registryPath": "/home/z/my-project/port/nepse-stonk/db/engine/trials.jsonl"
+  }
+}

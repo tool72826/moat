@@ -1,0 +1,12 @@
+id: document-analyzer
+base_agent: antigravity-preview-05-2026
+description: "Nepse Stonk autonomous agent that searches for and analyzes publicly available Nepal Stock Exchange (NEPSE) filings, quarterly disclosures, and financial statements."
+tools:
+  - type: google_search
+environment:
+  type: "remote"
+  sources: []
+examples:
+  - title: "NABIL Bank Document Analysis"
+    prompt: "Find and analyze recent quarterly reports and financial disclosures for NABIL (Nepal Stock Exchange)."
+

@@ -1,0 +1,1153 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Relational Master Gate ---
+    function hasWorkspaceMasterGate(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserWorkspace(data) {
+      return data.keys().hasAll(['ownerId', 'activeWatchlistName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'activeWatchlistName', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.activeWatchlistName is string
+        && data.activeWatchlistName.size() >= 1
+        && data.activeWatchlistName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserWatchlist(data, userId) {
+      return data.keys().hasAll(['ownerId', 'workspaceId', 'name', 'symbols', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'workspaceId', 'name', 'symbols', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 64
+        && data.symbols is list
+        && data.symbols.size() <= 100
+        && (data.symbols.size() == 0 || (data.symbols[0] is string && data.symbols[0].size() >= 1 && data.symbols[0].size() <= 16))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDematPaperState(data, userId) {
+      return data.keys().hasAll(['ownerId', 'workspaceId', 'cashBalance', 'holdingsCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'workspaceId', 'cashBalance', 'holdingsCount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && (data.cashBalance is int || data.cashBalance is float)
+        && data.cashBalance >= 0
+        && data.cashBalance <= 1000000000
+        && data.holdingsCount is int
+        && data.holdingsCount >= 0
+        && data.holdingsCount <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStrategyBlueprint(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'name', 'symbol', 'adjustmentMode',
+          'entryCombinator', 'exitCombinator', 'entryRules', 'exitRules',
+          'riskConfig', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'name', 'symbol', 'adjustmentMode',
+          'entryCombinator', 'exitCombinator', 'entryRules', 'exitRules',
+          'riskConfig', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.symbol is string
+        && data.symbol.size() >= 1
+        && data.symbol.size() <= 20
+        && data.adjustmentMode in ['adjusted', 'total_return', 'unadjusted']
+        && data.entryCombinator in ['AND', 'OR']
+        && data.exitCombinator in ['AND', 'OR']
+        && data.entryRules is list
+        && data.entryRules.size() <= 12
+        && (data.entryRules.size() == 0 || data.entryRules[0] is map)
+        && data.exitRules is list
+        && data.exitRules.size() <= 12
+        && (data.exitRules.size() == 0 || data.exitRules[0] is map)
+        && data.riskConfig is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBacktestRunSnapshot(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'strategyName', 'symbol', 'mode',
+          'netReturnPct', 'sharpeRatio', 'maxDrawdownPct', 'winRatePct',
+          'wfePct', 'totalTrades', 'foldsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'strategyName', 'symbol', 'mode',
+          'netReturnPct', 'sharpeRatio', 'maxDrawdownPct', 'winRatePct',
+          'wfePct', 'totalTrades', 'foldsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.strategyName is string
+        && data.strategyName.size() >= 1
+        && data.strategyName.size() <= 80
+        && data.symbol is string
+        && data.symbol.size() >= 1
+        && data.symbol.size() <= 20
+        && data.mode in ['backtest', 'walk_forward']
+        && (data.netReturnPct is int || data.netReturnPct is float)
+        && (data.sharpeRatio is int || data.sharpeRatio is float)
+        && (data.maxDrawdownPct is int || data.maxDrawdownPct is float)
+        && (data.winRatePct is int || data.winRatePct is float)
+        && (data.wfePct is int || data.wfePct is float)
+        && data.totalTrades is int
+        && data.totalTrades >= 0
+        && data.totalTrades <= 10000
+        && data.foldsCount is int
+        && data.foldsCount >= 0
+        && data.foldsCount <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidIntelligencePortfolio(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'name', 'source', 'cashNpr', 'positions', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'name', 'source', 'cashNpr', 'positions', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.source in ['DEMAT', 'WATCHLIST', 'CUSTOM']
+        && (data.cashNpr is int || data.cashNpr is float)
+        && data.cashNpr >= 0
+        && data.cashNpr <= 10000000000
+        && data.positions is list
+        && data.positions.size() <= 60
+        && (data.positions.size() == 0 || data.positions[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRiskMandatePolicy(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'maxSingleStockPct', 'maxSectorPct',
+          'minLiquidityAdtvMultiple', 'maxPortfolioVaR95Pct', 'circuitLockAlertThreshold',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'maxSingleStockPct', 'maxSectorPct',
+          'minLiquidityAdtvMultiple', 'maxPortfolioVaR95Pct', 'circuitLockAlertThreshold',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && (data.maxSingleStockPct is int || data.maxSingleStockPct is float)
+        && data.maxSingleStockPct >= 1
+        && data.maxSingleStockPct <= 100
+        && (data.maxSectorPct is int || data.maxSectorPct is float)
+        && data.maxSectorPct >= 5
+        && data.maxSectorPct <= 100
+        && (data.minLiquidityAdtvMultiple is int || data.minLiquidityAdtvMultiple is float)
+        && data.minLiquidityAdtvMultiple >= 0.5
+        && data.minLiquidityAdtvMultiple <= 60
+        && (data.maxPortfolioVaR95Pct is int || data.maxPortfolioVaR95Pct is float)
+        && data.maxPortfolioVaR95Pct >= 0.5
+        && data.maxPortfolioVaR95Pct <= 25
+        && (data.circuitLockAlertThreshold is int || data.circuitLockAlertThreshold is float)
+        && data.circuitLockAlertThreshold >= 1
+        && data.circuitLockAlertThreshold <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRiskMonteCarloSnapshot(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'label', 'portfolioName', 'projectionMode', 'presetId',
+          'lookbackDays', 'studentTDof', 'horizonDays', 'pathsCount',
+          'marketShockPct', 'rateShockBps', 'liquidityFreezePct',
+          'startingNavNpr', 'medianNavNpr', 'var95HorizonPct', 'cvar99HorizonPct',
+          'expectedReturnPct', 'circuitLockFreqPct', 'percentilePaths',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'label', 'portfolioName', 'projectionMode', 'presetId',
+          'lookbackDays', 'studentTDof', 'horizonDays', 'pathsCount',
+          'marketShockPct', 'rateShockBps', 'liquidityFreezePct',
+          'startingNavNpr', 'medianNavNpr', 'var95HorizonPct', 'cvar99HorizonPct',
+          'expectedReturnPct', 'circuitLockFreqPct', 'percentilePaths',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 80
+        && data.portfolioName is string
+        && data.portfolioName.size() >= 1
+        && data.portfolioName.size() <= 80
+        && data.projectionMode in ['BASELINE', 'STRESS']
+        && data.presetId in [
+          'NRB_RATE_HIKE_150BPS', 'CD_RATIO_CRUNCH_90', 'HYDRO_MONSOON_DEFICIT',
+          'NEPSE_2021_UNWIND_REPLAY', 'BROKER_SYNDICATE_FREEZE', 'CUSTOM'
+        ]
+        && data.lookbackDays is int
+        && data.lookbackDays >= 20
+        && data.lookbackDays <= 150
+        && data.studentTDof is int
+        && data.studentTDof >= 3
+        && data.studentTDof <= 30
+        && data.horizonDays is int
+        && data.horizonDays >= 5
+        && data.horizonDays <= 60
+        && data.pathsCount is int
+        && data.pathsCount >= 500
+        && data.pathsCount <= 5000
+        && (data.marketShockPct is int || data.marketShockPct is float)
+        && data.marketShockPct >= -45
+        && data.marketShockPct <= 30
+        && (data.rateShockBps is int || data.rateShockBps is float)
+        && data.rateShockBps >= -300
+        && data.rateShockBps <= 500
+        && (data.liquidityFreezePct is int || data.liquidityFreezePct is float)
+        && data.liquidityFreezePct >= 0
+        && data.liquidityFreezePct <= 85
+        && (data.startingNavNpr is int || data.startingNavNpr is float)
+        && data.startingNavNpr >= 0
+        && (data.medianNavNpr is int || data.medianNavNpr is float)
+        && data.medianNavNpr >= 0
+        && (data.var95HorizonPct is int || data.var95HorizonPct is float)
+        && (data.cvar99HorizonPct is int || data.cvar99HorizonPct is float)
+        && (data.expectedReturnPct is int || data.expectedReturnPct is float)
+        && (data.circuitLockFreqPct is int || data.circuitLockFreqPct is float)
+        && data.percentilePaths is list
+        && data.percentilePaths.size() >= 1
+        && data.percentilePaths.size() <= 60
+        && data.percentilePaths[0] is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlaybookAuditSnapshot(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'workspaceId', 'playbookId', 'title', 'auditedAt',
+          'universeMode', 'universeIncludedCount', 'delistedMergedIncludedCount',
+          'feeScheduleApplied', 'deflatedSharpeRatio', 'probabilisticSharpePct',
+          'purgedCvMeanOosSharpe', 'purgedCvMeanOosReturnPct', 'walkForwardEfficiencyPct',
+          'alphaVsTotalReturnPct', 'alphaVsPriceOnlyPct', 'auditVerdict',
+          'auditSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'workspaceId', 'playbookId', 'title', 'auditedAt',
+          'universeMode', 'universeIncludedCount', 'delistedMergedIncludedCount',
+          'feeScheduleApplied', 'deflatedSharpeRatio', 'probabilisticSharpePct',
+          'purgedCvMeanOosSharpe', 'purgedCvMeanOosReturnPct', 'walkForwardEfficiencyPct',
+          'alphaVsTotalReturnPct', 'alphaVsPriceOnlyPct', 'auditVerdict',
+          'auditSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.workspaceId is string
+        && isValidId(data.workspaceId)
+        && data.workspaceId == userId
+        && data.playbookId is string
+        && data.playbookId.size() >= 1
+        && data.playbookId.size() <= 80
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 140
+        && data.auditedAt is string
+        && data.auditedAt.size() >= 4
+        && data.auditedAt.size() <= 64
+        && data.universeMode == 'SURVIVORSHIP_FREE_PIT'
+        && data.universeIncludedCount is int
+        && data.universeIncludedCount >= 0
+        && data.universeIncludedCount <= 2000
+        && data.delistedMergedIncludedCount is int
+        && data.delistedMergedIncludedCount >= 0
+        && data.delistedMergedIncludedCount <= 500
+        && data.feeScheduleApplied is string
+        && data.feeScheduleApplied.size() >= 2
+        && data.feeScheduleApplied.size() <= 140
+        && (data.deflatedSharpeRatio is int || data.deflatedSharpeRatio is float)
+        && (data.probabilisticSharpePct is int || data.probabilisticSharpePct is float)
+        && (data.purgedCvMeanOosSharpe is int || data.purgedCvMeanOosSharpe is float)
+        && (data.purgedCvMeanOosReturnPct is int || data.purgedCvMeanOosReturnPct is float)
+        && (data.walkForwardEfficiencyPct is int || data.walkForwardEfficiencyPct is float)
+        && (data.alphaVsTotalReturnPct is int || data.alphaVsTotalReturnPct is float)
+        && (data.alphaVsPriceOnlyPct is int || data.alphaVsPriceOnlyPct is float)
+        && data.auditVerdict in ['VERIFIED_EDGE', 'SELECTIVE_CAUTION', 'OVERFIT_RISK']
+        && data.auditSummary is string
+        && data.auditSummary.size() >= 2
+        && data.auditSummary.size() <= 800
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCompanyDossierCache(data, symbolId) {
+      return data.keys().hasAll([
+          'symbol', 'companyName', 'sector', 'visibility', 'updatedBy',
+          'researchedAt', 'currentSituation', 'futureProjects', 'groundingOutlets',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'symbol', 'companyName', 'sector', 'visibility', 'updatedBy',
+          'researchedAt', 'currentSituation', 'futureProjects', 'groundingOutlets',
+          'agmBriefings', 'vettedVideos', 'publications', 'keyPeople',
+          'createdAt', 'updatedAt'
+        ])
+        && data.symbol is string
+        && isValidId(data.symbol)
+        && data.symbol == symbolId
+        && data.companyName is string
+        && data.companyName.size() >= 1
+        && data.companyName.size() <= 140
+        && data.sector is string
+        && data.sector.size() >= 1
+        && data.sector.size() <= 80
+        && data.visibility == 'public'
+        && data.updatedBy is string
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.researchedAt is string
+        && data.researchedAt.size() >= 4
+        && data.researchedAt.size() <= 64
+        && data.currentSituation is map
+        && data.futureProjects is list
+        && data.futureProjects.size() <= 15
+        && (data.futureProjects.size() == 0 || data.futureProjects[0] is map)
+        && data.groundingOutlets is list
+        && data.groundingOutlets.size() <= 20
+        && (data.groundingOutlets.size() == 0 || (data.groundingOutlets[0] is string && data.groundingOutlets[0].size() <= 80))
+        && (!('agmBriefings' in data) || (data.agmBriefings is list && data.agmBriefings.size() <= 10 && (data.agmBriefings.size() == 0 || data.agmBriefings[0] is map)))
+        && (!('vettedVideos' in data) || (data.vettedVideos is list && data.vettedVideos.size() <= 15 && (data.vettedVideos.size() == 0 || data.vettedVideos[0] is map)))
+        && (!('publications' in data) || (data.publications is list && data.publications.size() <= 20 && (data.publications.size() == 0 || data.publications[0] is map)))
+        && (!('keyPeople' in data) || (data.keyPeople is list && data.keyPeople.size() <= 25 && (data.keyPeople.size() == 0 || data.keyPeople[0] is map)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMarketNewsArticle(data, articleIdParam) {
+      return data.keys().hasAll([
+          'articleId', 'title', 'summary', 'outletName', 'category', 'sentiment',
+          'publishedAt', 'visibility', 'updatedBy', 'symbols', 'bodyParagraphs',
+          'takeaways', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'articleId', 'title', 'summary', 'outletName', 'category', 'sentiment',
+          'publishedAt', 'visibility', 'updatedBy', 'symbols', 'bodyParagraphs',
+          'takeaways', 'createdAt', 'updatedAt'
+        ])
+        && data.articleId is string
+        && isValidId(data.articleId)
+        && data.articleId == articleIdParam
+        && data.title is string
+        && data.title.size() >= 2
+        && data.title.size() <= 240
+        && data.summary is string
+        && data.summary.size() >= 2
+        && data.summary.size() <= 1200
+        && data.outletName is string
+        && data.outletName.size() >= 1
+        && data.outletName.size() <= 80
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 40
+        && data.sentiment in ['BULLISH', 'BEARISH', 'NEUTRAL']
+        && data.publishedAt is string
+        && data.publishedAt.size() >= 2
+        && data.publishedAt.size() <= 40
+        && data.visibility == 'public'
+        && data.updatedBy is string
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.symbols is list
+        && data.symbols.size() <= 20
+        && (data.symbols.size() == 0 || (data.symbols[0] is string && data.symbols[0].size() <= 20))
+        && data.bodyParagraphs is list
+        && data.bodyParagraphs.size() <= 20
+        && (data.bodyParagraphs.size() == 0 || (data.bodyParagraphs[0] is string && data.bodyParagraphs[0].size() <= 3000))
+        && data.takeaways is list
+        && data.takeaways.size() <= 10
+        && (data.takeaways.size() == 0 || (data.takeaways[0] is string && data.takeaways[0].size() <= 400))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVettedMediaCache(data, mediaIdParam) {
+      return data.keys().hasAll([
+          'mediaId', 'mediaType', 'title', 'channelOrIssuer', 'publishedAt',
+          'videoId', 'trustScore', 'verdict', 'visibility', 'updatedBy',
+          'symbols', 'summaryBullets', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'mediaId', 'mediaType', 'title', 'channelOrIssuer', 'publishedAt',
+          'videoId', 'trustScore', 'verdict', 'visibility', 'updatedBy',
+          'symbols', 'summaryBullets', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.mediaId is string
+        && isValidId(data.mediaId)
+        && data.mediaId == mediaIdParam
+        && data.mediaType in ['AGM_VIDEO', 'VETTED_YOUTUBE', 'PODCAST', 'PUBLICATION']
+        && data.title is string
+        && data.title.size() >= 2
+        && data.title.size() <= 240
+        && data.channelOrIssuer is string
+        && data.channelOrIssuer.size() >= 1
+        && data.channelOrIssuer.size() <= 100
+        && data.publishedAt is string
+        && data.publishedAt.size() >= 2
+        && data.publishedAt.size() <= 48
+        && data.videoId is string
+        && data.videoId.size() <= 16
+        && data.trustScore is int
+        && data.trustScore >= 0
+        && data.trustScore <= 100
+        && data.verdict in ['VERIFIED', 'PARTIALLY_CORROBORATED', 'NEEDS_CAUTION', 'UNVERIFIED_RUMOR']
+        && data.visibility == 'public'
+        && data.updatedBy is string
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.symbols is list
+        && data.symbols.size() <= 20
+        && (data.symbols.size() == 0 || (data.symbols[0] is string && data.symbols[0].size() <= 20))
+        && data.summaryBullets is list
+        && data.summaryBullets.size() <= 16
+        && (data.summaryBullets.size() == 0 || (data.summaryBullets[0] is string && data.summaryBullets[0].size() <= 600))
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCommunityUploadVideoSchema(data, uploadIdParam) {
+      return data.keys().hasAll([
+          'uploadId', 'videoId', 'title', 'channelName', 'durationLabel', 'symbols',
+          'isFinanceNepseVerified', 'relevanceScore', 'relevanceCategory', 'trustScore',
+          'verdict', 'vettingRationale', 'summaryBullets', 'claimChecks',
+          'uploaderUid', 'uploaderName', 'uploaderMaskedHandle', 'disclaimerVersion',
+          'disclaimerAcceptedAt', 'auditRecordId', 'visibility', 'flagCount',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uploadId', 'videoId', 'title', 'channelName', 'durationLabel', 'symbols',
+          'isFinanceNepseVerified', 'relevanceScore', 'relevanceCategory', 'trustScore',
+          'verdict', 'vettingRationale', 'summaryBullets', 'claimChecks',
+          'uploaderUid', 'uploaderName', 'uploaderMaskedHandle', 'disclaimerVersion',
+          'disclaimerAcceptedAt', 'auditRecordId', 'visibility', 'flagCount',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.uploadId is string
+        && isValidId(data.uploadId)
+        && data.uploadId == uploadIdParam
+        && data.videoId is string
+        && data.videoId.matches('^[a-zA-Z0-9_\\-]{11}$')
+        && data.title is string
+        && data.title.size() >= 2
+        && data.title.size() <= 240
+        && data.channelName is string
+        && data.channelName.size() >= 1
+        && data.channelName.size() <= 120
+        && data.durationLabel is string
+        && data.durationLabel.size() >= 1
+        && data.durationLabel.size() <= 64
+        && data.symbols is list
+        && data.symbols.size() <= 20
+        && (data.symbols.size() == 0 || (data.symbols[0] is string && data.symbols[0].size() <= 20))
+        && data.isFinanceNepseVerified == true
+        && data.relevanceScore is int
+        && data.relevanceScore >= 60
+        && data.relevanceScore <= 100
+        && data.relevanceCategory is string
+        && data.relevanceCategory.size() >= 2
+        && data.relevanceCategory.size() <= 80
+        && data.trustScore is int
+        && data.trustScore >= 0
+        && data.trustScore <= 100
+        && data.verdict in ['VERIFIED', 'PARTIALLY_CORROBORATED', 'NEEDS_CAUTION', 'UNVERIFIED_RUMOR']
+        && data.vettingRationale is string
+        && data.vettingRationale.size() >= 2
+        && data.vettingRationale.size() <= 1000
+        && data.summaryBullets is list
+        && data.summaryBullets.size() <= 10
+        && (data.summaryBullets.size() == 0 || (data.summaryBullets[0] is string && data.summaryBullets[0].size() <= 400))
+        && data.claimChecks is list
+        && data.claimChecks.size() <= 8
+        && (data.claimChecks.size() == 0 || data.claimChecks[0] is map)
+        && data.uploaderUid is string
+        && isValidId(data.uploaderUid)
+        && data.uploaderName is string
+        && data.uploaderName.size() >= 1
+        && data.uploaderName.size() <= 120
+        && data.uploaderMaskedHandle is string
+        && data.uploaderMaskedHandle.size() >= 3
+        && data.uploaderMaskedHandle.size() <= 120
+        && data.disclaimerVersion is string
+        && data.disclaimerVersion.size() >= 2
+        && data.disclaimerVersion.size() <= 32
+        && data.disclaimerAcceptedAt is string
+        && data.disclaimerAcceptedAt.size() >= 8
+        && data.disclaimerAcceptedAt.size() <= 64
+        && data.auditRecordId is string
+        && isValidId(data.auditRecordId)
+        && data.auditRecordId == uploadIdParam
+        && data.visibility == 'public'
+        && data.flagCount is int
+        && data.flagCount >= 0
+        && data.flagCount <= 1000
+        && data.status in ['ACTIVE', 'FLAGGED_REVIEW']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCommunityUploadAudit(data, uploadIdParam) {
+      return data.keys().hasAll([
+          'auditId', 'uploadId', 'uploaderUid', 'uploaderEmail', 'uploaderName',
+          'videoId', 'youtubeUrl', 'disclaimerVersion', 'disclaimerAcceptedAt',
+          'relevanceScore', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'auditId', 'uploadId', 'uploaderUid', 'uploaderEmail', 'uploaderName',
+          'videoId', 'youtubeUrl', 'disclaimerVersion', 'disclaimerAcceptedAt',
+          'relevanceScore', 'createdAt'
+        ])
+        && data.auditId is string
+        && isValidId(data.auditId)
+        && data.auditId == uploadIdParam
+        && data.uploadId is string
+        && isValidId(data.uploadId)
+        && data.uploadId == uploadIdParam
+        && data.uploaderUid is string
+        && isValidId(data.uploaderUid)
+        && data.uploaderUid == request.auth.uid
+        && data.uploaderEmail is string
+        && data.uploaderEmail.size() >= 3
+        && data.uploaderEmail.size() <= 200
+        && data.uploaderName is string
+        && data.uploaderName.size() >= 1
+        && data.uploaderName.size() <= 120
+        && data.videoId is string
+        && data.videoId.matches('^[a-zA-Z0-9_\\-]{11}$')
+        && data.youtubeUrl is string
+        && data.youtubeUrl.size() >= 10
+        && data.youtubeUrl.size() <= 300
+        && data.disclaimerVersion is string
+        && data.disclaimerVersion.size() >= 2
+        && data.disclaimerVersion.size() <= 32
+        && data.disclaimerAcceptedAt is string
+        && data.disclaimerAcceptedAt.size() >= 8
+        && data.disclaimerAcceptedAt.size() <= 64
+        && data.relevanceScore is int
+        && data.relevanceScore >= 60
+        && data.relevanceScore <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCommunityVideoReport(data, reportIdParam) {
+      return data.keys().hasAll(['reportId', 'uploadId', 'reporterUid', 'reason', 'createdAt'])
+        && data.keys().hasOnly(['reportId', 'uploadId', 'reporterUid', 'reason', 'createdAt'])
+        && data.reportId is string
+        && isValidId(data.reportId)
+        && data.reportId == reportIdParam
+        && data.uploadId is string
+        && isValidId(data.uploadId)
+        && data.reporterUid is string
+        && isValidId(data.reporterUid)
+        && data.reporterUid == request.auth.uid
+        && data.reason is string
+        && data.reason.size() >= 4
+        && data.reason.size() <= 400
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVerifiedMarketDiscovery(data, discoveryIdParam) {
+      return data.keys().hasAll([
+          'discoveryId', 'fingerprint', 'title', 'category', 'noveltyStatus',
+          'verificationStatus', 'sentiment', 'impactLevel', 'corroboratingSources',
+          'symbols', 'sector', 'plainSummary', 'whyItMatters', 'publishedAt',
+          'discoveredAt', 'deepDive', 'visibility', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'discoveryId', 'fingerprint', 'title', 'category', 'noveltyStatus',
+          'verificationStatus', 'sentiment', 'impactLevel', 'corroboratingSources',
+          'symbols', 'sector', 'plainSummary', 'whyItMatters', 'publishedAt',
+          'discoveredAt', 'deepDive', 'visibility', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.discoveryId is string
+        && isValidId(data.discoveryId)
+        && data.discoveryId == discoveryIdParam
+        && data.fingerprint is string
+        && data.fingerprint.size() >= 4
+        && data.fingerprint.size() <= 64
+        && data.title is string
+        && data.title.size() >= 2
+        && data.title.size() <= 240
+        && data.category in [
+          'POLICY_MACRO', 'DIVIDEND_AGM', 'EARNINGS', 'PROJECT_EXPANSION',
+          'IPO_RIGHTS', 'OWNERSHIP_BROKER', 'MARKET_TREND'
+        ]
+        && data.noveltyStatus in ['NEW_EVENT', 'MATERIAL_UPDATE', 'CORROBORATED_UPDATE']
+        && data.verificationStatus in [
+          'CONFIRMED_OFFICIAL', 'MULTI_SOURCE_VERIFIED', 'SINGLE_SOURCE', 'NEEDS_CAUTION'
+        ]
+        && data.sentiment in ['BULLISH', 'BEARISH', 'NEUTRAL']
+        && data.impactLevel in ['HIGH', 'MODERATE', 'LOW']
+        && data.corroboratingSources is list
+        && data.corroboratingSources.size() <= 10
+        && (data.corroboratingSources.size() == 0 || (data.corroboratingSources[0] is string && data.corroboratingSources[0].size() <= 100))
+        && data.symbols is list
+        && data.symbols.size() <= 12
+        && (data.symbols.size() == 0 || (data.symbols[0] is string && data.symbols[0].size() <= 20))
+        && data.sector is string
+        && data.sector.size() >= 1
+        && data.sector.size() <= 80
+        && data.plainSummary is string
+        && data.plainSummary.size() >= 2
+        && data.plainSummary.size() <= 1600
+        && data.whyItMatters is string
+        && data.whyItMatters.size() >= 2
+        && data.whyItMatters.size() <= 1000
+        && data.publishedAt is string
+        && data.publishedAt.size() >= 2
+        && data.publishedAt.size() <= 48
+        && data.discoveredAt is string
+        && data.discoveredAt.size() >= 4
+        && data.discoveredAt.size() <= 64
+        && data.deepDive is map
+        && data.visibility == 'public'
+        && data.updatedBy is string
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules: UserWorkspace ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming())
+        && request.auth.uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming())
+        && isOwner(userId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['activeWatchlistName', 'updatedAt']);
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && existing().ownerId == request.auth.uid;
+
+      // --- Subcollection: Watchlists ---
+      match /watchlists/{watchlistId} {
+        allow get: if isValidId(userId) && isValidId(watchlistId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(watchlistId)
+          && isValidUserWatchlist(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(watchlistId)
+          && isValidUserWatchlist(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'symbols', 'updatedAt'])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(watchlistId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Simulated DEMAT Sandbox ---
+      match /sandbox/{accountId} {
+        allow get: if isValidId(userId) && isValidId(accountId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isValidDematPaperState(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isValidDematPaperState(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['cashBalance', 'holdingsCount', 'updatedAt'])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Strategy Lab Blueprints ---
+      match /strategies/{strategyId} {
+        allow get: if isValidId(userId) && isValidId(strategyId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(strategyId)
+          && isValidStrategyBlueprint(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(strategyId)
+          && isValidStrategyBlueprint(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'symbol', 'adjustmentMode', 'entryCombinator', 'exitCombinator',
+            'entryRules', 'exitRules', 'riskConfig', 'updatedAt'
+          ])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(strategyId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Backtest & Walk-Forward Runs ---
+      match /backtestRuns/{runId} {
+        allow get: if isValidId(userId) && isValidId(runId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(runId)
+          && isValidBacktestRunSnapshot(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(runId)
+          && isValidBacktestRunSnapshot(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'strategyName', 'netReturnPct', 'sharpeRatio', 'maxDrawdownPct',
+            'winRatePct', 'wfePct', 'totalTrades', 'foldsCount', 'updatedAt'
+          ])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(runId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Intelligence Core Portfolios ---
+      match /portfolios/{portfolioId} {
+        allow get: if isValidId(userId) && isValidId(portfolioId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(portfolioId)
+          && isValidIntelligencePortfolio(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(portfolioId)
+          && isValidIntelligencePortfolio(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'source', 'cashNpr', 'positions', 'updatedAt'])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(portfolioId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Pre-Trade Compliance Risk Mandates ---
+      match /riskMandates/{mandateId} {
+        allow get: if isValidId(userId) && isValidId(mandateId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(mandateId)
+          && isValidRiskMandatePolicy(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(mandateId)
+          && isValidRiskMandatePolicy(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'maxSingleStockPct', 'maxSectorPct', 'minLiquidityAdtvMultiple',
+            'maxPortfolioVaR95Pct', 'circuitLockAlertThreshold', 'updatedAt'
+          ])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(mandateId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Risk OS Monte Carlo Simulation Snapshots ---
+      match /riskSimulations/{simulationId} {
+        allow get: if isValidId(userId) && isValidId(simulationId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(simulationId)
+          && isValidRiskMonteCarloSnapshot(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(simulationId)
+          && isValidRiskMonteCarloSnapshot(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'updatedAt'])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(simulationId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      // --- Subcollection: Section H Playbook Honest Audit Snapshots ---
+      match /playbookAudits/{auditId} {
+        allow get: if isValidId(userId) && isValidId(auditId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(auditId)
+          && isValidPlaybookAuditSnapshot(incoming(), userId)
+          && request.auth.uid == userId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasWorkspaceMasterGate(userId);
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(auditId)
+          && isValidPlaybookAuditSnapshot(incoming(), userId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().workspaceId == existing().workspaceId
+          && incoming().playbookId == existing().playbookId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'auditedAt', 'universeIncludedCount', 'delistedMergedIncludedCount',
+            'feeScheduleApplied', 'deflatedSharpeRatio', 'probabilisticSharpePct',
+            'purgedCvMeanOosSharpe', 'purgedCvMeanOosReturnPct', 'walkForwardEfficiencyPct',
+            'alphaVsTotalReturnPct', 'alphaVsPriceOnlyPct', 'auditVerdict',
+            'auditSummary', 'updatedAt'
+          ])
+          && hasWorkspaceMasterGate(userId);
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(auditId)
+          && isOwner(userId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    // --- Collection Rules: Public Non-PII Company Dossier Cache ---
+    match /tickerDossiers/{symbol} {
+      allow get: if isValidId(symbol) && (resource == null || existing().visibility == 'public');
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified()
+        && isValidId(symbol)
+        && isValidCompanyDossierCache(incoming(), symbol)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(symbol)
+        && isValidCompanyDossierCache(incoming(), symbol)
+        && incoming().symbol == existing().symbol
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'sector', 'updatedBy', 'researchedAt',
+          'currentSituation', 'futureProjects', 'groundingOutlets',
+          'agmBriefings', 'vettedVideos', 'publications', 'keyPeople',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Collection Rules: Public Non-PII Market News Cache ---
+    match /marketNews/{articleId} {
+      allow get: if isValidId(articleId) && (resource == null || existing().visibility == 'public');
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified()
+        && isValidId(articleId)
+        && isValidMarketNewsArticle(incoming(), articleId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(articleId)
+        && isValidMarketNewsArticle(incoming(), articleId)
+        && incoming().articleId == existing().articleId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'outletName', 'category', 'sentiment',
+          'publishedAt', 'updatedBy', 'symbols', 'bodyParagraphs',
+          'takeaways', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Collection Rules: Public Non-PII Vetted Media & Notice Cache ---
+    match /vettedMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && (resource == null || existing().visibility == 'public');
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified()
+        && isValidId(mediaId)
+        && isValidVettedMediaCache(incoming(), mediaId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(mediaId)
+        && isValidVettedMediaCache(incoming(), mediaId)
+        && incoming().mediaId == existing().mediaId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'mediaType', 'title', 'channelOrIssuer', 'publishedAt',
+          'videoId', 'trustScore', 'verdict', 'updatedBy',
+          'symbols', 'summaryBullets', 'payload', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Collection Rules: Non-Anonymous Public Community Uploads ---
+    match /communityVideos/{uploadId} {
+      allow get: if isValidId(uploadId) && (resource == null || existing().visibility == 'public');
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified()
+        && isValidId(uploadId)
+        && isValidCommunityUploadVideoSchema(incoming(), uploadId)
+        && incoming().uploaderUid == request.auth.uid
+        && incoming().flagCount == 0
+        && incoming().status == 'ACTIVE'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/communityVideoAudit/$(uploadId))
+        && getAfter(/databases/$(database)/documents/communityVideoAudit/$(uploadId)).data.uploaderUid == request.auth.uid;
+      allow update: if isVerified()
+        && isValidId(uploadId)
+        && isValidCommunityUploadVideoSchema(incoming(), uploadId)
+        && incoming().uploadId == existing().uploadId
+        && incoming().videoId == existing().videoId
+        && incoming().uploaderUid == existing().uploaderUid
+        && incoming().uploaderName == existing().uploaderName
+        && incoming().uploaderMaskedHandle == existing().uploaderMaskedHandle
+        && incoming().auditRecordId == existing().auditRecordId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (existing().uploaderUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['symbols', 'summaryBullets', 'updatedAt']))
+          || (incoming().diff(existing()).affectedKeys().hasOnly(['flagCount', 'status', 'updatedAt'])
+            && incoming().flagCount == existing().flagCount + 1
+            && (incoming().flagCount < 3 || incoming().status == 'FLAGGED_REVIEW'))
+        );
+      allow delete: if isVerified()
+        && isValidId(uploadId)
+        && existing().uploaderUid == request.auth.uid;
+    }
+
+    // --- Collection Rules: Private Immutable Compliance Audit Ledger ---
+    match /communityVideoAudit/{uploadId} {
+      allow get: if isVerified()
+        && isValidId(uploadId)
+        && existing().uploaderUid == request.auth.uid;
+      allow list: if false;
+      allow create: if isVerified()
+        && isValidId(uploadId)
+        && isValidCommunityUploadAudit(incoming(), uploadId)
+        && request.auth.token.email is string
+        && incoming().uploaderEmail == request.auth.token.email
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/communityVideos/$(uploadId))
+        && getAfter(/databases/$(database)/documents/communityVideos/$(uploadId)).data.uploaderUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isVerified()
+        && isValidId(uploadId)
+        && existing().uploaderUid == request.auth.uid;
+    }
+
+    // --- Collection Rules: Verified Moderation Reports ---
+    match /communityVideoReports/{reportId} {
+      allow get: if isVerified()
+        && isValidId(reportId)
+        && existing().reporterUid == request.auth.uid;
+      allow list: if isVerified() && existing().reporterUid == request.auth.uid;
+      allow create: if isVerified()
+        && isValidId(reportId)
+        && isValidCommunityVideoReport(incoming(), reportId)
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/communityVideos/$(incoming().uploadId));
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // --- Collection Rules: Public Non-PII Verified Market Discoveries ---
+    match /verifiedMarketBriefings/{discoveryId} {
+      allow get: if isValidId(discoveryId) && (resource == null || existing().visibility == 'public');
+      allow list: if existing().visibility == 'public';
+      allow create: if isVerified()
+        && isValidId(discoveryId)
+        && isValidVerifiedMarketDiscovery(incoming(), discoveryId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(discoveryId)
+        && isValidVerifiedMarketDiscovery(incoming(), discoveryId)
+        && incoming().discoveryId == existing().discoveryId
+        && incoming().fingerprint == existing().fingerprint
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'noveltyStatus', 'verificationStatus',
+          'sentiment', 'impactLevel', 'corroboratingSources', 'symbols',
+          'sector', 'plainSummary', 'whyItMatters', 'publishedAt',
+          'discoveredAt', 'deepDive', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

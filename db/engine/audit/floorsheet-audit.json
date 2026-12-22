@@ -1,0 +1,278 @@
+{
+  "generatedAt": "2026-12-15T07:13:21.722Z",
+  "workOrder": "N1-Item-6-Floorsheet",
+  "seamDates": {
+    "d15_d16_seam": "2026-04-21",
+    "schema_A_to_B_date": "2026-07-23"
+  },
+  "coverage": {
+    "phase2Report": {
+      "floorsheetDaysEvaluated": 3,
+      "floorsheetRowsEvaluated": 104224,
+      "flowTrialStatus": "floorsheet depth 3 day(s) < 50 required — run the archive backfill on this machine, then re-run phase2"
+    },
+    "floorsheetManifest": {
+      "totalDays": 676,
+      "firstDate": "2024-01-01",
+      "lastDate": "2026-12-14",
+      "daysBeforeD15Seam": 519,
+      "daysOnOrAfterD16Seam": 157,
+      "daysUnderSchemaA_before2026_07_23": 583,
+      "daysUnderSchemaB_onOrAfter2026_07_23": 93,
+      "largeCalendarGapsGt14Days": []
+    },
+    "vikingFloorsheetManifest": {
+      "totalDays": 89,
+      "firstDate": "2026-07-20",
+      "lastDate": "2026-12-11",
+      "daysBeforeSchemaB": 3,
+      "daysOnOrAfterSchemaB": 86
+    },
+    "cachedRawFiles": {
+      "fileCount": 16,
+      "firstDate": "2026-10-16",
+      "lastDate": "2026-12-14",
+      "totalRows": 710757,
+      "schemaFieldsObserved": [
+        "tradeId",
+        "buyerBroker",
+        "sellerBroker",
+        "quantity",
+        "rate",
+        "amount",
+        "time",
+        "symbol"
+      ],
+      "totalNullBuyerBrokers": 0,
+      "totalNullSellerBrokers": 0
+    },
+    "sqliteFloorsheetHygiene": {
+      "rows": 3542,
+      "symbols": 398,
+      "days": 10,
+      "minDate": "2026-12-01",
+      "maxDate": "2026-12-14"
+    }
+  },
+  "dedupKeyTest": {
+    "testedRows": 710757,
+    "testedFiles": 16,
+    "tradeIdField": "tradeId (maps to NEPSE contractId & Kaggle Transact. No.)",
+    "uniqueTradeIds": 710757,
+    "tradeIdCollisions": 0,
+    "tradeIdUniquenessRatePct": 100,
+    "compositeTupleCollisions": 5945,
+    "kaggleTransactNo16DigitPrefixMatchAllFiles": true,
+    "conclusion": "PASS: tradeId/contractId is 100% unique across all 710,757 cached trades (16 days, 0 collisions), while non-unique composite attribute tuples collided 5,945 times (partial fills at same second/price/broker). Kaggle 'Transact. No.' and NEPSE 'contractId' share identical 16-digit YYYYMMDDxxxxxxxx format — safe primary dedup key, whereas attribute tuples MUST NOT be used for dedup.",
+    "perFileStats": [
+      {
+        "file": "fs_2026-10-16.json",
+        "date": "2026-10-16",
+        "rows": 39064,
+        "uniqueTradeIds": 39064,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 255,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026101604010653",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-10-26.json",
+        "date": "2026-10-26",
+        "rows": 38618,
+        "uniqueTradeIds": 38618,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 329,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026102605012548",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-10-27.json",
+        "date": "2026-10-27",
+        "rows": 52869,
+        "uniqueTradeIds": 52869,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 449,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026102703010499",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-10-28.json",
+        "date": "2026-10-28",
+        "rows": 63427,
+        "uniqueTradeIds": 63427,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 599,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026102804021229",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-10-29.json",
+        "date": "2026-10-29",
+        "rows": 68681,
+        "uniqueTradeIds": 68681,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 549,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026102905019100",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-10-30.json",
+        "date": "2026-10-30",
+        "rows": 59706,
+        "uniqueTradeIds": 59706,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 274,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026103001015997",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-01.json",
+        "date": "2026-12-01",
+        "rows": 44690,
+        "uniqueTradeIds": 44690,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 481,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120104009721",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-02.json",
+        "date": "2026-12-02",
+        "rows": 47807,
+        "uniqueTradeIds": 47807,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 404,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120204010032",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-03.json",
+        "date": "2026-12-03",
+        "rows": 35643,
+        "uniqueTradeIds": 35643,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 397,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120303008500",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-04.json",
+        "date": "2026-12-04",
+        "rows": 39738,
+        "uniqueTradeIds": 39738,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 365,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120403010059",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-07.json",
+        "date": "2026-12-07",
+        "rows": 41141,
+        "uniqueTradeIds": 41141,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 309,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120701009360",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-08.json",
+        "date": "2026-12-08",
+        "rows": 40235,
+        "uniqueTradeIds": 40235,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 313,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120803010722",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-09.json",
+        "date": "2026-12-09",
+        "rows": 33889,
+        "uniqueTradeIds": 33889,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 282,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026120905010073",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-10.json",
+        "date": "2026-12-10",
+        "rows": 37056,
+        "uniqueTradeIds": 37056,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 343,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026121003010695",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-11.json",
+        "date": "2026-12-11",
+        "rows": 31949,
+        "uniqueTradeIds": 31949,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 284,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026121104007377",
+        "kaggleTransactCompatible": true
+      },
+      {
+        "file": "fs_2026-12-14.json",
+        "date": "2026-12-14",
+        "rows": 36244,
+        "uniqueTradeIds": 36244,
+        "withinFileTradeIdDupes": 0,
+        "withinFileTupleDupes": 312,
+        "nullBrokerRows": 0,
+        "minTradeIdLen": 16,
+        "maxTradeIdLen": 16,
+        "sampleTradeId": "2026121404009035",
+        "kaggleTransactCompatible": true
+      }
+    ]
+  }
+}

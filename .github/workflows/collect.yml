@@ -1,0 +1,37 @@
+name: Collect NEPSE Data
+
+on:
+  schedule:
+    # 10:15 UTC = 16:00 NPT (after NEPSE close), Mon-Fri
+    - cron: '15 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run data collectors
+        run: |
+          npx --yes tsx scripts/fetch-prices.ts
+          npx --yes tsx scripts/fetch-nav.ts
+          npx --yes tsx scripts/fetch-calendar.ts
+
+      - name: Commit data (even if unchanged so gaps remain visible)
+        run: |
+          DATE=$(TZ=Asia/Kathmandu date +%F)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit --allow-empty -m "DATA: ${DATE}"
+          git push

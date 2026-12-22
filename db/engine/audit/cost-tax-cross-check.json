@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-15",
+  "workOrder": "N1-Item-4",
+  "referenceSpec": "Docs/cost_tax_model.md & RULING 18 (AS-0002)",
+  "canonicalModel": {
+    "module": "src/utils/nepseCostModel.ts",
+    "brokerageSince2024_05_14": [
+      { "maxAmountNpr": 50000, "ratePct": 0.36 },
+      { "maxAmountNpr": 500000, "ratePct": 0.33 },
+      { "maxAmountNpr": 2000000, "ratePct": 0.31 },
+      { "maxAmountNpr": 10000000, "ratePct": 0.27 },
+      { "maxAmountNpr": null, "ratePct": 0.24 }
+    ],
+    "sebonFeePct": 0.015,
+    "dpFeeNpr": 25,
+    "minCommissionNpr": 10,
+    "cgtWindows": [
+      {
+        "effectiveFrom": "2016-07-16",
+        "effectiveTo": "2026-07-16",
+        "shortPct": 7.5,
+        "longPct": 5.0,
+        "institutionalPct": 10.0
+      },
+      {
+        "effectiveFrom": "2026-07-17",
+        "effectiveToDefault": "2026-09-15",
+        "effectiveToAlt": "2026-09-21",
+        "shortPct": 10.0,
+        "longPct": 7.5,
+        "institutionalPct": 10.0
+      },
+      {
+        "effectiveFromDefault": "2026-09-16",
+        "effectiveFromAlt": "2026-09-22",
+        "effectiveTo": null,
+        "shortPct": 5.0,
+        "longPct": 3.75,
+        "institutionalPct": 10.0
+      }
+    ]
+  },
+  "defects": [
+    {
+      "id": "COST-01",
+      "severity": "HIGH",
+      "file": "server/data/nepseHistoricalSeed.ts",
+      "lines": "338-354",
+      "defect": "Merged 2021-01-04..2024-05-13 with 2024-05-14..2026-07-16, retroactively applying 0.36/0.33/0.31/0.27/0.24% brokerage back to 2021-01-04 instead of 2024-05-14 (pre-2024-05-14 was 0.40/0.37/0.34/0.30/0.27%).",
+      "resolution": "Split 2021-01-04..2024-05-13 (0.40..0.27%) from 2024-05-14..2026-07-16 (0.36..0.24%) in src/utils/nepseCostModel.ts and re-exported in SEED_COST_SCHEDULES."
+    },
+    {
+      "id": "COST-02",
+      "severity": "HIGH",
+      "file": "server/data/nepseHistoricalSeed.ts",
+      "lines": "356-390, 558",
+      "defect": "Set CGT revival boundary exclusively to 2026-09-22 (ending hiked 10%/7.5% window on 2026-09-21), conflicting with Docs/cost_tax_model.md default boundary 2026-09-16 (hiked window ending 2026-09-15).",
+      "resolution": "Carried both default (2026-09-16) and alternate (2026-09-22) boundaries in nepseCostModel.ts and SEED_COST_SCHEDULES_ALT_2026_09_22 per RULING 18 (AS-0002)."
+    },
+    {
+      "id": "COST-03",
+      "severity": "CRITICAL",
+      "file": "src/services/tmsTradeSimulator.ts",
+      "lines": "192-209",
+      "defect": "Hardcoded wrong upper brokerage slabs (0.29% for 2M-10M and 0.27% for >10M instead of 0.27% and 0.24%), hardcoded obsolete CGT rates (5% long / 7.5% short instead of effective-dated 3.75% / 5% on >=2026-09-16), and hardcoded 0.00015 SEBON & Rs 25 DP fee.",
+      "resolution": "Replaced hardcoded schedule with computeNepseCostBreakdown() from src/utils/nepseCostModel.ts."
+    },
+    {
+      "id": "COST-04",
+      "severity": "HIGH",
+      "file": "src/services/algorithmicExecutionEngine.ts",
+      "lines": "57-70",
+      "defect": "Hardcoded pre-2024 brokerage tiers (0.40/0.37/0.34/0.30/0.27%) without Rs 10 minimum commission floor, plus hardcoded 0.00015 SEBON and Rs 25 DP fee.",
+      "resolution": "Replaced hardcoded functions with computeNepseCostBreakdown() from src/utils/nepseCostModel.ts."
+    },
+    {
+      "id": "COST-05",
+      "severity": "MEDIUM",
+      "file": "server/services/intelligenceCoreEngine.ts",
+      "lines": "2280-2296",
+      "defect": "Called computeNepseTransactionFee without tradeDate and duplicated hardcoded 0.36..0.24% slabs, 0.00015 SEBON, Rs 25 DP fee, and Rs 10 minimum inline.",
+      "resolution": "Replaced duplicated slab math with computeNepseCostBreakdown() using active trade date."
+    },
+    {
+      "id": "COST-06",
+      "severity": "MEDIUM",
+      "file": "src/components/terminal/OneClickTradeModal.tsx",
+      "lines": "620-631",
+      "defect": "Hardcoded UI CGT rate label ('5%' / '7.5%') and SEBON rate label ('0.015%') disconnected from charge computation.",
+      "resolution": "Bound displayed percentages dynamically to charges.cgtRatePct and charges.sebonFeeRatePct."
+    },
+    {
+      "id": "COST-07",
+      "severity": "MEDIUM",
+      "file": "server/services/backtestEngine.ts",
+      "lines": "764-798",
+      "defect": "Single-boundary backtest execution did not quantify CGT sensitivity across the 2026-09-16 vs 2026-09-22 boundary when backtests span CGT transitions.",
+      "resolution": "Added inspectCgtBoundaryCrossings() check in runBacktestServer() that executes both boundary modes and attaches cgtBoundarySensitivity whenever a window crosses a CGT boundary."
+    }
+  ]
+}

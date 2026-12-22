@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-15T07:13:15.567Z",
+  "workOrder": "N1-Item-6-Survivorship",
+  "snapshotDate": "2026-12-15",
+  "counts": {
+    "activeListedSnapshot": 385,
+    "sqliteSecurityMasterTotal": 400,
+    "sqliteActive": 385,
+    "sqliteMerged": 13,
+    "sqliteDelisted": 2,
+    "sqliteDelistedOrMergedSeedLedger": 15,
+    "lookupsSecurityIdBySymbol": 655,
+    "lookupsStockIdToSymbol": 1,
+    "lookupsDividendsBySymbol": 549,
+    "ltpCache2026_08_to_12_Symbols": 486,
+    "historicalUnionTotal": 879,
+    "inactiveInSecurityIdRegistry": 288,
+    "inactiveCoveredBySeedLedger": 11,
+    "inactiveUnmodeledGap": 277,
+    "ltpCacheInactiveSymbols": 101
+  },
+  "gapBreakdown": {
+    "coverageOfInactiveRegistryPct": 3.82,
+    "unmodeledPromoterSuffixPO": 0,
+    "unmodeledDebenturePattern": 42,
+    "unmodeledEquitiesOrOther": 236,
+    "sampleUnmodeledEquitiesOrOther": [
+      "ACEDBL",
+      "ADBLB",
+      "ADLB",
+      "AEFL",
+      "AFL",
+      "AIL",
+      "AKBSL",
+      "ALDBL",
+      "AMFI",
+      "APEX",
+      "ARDBL",
+      "AVU",
+      "AXIS",
+      "BBBL",
+      "BBBLN",
+      "BFCL",
+      "BFIL",
+      "BGDBL",
+      "BHBL",
+      "BJFL",
+      "BJM",
+      "BLDBL",
+      "BOAN",
+      "BOKD86KA",
+      "BPW",
+      "BRTBL",
+      "BSL",
+      "BSM",
+      "BUDBL",
+      "CEDBL",
+      "CEFL",
+      "CIVIC",
+      "CMB",
+      "CMBF",
+      "CMBSL",
+      "CMF1",
+      "CMF2",
+      "CNDBL",
+      "CSDBL",
+      "CTBNL"
+    ],
+    "ltpInactiveSamples": [
+      "ADBLB86",
+      "ADBLB87",
+      "ALICLP",
+      "BANKING",
+      "BOKD86",
+      "BOKD86KA",
+      "CBBLPO",
+      "CIZBD86",
+      "CORBLP",
+      "CZBILP",
+      "DEVBANK",
+      "EDBLPO",
+      "FINANCE",
+      "FLOAT",
+      "FMDBLP",
+      "GBBD85",
+      "GBBLPO",
+      "GBILD86/87",
+      "GBIMEP",
+      "GLBSLP",
+      "GUFLPO",
+      "HBLD83",
+      "HEIP",
+      "HOTELS",
+      "HYDROPOWER",
+      "ICFCPO",
+      "IGIPO",
+      "ILBSP",
+      "INVESTMENT",
+      "JBBD87"
+    ],
+    "seededDelistedAndMergedSymbols": [
+      {
+        "symbol": "BOKL",
+        "status": "MERGED",
+        "delistedDate": "2023-01-09",
+        "successorSymbol": "GBIME"
+      },
+      {
+        "symbol": "MEGA",
+        "status": "MERGED",
+        "delistedDate": "2023-01-11",
+        "successorSymbol": "NIMB"
+      },
+      {
+        "symbol": "NCCB",
+        "status": "MERGED",
+        "delistedDate": "2023-01-01",
+        "successorSymbol": "KBL"
+      },
+      {
+        "symbol": "SRBL",
+        "status": "MERGED",
+        "delistedDate": "2023-07-14",
+        "successorSymbol": "LSL"
+      },
+      {
+        "symbol": "CCBL",
+        "status": "MERGED",
+        "delistedDate": "2023-01-10",
+        "successorSymbol": "PRVU"
+      },
+      {
+        "symbol": "NBB",
+        "status": "MERGED",
+        "delistedDate": "2022-07-11",
+        "successorSymbol": "NABIL"
+      },
+      {
+        "symbol": "CBL",
+        "status": "MERGED",
+        "delistedDate": "2023-02-24",
+        "successorSymbol": "HBL"
+      },
+      {
+        "symbol": "SLICL",
+        "status": "MERGED",
+        "delistedDate": "2022-12-22",
+        "successorSymbol": "SJLIC"
+      },
+      {
+        "symbol": "ULICL",
+        "status": "MERGED",
+        "delistedDate": "2023-07-10",
+        "successorSymbol": "HLI"
+      },
+      {
+        "symbol": "PIC",
+        "status": "MERGED",
+        "delistedDate": "2023-03-01",
+        "successorSymbol": "SICL"
+      },
+      {
+        "symbol": "PICL",
+        "status": "MERGED",
+        "delistedDate": "2023-05-05",
+        "successorSymbol": "IGI"
+      },
+      {
+        "symbol": "RMDC",
+        "status": "MERGED",
+        "delistedDate": "2023-07-07",
+        "successorSymbol": "SKBBL"
+      },
+      {
+        "symbol": "HFL",
+        "status": "DELISTED",
+        "delistedDate": "2020-02-14",
+        "successorSymbol": null
+      },
+      {
+        "symbol": "CFL",
+        "status": "DELISTED",
+        "delistedDate": "2019-11-18",
+        "successorSymbol": null
+      },
+      {
+        "symbol": "KLBSL",
+        "status": "MERGED",
+        "delistedDate": "2024-07-15",
+        "successorSymbol": "MATRI"
+      }
+    ]
+  },
+  "phase2SurvivorshipCheck": {
+    "momentumSymbolsCount": 25,
+    "momentumStillActiveCount": 25,
+    "survivorOnlyRisk": "100% of phase2-report.json momentum 25-symbol subset remains active on 2026-12-15 (pure survivor subset unless merged constituents were explicitly included).",
+    "momentumSuspectExclusionsRecorded": 19
+  }
+}

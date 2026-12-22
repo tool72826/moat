@@ -1,0 +1,8 @@
+{
+  "name": "Remix Nepse_Stonk",
+  "description": "Autonomous financial research Antigravity agent showing strong multimodality skills that gathers filings, processes reasoning timelines, and generates interactive stock analysis reports specifically for NEPSE (Nepal stock exchange).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

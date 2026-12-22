@@ -1,0 +1,1455 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Root user workspace document gating watchlists, paper trading sandbox, strategy blueprints, and backtest runs without storing PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeWatchlistName": {
+          "type": "string",
+          "description": "Display label for the active ticker watchlist tray.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was last updated."
+        }
+      },
+      "required": ["ownerId", "activeWatchlistName", "createdAt", "updatedAt"]
+    },
+    "UserWatchlist": {
+      "title": "UserWatchlist",
+      "description": "Persisted NEPSE ticker watchlist tray belonging to a verified user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the watchlist owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Watchlist name.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Bounded array of NEPSE ticker symbols (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the watchlist was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the watchlist was last updated."
+        }
+      },
+      "required": ["ownerId", "workspaceId", "name", "symbols", "createdAt", "updatedAt"]
+    },
+    "DematPaperState": {
+      "title": "DematPaperState",
+      "description": "Simulated paper-trading execution sandbox account state anchored to a user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the sandbox owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cashBalance": {
+          "type": "number",
+          "description": "Simulated NPR buying power balance."
+        },
+        "holdingsCount": {
+          "type": "integer",
+          "description": "Count of active simulated DEMAT positions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sandbox account was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sandbox account was last updated."
+        }
+      },
+      "required": ["ownerId", "workspaceId", "cashBalance", "holdingsCount", "createdAt", "updatedAt"]
+    },
+    "StrategyBlueprint": {
+      "title": "StrategyBlueprint",
+      "description": "Saved modular strategy rule blueprint for the Strategy Lab backtest and walk-forward engine.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the strategy creator.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "User-defined strategy blueprint title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Primary NEPSE ticker symbol targeted by the blueprint.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "adjustmentMode": {
+          "type": "string",
+          "enum": ["adjusted", "total_return", "unadjusted"],
+          "description": "Corporate action adjustment basis."
+        },
+        "entryCombinator": {
+          "type": "string",
+          "enum": ["AND", "OR"],
+          "description": "Boolean gate joining entry signal nodes."
+        },
+        "exitCombinator": {
+          "type": "string",
+          "enum": ["AND", "OR"],
+          "description": "Boolean gate joining exit signal nodes."
+        },
+        "entryRules": {
+          "type": "array",
+          "description": "Bounded array of entry signal node definitions (max 12)."
+        },
+        "exitRules": {
+          "type": "array",
+          "description": "Bounded array of exit signal node definitions (max 12)."
+        },
+        "riskConfig": {
+          "type": "object",
+          "description": "Execution physics and risk limits map (capital, stopLossPct, takeProfitPct, trailingStopPct, applyNepseFees)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the strategy blueprint was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the strategy blueprint was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "name",
+        "symbol",
+        "adjustmentMode",
+        "entryCombinator",
+        "exitCombinator",
+        "entryRules",
+        "exitRules",
+        "riskConfig",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BacktestRunSnapshot": {
+      "title": "BacktestRunSnapshot",
+      "description": "Persisted backtest or walk-forward optimization run summary anchored to a user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the run owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "strategyName": {
+          "type": "string",
+          "description": "Name of the tested strategy blueprint.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Tested NEPSE stock symbol.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["backtest", "walk_forward"],
+          "description": "Execution mode."
+        },
+        "netReturnPct": {
+          "type": "number",
+          "description": "Total net return percentage after fees and taxes."
+        },
+        "sharpeRatio": {
+          "type": "number",
+          "description": "Annualized Sharpe ratio."
+        },
+        "maxDrawdownPct": {
+          "type": "number",
+          "description": "Peak-to-trough maximum drawdown percentage."
+        },
+        "winRatePct": {
+          "type": "number",
+          "description": "Percentage of profitable closed trades."
+        },
+        "wfePct": {
+          "type": "number",
+          "description": "Walk-forward efficiency ratio (OOS vs IS)."
+        },
+        "totalTrades": {
+          "type": "integer",
+          "description": "Number of executed round-trip trades."
+        },
+        "foldsCount": {
+          "type": "integer",
+          "description": "Number of walk-forward folds evaluated."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the run snapshot was saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the run snapshot was updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "strategyName",
+        "symbol",
+        "mode",
+        "netReturnPct",
+        "sharpeRatio",
+        "maxDrawdownPct",
+        "winRatePct",
+        "wfePct",
+        "totalTrades",
+        "foldsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompanyDossierCache": {
+      "title": "CompanyDossierCache",
+      "description": "Non-PII Firestore cache of web-grounded NEPSE company dossiers covering future projects, current operational standing, and outlet citations.",
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "description": "NEPSE ticker symbol.",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Registered company name.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "sector": {
+          "type": "string",
+          "description": "NEPSE sector label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public non-PII market catalog visibility marker."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID that synced this cache snapshot.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "researchedAt": {
+          "type": "string",
+          "description": "ISO timestamp of grounded research generation.",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "currentSituation": {
+          "type": "object",
+          "description": "Structured current business situation, strengths, risks, and financial highlights map."
+        },
+        "futureProjects": {
+          "type": "array",
+          "description": "Bounded array of upcoming capex/hydro/expansion projects (max 15)."
+        },
+        "groundingOutlets": {
+          "type": "array",
+          "description": "Bounded array of respected outlet citation names (max 20)."
+        },
+        "agmBriefings": {
+          "type": "array",
+          "description": "Bounded array of verified AGM video recordings and structured bullet-point summaries (max 10)."
+        },
+        "vettedVideos": {
+          "type": "array",
+          "description": "Bounded array of NEPSE notice cross-checked YouTube briefings and trust scores (max 15)."
+        },
+        "publications": {
+          "type": "array",
+          "description": "Bounded array of official NEPSE notices, AGM calls, and corporate newsletters (max 20)."
+        },
+        "keyPeople": {
+          "type": "array",
+          "description": "Bounded array of public corporate officers, board directors, promoters, and cross-company board links without private PII (max 25)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial cache entry creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest cache refresh."
+        }
+      },
+      "required": [
+        "symbol",
+        "companyName",
+        "sector",
+        "visibility",
+        "updatedBy",
+        "researchedAt",
+        "currentSituation",
+        "futureProjects",
+        "groundingOutlets",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketNewsArticle": {
+      "title": "MarketNewsArticle",
+      "description": "Non-PII Firestore cache of in-app NEPSE news articles with outlet citations and zero outbound links.",
+      "type": "object",
+      "properties": {
+        "articleId": {
+          "type": "string",
+          "description": "Deterministic article identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Article headline.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "summary": {
+          "type": "string",
+          "description": "Lead article summary deck.",
+          "minLength": 2,
+          "maxLength": 1200
+        },
+        "outletName": {
+          "type": "string",
+          "description": "Respected publication citation label (e.g., ShareSansar, Bizmandu, NEPSE).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "News category.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sentiment": {
+          "type": "string",
+          "enum": ["BULLISH", "BEARISH", "NEUTRAL"],
+          "description": "Editorial sentiment classification."
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Publication date string.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public non-PII market news visibility marker."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID that synced this article.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Bounded list of referenced NEPSE ticker symbols (max 20)."
+        },
+        "bodyParagraphs": {
+          "type": "array",
+          "description": "Bounded array of full in-app readable article paragraphs (max 20)."
+        },
+        "takeaways": {
+          "type": "array",
+          "description": "Bounded array of key investor takeaways (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update."
+        }
+      },
+      "required": [
+        "articleId",
+        "title",
+        "summary",
+        "outletName",
+        "category",
+        "sentiment",
+        "publishedAt",
+        "visibility",
+        "updatedBy",
+        "symbols",
+        "bodyParagraphs",
+        "takeaways",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VettedMediaCache": {
+      "title": "VettedMediaCache",
+      "description": "Non-PII Firestore cache of vetted AGM video summaries, NEPSE-checked YouTube financial briefings, and official corporate newsletters/notices.",
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "description": "Deterministic media record identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["AGM_VIDEO", "VETTED_YOUTUBE", "PODCAST", "PUBLICATION"],
+          "description": "Media classification."
+        },
+        "title": {
+          "type": "string",
+          "description": "Headline or AGM meeting title.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "channelOrIssuer": {
+          "type": "string",
+          "description": "YouTube channel or official issuing authority.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Meeting or publication date label.",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "videoId": {
+          "type": "string",
+          "description": "Validated 11-character YouTube video ID or empty string when text archive only.",
+          "maxLength": 16
+        },
+        "trustScore": {
+          "type": "integer",
+          "description": "Deterministic vetting trust score (0-100)."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["VERIFIED", "PARTIALLY_CORROBORATED", "NEEDS_CAUTION", "UNVERIFIED_RUMOR"],
+          "description": "Engine vetting verdict."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public non-PII cache visibility marker."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID that synced this vetted media record.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Bounded list of referenced NEPSE ticker symbols (max 20)."
+        },
+        "summaryBullets": {
+          "type": "array",
+          "description": "Bounded array of AGM bullet highlights or video takeaways (max 16)."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Structured AGM resolution groups, claim cross-checks, or full publication text map."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of update."
+        }
+      },
+      "required": [
+        "mediaId",
+        "mediaType",
+        "title",
+        "channelOrIssuer",
+        "publishedAt",
+        "videoId",
+        "trustScore",
+        "verdict",
+        "visibility",
+        "updatedBy",
+        "symbols",
+        "summaryBullets",
+        "payload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityUploadVideo": {
+      "title": "CommunityUploadVideo",
+      "description": "Publicly listed user-submitted YouTube video strictly vetted for NEPSE/finance relevance and bound atomically to an immutable non-anonymous uploader audit record.",
+      "type": "object",
+      "properties": {
+        "uploadId": {
+          "type": "string",
+          "description": "Deterministic upload ID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "videoId": {
+          "type": "string",
+          "description": "Validated 11-character YouTube video ID.",
+          "minLength": 11,
+          "maxLength": 11
+        },
+        "title": {
+          "type": "string",
+          "description": "Verified YouTube video title.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Verified YouTube channel name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationLabel": {
+          "type": "string",
+          "description": "Playback label.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Bounded array of tagged NEPSE ticker symbols (max 20)."
+        },
+        "isFinanceNepseVerified": {
+          "type": "boolean",
+          "description": "Must be true after passing NEPSE & finance compliance screening."
+        },
+        "relevanceScore": {
+          "type": "integer",
+          "description": "NEPSE/finance relevance score (60-100)."
+        },
+        "relevanceCategory": {
+          "type": "string",
+          "description": "Verified relevance classification.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "trustScore": {
+          "type": "integer",
+          "description": "Automated vetting trust score (0-100)."
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["VERIFIED", "PARTIALLY_CORROBORATED", "NEEDS_CAUTION", "UNVERIFIED_RUMOR"],
+          "description": "Cross-check verdict."
+        },
+        "vettingRationale": {
+          "type": "string",
+          "description": "Explanation of relevance and NEPSE notice cross-check.",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "summaryBullets": {
+          "type": "array",
+          "description": "Bounded bullet takeaways (max 10)."
+        },
+        "claimChecks": {
+          "type": "array",
+          "description": "Bounded factual claim checks (max 8)."
+        },
+        "uploaderUid": {
+          "type": "string",
+          "description": "Verified Google/Firebase Auth UID of the uploader (non-anonymous accountability).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploaderName": {
+          "type": "string",
+          "description": "Verified display name of the uploader.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "uploaderMaskedHandle": {
+          "type": "string",
+          "description": "Masked non-PII attribution handle derived from verified account.",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "disclaimerVersion": {
+          "type": "string",
+          "description": "Version tag of accepted compliance & non-advisory disclaimer.",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "disclaimerAcceptedAt": {
+          "type": "string",
+          "description": "ISO timestamp when uploader accepted the disclaimer.",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "auditRecordId": {
+          "type": "string",
+          "description": "Matching audit ledger document ID in /communityVideoAudit.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public visibility for the Community Uploads section."
+        },
+        "flagCount": {
+          "type": "integer",
+          "description": "Community moderation report counter."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "FLAGGED_REVIEW"],
+          "description": "Moderation status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of publication."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uploadId",
+        "videoId",
+        "title",
+        "channelName",
+        "durationLabel",
+        "symbols",
+        "isFinanceNepseVerified",
+        "relevanceScore",
+        "relevanceCategory",
+        "trustScore",
+        "verdict",
+        "vettingRationale",
+        "summaryBullets",
+        "claimChecks",
+        "uploaderUid",
+        "uploaderName",
+        "uploaderMaskedHandle",
+        "disclaimerVersion",
+        "disclaimerAcceptedAt",
+        "auditRecordId",
+        "visibility",
+        "flagCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityUploadAudit": {
+      "title": "CommunityUploadAudit",
+      "description": "Private, immutable non-anonymous compliance ledger recording verified uploader identity, email, YouTube URL, and legal disclaimer consent per upload.",
+      "type": "object",
+      "properties": {
+        "auditId": {
+          "type": "string",
+          "description": "Matching uploadId.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploadId": {
+          "type": "string",
+          "description": "Linked /communityVideos document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploaderUid": {
+          "type": "string",
+          "description": "Verified Firebase Auth UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploaderEmail": {
+          "type": "string",
+          "description": "Verified token email for legal & regulatory accountability (never exposed publicly).",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "uploaderName": {
+          "type": "string",
+          "description": "Verified uploader display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "videoId": {
+          "type": "string",
+          "description": "11-character YouTube video ID.",
+          "minLength": 11,
+          "maxLength": 11
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "Canonical submitted YouTube URL recorded in private audit trail.",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "disclaimerVersion": {
+          "type": "string",
+          "description": "Accepted legal disclaimer version.",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "disclaimerAcceptedAt": {
+          "type": "string",
+          "description": "ISO timestamp of disclaimer acceptance.",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "relevanceScore": {
+          "type": "integer",
+          "description": "Automated NEPSE/finance relevance score at publish time."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        }
+      },
+      "required": [
+        "auditId",
+        "uploadId",
+        "uploaderUid",
+        "uploaderEmail",
+        "uploaderName",
+        "videoId",
+        "youtubeUrl",
+        "disclaimerVersion",
+        "disclaimerAcceptedAt",
+        "relevanceScore",
+        "createdAt"
+      ]
+    },
+    "CommunityVideoReport": {
+      "title": "CommunityVideoReport",
+      "description": "Verified user report flagging a community-uploaded YouTube video for SEBON compliance, spam, or market manipulation review.",
+      "type": "object",
+      "properties": {
+        "reportId": {
+          "type": "string",
+          "description": "Unique report identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploadId": {
+          "type": "string",
+          "description": "Target /communityVideos document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterUid": {
+          "type": "string",
+          "description": "Verified Firebase Auth UID of the reporting user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Concise compliance/moderation reason.",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the report."
+        }
+      },
+      "required": ["reportId", "uploadId", "reporterUid", "reason", "createdAt"]
+    },
+    "IntelligencePortfolio": {
+      "title": "IntelligencePortfolio",
+      "description": "User-authored multi-holding NEPSE portfolio synced to the Intelligence Core risk and simulation workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Portfolio label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "source": {
+          "type": "string",
+          "enum": ["DEMAT", "WATCHLIST", "CUSTOM"],
+          "description": "Originating source mode."
+        },
+        "cashNpr": {
+          "type": "number",
+          "description": "Available NPR cash reserve."
+        },
+        "positions": {
+          "type": "array",
+          "description": "Bounded array of held equity positions (max 60)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "workspaceId", "name", "source", "cashNpr", "positions", "createdAt", "updatedAt"]
+    },
+    "RiskMandatePolicy": {
+      "title": "RiskMandatePolicy",
+      "description": "Pre-trade compliance limits and institutional risk thresholds configured by the workspace owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the mandate owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "maxSingleStockPct": {
+          "type": "number",
+          "description": "Maximum allowed single-issuer allocation percentage."
+        },
+        "maxSectorPct": {
+          "type": "number",
+          "description": "Maximum allowed sector allocation percentage."
+        },
+        "minLiquidityAdtvMultiple": {
+          "type": "number",
+          "description": "Maximum permitted days-to-liquidate threshold."
+        },
+        "maxPortfolioVaR95Pct": {
+          "type": "number",
+          "description": "Maximum permitted daily 95% Value-at-Risk percentage."
+        },
+        "circuitLockAlertThreshold": {
+          "type": "number",
+          "description": "Maximum permitted negative-circuit probability threshold."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "maxSingleStockPct",
+        "maxSectorPct",
+        "minLiquidityAdtvMultiple",
+        "maxPortfolioVaR95Pct",
+        "circuitLockAlertThreshold",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RiskMonteCarloSnapshot": {
+      "title": "RiskMonteCarloSnapshot",
+      "description": "Persisted NEPSE-calibrated Student-t Monte Carlo projection or macro stress-test snapshot belonging to a verified user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the snapshot owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "User-assigned label for the Monte Carlo run.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "portfolioName": {
+          "type": "string",
+          "description": "Analyzed portfolio book name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "projectionMode": {
+          "type": "string",
+          "enum": ["BASELINE", "STRESS"],
+          "description": "Empirical historical drift baseline vs macro shock stress test."
+        },
+        "presetId": {
+          "type": "string",
+          "enum": [
+            "NRB_RATE_HIKE_150BPS",
+            "CD_RATIO_CRUNCH_90",
+            "HYDRO_MONSOON_DEFICIT",
+            "NEPSE_2021_UNWIND_REPLAY",
+            "BROKER_SYNDICATE_FREEZE",
+            "CUSTOM"
+          ],
+          "description": "Stress scenario preset identifier."
+        },
+        "lookbackDays": {
+          "type": "integer",
+          "description": "Historical volatility lookback window in trading sessions (20-150)."
+        },
+        "studentTDof": {
+          "type": "integer",
+          "description": "Student-t degrees of freedom controlling fat-tail kurtosis (3-30)."
+        },
+        "horizonDays": {
+          "type": "integer",
+          "description": "Forward projection horizon in NEPSE trading sessions (5-60)."
+        },
+        "pathsCount": {
+          "type": "integer",
+          "description": "Number of Monte Carlo sample paths simulated (500-5000)."
+        },
+        "marketShockPct": {
+          "type": "number",
+          "description": "NEPSE benchmark shock percentage."
+        },
+        "rateShockBps": {
+          "type": "number",
+          "description": "NRB policy rate shock in basis points."
+        },
+        "liquidityFreezePct": {
+          "type": "number",
+          "description": "Market ADTV depth contraction percentage."
+        },
+        "startingNavNpr": {
+          "type": "number",
+          "description": "Starting portfolio NAV in NPR."
+        },
+        "medianNavNpr": {
+          "type": "number",
+          "description": "Projected median terminal NAV in NPR."
+        },
+        "var95HorizonPct": {
+          "type": "number",
+          "description": "Projected horizon 95% Value-at-Risk percentage."
+        },
+        "cvar99HorizonPct": {
+          "type": "number",
+          "description": "Projected horizon 99% Expected Shortfall percentage."
+        },
+        "expectedReturnPct": {
+          "type": "number",
+          "description": "Projected median terminal percentage return."
+        },
+        "circuitLockFreqPct": {
+          "type": "number",
+          "description": "Percentage of simulated paths hitting NEPSE -10% circuit floor."
+        },
+        "percentilePaths": {
+          "type": "array",
+          "description": "Bounded array of daily percentile trajectory points (max 60)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when snapshot was saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when snapshot was updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "label",
+        "portfolioName",
+        "projectionMode",
+        "presetId",
+        "lookbackDays",
+        "studentTDof",
+        "horizonDays",
+        "pathsCount",
+        "marketShockPct",
+        "rateShockBps",
+        "liquidityFreezePct",
+        "startingNavNpr",
+        "medianNavNpr",
+        "var95HorizonPct",
+        "cvar99HorizonPct",
+        "expectedReturnPct",
+        "circuitLockFreqPct",
+        "percentilePaths",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerifiedMarketDiscoveryCache": {
+      "title": "VerifiedMarketDiscoveryCache",
+      "description": "Public non-PII Firestore cache of verified NEPSE & capital market discoveries synthesized by the Market Data Finder.",
+      "type": "object",
+      "properties": {
+        "discoveryId": {
+          "type": "string",
+          "description": "Deterministic discovery fingerprint identifier matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "Canonical deduplication hash.",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "title": {
+          "type": "string",
+          "description": "Plain-English headline.",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "POLICY_MACRO",
+            "DIVIDEND_AGM",
+            "EARNINGS",
+            "PROJECT_EXPANSION",
+            "IPO_RIGHTS",
+            "OWNERSHIP_BROKER",
+            "MARKET_TREND"
+          ],
+          "description": "Capital market update classification."
+        },
+        "noveltyStatus": {
+          "type": "string",
+          "enum": ["NEW_EVENT", "MATERIAL_UPDATE", "CORROBORATED_UPDATE"],
+          "description": "Deduplicated novelty state."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["CONFIRMED_OFFICIAL", "MULTI_SOURCE_VERIFIED", "SINGLE_SOURCE", "NEEDS_CAUTION"],
+          "description": "Source corroboration verdict."
+        },
+        "sentiment": {
+          "type": "string",
+          "enum": ["BULLISH", "BEARISH", "NEUTRAL"],
+          "description": "Market impact sentiment."
+        },
+        "impactLevel": {
+          "type": "string",
+          "enum": ["HIGH", "MODERATE", "LOW"],
+          "description": "Investor relevance tier."
+        },
+        "corroboratingSources": {
+          "type": "array",
+          "description": "Bounded list of verifying outlet/institution names (max 10)."
+        },
+        "symbols": {
+          "type": "array",
+          "description": "Bounded list of referenced NEPSE tickers (max 12)."
+        },
+        "sector": {
+          "type": "string",
+          "description": "Affected NEPSE sector.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "plainSummary": {
+          "type": "string",
+          "description": "Beginner-friendly summary without URLs.",
+          "minLength": 2,
+          "maxLength": 1600
+        },
+        "whyItMatters": {
+          "type": "string",
+          "description": "Plain-English explanation of why it matters to investors.",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Event publication date.",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "discoveredAt": {
+          "type": "string",
+          "description": "Discovery verification timestamp.",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "deepDive": {
+          "type": "object",
+          "description": "Structured guided deep-dive breakdown map."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Public non-PII market catalog visibility marker."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID that synced this discovery.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "discoveryId",
+        "fingerprint",
+        "title",
+        "category",
+        "noveltyStatus",
+        "verificationStatus",
+        "sentiment",
+        "impactLevel",
+        "corroboratingSources",
+        "symbols",
+        "sector",
+        "plainSummary",
+        "whyItMatters",
+        "publishedAt",
+        "discoveredAt",
+        "deepDive",
+        "visibility",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlaybookAuditSnapshot": {
+      "title": "PlaybookAuditSnapshot",
+      "description": "Compact Section H validation proof snapshot (DSR, PSR, Purged CV WFE, survivorship-free total-return alpha) saved to a user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the snapshot owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace document ID matching ownerId.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playbookId": {
+          "type": "string",
+          "description": "Institutional playbook identifier.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Playbook display title.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "auditedAt": {
+          "type": "string",
+          "description": "ISO timestamp of Section H validation audit.",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "universeMode": {
+          "type": "string",
+          "enum": ["SURVIVORSHIP_FREE_PIT"],
+          "description": "Point-in-time survivorship-free universe validation mode."
+        },
+        "universeIncludedCount": {
+          "type": "integer",
+          "description": "Total active + delisted/merged securities included."
+        },
+        "delistedMergedIncludedCount": {
+          "type": "integer",
+          "description": "Count of delisted/merged historical securities included."
+        },
+        "feeScheduleApplied": {
+          "type": "string",
+          "description": "Date-aware NEPSE fee and CGT schedule label.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "deflatedSharpeRatio": {
+          "type": "number",
+          "description": "Bailey-Lopez de Prado Deflated Sharpe Ratio."
+        },
+        "probabilisticSharpePct": {
+          "type": "number",
+          "description": "Probabilistic Sharpe Ratio percentage."
+        },
+        "purgedCvMeanOosSharpe": {
+          "type": "number",
+          "description": "5-fold Purged & Embargoed CV mean OOS Sharpe."
+        },
+        "purgedCvMeanOosReturnPct": {
+          "type": "number",
+          "description": "5-fold Purged & Embargoed CV mean OOS return percentage."
+        },
+        "walkForwardEfficiencyPct": {
+          "type": "number",
+          "description": "Walk-forward efficiency ratio percentage."
+        },
+        "alphaVsTotalReturnPct": {
+          "type": "number",
+          "description": "Net alpha over survivorship-free NEPSE Total-Return Index."
+        },
+        "alphaVsPriceOnlyPct": {
+          "type": "number",
+          "description": "Net alpha over NEPSE Price-Only Index."
+        },
+        "auditVerdict": {
+          "type": "string",
+          "enum": ["VERIFIED_EDGE", "SELECTIVE_CAUTION", "OVERFIT_RISK"],
+          "description": "Statistical honest-validation verdict."
+        },
+        "auditSummary": {
+          "type": "string",
+          "description": "Concise quantitative summary of Section H validation results.",
+          "minLength": 2,
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "workspaceId",
+        "playbookId",
+        "title",
+        "auditedAt",
+        "universeMode",
+        "universeIncludedCount",
+        "delistedMergedIncludedCount",
+        "feeScheduleApplied",
+        "deflatedSharpeRatio",
+        "probabilisticSharpePct",
+        "purgedCvMeanOosSharpe",
+        "purgedCvMeanOosReturnPct",
+        "walkForwardEfficiencyPct",
+        "alphaVsTotalReturnPct",
+        "alphaVsPriceOnlyPct",
+        "auditVerdict",
+        "auditSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserWorkspace",
+      "description": "Root workspace document per user acting as the Master Gate for watchlists, sandbox state, strategy blueprints, and backtest runs."
+    },
+    "/users/{userId}/watchlists/{watchlistId}": {
+      "schema": "UserWatchlist",
+      "description": "Synced user watchlist trays of selected NEPSE symbols."
+    },
+    "/users/{userId}/sandbox/{accountId}": {
+      "schema": "DematPaperState",
+      "description": "Simulated paper-trading DEMAT balance and position metadata."
+    },
+    "/users/{userId}/strategies/{strategyId}": {
+      "schema": "StrategyBlueprint",
+      "description": "User-authored visual strategy blueprints for the Strategy Lab backtest and walk-forward engine."
+    },
+    "/users/{userId}/backtestRuns/{runId}": {
+      "schema": "BacktestRunSnapshot",
+      "description": "Saved backtest and walk-forward optimization run results belonging to the verified workspace owner."
+    },
+    "/users/{userId}/portfolios/{portfolioId}": {
+      "schema": "IntelligencePortfolio",
+      "description": "Synced NEPSE custom portfolios for Intelligence Core risk matrix and stress testing."
+    },
+    "/users/{userId}/riskMandates/{mandateId}": {
+      "schema": "RiskMandatePolicy",
+      "description": "Pre-trade compliance policy limits belonging to the verified workspace owner."
+    },
+    "/users/{userId}/riskSimulations/{simulationId}": {
+      "schema": "RiskMonteCarloSnapshot",
+      "description": "Saved Risk OS Student-t Monte Carlo projections and macro shock snapshots belonging to the verified workspace owner."
+    },
+    "/users/{userId}/playbookAudits/{auditId}": {
+      "schema": "PlaybookAuditSnapshot",
+      "description": "Saved Section H honest validation proof snapshots belonging to the verified workspace owner."
+    },
+    "/tickerDossiers/{symbol}": {
+      "schema": "CompanyDossierCache",
+      "description": "Public non-PII cache of web-grounded company dossiers detailing future projects, AGM briefings, vetted videos, notices, and corporate governance profiles."
+    },
+    "/marketNews/{articleId}": {
+      "schema": "MarketNewsArticle",
+      "description": "Public non-PII cache of full in-app financial news articles with outlet citations."
+    },
+    "/vettedMedia/{mediaId}": {
+      "schema": "VettedMediaCache",
+      "description": "Public non-PII cache of verified AGM video summaries, vetted market videos, podcasts, and corporate newsletters/notices."
+    },
+    "/communityVideos/{uploadId}": {
+      "schema": "CommunityUploadVideo",
+      "description": "Public feed of non-anonymous user-linked YouTube videos verified for NEPSE/finance relevance and bound atomically to compliance audit logs."
+    },
+    "/communityVideoAudit/{uploadId}": {
+      "schema": "CommunityUploadAudit",
+      "description": "Private, immutable compliance audit trail mapping each community upload to verified user identity, email, and disclaimer consent."
+    },
+    "/communityVideoReports/{reportId}": {
+      "schema": "CommunityVideoReport",
+      "description": "Verified user moderation reports against community-uploaded YouTube videos."
+    },
+    "/verifiedMarketBriefings/{discoveryId}": {
+      "schema": "VerifiedMarketDiscoveryCache",
+      "description": "Public non-PII cache of verified NEPSE & capital market discoveries and plain-English deep-dives."
+    }
+  }
+}

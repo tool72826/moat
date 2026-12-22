@@ -1,0 +1,2195 @@
+# Nepal Capital Market — Complete Endpoint Inventory
+# Source: Phase 1 reverse-engineering & discovery findings (2026-07-05)
+# Companion to: ShareHub endpoints.yaml
+# Mission: Archive-first data acquisition for the Nepal Capital Market.
+#
+# This file documents every known endpoint and document source across all
+# six primary institutions in Nepal's capital market ecosystem.
+#
+# LEGEND:
+#   ✅ = Verified live (200 OK or confirmed working)
+#   ⚠️  = Requires authentication or special handling
+#   ❌ = Dead / deprecated / returns error
+#   🔒 = Login-gated (not usable without credentials)
+#   📄 = Document/data page (HTML scrape needed, no JSON API)
+#   📥 = Direct file download (PDF/XLSX/CSV)
+
+# ============================================================================
+# TABLE OF CONTENTS
+# ============================================================================
+# 1. NEPSE — Nepal Stock Exchange (50+ endpoints)
+# 2. SEBON — Securities Board of Nepal (60+ sections, 520+ documents)
+# 3. NRB — Nepal Rastra Bank / Central Bank (2 APIs + 80+ datasets)
+# 4. Ministry of Finance — Government of Nepal (5 critical doc categories)
+# 5. Company Investor Relations (40+ companies, aggregator portals)
+# 6. Intermediary Platforms (CDSC, MeroShare, NIA, aggregators)
+# ============================================================================
+
+
+###############################################################################
+# 1. NEPSE — Nepal Stock Exchange
+###############################################################################
+
+nepse:
+  metadata:
+    full_name: "Nepal Stock Exchange"
+    website: "https://www.nepalstock.com"
+    alias_domains:
+      - "https://www.nepalstock.com.np"
+      - "https://newweb.nepalstock.com"
+    role: "Primary stock exchange — trading, pricing, floorsheet, indices"
+    tech_stack: "Vue.js/React SPA, Java backend"
+    data_licensing: "~NPR 100K activation + ~NPR 10K/month (official API)"
+
+  bases:
+    api_v1:
+      host: "https://www.nepalstock.com"
+      alias: "https://newweb.nepalstock.com"
+      note: "Both routes resolve to the same backend. Use www.nepalstock.com as primary."
+    cdsc_ipo:
+      host: "https://iporesult.cdsc.com.np"
+      note: "CDS and Clearing Ltd — IPO results (separate domain, same ecosystem)"
+
+  # ---------------------------------------------------------------------------
+  # AUTHENTICATION (CRITICAL — custom obfuscated token system)
+  # ---------------------------------------------------------------------------
+  authentication:
+    type: "custom_obfuscated_token"
+    note: |
+      NOT standard OAuth2/JWT. NEPSE uses a proprietary system:
+      1. GET /api/authenticate/prove → obtain 5 salts + obfuscated tokens
+      2. Deobfuscate via WebAssembly module (css.wasm)
+      3. Use as: Authorization: Salter {deobfuscated_token}
+      4. For POST: body must include {"id": <calculated_number>}
+      5. Tokens expire in ~45 seconds, must refresh continuously.
+      Full reverse-engineered flow available in:
+        - basic-bgnr/NepseUnofficialApi (Python)
+        - dahsameer/nepse-api-helper (TypeScript, WASM+TS reimplementation)
+    token_lifetime_seconds: 45
+    required_headers:
+      Authorization: "Salter {token}"
+      Content-Type: "application/json"
+      Referer: "www.nepalstock.com"
+      User-Agent: "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:89.0) Gecko/20100101 Firefox/89.0"
+
+  # ---------------------------------------------------------------------------
+  # AUTH ENDPOINTS
+  # ---------------------------------------------------------------------------
+  endpoints:
+    # ============================================================
+    # AUTHENTICATION
+    # ============================================================
+    auth_prove:
+      id: "nepse_auth_prove"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/authenticate/prove"
+      params: {}
+      auth_required: false
+      response:
+        format: "json"
+        structure: |
+          {
+            "accessToken": "obfuscated_string",
+            "refreshToken": "obfuscated_string",
+            "serverTime": 1751241600000,
+            "salt1": 12345,
+            "salt2": 67890,
+            "salt3": 11111,
+            "salt4": 22222,
+            "salt5": 33333
+          }
+      note: "First step of auth flow. Returns obfuscated tokens + 5 salts."
+
+    auth_refresh:
+      id: "nepse_auth_refresh"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/authenticate/refresh-token"
+      params: {}
+      auth_required: false
+      note: "Refresh expiring tokens. Returns new salts + tokens."
+
+    # ============================================================
+    # MARKET DATA — GET (with auth header)
+    # ============================================================
+    market_summary:
+      id: "nepse_market_summary"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/market-summary/"
+      params: {}
+      auth_required: true
+      response:
+        format: "json"
+        structure: 'Array of {"detail": "...", "value": "..."} objects'
+      note: "Latest trading session summary. Turnover, volume, etc."
+
+    security_daily_trade_stat:
+      id: "nepse_security_daily_trade_stat"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/securityDailyTradeStat/58"
+      params: {}
+      auth_required: true
+      response:
+        format: "json"
+        structure: "Array of security objects with OHLCV data"
+      note: "Today's price/volume for ALL securities. The '58' is a fixed market session ID."
+
+    supply_demand:
+      id: "nepse_supply_demand"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/supplydemand"
+      params: {}
+      auth_required: true
+      response:
+        format: "json"
+        note: "Supply/demand data for all securities."
+
+    top_ten_turnover:
+      id: "nepse_top_ten_turnover"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/top-ten/turnover"
+      params: {}
+      auth_required: true
+      note: "Top 10 scrips by turnover."
+
+    top_gainer:
+      id: "nepse_top_gainer"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/top-ten/top-gainer"
+      params:
+        all:
+          type: "string"
+          required: false
+          description: "Set to 'true' to get all gainers, not just top 10."
+      auth_required: true
+
+    top_loser:
+      id: "nepse_top_loser"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/top-ten/top-loser"
+      params:
+        all:
+          type: "string"
+          required: false
+          description: "Set to 'true' to get all losers."
+      auth_required: true
+
+    top_trade:
+      id: "nepse_top_trade"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/top-ten/trade"
+      params: {}
+      auth_required: true
+      note: "Top 10 scrips by trade volume."
+
+    top_transaction:
+      id: "nepse_top_transaction"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/top-ten/transaction"
+      params: {}
+      auth_required: true
+      note: "Top 10 scrips by transaction count."
+
+    market_open:
+      id: "nepse_market_open"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/market-open"
+      params: {}
+      auth_required: true
+      response:
+        format: "json"
+        structure: '{"isOpen": "CLOSE", "asOf": "2026-06-30T15:00:00", "id": 80}'
+      note: "Market status + dummy ID (needed for POST payload calculation)."
+
+    nepse_index:
+      id: "nepse_index"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/nepse-index"
+      params: {}
+      auth_required: true
+      note: "NEPSE main index current value."
+
+    sub_indices:
+      id: "nepse_sub_indices"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots"
+      params: {}
+      auth_required: true
+      note: "All sector sub-indices."
+
+    company_list:
+      id: "nepse_company_list"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/company/list"
+      params: {}
+      auth_required: true
+      response:
+        format: "json"
+        structure: "Array of {id, symbol, sectorName, ...} objects"
+      note: "List of all listed companies (non-delisted, non-promoter)."
+
+    security_list:
+      id: "nepse_security_list"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/security"
+      params:
+        nonDelisted:
+          type: "string"
+          required: false
+          default: "true"
+          description: "Filter to non-delisted securities."
+      auth_required: true
+      response:
+        format: "json"
+        structure: "Array of full security objects (includes promoter shares)."
+      note: "Complete security list. Filter nonDelisted=true for active."
+
+    live_market:
+      id: "nepse_live_market"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/lives-market"
+      params: {}
+      auth_required: true
+
+    market_cap_by_date:
+      id: "nepse_market_cap_by_date"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/marcapbydate/"
+      params: {}
+      auth_required: true
+
+    market_summary_history:
+      id: "nepse_market_summary_history"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/market-summary-history"
+      params: {}
+      auth_required: true
+
+    sectorwise:
+      id: "nepse_sectorwise"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/sectorwise"
+      params:
+        businessDate:
+          type: "string"
+          required: false
+          format: "YYYY-MM-DD"
+          description: "Filter by specific business date."
+      auth_required: true
+
+    member_list:
+      id: "nepse_member_list"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/member"
+      params:
+        size:
+          type: "integer"
+          required: false
+          default: 500
+      auth_required: true
+      response:
+        format: "json"
+        structure: '{"content": [...]}'  # paginated
+      note: "All broker/member list."
+
+    today_price:
+      id: "nepse_today_price"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/today-price"
+      params:
+        size:
+          type: "integer"
+          required: false
+          default: 500
+        sort:
+          type: "string"
+          required: false
+          default: "true"
+      auth_required: true
+      note: "Today's live prices for all securities."
+
+    # ============================================================
+    # MARKET DATA — POST (with auth header + {"id": N} body)
+    # ============================================================
+    today_price_by_date:
+      id: "nepse_today_price_by_date"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/today-price"
+      params:
+        size:
+          type: "query"
+          required: false
+          default: 500
+        businessDate:
+          type: "query"
+          required: false
+          format: "YYYY-MM-DD"
+          description: "Specific business date."
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "Price/volume for a specific business date. Body must contain computed id."
+
+    floorsheet:
+      id: "nepse_floorsheet"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/floorsheet"
+      params:
+        size:
+          type: "query"
+          required: false
+          default: 500
+        sort:
+          type: "query"
+          required: false
+          default: "contractId,desc"
+        page:
+          type: "query"
+          required: false
+          default: 0
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      response:
+        format: "json"
+        structure: |
+          {
+            "floorsheets": {
+              "content": [
+                {
+                  "contractId": 2026063005007112,
+                  "symbol": "KDBY",
+                  "name": "Kumari Dhanabriddhi Yojana",
+                  "quantity": 488250,
+                  "rate": 10.7,
+                  "amount": 5224275,
+                  "buyerBrokerId": "14",
+                  "buyerBrokerName": "Nepal Stock House (PVT) Ltd.",
+                  "sellerBrokerId": "49",
+                  "sellerBrokerName": "Online Securities Pvt. Ltd.",
+                  "tradedTime": "2026-06-30T14:12:28.422033Z"
+                }
+              ],
+              "totalPages": 12,
+              "pageIndex": 0,
+              "totalItems": 5500
+            }
+          }
+      pagination:
+        type: "standard"
+        mechanism: "page + size"
+        metadata: ["totalPages", "pageIndex", "totalItems"]
+        default_size: 500
+        max_size: 500
+      note: "Trade-level microstructure. Paginated. ~5,000+ contracts per day."
+
+    security_detail:
+      id: "nepse_security_detail"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/security/{securityId}"
+      params:
+        securityId:
+          type: "path"
+          required: true
+          description: "NEPSE internal security ID."
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "Detailed company/security info."
+
+    price_history_graph:
+      id: "nepse_price_history_graph"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/market/graphdata/{securityId}"
+      params:
+        securityId:
+          type: "path"
+          required: true
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "Company historical price data (OHLC graph)."
+
+    daily_price_graph:
+      id: "nepse_daily_price_graph"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/market/graphdata/daily/{securityId}"
+      params:
+        securityId:
+          type: "path"
+          required: true
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+
+    company_floorsheet:
+      id: "nepse_company_floorsheet"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/security/floorsheet/{securityId}"
+      params:
+        securityId:
+          type: "path"
+          required: true
+        businessDate:
+          type: "query"
+          required: false
+          format: "YYYY-MM-DD"
+        size:
+          type: "query"
+          required: false
+          default: 500
+        sort:
+          type: "query"
+          required: false
+          default: "contractid,desc"
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "Floor sheet for a specific company on a specific date."
+
+    market_depth:
+      id: "nepse_market_depth"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/nepse-data/marketdepth/{securityId}/"
+      params:
+        securityId:
+          type: "path"
+          required: true
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "Order book (bid/ask) for a security."
+
+    # ============================================================
+    # HISTORICAL PRICE DATA
+    # ============================================================
+    security_price_history:
+      id: "nepse_security_price_history"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/market/history/security/{securityId}"
+      params:
+        securityId:
+          type: "path"
+          required: true
+        size:
+          type: "query"
+          required: false
+          default: 500
+        startDate:
+          type: "query"
+          required: false
+          format: "YYYY-MM-DD"
+        endDate:
+          type: "query"
+          required: false
+          format: "YYYY-MM-DD"
+      auth_required: true
+      pagination:
+        type: "standard"
+        mechanism: "page + size"
+
+    # ============================================================
+    # INDEX GRAPH DATA (POST, 17 endpoints)
+    # ============================================================
+    index_graph_nepse:
+      id: "nepse_index_graph_58"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/58"
+      params:
+        _body:
+          type: "json"
+          required: true
+          description: '{"id": <calculated_number>}'
+      auth_required: true
+      note: "NEPSE Index time-series."
+
+    index_graph_sensitive:
+      id: "nepse_index_graph_57"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/57"
+      params:
+        _body:
+          type: "json"
+          required: true
+      auth_required: true
+      note: "Sensitive Index time-series."
+
+    index_graph_float:
+      id: "nepse_index_graph_62"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/62"
+      params:
+        _body:
+          type: "json"
+          required: true
+      auth_required: true
+      note: "Float Index time-series."
+
+    index_graph_sensitive_float:
+      id: "nepse_index_graph_63"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/63"
+      params:
+        _body:
+          type: "json"
+          required: true
+      auth_required: true
+
+    # --- Sub-Index Graph Endpoints (13 sector indices) ---
+    index_graph_banking:
+      id: "nepse_index_graph_51"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/51"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Banking Sub-Index"
+
+    index_graph_hotel_tourism:
+      id: "nepse_index_graph_52"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/52"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Hotel & Tourism Sub-Index"
+
+    index_graph_manufacturing:
+      id: "nepse_index_graph_56"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/56"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Manufacturing & Processing Sub-Index"
+
+    index_graph_dev_bank:
+      id: "nepse_index_graph_55"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/55"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Development Bank Sub-Index"
+
+    index_graph_hydro:
+      id: "nepse_index_graph_54"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/54"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Hydro Power Sub-Index"
+
+    index_graph_others:
+      id: "nepse_index_graph_53"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/53"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Others Sub-Index"
+
+    index_graph_finance:
+      id: "nepse_index_graph_60"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/60"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Finance Sub-Index"
+
+    index_graph_trading:
+      id: "nepse_index_graph_61"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/61"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Trading Sub-Index"
+
+    index_graph_life_insurance:
+      id: "nepse_index_graph_65"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/65"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Life Insurance Sub-Index"
+
+    index_graph_non_life_insurance:
+      id: "nepse_index_graph_59"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/59"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Non-Life Insurance Sub-Index"
+
+    index_graph_microfinance:
+      id: "nepse_index_graph_64"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/64"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Microfinance Sub-Index"
+
+    index_graph_mutual_fund:
+      id: "nepse_index_graph_66"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/66"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Mutual Fund Sub-Index"
+
+    index_graph_investment:
+      id: "nepse_index_graph_67"
+      method: "POST"
+      base: "api_v1"
+      path: "/api/nots/graph/index/67"
+      params: { _body: { type: "json", required: true } }
+      auth_required: true
+      note: "Investment Sub-Index"
+
+    # ============================================================
+    # DOCUMENT / FILE FETCH ENDPOINTS
+    # ============================================================
+    company_file_fetch:
+      id: "nepse_company_file_fetch"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/security/fetchFiles"
+      params:
+        fileLocation:
+          type: "query"
+          required: true
+          description: "Encoded file path (e.g. santosh_thapa/2022-11-07/hash_timestamp.pdf)"
+      auth_required: true
+      note: "Fetch company-uploaded documents (financial reports, notices, AGM letters)."
+      url_pattern: "fileLocation={username}/{YYYY-MM-DD}/{43-char-hash}_{timestamp}.pdf"
+
+    application_file_fetch:
+      id: "nepse_application_file_fetch"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/nots/application/fetchFiles"
+      params:
+        encryptedId:
+          type: "query"
+          required: true
+          description: "Encrypted file ID string."
+      auth_required: true
+
+    report_download:
+      id: "nepse_report_download"
+      method: "GET"
+      base: "api_v1"
+      path: "/api/web/download/downloadFiles/{hash}.pdf"
+      params:
+        hash:
+          type: "path"
+          required: true
+          description: "MD5/SHA hash of the file."
+      auth_required: false
+      note: "Download NEPSE reports/PDFs by hash. Hash acts as opaque identifier."
+
+    # ============================================================
+    # CDSC — IPO RESULT ENDPOINTS (separate domain)
+    # ============================================================
+    cdsc_ipo_companies:
+      id: "cdsc_ipo_companies"
+      method: "GET"
+      base: "cdsc_ipo"
+      path: "/result/companyShares/fileUploaded"
+      params: {}
+      auth_required: false
+      response:
+        format: "json"
+        note: "List of companies with available IPO results."
+
+    cdsc_ipo_check:
+      id: "cdsc_ipo_check"
+      method: "POST"
+      base: "cdsc_ipo"
+      path: "/result/result/check"
+      params:
+        _body:
+          type: "json"
+          required: true
+          description: '{"companyShareId": "<id>", "boid": "<16-digit BOID>"}'
+      auth_required: false
+      note: "Check IPO allotment result for a specific BOID."
+
+  # NEPSE Index ID Reference
+  index_id_reference:
+    58: "NEPSE Index"
+    57: "NEPSE Sensitive Index"
+    62: "NEPSE Float Index"
+    63: "NEPSE Sensitive Float Index"
+    51: "Banking Sub-Index"
+    55: "Development Bank Sub-Index"
+    60: "Finance Sub-Index"
+    52: "Hotel & Tourism Sub-Index"
+    54: "Hydro Power Sub-Index"
+    67: "Investment Sub-Index"
+    65: "Life Insurance Sub-Index"
+    56: "Manufacturing & Processing Sub-Index"
+    64: "Microfinance Sub-Index"
+    66: "Mutual Fund Sub-Index"
+    59: "Non-Life Insurance Sub-Index"
+    53: "Others Sub-Index"
+    61: "Trading Sub-Index"
+
+  # NEPSE Website Document Pages
+  document_pages:
+    - url: "https://www.nepalstock.com.np/downloads"
+      description: "General downloads page"
+    - url: "https://www.nepalstock.com.np/reports/annual-reports"
+      description: "Annual reports listing"
+    - url: "https://www.nepalstock.com/corporatedisclosures"
+      description: "Corporate disclosures (regulatory filings)"
+
+  open_source_libraries:
+    - name: "NepseUnofficialApi"
+      language: "Python"
+      package: "pip install nepse (unofficial)"
+      repo: "basic-bgnr/NepseUnofficialApi"
+      note: "Most complete. Full WASM auth flow + payload ID computation."
+    - name: "nepse-api"
+      language: "Python"
+      package: "pip install nepse-api"
+      repo: "Samrid-Pandit/nepse-api"
+      note: "Async-capable, v1.1.10"
+    - name: "@rumess/nepse-api"
+      language: "TypeScript"
+      package: "npm i @rumess/nepse-api"
+      note: "v1.0.5"
+    - name: "nepse-api-helper"
+      language: "TypeScript"
+      package: "npm i nepse-api-helper"
+      repo: "dahsameer/nepse-api-helper"
+      note: "Pure TS WASM reimplementation. No native deps."
+    - name: "NepseAPI-Unofficial"
+      language: "TypeScript/Bun"
+      package: "npmx.dev/package/nepse-api-unofficial"
+      note: "Hosted REST + WebSocket + MCP server. MIT license."
+
+
+###############################################################################
+# 2. SEBON — Securities Board of Nepal
+###############################################################################
+
+sebon:
+  metadata:
+    full_name: "Securities Board of Nepal"
+    website: "https://www.sebon.gov.np"
+    role: "Apex securities regulator — prospectus, circulars, regulations, enforcement"
+    tech_stack: "PHP (Laravel), jQuery 3.3.1, Bootstrap, CSRF protection"
+    established: "1993-06-07"
+    address: "Khumaltar, Lalitpur, Nepal"
+    emails: ["gunaso@sebon.gov.np", "support@sebon.gov.np", "oia@sebon.gov.np"]
+
+  bases:
+    main:
+      host: "https://www.sebon.gov.np"
+      note: "Primary site. PHP/Laravel. All public data accessible."
+    chatbot:
+      host: "https://chatbot.sebon.gov.np"
+      note: "AI chatbot subdomain. Public POST endpoint."
+
+  endpoints:
+    # ============================================================
+    # API ENDPOINTS (very limited — SEBON has no public REST API)
+    # ============================================================
+    chatbot_parse:
+      id: "sebon_chatbot_parse"
+      method: "POST"
+      base: "chatbot"
+      path: "/parse"
+      params:
+        message:
+          type: "form_data"
+          required: true
+          description: "Question text."
+      auth_required: false
+      response:
+        format: "json"
+        structure: '{"response": ["answer1", "answer2", ...]}'
+      note: "Public AI chatbot. Can be used for targeted queries about regulations."
+
+    feedback_create:
+      id: "sebon_feedback_create"
+      method: "POST"
+      base: "main"
+      path: "/feedback/create"
+      auth_required: false
+      note: "Grievance submission. Requires Laravel CSRF _token."
+
+    feedback_viewstatus:
+      id: "sebon_feedback_viewstatus"
+      method: "POST"
+      base: "main"
+      path: "/feedback/viewstatus"
+      auth_required: false
+      note: "Complaint status lookup. Requires CSRF _token."
+
+    language_switch:
+      id: "sebon_language_switch"
+      method: "GET"
+      base: "main"
+      path: "/lang/{np|en}"
+      auth_required: false
+      note: "Toggle Nepali/English. Sets session cookie."
+
+    search:
+      id: "sebon_search"
+      method: "GET"
+      base: "main"
+      path: "/search"
+      params:
+        gkey:
+          type: "query"
+          required: true
+          description: "Search keyword."
+      auth_required: false
+      response:
+        format: "html"
+      note: "Returns HTML results page."
+
+  # ============================================================
+  # DOCUMENT SECTIONS (HTML pages with PDF download links)
+  # ============================================================
+  document_sections:
+    # --- LEGAL & REGULATORY FRAMEWORK ---
+    legal_framework:
+      acts:
+        url: "/acts"
+        description: "Securities Act, SEBON Act, etc."
+        format: "pdf"
+        pagination: false
+      regulations:
+        url: "/regulations"
+        description: "Securities Regulations, etc."
+        format: "pdf"
+        pagination: true
+      bylaws:
+        url: "/bylaws"
+        description: "SEBON Bylaws."
+        format: "pdf"
+        pagination: true
+      guidelines:
+        url: "/guidelines"
+        description: "Securities Issuance Directive, M&A Directive, etc."
+        format: "pdf"
+        pagination: true
+      circulars:
+        url: "/circulars"
+        description: "Regulatory circulars."
+        format: "pdf"
+        pagination: true
+        max_pages: 2
+        pagination_param: "?page=N"
+      booklet:
+        url: "/booklet"
+        description: "Compiled laws handbooks."
+        format: "pdf"
+        pagination: false
+
+    # --- SECURITIES ISSUES ---
+    securities_issues:
+      ipo_approved:
+        url: "/ipo-approved"
+        description: "IPO approval listings with PDF links."
+        format: "pdf"
+        pagination: true
+      ipo_pipeline:
+        url: "/ipo-pipeline"
+        description: "IPO application pipeline table."
+        format: "html_table"
+        pagination: true
+      fpo_approved:
+        url: "/fpo-approved"
+        description: "FPO approval listings."
+        format: "pdf"
+        pagination: true
+      fpo_pipeline:
+        url: "/fpo-pipeline"
+        description: "FPO application pipeline."
+        format: "html_table"
+        pagination: true
+      right_share_approved:
+        url: "/right-share-approved"
+        description: "Right share approvals."
+        format: "pdf"
+        pagination: true
+      right_share_pipeline:
+        url: "/right-share-pipeline"
+        description: "Right share application list."
+        format: "pdf"
+      debenture_approved:
+        url: "/debenture-approved"
+        description: "Debenture approvals."
+        format: "pdf"
+        pagination: true
+      debenture_pipeline:
+        url: "/debenture-pipeline"
+        description: "Debenture application pipeline."
+        format: "html_table"
+        pagination: true
+      mfs_approved:
+        url: "/mfs-approved"
+        description: "Mutual fund scheme approvals."
+        format: "pdf"
+        pagination: true
+      mfs_pipeline:
+        url: "/mfs-pipeline"
+        description: "Mutual fund application pipeline."
+        format: "html_table"
+        pagination: true
+      mutual_fund_schemes:
+        url: "/mutual-fund-schemes"
+        description: "All registered mutual fund schemes."
+        format: "html_table"
+        pagination: true
+      securities_registered:
+        url: "/securities-registered"
+        description: "All registered securities."
+        format: "html_table"
+        pagination: true
+      bonus_share_registered:
+        url: "/bonus-share-segistered"
+        description: "Bonus share registrations."
+        format: "html_table"
+        pagination: true
+      promoted_share_converted:
+        url: "/promoted-share-converted"
+        description: "Promoter share conversions."
+        format: "html_table"
+        pagination: true
+      public_issues_data:
+        url: "/public-issues-data"
+        description: "★ STRUCTURED TABULAR DATA — Comprehensive capital market statistics by fiscal year."
+        format: "xlsx"
+        pagination: false
+        note: "XLSX/XLS files with full capital market statistics. FY 2076/77 through 2081/82. CRITICAL DATA SOURCE."
+        sample_urls:
+          - "https://www.sebon.gov.np/uploads/2025/12/10/eQ226Gpppmwc2L9z2sb3Max2gFOh3LoEH9OEhhfR.xlsx"  # FY 2081/82
+          - "https://www.sebon.gov.np/uploads/2025/09/07/eRrBxiC6sD3W36CLd8mf5NxuVrwUcDHPjl6LNy5x.xlsx"  # FY 2080/81
+
+    # --- PROSPECTUS (LARGEST DOCUMENT COLLECTION) ---
+    prospectus:
+      url: "/prospectus"
+      description: "★ 520+ prospectus documents across 52 paginated pages."
+      format: "pdf"
+      pagination: true
+      max_pages: 52
+      items_per_page: 10
+      pagination_param: "?page=N"
+      types: ["IPO (General Public)", "Right Share", "Debenture", "Mutual Fund", "FPO", "Local & Foreign Employment"]
+      sample_slugs:
+        - "/prospectus/6-25-prime-bank-debenture-2093"
+        - "/prospectus/mount-everest-power-development-ltd-general-public"
+        - "/prospectus/ls-horizon-12-mutual-fund"
+
+    # --- PUBLICATIONS ---
+    publications:
+      annual_report:
+        url: "/annual-report"
+        description: "SEBON annual reports."
+        format: "pdf"
+        pagination: true
+        max_pages: 3
+        sample_urls:
+          - "https://www.sebon.gov.np/uploads/2025/12/31/FDIIz6hvv9Y0gsLIhLOiTwwtCroHO550wLKnde7M.pdf"  # FY 2081/82
+      news_letters:
+        url: "/news-letters"
+        description: "SEBON newsletters."
+        format: "pdf"
+        pagination: true
+        max_pages: 3
+      journals:
+        url: "/journals"
+        description: "SEBON Journal (academic)."
+        format: "pdf"
+        pagination: true
+      study_reports:
+        url: "/study-reports"
+        description: "Research study reports."
+        format: "pdf"
+        pagination: false
+      quarterly_statistics:
+        url: "/quarterly-statistics"
+        description: "Quarterly securities market indicators."
+        format: "pdf"
+        pagination: true
+
+    # --- MEDIA ---
+    media:
+      press_releases:
+        url: "/press-releases"
+        description: "Press releases."
+        format: "pdf"
+        pagination: true
+        max_pages: 2
+      notices:
+        url: "/notices"
+        description: "Regulatory notices."
+        format: "pdf"
+        pagination: true
+      news:
+        url: "/news"
+        description: "News articles."
+        format: "html"
+        pagination: true
+
+    # --- ENFORCEMENT & SUPERVISION ---
+    enforcement:
+      stock_exchange_supervision:
+        url: "/enforcements/stock-exchange-supervision"
+        description: "Stock exchange supervision reports."
+        format: "pdf"
+      listed_companies_supervision:
+        url: "/enforcements/listed-companies-supervision"
+        description: "Listed company supervision actions."
+        format: "pdf"
+      stock_broker_supervision:
+        url: "/enforcements/stock-broker-supervision"
+        description: "Broker supervision actions."
+        format: "pdf"
+      merchant_banker_supervision:
+        url: "/enforcements/merchant-banker-supervision"
+        description: "Merchant banker supervision."
+        format: "pdf"
+      aml_supervision:
+        url: "/enforcements/aml-supervision"
+        description: "Anti-money laundering supervision."
+        format: "pdf"
+
+    # --- INTERMEDIARIES ---
+    intermediaries:
+      stock_brokers:
+        url: "/intermediaries/stock-brokers"
+        description: "Licensed stock brokers (9 pages, ~90 brokers)."
+        format: "html_table"
+        pagination: true
+        max_pages: 9
+      stock_exchange:
+        url: "/intermediaries/stock-exchange"
+        description: "Licensed stock exchanges."
+        format: "html"
+      cds_clearing:
+        url: "/intermediaries/cds-clearing-corporations"
+        description: "CDS & Clearing corporations."
+        format: "html"
+      credit_ratings:
+        url: "/intermediaries/credit-ratings"
+        description: "Licensed credit rating agencies."
+        format: "html"
+      merchant_bankers:
+        url: "/intermediaries/merchnat-bankers"
+        description: "Licensed merchant bankers."
+        format: "html"
+      fund_managers:
+        url: "/intermediaries/fund-managers"
+        description: "Licensed fund managers."
+        format: "html"
+      depository_participants:
+        url: "/intermediaries/depository-participants"
+        description: "Licensed depository participants."
+        format: "html"
+      asba_banks:
+        url: "/intermediaries/asba-banks-fi"
+        description: "ASBA banks & financial institutions."
+        format: "html"
+      mutual_fund:
+        url: "/intermediaries/mutual-fund"
+        description: "Licensed mutual fund companies."
+        format: "html"
+
+  # File URL patterns
+  file_url_patterns:
+    modern:
+      pattern: "https://www.sebon.gov.np/uploads/{YYYY}/{MM}/{DD}/{43-char-hash}.{ext}"
+      note: "Used from 2021+ for prospectus, annual reports, circulars, press releases."
+      example: "https://www.sebon.gov.np/uploads/2025/12/31/FDIIz6hvv9Y0gsLIhLOiTwwtCroHO550wLKnde7M.pdf"
+    legacy:
+      pattern: "https://www.sebon.gov.np/uploads/uploads/{43-char-hash}.{ext}"
+      note: "Pre-2021 documents. Journals, newsletters, study reports, older annual reports."
+      example: "https://www.sebon.gov.np/uploads/uploads/xJyc1r7uimjK2XBhBt8LWQ1K85asUqkhCJWp5Qg0.pdf"
+
+  pagination:
+    type: "query_parameter"
+    mechanism: "?page=N"
+    default_items_per_page: 10
+    note: "First/prev/1-10/next/last navigation pattern."
+
+
+###############################################################################
+# 3. NRB — Nepal Rastra Bank (Central Bank)
+###############################################################################
+
+nrb:
+  metadata:
+    full_name: "Nepal Rastra Bank"
+    website: "https://www.nrb.org.np"
+    role: "Central bank — macroeconomic data, monetary policy, forex, banking supervision"
+    tech_stack: "WordPress 5.3.21, custom REST API plugins"
+    api_base: "https://www.nrb.org.np/api/"
+    address: "Balkhu, Kathmandu, Nepal"
+    spokesperson_email: "spokesperson@nrb.org.np"
+    info_email: "information@nrb.org.np"
+    publication_email: "publication@nrb.org.np"
+    phone: "+977-1-5719641/42/43/44"
+
+  bases:
+    main:
+      host: "https://www.nrb.org.np"
+      note: "Primary website + API host."
+    fxol:
+      host: "https://fxol.nrb.org.np"
+      note: "Forex Licensing system. 🔒 Login required."
+    obss:
+      host: "https://obss.nrb.org.np"
+      note: "Banking Supervision System. 🔒 Login required."
+    goaml:
+      host: "https://goaml.fiu.nrb.org.np"
+      note: "Financial Intelligence Unit. 🔒 Login required."
+    archive:
+      host: "https://archive.nrb.org.np"
+      note: "Archived content."
+
+  endpoints:
+    # ============================================================
+    # FOREX API v1 — ★ PRIMARY MACHINE-READABLE ENDPOINT
+    # ============================================================
+    forex_rates:
+      id: "nrb_forex_rates"
+      method: "GET"
+      base: "main"
+      path: "/api/forex/v1/rates"
+      params:
+        from:
+          type: "string"
+          required: true
+          format: "Y-m-d"
+          description: "Start date (e.g. 2025-01-01)."
+        to:
+          type: "string"
+          required: true
+          format: "Y-m-d"
+          description: "End date."
+        page:
+          type: "integer"
+          required: true
+          description: "Page number (>= 1)."
+        per_page:
+          type: "integer"
+          required: true
+          constraints: "1-100"
+          description: "Items per page."
+      auth_required: false
+      response:
+        format: "json"
+        structure: |
+          {
+            "status": {"code": 200},
+            "errors": {"validation": null},
+            "params": {"from": "...", "to": "...", "per_page": "...", "page": "..."},
+            "data": {
+              "payload": [
+                {
+                  "date": "2025-07-15",
+                  "published_on": "2025-07-15 00:00:01",
+                  "rates": [
+                    {"currency": {"iso3": "USD", "name": "U.S. Dollar", "unit": 1}, "buy": "137.28", "sell": "137.88"},
+                    {"currency": {"iso3": "INR", "name": "Indian Rupee", "unit": 100}, "buy": "160.00", "sell": "160.15"}
+                  ]
+                }
+              ]
+            },
+            "pagination": {"page": 1, "pages": 1, "per_page": 100, "total": 1, "links": {"prev": null, "next": null}}
+          }
+      pagination:
+        type: "standard"
+        mechanism: "page + per_page"
+        metadata: ["page", "pages", "per_page", "total", "links"]
+      history_depth: "~1998 (verified from 1998-01-01). ~10,426+ daily records."
+      currencies_covered: 22
+      currency_list: ["INR(100)", "USD", "EUR", "GBP", "CHF", "AUD", "CAD", "SGD", "JPY", "CNY", "SAR", "QAR", "THB", "AED", "MYR", "KRW", "HKD", "SEK", "DKK", "LKR", "BHD", "OMR"]
+      rate_limit: "No documented rate limits. No API key required."
+      documentation_url: "https://www.nrb.org.np/api-docs-v1"
+
+    # ============================================================
+    # APP API v1 — ★ PUBLICATIONS & DOCUMENT DISCOVERY
+    # ============================================================
+    publications:
+      id: "nrb_publications"
+      method: "GET"
+      base: "main"
+      path: "/api/app/v1/posts"
+      params:
+        page:
+          type: "integer"
+          required: false
+          description: "Page number."
+        per_page:
+          type: "integer"
+          required: false
+          description: "Items per page."
+        from:
+          type: "string"
+          required: false
+          format: "Y-m-d"
+          description: "Start date filter."
+        to:
+          type: "string"
+          required: false
+          format: "Y-m-d"
+          description: "End date filter."
+        post_type:
+          type: "string"
+          required: false
+          description: "Department code: FOREX, PDM, RED, GSD, BRG, DHN, JNP"
+        slug:
+          type: "string"
+          required: false
+          description: "Category slug filter. See slug_reference below."
+        q:
+          type: "string"
+          required: false
+          description: "Search query."
+        order_by:
+          type: "string"
+          required: false
+          default: "term_order"
+        order:
+          type: "string"
+          required: false
+          default: "DESC"
+          allowed_values: ["ASC", "DESC"]
+      auth_required: false
+      response:
+        format: "json"
+        structure: |
+          {
+            "data": {
+              "payload": [
+                {
+                  "post_title": "Document Title",
+                  "post_date": "2025-07-04",
+                  "post_type": "PDM",
+                  "slug": "https://www.nrb.org.np/contents/uploads/2026/07/Monetary-Operation-Summary.pdf",
+                  "file_type": "pdf",
+                  "filesize": "27 KB",
+                  "is_new": false
+                }
+              ]
+            },
+            "pagination": {...}
+          }
+      note: "★ MASTER DISCOVERY ENDPOINT for all NRB publications. Filter by slug to find specific document types."
+      total_documents: "15,000+"
+      pagination:
+        type: "standard"
+        mechanism: "page + per_page"
+
+    # --- Key category slugs for capital market data ---
+    slug_reference:
+      monetary_policy:
+        slug: "monetary-policy"
+        description: "Monetary Policy documents & quarterly reviews."
+        total_docs: 127
+        file_type: "pdf"
+      financial_stability_report:
+        slug: "financial-stability-report"
+        description: "Financial Stability Reports."
+        total_docs: 27
+        file_type: "pdf"
+      current_macroeconomic_situation:
+        slug: "current-macroeconomic-situation"
+        description: "Monthly macroeconomic situation reports (EN & NP)."
+        total_docs: 1646
+        file_type: "pdf"
+      monthly_statistics:
+        slug: "monthly-statistics"
+        description: "Monthly Banking & Financial Statistics."
+        total_docs: 180
+        file_type: "pdf"
+      quarterly_interest_rate:
+        slug: "quarterly-interest-rate"
+        description: "Quarterly Interest Rate Structure (BFIs)."
+        total_docs: 28
+        file_type: "xlsx"
+      economic_bulletin:
+        slug: "economic-bulletin"
+        description: "Quarterly Economic Bulletin with statistical tables."
+        total_docs: 112
+        file_type: "xlsx"
+      annual_reports:
+        slug: "annual-reports"
+        description: "Annual Bank Supervision Reports."
+        total_docs: 102
+        file_type: "pdf"
+      quarterly_financial_highlights:
+        slug: "quarterly-financial-highlights-of-commercial-banks"
+        description: "Quarterly Financial Highlights (Commercial Banks)."
+        total_docs: 26
+        file_type: "pdf"
+      key_financial_indicators:
+        slug: "key-financial-indicators"
+        description: "Key Financial Indicators of BFIs."
+        total_docs: 132
+        file_type: "pdf"
+      interest_rate_structure:
+        slug: "interest-rate-structure"
+        description: "Interest Rate Structure (Microfinance)."
+        total_docs: 28
+        file_type: "xlsx"
+      balance_sheet:
+        slug: "balance-sheet"
+        description: "NRB Monthly Balance Sheet."
+        total_docs: 129
+        file_type: "pdf"
+      central_bank_survey:
+        slug: "central-bank-survey-and-liquidity-position"
+        description: "Central Bank Survey & Liquidity Position."
+        total_docs: 788
+        file_type: "xlsx"
+      monetary_operations:
+        slug: "monetary-operations"
+        description: "Monetary Operation Summaries (daily)."
+        total_docs: 1956
+        file_type: "pdf"
+      nrb_working_paper:
+        slug: "nrb-working-paper"
+        description: "NRB Working Papers (research)."
+        total_docs: 64
+        file_type: "pdf"
+      financial_inclusion_index:
+        slug: "financial-inclusion-index"
+        description: "Financial Inclusion Index."
+        total_docs: 1
+        file_type: "pdf"
+      concessional_loan:
+        slug: "concessional-loan"
+        description: "Subsidized/Concessional Loan Data."
+        total_docs: 74
+        file_type: "pdf"
+      enforcement_action:
+        slug: "enforcement-action"
+        description: "Enforcement Actions (Offsite/Onsite)."
+        total_docs: 67
+        file_type: "pdf"
+      annual_supervision_report:
+        slug: "annual-supervision-report"
+        description: "Financial Institutions Supervision Report."
+        total_docs: 16
+        file_type: "pdf"
+
+    # --- Other App v1 endpoints ---
+    categories:
+      id: "nrb_categories"
+      method: "GET"
+      base: "main"
+      path: "/api/app/v1/categories"
+      auth_required: false
+      note: "Full category taxonomy with subcategories."
+
+    departments:
+      id: "nrb_departments"
+      method: "GET"
+      base: "main"
+      path: "/api/app/v1/departments"
+      auth_required: false
+
+    # ============================================================
+    # CMFM RATES AJAX ENDPOINT
+    # ============================================================
+    cmfm_rates:
+      id: "nrb_cmfm_rates"
+      method: "POST"
+      base: "main"
+      path: "/wp-admin/admin-ajax.php"
+      params:
+        action:
+          type: "query"
+          required: true
+          default: "get_rates"
+        rate_type:
+          type: "query"
+          required: true
+          allowed_values: ["policy_rates", "short_term_rates", "lending_rates"]
+        rate_id:
+          type: "query"
+          required: true
+          description: "Specific rate ID (loaded dynamically via JS)."
+        date_from:
+          type: "query"
+          required: false
+          format: "Y-m-d"
+        date_to:
+          type: "query"
+          required: false
+          format: "Y-m-d"
+      auth_required: false
+      response:
+        format: "json"
+        structure: '{"label": ["date1", "date2"], "values": [4.25, 4.50], "rate_name": "..."}'
+      note: "rate_id is loaded dynamically. Requires reverse-engineering the plugin."
+
+    # ============================================================
+    # NSDP — National Summary Data Page (SDMX)
+    # ============================================================
+    nsdp_page:
+      url: "https://www.nrb.org.np/nsdp/"
+      description: "Key macroeconomic indicators in SDMX-ML XML and Excel formats."
+      update_frequency: "Monthly"
+      auth_required: false
+
+    nsdp_datasets:
+      national_accounts_gdp:
+        description: "GDP data"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Nepal_CBS_{YYYY}_{Month}.xlsx"
+        formats: ["SDMX-ML XML", "XLSX"]
+      consumer_price_index:
+        description: "CPI data"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Nepal_CPI_e-GDDS-{Month}-{YYYY}.xlsx"
+        formats: ["SDMX-ML XML", "XLSX"]
+      domestic_credit:
+        description: "Domestic Credit & Credit to Government"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Nepal_DCS_{YYYY}_{Month}.xlsx"
+        formats: ["SDMX-ML XML", "XLSX"]
+      international_reserves:
+        description: "International Reserves"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Reserve_{Month}_{YYYY}.xml"
+        formats: ["SDMX-ML XML"]
+      exchange_rates_nsdp:
+        description: "Exchange Rates"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Exchange_Rate_{Month}_{YYYY}.xml"
+        formats: ["SDMX-ML XML"]
+      merchandise_trade:
+        description: "Merchandise Trade"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/Merchandise_Trade_{Month}_{YYYY}.xml"
+        formats: ["SDMX-ML XML"]
+      balance_of_payments:
+        description: "Balance of Payments"
+        url_pattern: "https://www.nrb.org.np/contents/uploads/{YYYY}/{MM}/NEPAL_BOP_{YYYY}_Q{N}.xml"
+        formats: ["SDMX-ML XML"]
+
+    # ============================================================
+    # DATABASE ON NEPALESE ECONOMY (XLSX Downloads)
+    # ============================================================
+    database:
+      url: "https://www.nrb.org.np/database-on-nepalese-economy/"
+      description: "★ ~80 downloadable Excel spreadsheets with comprehensive macroeconomic time-series."
+      auth_required: false
+      file_base_url: "https://www.nrb.org.np/contents/uploads/{YEAR}/{MONTH}/{Filename}.{ext}"
+
+      # Capital Market Relevant
+      financial_sector_capital_market:
+        NEPSE:
+          filename: "NEPSE.xlsx"
+          description: "NEPSE stock market data."
+        NEPSE_index_mcap:
+          filename: "NEPSE-index-and-market-capitalization.xlsx"
+          description: "NEPSE index & market capitalization."
+        stock_market_indicators:
+          filename: "stock-market-indicator-final.xlsx"
+          description: "Stock market indicators."
+        securities_turnover:
+          filename: "Securities-market-turnover.xlsx"
+          description: "Securities market turnover."
+
+      # Financial Sector - Banking
+      financial_sector_banking:
+        monetary_survey:
+          filename: "Monetary-survey.xlsx"
+        deposits_bfi:
+          filename: "Deposits-of-the-BFIs.xlsx"
+        loans_sectorwise:
+          filename: "Loans-of-the-BFIs-Sectorwise-.xlsx"
+        loans_productwise:
+          filename: "Loans-of-the-BFIs-Productwise.xlsx"
+        balance_sheet_bfi:
+          filename: "Balance-sheet-of-the-BFIs.xlsx"
+        liquidity_interbank:
+          filename: "Liquidity-and-interbank-rate.xlsx"
+        interest_rates:
+          filename: "Structure-of-interest-rates.xlsx"
+        treasury_bills:
+          filename: "Treasury-bills.xlsx"
+        treasury_bill_rates:
+          filename: "Treasury-bills-rate.xlsx"
+        number_bfi:
+          filename: "Number-of-BFIs.xlsx"
+        electronic_payments:
+          filename: "Electronic-payment-transactions.xlsx"
+
+      # Real Sector
+      real_sector:
+        national_accounts:
+          filename: "National-Accounts.xlsx"
+        quarterly_gdp:
+          filename: "Quarterly-GDP.xlsx"
+        cpi:
+          filename: "Consumer-Price-Index.xlsx"
+        tourism:
+          filename: "Tourism.xlsx"
+        manufacturing_index:
+          filename: "Manufacturing-production-index.xlsx"
+
+      # Fiscal Sector
+      fiscal_sector:
+        revenue:
+          filename: "Government-revenue.xlsx"
+        expenditure:
+          filename: "Government-expenditure.xlsx"
+        budgetary_operation:
+          filename: "Government-budgetary-operation-.xlsx"
+        government_debt:
+          filename: "Outstanding-debt-of-government-1.xlsx"
+        domestic_bonds:
+          filename: "Domestic-debt-and-government-bonds-2.xlsx"
+        foreign_aid:
+          filename: "Foreign-aid.xlsx"
+
+      # External Sector
+      external_sector:
+        foreign_trade:
+          filename: "Foreign-Trade.xlsx"
+        bop_bpm6:
+          filename: "Balance-of-Payments-BPM6.xlsx"
+        exports:
+          filename: "Exports.xlsx"
+        imports:
+          filename: "Imports-1.xlsx"
+        exchange_rates:
+          filename: "Exchange-rates.xlsx"
+        fx_reserves:
+          filename: "Foreign-exchange-reserves.xlsx"
+        migrant_workers:
+          filename: "MIgrant-Workers_.xlsx"
+
+    # ============================================================
+    # RSS FEEDS
+    # ============================================================
+    rss:
+      main_feed:
+        url: "https://www.nrb.org.np/feed/"
+        format: "RSS 2.0"
+        note: "Contains blog-style posts (FAQs, guidelines), NOT main statistical publications."
+
+    # ============================================================
+    # SITEMAP
+    # ============================================================
+    sitemap:
+      index: "https://www.nrb.org.np/sitemap_index.xml"
+      sub_sitemaps: 55
+      note: "Contains post types, department-specific, regional office sitemaps."
+
+  # CMFM Rate Pages (HTML tables, scrape needed)
+  rate_pages:
+    policy_rates:
+      url: "https://www.nrb.org.np/cmfm_rates/policy_rates"
+      description: "Ceiling Rate, Policy Rate, Floor Rate, Bank Rate, CRR, Refinance Rates."
+      format: "html_table"
+    short_term_rates:
+      url: "https://www.nrb.org.np/cmfm_rates/short_term_rates"
+      description: "28-day, 91-day, 182-day, 364-day interbank rates."
+      format: "html_table"
+    lending_rates:
+      url: "https://www.nrb.org.np/cmfm_rates/lending_rates"
+      description: "Weighted Avg Deposit Rate, Saving Rate, Weighted Avg Lending Rate, Base Rate."
+      format: "html_table"
+
+  dead_endpoints:
+    - path: "/exportForexJSON.php"
+      host: "main"
+      status: 404
+      note: "Legacy FOREX JSON endpoint. Returns 404. Use /api/forex/v1/rates instead."
+
+
+###############################################################################
+# 4. MINISTRY OF FINANCE — Government of Nepal
+###############################################################################
+
+mof:
+  metadata:
+    full_name: "Ministry of Finance, Government of Nepal"
+    website: "https://mof.gov.np"
+    role: "Fiscal policy — budget, economic survey, finance acts, macro assessment"
+    tech_stack: "GIWMS (Government Integrated Website Management System) by DOIT Nepal"
+    cdn: "giwmscdnone.gov.np"
+    emails: ["gunaso@mof.gov.np", "info@mof.gov.np", "Budget@mof.gov.np"]
+    phone: "+977-1-4200537, +977-1-4211720"
+    twitter: "@mofnepal"
+
+  bases:
+    current:
+      host: "https://mof.gov.np"
+      note: "Current production site (FY 2081/82 – present)."
+    demo:
+      host: "https://demo.mof.gov.np"
+      note: "⚠️ SSL EXPIRED. Contains structured archives FY 2076–2081."
+    legacy:
+      host: "https://old.mof.gov.np"
+      note: "WordPress. Deep archive back to ~FY 2002."
+    cdn:
+      host: "https://giwmscdnone.gov.np"
+      note: "CDN for current PDFs. Also: giwmscdntwo.gov.np for older docs."
+    dfims:
+      host: "https://dfims.mof.gov.np"
+      note: "Development Finance Information Management System. Public dashboard."
+
+  # ============================================================
+  # DOCUMENT CATEGORIES (HTML pages with embedded PDF viewers)
+  # ============================================================
+  document_categories:
+    budget_speech:
+      url: "/category/budget-speech/"
+      description: "★ CRITICAL — Annual budget speech (Nepali + English). Tax policy, CGT, capital market reforms."
+      format: "pdf"
+      frequency: "Annual (Jestha 15 / end of May)"
+      capital_market_relevance: "CRITICAL — Capital gains tax, share transaction taxes, market reforms."
+      known_content_ids: [1741, 1523, 277]
+      sample_pdf_urls:
+        - "https://giwmscdnone.gov.np/media/pdf_upload/budget%20speech%202083_nz9wmgt.pdf"
+        - "https://giwmscdnone.gov.np/media/pdf_upload/Budget%20Speech%202026_27%20English%20Translation_ysmw9xe.pdf"
+
+    finance_act_bill:
+      url: "/category/economic-act---bill/"
+      description: "★ CRITICAL — Finance Acts, Finance Bills, Ordinances. Specific tax rates, CGT on shares."
+      format: "pdf"
+      frequency: "Annual"
+      capital_market_relevance: "CRITICAL — Tax law amendments, exemptions, CGT provisions."
+
+    economic_survey:
+      url: "/category/economic-survey/"
+      description: "★ HIGH — Annual economic survey. GDP, inflation, monetary indicators, sectoral analysis."
+      format: "pdf"
+      frequency: "Annual (6 Magh / mid-January)"
+      capital_market_relevance: "HIGH — Macro indicators affecting capital markets."
+      known_content_ids: [1738, 1520, 281]
+      sample_pdf_urls:
+        - "https://giwmscdnone.gov.np/media/pdf_upload/MOF_Economic%20Survey%20ENG%202023-24%20book%20Final_for%20WEB_miwtpw0.pdf"
+
+    fiscal_policy_statement:
+      url: "/content/23/fiscal-policy-statement"
+      description: "HIGH — Revenue targets, fiscal deficit, debt management framework."
+      format: "pdf"
+      capital_market_relevance: "HIGH — Fiscal framework impacting market liquidity."
+
+    white_paper:
+      url: "/content/571/white-paper-on-the-current-economic-situation"
+      description: "HIGH — Structural economic issues, reform priorities, capital market problems."
+      format: "pdf"
+      capital_market_relevance: "HIGH — Highlights corporate governance, share market instability, SEBON reform."
+
+    red_book:
+      url: "/content/1745/statement-of-expenditure-estimates--red-book-2083-84"
+      description: "MEDIUM — Detailed expenditure estimates by ministry and program."
+      format: "pdf"
+      capital_market_relevance: "MEDIUM — Expenditure allocation across sectors."
+
+    annual_report:
+      url: "/category/report/"
+      description: "Annual budget progress evaluation reports."
+      format: "pdf"
+
+    publications:
+      url: "/category/publications/"
+      description: "Economic Bulletins, Commission Reports, Policy Dialogues, Macroeconomic Dashboard."
+      format: "pdf"
+
+    intergovernmental_transfer:
+      url: "/category/inter-government-financial-transfer/"
+      description: "Fiscal transfer documents for provinces & local levels."
+      format: "pdf"
+
+  # Demo site category archives (SSL expired but historically useful)
+  demo_categories:
+    budget_speech_en:
+      url: "/site/publication-category/87"
+      description: "Budget Speech (English) — FY 2020/21 through 2022/23."
+    red_book:
+      url: "/site/publication-category/28"
+      description: "Red Book — Expenditure estimates by ministry/program."
+    yellow_book:
+      url: "/site/publication-category/29"
+      description: "Yellow Book — Public enterprise annual status reviews."
+    economic_survey_demo:
+      url: "/site/publication-category/21"
+      description: "Economic Surveys with annexes/Excel."
+    finance_acts:
+      url: "/site/publication-category/66"
+      description: "Finance Acts 2079, 2080, 2081."
+    economic_bulletin:
+      url: "/site/publication-category/84"
+      description: "Periodic economic bulletins."
+
+  # File URL patterns
+  file_url_patterns:
+    current_cdn:
+      pattern: "https://giwmscdnone.gov.np/media/pdf_upload/{URL-encoded-filename}_{random-hash}.pdf"
+      note: "Hash suffix is NOT predictable. Must be discovered from content pages."
+    demo:
+      pattern: "https://demo.mof.gov.np/uploads/document/file/{unix-timestamp}_{filename}.pdf"
+    legacy:
+      pattern: "https://old.mof.gov.np/uploads/document/file/{encoded-filename}_{timestamp}.pdf"
+    old_cdn:
+      pattern: "https://giwmscdntwo.gov.np/media/pdf_upload/{filename}_{hash}.pdf"
+
+  # Content page URL pattern
+  content_page_pattern: "https://mof.gov.np/content/{numeric_id}/{url-slug}/"
+  category_page_pattern: "https://mof.gov.np/category/{category-slug}/"
+
+  sub_domains:
+    data_dashboard:
+      host: "https://data.mof.gov.np"
+      note: "Fiscal Dashboard. 🔒 Requires credentials from ICT section."
+    dfims:
+      host: "https://dfims.mof.gov.np/public/dashboard"
+      note: "Development Finance dashboard. Public read access."
+      auth_required: false
+
+
+###############################################################################
+# 5. COMPANY INVESTOR RELATIONS
+###############################################################################
+
+company_ir:
+  metadata:
+    note: |
+      NEPSE has NO centralized filing system (unlike SEC EDGAR or SEBI).
+      Each listed company self-publishes on its own website.
+      All company IR pages provide direct, unauthenticated PDF downloads.
+    discovery_chain: |
+      Company files disclosure with NEPSE
+        → NEPSE publishes at nepalstock.com/corporatedisclosures
+        → File gets hash URL: nepalstock.com/api/web/download/downloadFiles/{hash}.pdf
+        → Aggregators (ShareSansar, MeroLagani, NepaliPaisa) republish
+        → Some companies also publish on their own websites
+
+  # ============================================================
+  # MAJOR COMPANY IR PAGES
+  # ============================================================
+  companies:
+    # --- COMMERCIAL BANKS (Class "A") — Best Documented ---
+    nabil:
+      symbol: "NABIL"
+      name: "Nabil Bank Limited"
+      ir_url: "https://nabilbank.com/report/investor-relations"
+      platform: "Custom CMS (Flask/backend)"
+      pdf_pattern: "https://siteadmin.nabilbank.com/assets/backend/uploads/{Category}/{FY}/{filename}.pdf"
+      documents: ["Annual Reports (Nepali+English)", "Quarterly Reports", "Basel III Disclosures", "AGM Minutes", "Base Rates", "Uncollected Dividends"]
+      historical_depth: "FY 2058/59 to present (~25 years)"
+      auth_required: false
+
+    nepal_bank:
+      symbol: "NBL"
+      name: "Nepal Bank Limited"
+      ir_url: "https://www.nepalbank.com.np/investor-relations/agm-reports/annual-reports"
+      platform: "Laravel/PHP"
+      pdf_pattern: "https://www.nepalbank.com.np/storage/agm-report/{timestamp}_{filename}.pdf"
+      documents: ["Annual Reports", "Quarterly Interim Financials", "AGM Reports", "Notices"]
+      historical_depth: "62nd-64th Annual Reports"
+      auth_required: false
+
+    nic_asia:
+      symbol: "NICA"
+      name: "NIC Asia Bank"
+      ir_url: "https://www.nicasiabank.com/investor-relation"
+      platform: "Next.js (React)"
+      pdf_pattern: "https://cms.nicasiabank.com/framework/uploads/{Category}/{FY}/{filename}.pdf"
+      documents: ["Annual Reports", "Quarterly Financial Statements", "Basel III Disclosures", "AGM Notices"]
+      historical_depth: "FY 2058/59 to present (~25 years)"
+      auth_required: false
+
+    global_ime:
+      symbol: "GIBL"
+      name: "Global IME Bank"
+      ir_url: "https://www.globalimebank.com/annual-report"
+      platform: "Next.js (React)"
+      pdf_pattern: "https://gibl-assets.gibl.com.np/{path}/{filename}.pdf"
+      documents: ["Annual Reports (Nepali+English)", "Quarterly Reports", "Notices"]
+      historical_depth: "Multiple years"
+      auth_required: false
+
+    nimbl:
+      symbol: "NIMB"
+      name: "Nepal Investment Mega Bank"
+      ir_url: "https://www.nimb.com.np/digital-banking/financial-reports"
+      platform: "Custom CMS"
+      pdf_pattern: "https://www.nimb.com.np/framework/uploads/Annual%20Report/{FY_FY}/{filename}.pdf"
+      documents: ["Annual Reports", "Quarterly Reports"]
+      historical_depth: "Multiple years"
+      auth_required: false
+
+    nsbl:
+      symbol: "NSBL"
+      name: "Nepal SBI Bank"
+      ir_url: "https://nsbl.statebank/financial-reports"
+      platform: "Liferay"
+      pdf_pattern: "https://nsbl.statebank/documents/{folderId}/{fileId}/{filename}.pdf/{uuid}"
+      documents: ["Annual Reports (English+Abridged Nepali)", "Quarterly Reports", "AGM Minutes"]
+      historical_depth: "FY 2068/69 to present (~15 years)"
+      auth_required: false
+      note: "Liferay uses UUID-based document access. Must discover UUID from pages."
+
+    nmb:
+      symbol: "NMB"
+      name: "NMB Bank"
+      ir_url: "https://www.nmb.com.np/report/annual-report"
+      platform: "Custom"
+      documents: ["Annual Reports", "Financial Reports"]
+      auth_required: false
+
+    sc_nepal:
+      symbol: "SCBNL"
+      name: "Standard Chartered Nepal"
+      ir_url: "https://www.sc.com/np/investor-relations"
+      platform: "Global SCB Corporate CMS"
+      documents: ["Annual Reports", "Financial Highlights"]
+      historical_depth: "2021-22 to present"
+      auth_required: false
+
+    # --- INSURANCE ---
+    nepal_life:
+      symbol: "NLIC"
+      name: "Nepal Life Insurance Company"
+      ir_url: "https://www.nepallife.com.np/en/financial-statements/reports"
+      platform: "Custom"
+      documents: ["Annual Reports", "Quarterly Financial Statements"]
+      historical_depth: "FY 2075/76+"
+      auth_required: false
+
+    nepal_insurance:
+      symbol: "NICL"
+      name: "Nepal Insurance Company"
+      ir_url: "https://en.nepalinsurance.com/financial-report"
+      platform: "Custom"
+      pdf_pattern: "https://en.nepalinsurance.com/images/annual-report-form/{uuid_hash}.pdf"
+      documents: ["Annual Reports", "Financial Reports"]
+      auth_required: false
+
+    # --- HYDROPOWER ---
+    chilime:
+      symbol: "CHCL"
+      name: "Chilime Hydropower Company"
+      ir_url: "https://www.chilime.com.np/en/notice/annual-report"
+      platform: "Custom"
+      pdf_pattern: "https://www.chilime.com.np/media/Noticeboard/Annual-report-{FY}_EN.pdf"
+      documents: ["Annual Reports", "Quarterly Reports", "AGM Notices"]
+      historical_depth: "FY 2071/72+"
+      auth_required: false
+
+    # --- TELECOM ---
+    ntc:
+      symbol: "NTC"
+      name: "Nepal Telecom"
+      ir_url: "https://www.ntc.net.np/about-us/financial-statements"
+      platform: "Custom"
+      documents: ["Financial Statements", "Annual Reports"]
+      auth_required: false
+
+    # --- FINANCE COMPANY ---
+    nepal_finance:
+      symbol: "NFS"
+      name: "Nepal Finance Ltd."
+      ir_url: "https://nepalfinance.com.np/download/annual-reports"
+      platform: "Custom"
+      pdf_pattern: "https://nepalfinance.com.np/files/downloads/{id}-annual-audited-financial-report.pdf"
+      documents: ["Annual Reports"]
+      auth_required: false
+
+    # --- MANUFACTURING ---
+    sy_panel:
+      symbol: "SYTCL"
+      name: "SY Panel Nepal Ltd."
+      ir_url: "https://synepal.com/category/investor-relations"
+      platform: "WordPress"
+      documents: ["Annual Reports", "Quarterly Financial Statements", "AGM Notices", "Financial Indicators"]
+      auth_required: false
+
+  # ============================================================
+  # AGGREGATOR PORTALS
+  # ============================================================
+  aggregators:
+    sharesansar:
+      name: "ShareSansar"
+      url: "https://www.sharesansar.com"
+      platform: "Custom (PHP/MySQL)"
+      auth_required: false
+      key_pages:
+        - url: "https://www.sharesansar.com/agm-list"
+          description: "AGM/SGM listing with dates, venues, agendas."
+        - url: "https://www.sharesansar.com/category/financial-analysis"
+          description: "Financial analysis articles."
+      note: "First-of-its-kind quarterly financial indicators per company."
+
+    merolagani:
+      name: "MeroLagani"
+      url: "https://merolagani.com"
+      platform: "ASP.NET WebForms (postback-based)"
+      auth_required: false
+      key_pages:
+        - url: "https://merolagani.com/CompanyList.aspx"
+          description: "Company list."
+        - url: "https://merolagani.com/CompanyReports.aspx?type=QUARTERLY"
+          description: "Quarterly financial reports."
+        - url: "https://merolagani.com/CompanyDetail.aspx?symbol={SYMBOL}"
+          description: "Individual company details + financials."
+      note: "ASP.NET WebForms requires handling __VIEWSTATE postback for scraping."
+
+    nepsealpha:
+      name: "NepseAlpha"
+      url: "https://nepsealpha.com"
+      platform: "Custom (Laravel/PHP)"
+      auth_required: false
+      key_pages:
+        - url: "https://nepsealpha.com/financials-reports"
+          description: "Financial reports (free tier)."
+        - url: "https://nepsealpha.com/stocks/{SYMBOL}/info?tab=financials-menu"
+          description: "Stock financials."
+      paid_feature: "SastoShare subscription for audited annual reports, detailed quarterly reports."
+      news_alert_pdf_pattern: "https://www.nepsealpha.com/storage/nepse-news-alerts-v2/{MonthYear}/{hash}.pdf"
+
+    nepalipaisa:
+      name: "NepaliPaisa"
+      url: "https://nepalipaisa.com"
+      platform: "Custom"
+      auth_required: false
+      key_pages:
+        - url: "https://nepalipaisa.com/financial-report"
+          description: "Financial reports."
+        - url: "https://nepalipaisa.com/agm"
+          description: "AGM/SGM tabular listing (symbol, FY, book closure, AGM date, venue, agenda)."
+        - url: "https://nepalipaisa.com/company/{SYMBOL}"
+          description: "Company data."
+
+
+###############################################################################
+# 6. INTERMEDIARY PLATFORMS
+###############################################################################
+
+intermediaries:
+  # ============================================================
+  # NIA — Nepal Insurance Authority
+  # ============================================================
+  nia:
+    name: "Nepal Insurance Authority"
+    url: "https://nia.gov.np/financial-statement-insurers"
+    description: "★ CRITICAL AGGREGATED SOURCE — All insurance companies' quarterly financial statements."
+    format: "xlsx + pdf"
+    auth_required: false
+    note: "Provides consolidated quarterly financials for ALL insurance companies (life + non-life) in downloadable Excel and PDF. Best single-sector aggregated source."
+
+  # ============================================================
+  # CDSC — CDS and Clearing Limited
+  # ============================================================
+  cdsc:
+    name: "CDS and Clearing Limited"
+    website: "https://cdsc.com.np"
+    publications:
+      url: "https://cdsc.com.np/publication"
+      description: "CDSC corporate publications."
+      auth_required: false
+    ipo_results:
+      url: "https://iporesult.cdsc.com.np"
+      description: "IPO result checking (covered in NEPSE section)."
+      auth_required: false
+
+  # ============================================================
+  # MeroShare — NOT a document source
+  # ============================================================
+  meroshare:
+    name: "MeroShare"
+    url: "https://meroshare.cdsc.com.np"
+    auth_required: true
+    note: |
+      ⚠️ MeroShare is a Demat account management platform (5.2M+ users).
+      It provides: portfolio view, share balance, transactions, IPO application, CASBA.
+      It does NOT provide company financial reports or annual reports.
+      NOT a data source for acquisition purposes.
+
+  # ============================================================
+  # NEPSE CORPORATE DISCLOSURE SYSTEM
+  # ============================================================
+  nepse_disclosure:
+    name: "NEPSE Corporate Disclosures"
+    url: "https://www.nepalstock.com/corporatedisclosures"
+    download_api: "https://nepalstock.com/api/web/download/downloadFiles/{hash}.pdf"
+    auth_required: false
+    note: "Hash-based file URLs. The hash acts as an opaque identifier. Must discover hashes from the disclosure listing page."
+
+  # ============================================================
+  # THIRD-PARTY DATA ARCHIVES
+  # ============================================================
+  third_party_archives:
+    github_nepse_data:
+      name: "Aabishkar2/nepse-data"
+      url: "https://github.com/Aabishkar2/nepse-data"
+      format: "CSV"
+      coverage: "~130 companies, historical to present, updated daily via GitHub Actions."
+    kaggle_nepse_index:
+      name: "NEPSE Daily Index Data"
+      url: "https://www.kaggle.com/datasets/suyogghimire/nepse-daily-index-data-2020-2025"
+      format: "CSV"
+      coverage: "Jan 2020 – Mar 2025."
+    kaggle_nepse_companies:
+      name: "NEPSE Listed Companies"
+      url: "https://www.kaggle.com/datasets/aaravsubedi/nepse-listed-companies"
+      format: "CSV"
+      coverage: "520 companies as of Sep 2024."
+    mendeley_nepse_20yr:
+      name: "NEPSE 20-Year Index"
+      url: "https://data.mendeley.com/datasets/v669ck9xjw"
+      format: "Dataset"
+      coverage: "NEPSE Index closing prices, Apr 2004–2024."
+    sharesansar_scraper:
+      name: "ShareSansarScraper"
+      url: "https://omitnomis.github.io/ShareSansarScraper"
+      format: "CSV/Excel"
+      coverage: "Daily OHLC, volume, turnover since 2024."
+
+  # ============================================================
+  # UNOFFICIAL HOSTED APIs
+  # ============================================================
+  unofficial_apis:
+    nepseapi_unofficial:
+      name: "NepseAPI-Unofficial"
+      base_url: "https://nepseapi.surajrimal.dev"
+      websocket: "wss://nepseapiws.surajrimal.dev/"
+      mcp: "https://nepseapimcp.surajrimal.dev/mcp/"
+      auth_required: false
+      rate_limits: "60 req/min (market data), 120/min (validation), 6/min (MCP)"
+      license: "MIT (educational/non-commercial only)"
+      endpoints: ["/Summary", "/PriceVolume", "/LiveMarket", "/TopGainers", "/TopLosers", "/CompanyList", "/NepseIndex", "/Floorsheet", "/SupplyDemand", "/CompanyDetails", "/SectorScrips", "/MarketDepth", "/NepseSubIndices", "/DailyScripPriceGraph", "/PriceVolumeHistory", "/SecurityList", "/TopTenTradeScrips", "/TopTenTurnoverScrips", "/TopTenTransactionScrips", "/IsNepseOpen", "/DailyNepseIndexGraph", "/DailySensitiveIndexGraph", "/DailyFloatIndexGraph"]
+    sharebazaar:
+      name: "ShareBazaar"
+      base_url: "https://nepsetty.kokomo.workers.dev"
+      endpoint: "/api?symbol={StockSymbol}"
+      auth_required: false
+    smartwealthpro:
+      name: "SmartWealthPro"
+      base_url: "https://data.smartwealthpro.com"
+      note: "NEPSE-licensed market data API reseller."
+      auth_required: true
+
+
+###############################################################################
+# 7. CROSS-CUTTING NOTES
+###############################################################################
+
+cross_cutting:
+  nepali_calendar:
+    note: "Nepal uses Bikram Sambat (BS) calendar."
+    offset: "BS year = AD year + 56.7 (approximate). FY 2081/82 ≈ 2024/2025 AD."
+    quarters:
+      Q1: "Shrawan-Bhadra"
+      Q2: "Ashwin-Poush"
+      Q3: "Magh-Falgun"
+      Q4: "Chaitra"
+    fiscal_year: "Starts Shrawan 1 (mid-July). Ends Ashadh 30/32 (mid-July next year)."
+
+  market_hours:
+    trading_days: "Sunday–Friday"
+    trading_hours: "11:00 AM – 3:00 PM Nepal Time (NPT, UTC+5:45)"
+    status_values: ['OPEN', 'CLOSE', 'Pre Open CLOSE']
+
+  rate_limiting_notes:
+    nepse: "Not officially documented. Libraries use ~0.3-0.5s/request. Too many rapid requests → ServerDisconnected errors."
+    sebon: "No explicit limits. Implement polite crawl delays (recommend 1-2s)."
+    nrb_forex: "No documented limits. No API key required."
+    nrb_app: "No documented limits. No API key required."
+    mof: "Government infrastructure. Implement respectful delays (recommend 2-5s)."
+
+  authentication_summary:
+    no_auth:
+      - "ShareHub (all endpoints)"
+      - "NRB FOREX API"
+      - "NRB App API"
+      - "NRB NSDP / Database"
+      - "SEBON (all public pages and PDFs)"
+      - "MoF (all public pages and PDFs)"
+      - "All company IR websites"
+      - "All aggregator portals (free tier)"
+      - "NIA financial statements"
+      - "CDSC publications"
+    custom_auth:
+      - "NEPSE (obfuscated WASM token system, ~45s expiry)"
+    login_required:
+      - "NRB FXOL, OBSS, goAML (institutional)"
+      - "MoF data.mof.gov.np dashboard"
+      - "MeroShare (Demat account holders)"
+      - "NepseAlpha SastoShare (paid subscription)"
+    csrf_required:
+      - "SEBON grievance submission (Laravel _token)"
+
+  recommended_priority_tier:
+    tier_0_machine_readable:
+      - "NRB FOREX API (/api/forex/v1/rates)"
+      - "NRB Publications API (/api/app/v1/posts)"
+      - "ShareHub endpoints (all documented in endpoints.yaml)"
+    tier_1_structured_downloads:
+      - "NRB Database on Nepalese Economy (~80 XLSX files)"
+      - "NRB NSDP (SDMX XML + Excel)"
+      - "SEBON Public Issues Data (XLSX)"
+      - "NIA Insurance Financial Statements (XLSX + PDF)"
+    tier_2_api_with_auth:
+      - "NEPSE (50+ endpoints, requires WASM token auth)"
+    tier_3_html_scraping:
+      - "SEBON (60+ sections, 520+ prospectus PDFs)"
+      - "MoF (5 critical document categories)"
+      - "NRB CMFM rates pages"
+    tier_4_distributed_company_ir:
+      - "Individual company websites (40+ companies)"
+      - "Aggregator portals (ShareSansar, MeroLagani, NepaliPaisa)"
