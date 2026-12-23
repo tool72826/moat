@@ -1,0 +1,48 @@
+# AGENTS.md — MOAT
+
+## What this is
+A NEPSE research workspace. React + Vite client, Express server.
+NOT a trading engine. The engine is a separate private repo.
+
+## Jurisdiction — NEPAL ONLY
+NEPSE, SEBON, CDSC, MeroShare, TMS, BOID, kitta, Rs, Bikram Sambat.
+No SEC, 10-K, EDGAR, 1099, or US tickers. Any doc referencing them is wrong.
+
+## Preview reality
+The Build preview runs the CLIENT only. server.ts does not execute here.
+Never claim a server route is tested. Never invent backend behaviour.
+
+## YOU CANNOT COMMIT
+This workspace has no .git. You edit files; the GitHub integration syncs them.
+"Changes made" means LANDED ON GITHUB at an explicit SHA. A local edit is not
+a change. If you cannot verify a landing, say "EDITED LOCALLY — NOT PUSHED"
+and give the user the file contents. Never report an unpushed edit as done.
+
+## Edit discipline
+SURGICAL EDITS ONLY. Never regenerate a whole file to change one part.
+Read it, change the specific lines, leave every other byte untouched.
+Whole-file regeneration has already corrupted this project once.
+Do not reformat, reorder imports, or tidy untouched code.
+
+## Never invent a number
+Commission, CGT, bands, tick, calendar, lot size come from effective-dated
+config, never memory. NEPSE changed rules four times in 2026.
+If you lack the value, write UNKNOWN and stop.
+
+## Data rules
+Never interpolate or forward-fill. A gap is data.
+close stays NULL when the source has no Close — never alias to LTP.
+
+## Hard stops
+No order placement. No TMS/MeroShare automation. Ever.
+algorithmicExecutionEngine.ts and tmsTradeSimulator.ts are SIMULATION-ONLY.
+No signal presented as validated edge without a registered trial.
+No secrets in code, prompts, or commits.
+
+## Where facts live
+docs/STRATEGY_FINDINGS.md, docs/EVIDENCE_TIERS.md, data/README.md.
+Docs repo (read-only) — the verified market lock.
+
+## Before finishing
+State what changed, what you did NOT verify, what could break.
+"I could not test this" is correct. A confident guess is not.
