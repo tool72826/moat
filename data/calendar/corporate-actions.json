@@ -1,6 +1,6 @@
 {
   "schema_version": "sharehub-corporate-actions-v1",
-  "updated_at": "2026-12-24T04:00:42.267Z",
+  "updated_at": "2026-12-24T17:15:10.022Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
   "source_urls": [
     "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
@@ -9,7 +9,7 @@
     "https://sharehubnepal.com/data/api/v1/announcement?Page=2&Size=100",
     "https://sharehubnepal.com/data/api/v1/announcement?Page=3&Size=100"
   ],
-  "raw_sha256": "6a445bc8f86f5d377fc1ee85b1cdddf44f83d850f1ef6b0f7a687555a715af04",
+  "raw_sha256": "e1ba50b7df87dbd236f799c0dc99085cea7285c86f97279ee79428ae4b0d53bc",
   "entry_count": 263,
   "warnings": [
     "Append-only ledger: existing entries are never overwritten or removed.",
@@ -17,13 +17,13 @@
     "ShareHub announcement timestamps (time field) are unix MILLISECONDS when present."
   ],
   "last_run": {
-    "fetched_at": "2026-12-24T04:00:42.267Z",
+    "fetched_at": "2026-12-24T17:15:10.022Z",
     "appended_total": 0,
     "sources": [
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "49502e5a8db40612b3b2f818c59c73f7e54468e0c6eb0858d39acd829b49df29",
+        "raw_sha256": "4d78235c1feab766b3017d5f592fd4efffe7930d19f3d1c68b509c3f9ea3fd38",
         "extracted": 166,
         "appended": 0,
         "error": null
@@ -31,7 +31,7 @@
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "5009caef7c52e5abc6c37fb05c7e59bb70910b4b235b9533c544d6d0596e3125",
+        "raw_sha256": "b90246accb81109671051c775a22a95c6692cacdf9d83418d1f7ad72a51abe30",
         "extracted": 11,
         "appended": 0,
         "error": null
@@ -39,7 +39,7 @@
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/announcement?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "c442ba3de1fd792a574676f0b22adba4dfde581adfccd10375728eaeafb547bf",
+        "raw_sha256": "1683837ec23d524ed3d0659efcc684c8ed705f3b140c1cfaea59f8690404a084",
         "extracted": 35,
         "appended": 0,
         "error": null
@@ -47,7 +47,7 @@
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/announcement?Page=2&Size=100",
         "http_status": 200,
-        "raw_sha256": "2028e25ef9b323820612b7ed0bb8b199c15aa8cbc12b0b4593be9acb8ace6b0a",
+        "raw_sha256": "bc19f8763db49fa365c0559d38e6bc88b69695d72d26fa7ee835e0ef6be33ad8",
         "extracted": 31,
         "appended": 0,
         "error": null

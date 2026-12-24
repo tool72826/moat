@@ -1,9 +1,9 @@
 {
   "date": "2026-12-24",
-  "fetched_at": "2026-12-24T04:00:41.391Z",
+  "fetched_at": "2026-12-24T17:15:09.308Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/mutual-fund/nav",
   "http_status": 200,
-  "raw_sha256": "5aeb569ad17b355a7102edab594c2408ab07983418bb9b454f7a701df451a428",
+  "raw_sha256": "a3f1dae4282df0f3d9cdac4fefa148eb6345d6029615ee4694fae97407907189",
   "schema_version": "sharehub-mutual-fund-nav-v1",
   "row_count": 77,
   "nav_date_advanced_count": 0,
