@@ -1,6 +1,6 @@
 {
   "schema_version": "sharehub-corporate-actions-v1",
-  "updated_at": "2026-12-24T01:07:48.777Z",
+  "updated_at": "2026-12-24T04:00:42.267Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
   "source_urls": [
     "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
@@ -9,7 +9,7 @@
     "https://sharehubnepal.com/data/api/v1/announcement?Page=2&Size=100",
     "https://sharehubnepal.com/data/api/v1/announcement?Page=3&Size=100"
   ],
-  "raw_sha256": "f34ee3e90b2e06d9111389a2b0d6b853f129249011ee9642094bc4bf9e5100a8",
+  "raw_sha256": "6a445bc8f86f5d377fc1ee85b1cdddf44f83d850f1ef6b0f7a687555a715af04",
   "entry_count": 263,
   "warnings": [
     "Append-only ledger: existing entries are never overwritten or removed.",
@@ -17,31 +17,31 @@
     "ShareHub announcement timestamps (time field) are unix MILLISECONDS when present."
   ],
   "last_run": {
-    "fetched_at": "2026-12-24T01:07:48.777Z",
-    "appended_total": 263,
+    "fetched_at": "2026-12-24T04:00:42.267Z",
+    "appended_total": 0,
     "sources": [
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
         "http_status": 200,
         "raw_sha256": "49502e5a8db40612b3b2f818c59c73f7e54468e0c6eb0858d39acd829b49df29",
         "extracted": 166,
-        "appended": 165,
+        "appended": 0,
         "error": null
       },
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "919a3ad1d5e5344e2d073c2fc26ef2d43e86c874dc93505307a10e060bc07d0c",
+        "raw_sha256": "5009caef7c52e5abc6c37fb05c7e59bb70910b4b235b9533c544d6d0596e3125",
         "extracted": 11,
-        "appended": 11,
+        "appended": 0,
         "error": null
       },
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/announcement?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "1683837ec23d524ed3d0659efcc684c8ed705f3b140c1cfaea59f8690404a084",
+        "raw_sha256": "c442ba3de1fd792a574676f0b22adba4dfde581adfccd10375728eaeafb547bf",
         "extracted": 35,
-        "appended": 34,
+        "appended": 0,
         "error": null
       },
       {
@@ -49,7 +49,7 @@
         "http_status": 200,
         "raw_sha256": "2028e25ef9b323820612b7ed0bb8b199c15aa8cbc12b0b4593be9acb8ace6b0a",
         "extracted": 31,
-        "appended": 29,
+        "appended": 0,
         "error": null
       },
       {
@@ -57,7 +57,7 @@
         "http_status": 200,
         "raw_sha256": "dfe049f1c5020319b685dda0c69cb464344bf3eeb9f27fb618d473758c3ffa7e",
         "extracted": 28,
-        "appended": 24,
+        "appended": 0,
         "error": null
       }
     ]
