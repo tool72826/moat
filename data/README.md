@@ -58,7 +58,7 @@ No secrets are required; all endpoints are public.
   - `https://www.nepalstock.com/` — `www.nepalstock.com` is an Angular SPA: zero server-rendered notice rows. It cannot be scraped without a browser. Recorded as a **permanent gap**, not a transient failure.
 - `www.cdsc.com.np` times out; `cdsc.com.np` (bare domain) returns 200. Use the bare domain.
 - Envelope fields: `date`, `fetched_at` (ISO UTC), `status` (`"ok"` | `"partial"` | `"failed"`), `complete` (boolean), `gaps[]`, `sources[]` (`url`, `http_status`, `raw_sha256`, `error`, `extracted_count`), `notices[]`.
-- Notice fields: `title`, `published_date` (AD only, mirrors `ad_date`), `ad_date` (`null` or `YYYY-MM-DD`, years `1990..2049` only; years outside `1990..2100` or `>= 2050` are rejected as AD), `bs_date_raw` (`null` or verbatim unconverted Bikram Sambat string), `url`, `source` (`"sebon"` | `"cdsc"` | `"nepalstock"`), `body_sha256`, `category` (`"kyc"` | `"circular"` | `"directive"` | `"holiday"` | `"other"`), `effective_date` (`null` or `YYYY-MM-DD`), `raw_title_verbatim`.
+- Notice fields: `title`, `published_date` (AD only, mirrors `ad_date`), `ad_date` (`null` or `YYYY-MM-DD`; accept years `1990..2049`, reject everything else as AD), `bs_date_raw` (`null` or verbatim unconverted Bikram Sambat string), `url`, `source` (`"sebon"` | `"cdsc"` | `"nepalstock"`), `body_sha256`, `category` (`"kyc"` | `"circular"` | `"directive"` | `"holiday"` | `"other"`), `effective_date` (`null` or `YYYY-MM-DD`), `raw_title_verbatim`.
 - Rules:
   - AD dates from filename/URL prefixes (`YYYY_MM_DD_` or `YYYY-MM-DD`) take precedence over dates in title text; BS dates are never converted to AD without a verified conversion table.
   - Devanagari titles are preserved **verbatim** in `raw_title_verbatim` (never transliterated or translated).
@@ -88,4 +88,5 @@ No secrets are required; all endpoints are public.
 - Monthly schema (`data/history/monthly/{symbol}.json`): same envelope with `granularity: "MONTHLY"` explicitly — never mixed with daily bars.
 - Failure/run ledger: `data/meta/history-YYYY-MM-DD.json` records per-run counts and any failed symbols while continuing the slice and exiting `0`.
 - Absent fields remain `null`; `close` is never aliased to `ltp`; symbols containing `/` (e.g., `GBILD86/87`) are URL-encoded in requests and sanitized with `_` in filenames.
+- ShareHub `instrument_type` is unreliable; `SBLD78` is a confirmed mislabel (source `"Mutual Fund"`, name `"7.5% sbl debenture"`). Classification (`instrument_class`, including `preference_share`) is name-derived with the source label preserved verbatim in `source_instrument_type`, and any disagreement is logged as a warning in `data/meta/history-YYYY-MM-DD.json`.
 
