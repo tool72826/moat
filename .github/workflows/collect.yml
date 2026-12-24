@@ -22,6 +22,7 @@ jobs:
           npx tsx scripts/fetch-nav.ts
           npx tsx scripts/fetch-calendar.ts
           npx tsx scripts/fetch-notices.ts
+          npx tsx scripts/fetch-securities.ts
       - run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
           git config user.name "github-actions[bot]"

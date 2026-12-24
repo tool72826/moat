@@ -67,3 +67,16 @@ No secrets are required; all endpoints are public.
   - **Append-only** across days: prior notices are never removed.
   - On any source failure, the failure is recorded in `sources[]` and `gaps[]`, `complete` is `false`, and the script exits `0`.
 
+### 6. `data/securities/master.json` (`scripts/fetch-securities.ts`)
+- Purpose: maintain an **append-only** historical security master (including delisted, merged, and suspended tickers) to prevent survivorship bias in backtests.
+- Source: `https://sharehubnepal.com/data/api/v1/security?Page=1..N&Size=100` (no auth).
+- NEPSE's website (`https://www.nepalstock.com/`) is an Angular SPA and is **not** scraped; recorded as a permanent gap in `data/meta/securities-YYYY-MM-DD.json`.
+- Record schema per security: `symbol`, `security_id`, `name`, `sector`, `instrument_type`, `status` (`"active"` | `"delisted"` | `"merged"` | `"suspended"`), `listed_date` (`null` or string), `delisted_date` (`null` or string), `merged_into` (`null` or string), `swap_ratio` (`null` or number), `share_class` (`"public"` | `"promoter"`), `name_history` (`[{ name, from, to }]`), `source_url`, `raw_sha256`, `first_seen`, `last_seen`.
+- Provenance meta file: `data/meta/securities-YYYY-MM-DD.json` with counts by `status` and `share_class`, raw source `activeStatus` counts, per-page hashes, disappeared symbols, name changes, gaps, and warnings.
+- Rules:
+  - **Append-only**: once seen, a symbol is never removed from `master.json`. If a symbol disappears from ShareHub, `last_seen` stays at the last observed date and an `"active"` status transitions to `"delisted"` with `delisted_date: null`.
+  - Unknown dates (`listed_date`, `delisted_date`), `merged_into`, and `swap_ratio` remain `null` unless explicitly stated by a source (candidate merged/delisted names such as `BOKL`, `MEGA`, `NCCB`, `HFL`, and `CFL` are never given asserted ratios).
+  - Public and promoter shares remain **separate rows** (distinct tickers, driven by ShareHub's `isPromoter` boolean).
+  - Raw ShareHub `activeStatus` mapping: `A`/`N` → `"active"` (`N` = open-ended SIP mutual funds), `D` → `"delisted"`, `M` → `"merged"`, `S`/`I` → `"suspended"` (`I` = inactive).
+  - On partial or complete fetch failure, `master.json` is never overwritten; failure metadata is written to `data/meta/securities-YYYY-MM-DD.json` and the script exits `0`.
+
