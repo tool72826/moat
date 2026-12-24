@@ -86,6 +86,57 @@ function ensureDir(dirPath: string): void {
   }
 }
 
+function getNepalDateIso(): string {
+  const override = process.env.NEPSE_DATE?.trim();
+  if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) {
+    return override;
+  }
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kathmandu',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value;
+  const m = parts.find((p) => p.type === 'month')?.value;
+  const d = parts.find((p) => p.type === 'day')?.value;
+  return `${y}-${m}-${d}`;
+}
+
+function writeCalendarFailureMeta(params: {
+  metaFailurePath: string;
+  targetDate: string;
+  fetchedAt: string;
+  sourceUrls: string[];
+  rawSha256: string | null;
+  gaps: string[];
+  sources?: SourceRunStatus[];
+}): void {
+  ensureDir(path.dirname(params.metaFailurePath));
+  writeFileSync(
+    params.metaFailurePath,
+    JSON.stringify(
+      {
+        date: params.targetDate,
+        status: 'failed',
+        fetched_at: params.fetchedAt,
+        source_url: DIVIDEND_URL,
+        source_urls: params.sourceUrls,
+        http_status: params.sources?.find((s) => s.http_status !== null)?.http_status ?? null,
+        row_count: 0,
+        raw_sha256: params.rawSha256,
+        schema_version: 'sharehub-corporate-actions-v1',
+        gaps: params.gaps,
+        warnings: ['Append-only rule preserved: no existing corporate-actions.json entries were overwritten or removed.'],
+        ...(params.sources ? { sources: params.sources } : {}),
+      },
+      null,
+      2,
+    ) + '\n',
+    'utf8',
+  );
+}
+
 async function fetchJsonText(url: string): Promise<{ ok: boolean; status: number | null; text: string | null; error: string | null }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -410,19 +461,65 @@ async function main(): Promise<void> {
     entries,
   };
 
+  const failedSources = sourcesRun.filter((s) => s.error);
+  const allSourcesFailed = failedSources.length === sourcesRun.length;
+  const targetDate = getNepalDateIso();
+  const metaFailurePath = path.join(process.cwd(), 'data', 'meta', `calendar-${targetDate}.json`);
+
+  if (failedSources.length > 0) {
+    writeCalendarFailureMeta({
+      metaFailurePath,
+      targetDate,
+      fetchedAt,
+      sourceUrls: allSourceUrls,
+      rawSha256: combinedHash,
+      gaps: failedSources.map((s) => `${s.source_url}: ${s.error}`),
+      sources: sourcesRun,
+    });
+  }
+
+  if (allSourcesFailed && entries.length === 0) {
+    console.log(
+      JSON.stringify({
+        status: 'failed',
+        entry_count: 0,
+        appended: 0,
+        meta_path: `data/meta/calendar-${targetDate}.json`,
+        errors: failedSources.length,
+      }),
+    );
+    process.exit(0);
+  }
+
   writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log(
     JSON.stringify({
-      status: 'ok',
+      status: allSourcesFailed ? 'failed' : 'ok',
       entry_count: entries.length,
       appended: appendedTotal,
       path: 'data/calendar/corporate-actions.json',
-      errors: sourcesRun.filter((s) => s.error).length,
+      errors: failedSources.length,
     }),
   );
 }
 
 main().catch((err) => {
+  const message = err instanceof Error ? err.message : String(err);
+  const fetchedAt = new Date().toISOString();
+  const targetDate = getNepalDateIso();
+  const metaFailurePath = path.join(process.cwd(), 'data', 'meta', `calendar-${targetDate}.json`);
+  try {
+    writeCalendarFailureMeta({
+      metaFailurePath,
+      targetDate,
+      fetchedAt,
+      sourceUrls: [DIVIDEND_URL, PUBLIC_OFFERING_URL, ...ANNOUNCEMENT_PAGES],
+      rawSha256: null,
+      gaps: [`Unexpected calendar collector error on ${targetDate}: ${message}`],
+    });
+  } catch (writeErr) {
+    console.error('[fetch-calendar] failed to write failure meta:', writeErr);
+  }
   console.error('[fetch-calendar] unexpected error:', err);
   process.exit(0);
 });

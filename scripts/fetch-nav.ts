@@ -75,6 +75,37 @@ function ensureDir(dirPath: string): void {
   }
 }
 
+function writeNavFailureMeta(params: {
+  metaFailurePath: string;
+  targetDate: string;
+  fetchedAt: string;
+  httpStatus: number | null;
+  rawSha256: string | null;
+  gap: string;
+}): void {
+  ensureDir(path.dirname(params.metaFailurePath));
+  writeFileSync(
+    params.metaFailurePath,
+    JSON.stringify(
+      {
+        date: params.targetDate,
+        status: 'failed',
+        fetched_at: params.fetchedAt,
+        source_url: SHAREHUB_NAV_URL,
+        http_status: params.httpStatus,
+        row_count: 0,
+        raw_sha256: params.rawSha256,
+        schema_version: 'sharehub-mutual-fund-nav-v1',
+        gaps: [params.gap],
+        warnings: ['No NAV file written. Never synthesise a daily NAV value.'],
+      },
+      null,
+      2,
+    ) + '\n',
+    'utf8',
+  );
+}
+
 function loadPreviousNavDates(navDir: string, targetDate: string): Map<string, string | null> {
   const prevMap = new Map<string, string | null>();
   if (!existsSync(navDir)) return prevMap;
@@ -279,7 +310,17 @@ async function main(): Promise<void> {
   ];
   const gaps: string[] = [];
   if (funds.length === 0) {
-    gaps.push(`NAV endpoint returned 0 funds on ${targetDate}.`);
+    const gap = `NAV endpoint returned 0 funds on ${targetDate}.`;
+    writeNavFailureMeta({
+      metaFailurePath,
+      targetDate,
+      fetchedAt,
+      httpStatus,
+      rawSha256,
+      gap,
+    });
+    console.log(JSON.stringify({ status: 'failed', date: targetDate, row_count: 0, error: gap }));
+    process.exit(0);
   }
   if (unchangedCount > 0) {
     warnings.push(`${unchangedCount} fund(s) had nav_date unchanged since prior snapshot (not advanced).`);
@@ -324,6 +365,24 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
+  const message = err instanceof Error ? err.message : String(err);
+  const fetchedAt = new Date().toISOString();
+  const fallbackDate = process.env.NEPSE_DATE?.trim() && /^\d{4}-\d{2}-\d{2}$/.test(process.env.NEPSE_DATE.trim())
+    ? process.env.NEPSE_DATE.trim()
+    : fetchedAt.slice(0, 10);
+  const metaFailurePath = path.join(process.cwd(), 'data', 'meta', `nav-${fallbackDate}.json`);
+  try {
+    writeNavFailureMeta({
+      metaFailurePath,
+      targetDate: fallbackDate,
+      fetchedAt,
+      httpStatus: null,
+      rawSha256: null,
+      gap: `Unexpected NAV collector error on ${fallbackDate}: ${message}`,
+    });
+  } catch (writeErr) {
+    console.error('[fetch-nav] failed to write failure meta:', writeErr);
+  }
   console.error('[fetch-nav] unexpected error:', err);
   process.exit(0);
 });

@@ -100,7 +100,7 @@ function parseNullableNumber(value: unknown): number | null {
 }
 
 function normalizeHeader(h: string): string {
-  return h.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return h.toLowerCase().replace(/%/g, 'pct').replace(/[^a-z0-9]+/g, '');
 }
 
 function parseCsvLine(line: string): string[] {

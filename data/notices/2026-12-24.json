@@ -1,0 +1,2278 @@
+{
+  "date": "2026-12-24",
+  "fetched_at": "2026-12-24T02:02:17.673Z",
+  "status": "partial",
+  "complete": false,
+  "gaps": [
+    "https://www.nepalstock.com/: Client-rendered SPA shell returned; server-rendered notice listings unavailable without headless browser/WASM session."
+  ],
+  "sources": [
+    {
+      "url": "https://sebon.gov.np/notices",
+      "http_status": 200,
+      "raw_sha256": "cfb0c79229d628da8306b3643791b3dc30bdead635d1b95304b8969a42a1e3f7",
+      "error": null,
+      "extracted_count": 10
+    },
+    {
+      "url": "https://sebon.gov.np/circulars",
+      "http_status": 200,
+      "raw_sha256": "13e1b07f2e8a59264e6462a693d333d83d0c72f095e88f40d9b0397607407522",
+      "error": null,
+      "extracted_count": 10
+    },
+    {
+      "url": "https://cdsc.com.np/Home/news",
+      "http_status": 200,
+      "raw_sha256": "429df97939dd0513db33bd568659c9849218d0c39351ac8a99c95913bf41c84d",
+      "error": null,
+      "extracted_count": 170
+    },
+    {
+      "url": "https://cdsc.com.np/circulars",
+      "http_status": 200,
+      "raw_sha256": "9a09f8df948c0d2b4735a99d26c6da730bfe787905561e1e7fb36bafffa3c47d",
+      "error": null,
+      "extracted_count": 34
+    },
+    {
+      "url": "https://www.nepalstock.com/",
+      "http_status": 200,
+      "raw_sha256": "477b5032b8ba9616261dafa267e5920c4d248345d4484ff42aa6b9a9a101942b",
+      "error": "Client-rendered SPA shell returned; server-rendered notice listings unavailable without headless browser/WASM session.",
+      "extracted_count": 0
+    }
+  ],
+  "notices": [
+    {
+      "title": "दरभाउपत्र स्वीकृत गर्ने आशयको सूचना",
+      "published_date": "2026-12-17",
+      "url": "https://sebon.gov.np/uploads/2026/12/17/gXcir9t25VXklSCqZcXXvVYM5AQnYemQ3Gq19o1s.jpg",
+      "source": "sebon",
+      "body_sha256": "5241296cde48d6ae2950a18fce919f412bab11a4f8dd3969558fa9c98e0565b4",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "दरभाउपत्र स्वीकृत गर्ने आशयको सूचना"
+    },
+    {
+      "title": "बोलपत्र स्वीकृत गर्ने आशयको सूचना",
+      "published_date": "2026-12-04",
+      "url": "https://sebon.gov.np/uploads/2026/12/04/luHP8DX5Ke2jeFL1svbF60LJ4ArprE7I6mLQmkCr.jpg",
+      "source": "sebon",
+      "body_sha256": "16ddee8a1300d70e64fcdd2e20df2a74151a1c56a629b9d183ddcc6816498f8a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्र स्वीकृत गर्ने आशयको सूचना"
+    },
+    {
+      "title": "बोलपत्र स्वीकृत गर्ने आशयको सूचना।",
+      "published_date": "2026-11-24",
+      "url": "https://sebon.gov.np/uploads/2026/11/24/E5CZM71CFXcwUr6oDWNwsRFcTxBnmEOx8przSAhZ.jpg",
+      "source": "sebon",
+      "body_sha256": "73d57e0c33c21ef784a38b33f5904add93a73d98e4188603f86b0d4323147631",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्र स्वीकृत गर्ने आशयको सूचना।"
+    },
+    {
+      "title": "आर्थिक प्रस्ताव खोल्ने सम्बन्धमा ।",
+      "published_date": "2026-11-03",
+      "url": "https://sebon.gov.np/uploads/2026/11/03/PtSlgHdybCWfyVrICx2uH6ST84w7TGNZooCdMx2K.png",
+      "source": "sebon",
+      "body_sha256": "b21b56f584bd4a711bb4d6d5e9fd117fe1ddce99296b81a25e2c9348bab41105",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "आर्थिक प्रस्ताव खोल्ने सम्बन्धमा ।"
+    },
+    {
+      "title": "BIDDING DOCUMENT For The Procurement Of The Supply and Delivery of Printers and Electronic Goods",
+      "published_date": "2026-10-28",
+      "url": "https://sebon.gov.np/uploads/2026/10/28/0U3YPkfzmrvWuRtK8O4eGbjc5UmQTqwzNgwetR6W.pdf",
+      "source": "sebon",
+      "body_sha256": "d477fdf57816c8d8dfa2a197ae39f264d0ef82077b3196376fa2ae68a921e173",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "BIDDING DOCUMENT For The Procurement Of The Supply and Delivery of Printers and Electronic Goods"
+    },
+    {
+      "title": "Invitation for Bids : The Supply and Delivery of Printers and Electronic Goods.",
+      "published_date": "2026-10-28",
+      "url": "https://sebon.gov.np/uploads/2026/10/28/Tb57d4zh3p969ToIEon7gDZclsOkgfsalFVhK8Ja.pdf",
+      "source": "sebon",
+      "body_sha256": "8f97965236584959eba5ee76825b6efe8bd6e70c4511880e779f5fddca559eb4",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids : The Supply and Delivery of Printers and Electronic Goods."
+    },
+    {
+      "title": "संस्थागत सामाजिक उत्तरदायित्व कोषमा रहेको रकम प्रधानमन्त्री दैवी प्रकोप उद्धार कोषमा जम्मा गर्न सकिने र उक्त रकमलाई समेत संस्थागत सामाजिक उत्तरदायित्व मानिने सम्बन्धमा ।",
+      "published_date": "2026-09-15",
+      "url": "https://sebon.gov.np/uploads/2026/09/15/AofepVFUpjG1enKyaxzCVaFpKaIRnXCO4rWSuN5M.pdf",
+      "source": "sebon",
+      "body_sha256": "a157bb927d1f18be2afe5e5af2fbd8307de3ee5e9cd0c870556a6b2b2bbf2372",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "संस्थागत सामाजिक उत्तरदायित्व कोषमा रहेको रकम प्रधानमन्त्री दैवी प्रकोप उद्धार कोषमा जम्मा गर्न सकिने र उक्त रकमलाई समेत संस्थागत सामाजिक उत्तरदायित्व मानिने सम्बन्धमा ।"
+    },
+    {
+      "title": "Invitation for Bids : Security Guard Service",
+      "published_date": "2026-09-11",
+      "url": "https://sebon.gov.np/uploads/2026/09/11/qNwo1DrLXHryGaRdHeFUaaM8hM8cySA04SrqLnJG.docx",
+      "source": "sebon",
+      "body_sha256": "03d96fdbacd58814b7d558a5ce27e312fdcb31d960be0ec8c40571071a16b962",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids : Security Guard Service"
+    },
+    {
+      "title": "BIDDING DOCUMENT for The Procurement Of Security Guard Service",
+      "published_date": "2026-09-11",
+      "url": "https://sebon.gov.np/uploads/2026/09/18/LeD334LTpmjhqe671PLYinStGjyl9pbRfZTmOECN.pdf",
+      "source": "sebon",
+      "body_sha256": "78a9573045504341e444293d4bd750d61d827f6d9f44a2b59c1c462f529abfba",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "BIDDING DOCUMENT for The Procurement Of Security Guard Service"
+    },
+    {
+      "title": "Invitation for Bids : Firewall, Layer 3 Manageable Switch and Layer Manageable Switch",
+      "published_date": "2026-09-07",
+      "url": "https://sebon.gov.np/uploads/2026/09/07/sy259OS5wtzeW7JpleLb65aq024v2Bo81vhf0HqM.pdf",
+      "source": "sebon",
+      "body_sha256": "650a96b8b4484f32116926daa42b1f25bbfa74792ba48bcaedd9b382c9281c84",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids : Firewall, Layer 3 Manageable Switch and Layer Manageable Switch"
+    },
+    {
+      "title": "“नेपाल धितोपत्र बोर्ड सूचना प्रविधि नीति, २०८३” लागू गरिएको सम्बन्धमा।",
+      "published_date": "2026-11-20",
+      "url": "https://sebon.gov.np/uploads/2026/11/20/HgYWaVqj94z28octJCkTwrjWb4rJhklFJQhwavHU.pdf",
+      "source": "sebon",
+      "body_sha256": "5b725c1bc4eb5f9c735642ff52b6769656625b57745705599dc96c4cc8d6ebf5",
+      "category": "directive",
+      "effective_date": null,
+      "raw_title_verbatim": "“नेपाल धितोपत्र बोर्ड सूचना प्रविधि नीति, २०८३” लागू गरिएको सम्बन्धमा।"
+    },
+    {
+      "title": "Direction to Listed Companies",
+      "published_date": "2026-10-09",
+      "url": "https://sebon.gov.np/uploads/2026/10/09/AAPyv1Eouoc43wS06F603vQ0VUW0L4YPs1mIkcsS.pdf",
+      "source": "sebon",
+      "body_sha256": "4507bd6d16892d89044e7b22ddd81fba19c92d31c2253521b8582c0a32ffbac8",
+      "category": "directive",
+      "effective_date": null,
+      "raw_title_verbatim": "Direction to Listed Companies"
+    },
+    {
+      "title": "Circular to Stock Exchange 2083.05.15",
+      "published_date": "2026-08-31",
+      "url": "https://sebon.gov.np/uploads/2026/08/31/pnfBbnYgCpBWl5OsvbpNZXyLED2IaCGvmTrOAVKQ.pdf",
+      "source": "sebon",
+      "body_sha256": "f532ebcd2c42a1452275652e154eaabfa7667174c58c60042d9294c6f9904b54",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to Stock Exchange 2083.05.15"
+    },
+    {
+      "title": "Circular to all Stock Brokers (2083/05/09)",
+      "published_date": "2026-08-25",
+      "url": "https://sebon.gov.np/uploads/2026/08/25/rogI1O65pKA2HJW8j9W2p6diHJZ1MoaGuYrnLXAE.pdf",
+      "source": "sebon",
+      "body_sha256": "b04dc7e0c3a60ae4dce03b2695c909c6b2fc5c9a240c073e5f65eafa3b3ce124",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to all Stock Brokers (2083/05/09)"
+    },
+    {
+      "title": "Circular to all Merchant Bankers (2083/05/09)",
+      "published_date": "2026-08-25",
+      "url": "https://sebon.gov.np/uploads/2026/08/25/UgeafX06czf3aCETquRYkd9uXP5NfwgnybbZGyJr.pdf",
+      "source": "sebon",
+      "body_sha256": "982e5d4b9191b066286e5407cc9f861c75fbdaa19d7cf403b51b5c8f308bd4ad",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to all Merchant Bankers (2083/05/09)"
+    },
+    {
+      "title": "Circular to all Listed Companies(2083/05/09)",
+      "published_date": "2026-08-25",
+      "url": "https://sebon.gov.np/uploads/2026/08/25/f63oYLZGM9F4yewBcZczG0fW5tJ94PjzQuQzch52.pdf",
+      "source": "sebon",
+      "body_sha256": "b4703e7af6d5c660aec78474f3d9d964f6049048a858a8959ab7a27408a91d76",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to all Listed Companies(2083/05/09)"
+    },
+    {
+      "title": "Circular to CDS and Clearing Ltd (2083/05/09)",
+      "published_date": "2026-08-25",
+      "url": "https://sebon.gov.np/uploads/2026/08/25/mq3wzB18yOyjVkwHr7IiSqY0DnEMj2OCMi3A66NT.pdf",
+      "source": "sebon",
+      "body_sha256": "ba0a79cdc96bf3ef6a1332bb4a79913a592fdaab7ced0068583583817c79d394",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to CDS and Clearing Ltd (2083/05/09)"
+    },
+    {
+      "title": "Circular to Nepse (2083/05/09)",
+      "published_date": "2026-08-25",
+      "url": "https://sebon.gov.np/uploads/2026/08/25/sRiEGYvrrOxSRsLAgKi8ojGTWVCT15m6EUSKtOyd.pdf",
+      "source": "sebon",
+      "body_sha256": "a868d9c5c082f9f626b9254c7e6aa453a3a56a0b455fd645ba747c796337aee3",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to Nepse (2083/05/09)"
+    },
+    {
+      "title": "बीज पुँजी सम्बन्धमा",
+      "published_date": "2026-01-16",
+      "url": "https://sebon.gov.np/uploads/2026/01/16/edLfOU6AsC0cQqI4OLsCvzXv3qpwRB98lAMy5VaF.pdf",
+      "source": "sebon",
+      "body_sha256": "48c4f05e22a07b2d79d79e9e6a8ba14ad81923249a9a4721156aea523839ffdd",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "बीज पुँजी सम्बन्धमा"
+    },
+    {
+      "title": "Circular to all ASBA Members (2080|05|10)",
+      "published_date": "2023-08-28",
+      "url": "https://sebon.gov.np/uploads/2023/08/28/lyqKDHdxkPqYyf7UV5yMZa4SmHByIqoQArEUhcPB.pdf",
+      "source": "sebon",
+      "body_sha256": "9ebf280776f219b0f5eb658f469c31f5663e2cddf8252cac3b64dec01400fe86",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular to all ASBA Members (2080|05|10)"
+    },
+    {
+      "title": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-09-03",
+      "published_date": "2083-09-03",
+      "url": "https://cdsc.com.np/news_notice_files/2026_12_18_16_42_46_%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%A4%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%BF%20%E0%A4%B6%E0%A4%BF%E0%A4%B2%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%20%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE-2083-09-03.pdf",
+      "source": "cdsc",
+      "body_sha256": "e9760d26faeea6d3ff7f83c67e8312fcab7d2dfc33d9e17302e6804d1aa6fd73",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-09-03"
+    },
+    {
+      "title": "Invitation for Bids",
+      "published_date": "2026-12-02",
+      "url": "https://cdsc.com.np/news_notice_files/2026_12_07_09_45_08_Bid%20Notice_2_December_2026.pdf",
+      "source": "cdsc",
+      "body_sha256": "1e8b36a6503c0a0492759f041fd6961907992837984bce0bce8157f1074540a9",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids"
+    },
+    {
+      "title": "बोलपत्रको आशय पत्र सम्बन्धी सूचना (२०८३।०६।२७)",
+      "published_date": "2026-10-13",
+      "url": "https://cdsc.com.np/news_notice_files/2026_10_13_16_14_47_%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A5%8B%20%E0%A4%86%E0%A4%B6%E0%A4%AF%20%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE%20(%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9%E0%A5%A4%E0%A5%A6%E0%A5%AC%E0%A5%A4%E0%A5%A8%E0%A5%AD).pdf",
+      "source": "cdsc",
+      "body_sha256": "cda679a720d807b2f8014e57443bc7b49981c380529585271af12d52eb99e741",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्रको आशय पत्र सम्बन्धी सूचना (२०८३।०६।२७)"
+    },
+    {
+      "title": "Notice CDSC Special General Meeting 2083-06-27",
+      "published_date": "2083-06-27",
+      "url": "https://cdsc.com.np/news_notice_files/2026_10_13_16_20_31_Notice_CDSC_Special_General_Meeting_2083-06-27.pdf",
+      "source": "cdsc",
+      "body_sha256": "f9be7dd965cbdd25d37e7fd51bd7de4aec84f70e17f302c83cb1d3c743e01ae3",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice CDSC Special General Meeting 2083-06-27"
+    },
+    {
+      "title": "Notice regarding Special General Meeting",
+      "published_date": "2026-10-07",
+      "url": "https://cdsc.com.np/news_notice_files/2026_10_07_16_38_30_Notice_CDSC_Special_General_Meeting_2083.pdf",
+      "source": "cdsc",
+      "body_sha256": "6df8747e1ff6ab73fb6f824b0dbedc775f013063d1637403533ffe74f4231dc6",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Special General Meeting"
+    },
+    {
+      "title": "Key Message on World Investor Week 2026",
+      "published_date": "2026-10-05",
+      "url": "https://cdsc.com.np/news_notice_files/2026_10_05_16_22_27_Key%20message%20on%20WIW2026.pdf",
+      "source": "cdsc",
+      "body_sha256": "7b1fac0e99ea43b6e0496be38bde7e65638af66b24e049a788c7b7749a5ae040",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Key Message on World Investor Week 2026"
+    },
+    {
+      "title": "बोलपत्र संशोधन सम्बन्धी सूचना (२०८३-०५-१६)",
+      "published_date": "2026-09-01",
+      "url": "https://cdsc.com.np/news_notice_files/2026_09_01_16_41_02_Notice%20of%20Amendment%20to%20Public%20Tender.pdf",
+      "source": "cdsc",
+      "body_sha256": "64a27895844de1c50195e977bef3686aee500eb20ea91acd0e491f2211d9756e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्र संशोधन सम्बन्धी सूचना (२०८३-०५-१६)"
+    },
+    {
+      "title": "Invitation for Bids",
+      "published_date": "2026-08-14",
+      "url": "https://cdsc.com.np/news_notice_files/2026_08_14_13_28_48_Invitation%20for%20Bids%202026-08-14.pdf",
+      "source": "cdsc",
+      "body_sha256": "f1a14baccef0180130e2e3ff77459f3780b0961198e133884541ef81a5c59449",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids"
+    },
+    {
+      "title": "Invitation for Bids",
+      "published_date": "2026-07-24",
+      "url": "https://cdsc.com.np/news_notice_files/2026_07_27_09_21_42_Invitation%20for%20Bids.pdf",
+      "source": "cdsc",
+      "body_sha256": "5218af0bb6ca34dd47f34e2313a493d622791e3a3dca1f2af243233e7349a5fe",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids"
+    },
+    {
+      "title": "हितग्राही खाताको वार्षिक शुल्क सम्बन्धमा ।",
+      "published_date": "2026-07-17",
+      "url": "https://cdsc.com.np/news_notice_files/2026_07_17_16_48_49_CDSC-AMC%202083-04-01.pdf",
+      "source": "cdsc",
+      "body_sha256": "10c392f1fbabac636130585561868a3fe00aceb106c813b188d3281140706329",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "हितग्राही खाताको वार्षिक शुल्क सम्बन्धमा ।"
+    },
+    {
+      "title": "Notice regarding Cost Estimation for Storage Purchase - 2083-04-01",
+      "published_date": "2083-04-01",
+      "url": "https://cdsc.com.np/news_notice_files/2026_07_17_20_34_07_Notice%20regarding%20Cost%20Estimation%20for%20Storage%20Purchase%20-%202083-04-01.pdf",
+      "source": "cdsc",
+      "body_sha256": "46837843915cf3bff371390086b68d16a2b7ad940aa80bb32a0b00b1b520c9b0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Cost Estimation for Storage Purchase - 2083-04-01"
+    },
+    {
+      "title": "हितग्राही खाता राष्ट्रिय परिचयपत्र नम्बर अनिवार्य गरिएको सम्बन्धमा ।",
+      "published_date": "2026-06-29",
+      "url": "https://cdsc.com.np/news_notice_files/2026_06_30_09_07_30_%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A5%80%20%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%AF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%A8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%B0%20%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "280d5a54d2e9bfec67f369f68d48543d6533dd844e60ad8e04a846ee95f1954e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "हितग्राही खाता राष्ट्रिय परिचयपत्र नम्बर अनिवार्य गरिएको सम्बन्धमा ।"
+    },
+    {
+      "title": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा ।",
+      "published_date": "2026-06-19",
+      "url": "https://cdsc.com.np/news_notice_files/2026_06_19_15_13_45_Annual%20Fee%20Notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "c8087095c7d32f4a2ab036c8a055617c94e4b65feee7c747088a1d16e1161647",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा ।"
+    },
+    {
+      "title": "जानकारी गराईएको सम्बन्धमा ।",
+      "published_date": "2026-04-09",
+      "url": "https://cdsc.com.np/news_notice_files/2026_04_09_17_11_41_bhirkuti%2055.pdf",
+      "source": "cdsc",
+      "body_sha256": "b06f39d18aeb812e7602576268f92a8aaa980d27a25bb501afc88bd10aa65d29",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "जानकारी गराईएको सम्बन्धमा ।"
+    },
+    {
+      "title": "Procurement of Laptop and Printers (Re-BID)",
+      "published_date": "2026-03-27",
+      "url": "https://cdsc.com.np/news_notice_files/2026_04_15_15_45_05_Re-bid%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "5ab50c4c1ffb12b5e37f772e33cebe6e5395011b238c4b2c002c2927c3c04a6f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Procurement of Laptop and Printers (Re-BID)"
+    },
+    {
+      "title": "Procurement of Firewall, Storage and Network Equipment 082-083 लागत अनुमान माग गरिएको बारे ।",
+      "published_date": "2026-03-25",
+      "url": "https://cdsc.com.np/news_notice_files/2026_03_25_19_08_46_Procurement%20of%20Firewall,%20Storage%20and%20Network%20Equipment%20082-083_%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%A4%20%E0%A4%AE%E0%A4%BE%E0%A4%97%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "49eb2265fe1c08c5d540530d2818d0752b15c2292390146900906774b1c9c486",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Procurement of Firewall, Storage and Network Equipment 082-083 लागत अनुमान माग गरिएको बारे ।"
+    },
+    {
+      "title": "Invitation for Bids for the procurement of Renewal of OEM Support Warranty and Licenses for Advanced WAF with Load Balancer",
+      "published_date": "2026-03-23",
+      "url": "https://cdsc.com.np/news_notice_files/2026_03_23_16_54_21_Invitation%20for%20Bids%20for%20the%20procurement%20of%20Renewal%20of%20OEM%20Support%20Warranty%20and%20Licenses%20for%20Advanced%20WAF%20with%20Load%20Balancer.pdf",
+      "source": "cdsc",
+      "body_sha256": "5ce77932ea8733cefe22426b6693c661109385f35ca85a04672bc68faacb0a6d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids for the procurement of Renewal of OEM Support Warranty and Licenses for Advanced WAF with Load Balancer"
+    },
+    {
+      "title": "Invitation for Bids for the procurement of Upgradation Renewal of License of Virtualization Solution",
+      "published_date": "2026-03-23",
+      "url": "https://cdsc.com.np/news_notice_files/2026_03_23_16_55_45_Invitation%20for%20Bids%20for%20the%20procurement%20of%20Upgradation%20Renewal%20of%20License%20of%20Virtualization%20Solution.pdf",
+      "source": "cdsc",
+      "body_sha256": "1619017a8b23619eaf6051527abf965605774c9fbed939f66284b606f7805ee0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids for the procurement of Upgradation Renewal of License of Virtualization Solution"
+    },
+    {
+      "title": "लागत अनुमान माग गरिएको बारे ।",
+      "published_date": "2026-02-26",
+      "url": "https://cdsc.com.np/news_notice_files/2026_02_26_17_02_38_%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%A4%20%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%AE%E0%A4%BE%E0%A4%A8%20%E0%A4%AE%E0%A4%BE%E0%A4%97%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87.pdf",
+      "source": "cdsc",
+      "body_sha256": "69e71ee874e7b8e67813dd0679465f72012850f7965d823936931fdb0d35ae7c",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "लागत अनुमान माग गरिएको बारे ।"
+    },
+    {
+      "title": "Regarding date extension of BID - 2082-10-18",
+      "published_date": "2082-10-18",
+      "url": "https://cdsc.com.np/news_notice_files/2026_02_01_18_26_11_notice%20regarding%20date%20extension%20of%20BID%202082-10-18.pdf",
+      "source": "cdsc",
+      "body_sha256": "c83bdbbb702be37cfd1fc6337426915a96799110520754b6e6607a1e3e5ae90a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Regarding date extension of BID - 2082-10-18"
+    },
+    {
+      "title": "Invitation for Bid",
+      "published_date": "2026-01-02",
+      "url": "https://cdsc.com.np/news_notice_files/2026_01_02_12_34_32_Invitation%20for%20Bid20820918.pdf",
+      "source": "cdsc",
+      "body_sha256": "425c46832be45e6513e541d169c5d1bab413a8f42c37d97fe4a5543f46f1f96c",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bid"
+    },
+    {
+      "title": "१५औं बार्षिकोत्सव २०८२।०९।०७ काे उपलक्ष्यमा संस्थाबाट जारी शुभकामना सन्देश, संस्थाकाे उपलब्धि तथा संक्षिप्त कार्यदिशा",
+      "published_date": "2025-12-22",
+      "url": "https://cdsc.com.np/news_notice_files/2025_12_22_22_49_08_CDSC%20AGM%20Letter%202082_compressed%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "75cb19c916d122d71763f077ccfd803a2f8258eec446ebe2f82fcaa46e29401e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "१५औं बार्षिकोत्सव २०८२।०९।०७ काे उपलक्ष्यमा संस्थाबाट जारी शुभकामना सन्देश, संस्थाकाे उपलब्धि तथा संक्षिप्त कार्यदिशा"
+    },
+    {
+      "title": "पन्ध्रौं वार्षिक साधारण सभाको सूचना",
+      "published_date": "2025-12-21",
+      "url": "https://cdsc.com.np/news_notice_files/2025_12_21_12_31_14_15%20agm%20cdsc%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "fa1cd67a40204092883c69f5b0e1a4d7decea8edbbf376d865b37afe003f6cc6",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "पन्ध्रौं वार्षिक साधारण सभाको सूचना"
+    },
+    {
+      "title": "Key Message on World Investor Week 2025",
+      "published_date": "2025-12-11",
+      "url": "https://cdsc.com.np/news_notice_files/2025_12_11_15_41_38_Key%20message%20on%20WIW2025.pdf",
+      "source": "cdsc",
+      "body_sha256": "2b6a2dba5410a038d1f466a7027cf24a5eb1919c289d01e499eed81a8633076b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Key Message on World Investor Week 2025"
+    },
+    {
+      "title": "प्रभु टेक्नोलोजी प्राइभेट लिमिटेडको सम्झौता रद्द गरिएको सूचना!!!!",
+      "published_date": "2025-10-16",
+      "url": "https://cdsc.com.np/news_notice_files/2025_10_16_15_09_38_358%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "7ae48d48efd015883405cdf68f694eed8993674972fcd0aaff5311f8f9b8879b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "प्रभु टेक्नोलोजी प्राइभेट लिमिटेडको सम्झौता रद्द गरिएको सूचना!!!!"
+    },
+    {
+      "title": "निक्षेप सदस्य मार्फत नाबालक खातामा नागरिकताको विवरण अद्यावधिक गर्न सकिने सूचना !!!",
+      "published_date": "2025-10-16",
+      "url": "https://cdsc.com.np/news_notice_files/2025_10_16_15_11_10_357.pdf",
+      "source": "cdsc",
+      "body_sha256": "e8531ef2111bc5452956be4622c66db5b9a0a630cffd23f36624dfec311c7c3f",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "निक्षेप सदस्य मार्फत नाबालक खातामा नागरिकताको विवरण अद्यावधिक गर्न सकिने सूचना !!!"
+    },
+    {
+      "title": "Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources",
+      "published_date": "2025-10-15",
+      "url": "https://cdsc.com.np/news_notice_files/2025_10_15_15_25_47_bidforhr%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "a85a270e3c8e09dc011fbfcdd24be9f03f01063a44365ace14670c9c322bd8ba",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources"
+    },
+    {
+      "title": "FD Bid-Notice 2082-06-23",
+      "published_date": "2082-06-23",
+      "url": "https://cdsc.com.np/news_notice_files/2025_10_10_11_59_39_FD%20Notice%202082-06-23.pdf",
+      "source": "cdsc",
+      "body_sha256": "2650dde4da71d7835228aa9c6007757797a25e6e3c9dd078e853fb817040a3f7",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "FD Bid-Notice 2082-06-23"
+    },
+    {
+      "title": "Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources",
+      "published_date": "2025-09-28",
+      "url": "https://cdsc.com.np/news_notice_files/2025_10_07_13_26_39_Standard%20Bidding%20docs.pdf",
+      "source": "cdsc",
+      "body_sha256": "2b0df913453d8f2a1e9064b01f9013fa4b3583f662f8e94655c8c6517e31f6df",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources"
+    },
+    {
+      "title": "राफसाफ तथा फछ्यौट सेवा सूचारू हुने सूचना !",
+      "published_date": "2025-09-16",
+      "url": "https://cdsc.com.np/news_notice_files/2025_09_16_15_39_01_notice%20settlement.pdf",
+      "source": "cdsc",
+      "body_sha256": "71c9a23be672c24463eb0f0aa0750d93733bb804bf5d8f52460e9e68eded939f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "राफसाफ तथा फछ्यौट सेवा सूचारू हुने सूचना !"
+    },
+    {
+      "title": "मेरो शेयर तथा सि-आस्बा सेवा अवरुद्ध हुने सूचना - २०८२।५।८",
+      "published_date": "2025-08-24",
+      "url": "https://cdsc.com.np/news_notice_files/2025_08_24_17_27_21_%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%8B%20%E0%A4%B6%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%B8%E0%A4%BF-%E0%A4%86%E0%A4%B8%E0%A5%8D%E0%A4%AC%E0%A4%BE%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%85%E0%A4%B5%E0%A4%B0%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%20%E0%A4%B9%E0%A5%81%E0%A4%A8%E0%A5%87%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE%20-%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8%E0%A5%A4%E0%A5%AB%E0%A5%A4%E0%A5%AE.pdf",
+      "source": "cdsc",
+      "body_sha256": "6d7a1a503be9ba9487e1fce2f4cd9f3a16283d8f8e7f5513e94f6eb11baa3c7a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "मेरो शेयर तथा सि-आस्बा सेवा अवरुद्ध हुने सूचना - २०८२।५।८"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना",
+      "published_date": "2025-07-02",
+      "url": "https://cdsc.com.np/news_notice_files/2025_07_02_16_12_12_CDS%20and%20Clearing_Suchi%20Darta%20Notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "85a6b53945cefb167b10cf201c1d15b6792b40fd51fb208e85796547d9156167",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना"
+    },
+    {
+      "title": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा",
+      "published_date": "2025-06-22",
+      "url": "https://cdsc.com.np/news_notice_files/2025_06_22_16_50_38_Annual%20fee%20Related.pdf",
+      "source": "cdsc",
+      "body_sha256": "c802f691bd3275b1e15c0a0994aec57d95d43d9b248740edb100ad27f72265e6",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा"
+    },
+    {
+      "title": "Invitation for Sealed Quotation for the Procurement of Desktop Computers",
+      "published_date": "2025-06-03",
+      "url": "https://cdsc.com.np/news_notice_files/2025_06_03_17_04_58_Bid%20Notice%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "51dee28432944adde2aaf3c91fcb5d88522aaea37c9aa1188c0ab2791766105b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Sealed Quotation for the Procurement of Desktop Computers"
+    },
+    {
+      "title": "Invitation for Sealed Quotation for the Procurement of Desktop Computers",
+      "published_date": "2025-05-05",
+      "url": "https://cdsc.com.np/news_notice_files/2025_05_05_10_41_48_CDS%20Invitation%20for%20Bids%203x15.pdf",
+      "source": "cdsc",
+      "body_sha256": "c1833ca2f0f4d24528c035d7d585781fde19af4e1f8aa4ce79c32c1217c25819",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Sealed Quotation for the Procurement of Desktop Computers"
+    },
+    {
+      "title": "सिडिएससिको सञ्चालक समितिको सपथ ग्रहण सम्बन्धमा",
+      "published_date": "2025-04-04",
+      "url": "https://cdsc.com.np/news_notice_files/2025_04_04_14_48_37_%E0%A4%B8%E0%A4%BF%E0%A4%A1%E0%A4%BF%E0%A4%8F%E0%A4%B8%E0%A4%B8%E0%A4%BF%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%95%20%E0%A4%B8%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AA%E0%A4%A5%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%A3%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "a505eff8af7370958381d9d80c37b055c77a99a800d2ac1b5690a96c5c56b6b0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सिडिएससिको सञ्चालक समितिको सपथ ग्रहण सम्बन्धमा"
+    },
+    {
+      "title": "यस लि.का सञ्चालक समितिका अध्यक्ष श्री चूडामणि चापागाई ज्यु लाई बधाई तथा शुभकामना व्यक्त।",
+      "published_date": "2025-04-03",
+      "url": "https://cdsc.com.np/news_notice_files/2025_04_04_13_10_35_finalchairman.pdf",
+      "source": "cdsc",
+      "body_sha256": "8d7ecdae1a66841cb93d73400ab9ab39cf9e5c1472bedf1b3b954e685f9ce35f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "यस लि.का सञ्चालक समितिका अध्यक्ष श्री चूडामणि चापागाई ज्यु लाई बधाई तथा शुभकामना व्यक्त।"
+    },
+    {
+      "title": "प्रबन्ध सञ्चालक/कार्यकारी प्रमुख द्वारा नेपाल धितोपत्र बोर्डका अध्यक्ष ज्यु लाई बधाई तथा शुभकामना व्यक्त।",
+      "published_date": "2025-01-03",
+      "url": "https://cdsc.com.np/news_notice_files/2025_01_03_16_44_22_%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%20%E0%A4%A7%E0%A4%BF%E0%A4%A4%E0%A5%8B%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%AC%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%95%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%95%E0%A5%8D%E0%A4%B7%20%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%81%20%E0%A4%B2%E0%A4%BE%E0%A4%88%20%E0%A4%AC%E0%A4%A7%E0%A4%BE%E0%A4%88%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "78185d0059bc91eccab9e1a09d205318e1969b3adeac442fe39ae9963decdebb",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "प्रबन्ध सञ्चालक/कार्यकारी प्रमुख द्वारा नेपाल धितोपत्र बोर्डका अध्यक्ष ज्यु लाई बधाई तथा शुभकामना व्यक्त।"
+    },
+    {
+      "title": "प्रबन्ध सञ्चालकको सपथ ग्रहण सम्बन्धी सूचना",
+      "published_date": "2025-01-01",
+      "url": "https://cdsc.com.np/news_notice_files/2025_01_01_16_32_12_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%20%E0%A4%B8%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%95%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AA%E0%A4%A5%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%A3%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "2b1e4b4ad008e22b39b7075d6402a6218752f4277dc68d03794b13a03284a2cc",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "प्रबन्ध सञ्चालकको सपथ ग्रहण सम्बन्धी सूचना"
+    },
+    {
+      "title": "चौधौं वार्षिक साधारण सभाको सूचना",
+      "published_date": "2024-12-24",
+      "url": "https://cdsc.com.np/news_notice_files/2024_12_24_11_16_06_agm2081.pdf",
+      "source": "cdsc",
+      "body_sha256": "1c4d4bbb0341849454fc3b788856faef8f6332acde70e0539b997ef2e2bd6ed0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "चौधौं वार्षिक साधारण सभाको सूचना"
+    },
+    {
+      "title": "Updated Notice Regarding Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources",
+      "published_date": "2024-09-24",
+      "url": "https://cdsc.com.np/news_notice_files/2024_09_24_13_50_17_Procurement%20of%20Outsourced%20Service%20of%20Human%20Resources1.pdf",
+      "source": "cdsc",
+      "body_sha256": "4ff4d7f73fa5d6627665b39791708dd0999b740796d90733af800173703c6fa5",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Updated Notice Regarding Invitation for Sealed Quotation for the Procurement of Outsourced Service of Human Resources"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना",
+      "published_date": "2024-07-04",
+      "url": "https://cdsc.com.np/news_notice_files/2024_07_04_11_27_49_CDS%20&%20Clearing%203x15%20suchi%20darta%20notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "e0adb02911ffde2e3b4727d58f005b205c0748ff2062635e1476ab50f3e812ae",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना"
+    },
+    {
+      "title": "बोलपत्र रद्द गरिएको सम्बन्धी सूचना",
+      "published_date": "2024-06-23",
+      "url": "https://cdsc.com.np/news_notice_files/2024_06_23_16_56_08_Notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "b0ab4520b50f28b5e6b0725592b1ae46f377dcc2d3dcdfe107547951c34a644f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्र रद्द गरिएको सम्बन्धी सूचना"
+    },
+    {
+      "title": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा ।",
+      "published_date": "2024-06-19",
+      "url": "https://cdsc.com.np/news_notice_files/2024_06_19_16_54_22_annual%20fee.pdf",
+      "source": "cdsc",
+      "body_sha256": "3f4b84b1d91b5a5eee384e35c060fe31f1bd9b2a2441a430d7e73c2aa446a047",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वार्षिक तथा सफ्टवयेर शुल्क बुझाउने सम्बन्धमा ।"
+    },
+    {
+      "title": "वैदेशिक रोजगार बचतपत्र - २०८६ निष्काशन सम्बन्धी सूचना",
+      "published_date": "2024-05-03",
+      "url": "https://cdsc.com.np/news_notice_files/2024_05_05_10_25_33_test%20(1).jpg",
+      "source": "cdsc",
+      "body_sha256": "6b4d80d7309ad57e1f070a7299ffb19d9cf8607e17ea6aeb6101c75a790d3eaa",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वैदेशिक रोजगार बचतपत्र - २०८६ निष्काशन सम्बन्धी सूचना"
+    },
+    {
+      "title": "बोलपत्र आहृवान सम्बन्धी सूचना",
+      "published_date": "2024-02-23",
+      "url": "https://cdsc.com.np/news_notice_files/2024_02_23_13_05_58_%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%86%E0%A4%B9%E0%A5%83%E0%A4%B5%E0%A4%BE%E0%A4%A8%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "64a9d0291df7eb391a8c7cab50e6499fec05344371ca43730c6537889c7c052b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बोलपत्र आहृवान सम्बन्धी सूचना"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना",
+      "published_date": "2023-11-08",
+      "url": "https://cdsc.com.np/news_notice_files/2023_11_08_21_12_08_CDS%202x7.pdf",
+      "source": "cdsc",
+      "body_sha256": "440f5f5405bfa3cee9748b638292b3a6b5b49f2c7e7b40a08dc9949503d3c48a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना"
+    },
+    {
+      "title": "Invitation for Sealed Quotation",
+      "published_date": "2023-11-02",
+      "url": "https://cdsc.com.np/news_notice_files/2023_11_02_12_13_09_Edge%20Firewall%20Quotation%20(1)%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "582a512abf1501b8c4a8ab28b24fac896f8411823934a7e24bbdc19bccba50bc",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Sealed Quotation"
+    },
+    {
+      "title": "धितोपत्र कारोबारको सम्बन्धमा लगानीकर्ताले ध्यान दिनु पर्ने कुराहरु",
+      "published_date": "2023-10-02",
+      "url": "https://cdsc.com.np/news_notice_files/2023_10_02_17_55_20_%E0%A4%A7%E0%A4%BF%E0%A4%A4%E0%A5%8B%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE%20%E0%A4%B2%E0%A4%97%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A5%87%20%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%20%E0%A4%A6%E0%A4%BF%E0%A4%A8%E0%A5%81%20%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%A8%E0%A5%87%20%E0%A4%95%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%B0%E0%A5%81%20-%202080-06-15.pdf",
+      "source": "cdsc",
+      "body_sha256": "c7543a2ad5dcf6742afdeb869552865d208cb5860bce2adac47f0f8807105d36",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "धितोपत्र कारोबारको सम्बन्धमा लगानीकर्ताले ध्यान दिनु पर्ने कुराहरु"
+    },
+    {
+      "title": "Notice for Storage - 2080-06-12",
+      "published_date": "2080-06-12",
+      "url": "https://cdsc.com.np/news_notice_files/2023_09_29_14_07_10_Notice%20for%20storage%20-%202080-06-12.pdf",
+      "source": "cdsc",
+      "body_sha256": "1debdbecd322accd4eeeb02b55c6a154d9a6ad91a10c170e58d0c545820a1399",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice for Storage - 2080-06-12"
+    },
+    {
+      "title": "बिधार्थीलाई अवलोकन भ्रमण गराउने बारे !",
+      "published_date": "2023-09-25",
+      "url": "https://cdsc.com.np/news_notice_files/2023_09_25_21_04_26_World%20Investor%20Week%202023%20Notice%20Final%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "0cd27b61b39609d0abda7a0610218dbfe76743d78315ff238a94c36c3aa5c402",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बिधार्थीलाई अवलोकन भ्रमण गराउने बारे !"
+    },
+    {
+      "title": "हितग्राही खाताको वार्षिक शुल्क बुझाउने सूचना I",
+      "published_date": "2023-08-01",
+      "url": "https://cdsc.com.np/news_notice_files/2023_08_01_21_28_46_%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A5%80%20%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%95%E0%A5%8B%20%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95%20%E0%A4%B6%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%AC%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A5%87%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "bbcb46a4eff0b455962ce7ecd6dae02db902e7b63d10dfe4d3aff67b56e6bd9a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "हितग्राही खाताको वार्षिक शुल्क बुझाउने सूचना I"
+    },
+    {
+      "title": "केन्द्रीकृत बिद्युतीय ग्राहक पहिचान विवरण (केवाइसी) सेवा सम्बन्धी सुचना",
+      "published_date": "2023-07-17",
+      "url": "https://cdsc.com.np/news_notice_files/2023_07_17_16_39_31_%E0%A4%95%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4%20%E0%A4%AC%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%A4%E0%A5%80%E0%A4%AF%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B9%E0%A4%95%20%E0%A4%AA%E0%A4%B9%E0%A4%BF%E0%A4%9A%E0%A4%BE%E0%A4%A8%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A4%A3%20(%E0%A4%95%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%87%E0%A4%B8%E0%A5%80)%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%81%E0%A4%9A%E0%A4%A8%E0%A4%BE%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "c0eaecbd4ca4cd5f978f9454dc143743dfec27b2c641ded86ee447ae4da757ee",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "केन्द्रीकृत बिद्युतीय ग्राहक पहिचान विवरण (केवाइसी) सेवा सम्बन्धी सुचना"
+    },
+    {
+      "title": "Notice Regarding Invitation for Sealed Quotation for the procurement of Security Guard Service",
+      "published_date": "2023-07-12",
+      "url": "https://cdsc.com.np/news_notice_files/2023_07_17_13_16_05_Security%20Guard%20Service%20final_compressed%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "5cd3c8b1f322dd120f167b4dc19c8060234829c388e8aa04ae37931afac949fb",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Invitation for Sealed Quotation for the procurement of Security Guard Service"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना २०८०",
+      "published_date": "2023-06-23",
+      "url": "https://cdsc.com.np/news_notice_files/2023_06_23_11_52_20_%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6.pdf",
+      "source": "cdsc",
+      "body_sha256": "bd3b3cfdaa7d0ccc749ee61e08e56bf94cd5dccb2657925323d3c0bef48f4b3a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना २०८०"
+    },
+    {
+      "title": "वार्षिक शुल्क बुझाउने सम्बन्धमा",
+      "published_date": "2023-06-11",
+      "url": "https://cdsc.com.np/news_notice_files/2023_06_11_15_39_11_%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95%20%E0%A4%B6%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%95%20%E0%A4%AC%E0%A5%81%E0%A4%9D%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A5%87%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "84bf5959556e701a1fd7aef3fc28ad4cef6a64887a7e9eb739bdfa82a1021c7f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वार्षिक शुल्क बुझाउने सम्बन्धमा"
+    },
+    {
+      "title": "दरभाउपत्र पेश गर्ने सम्बन्धी सूचना",
+      "published_date": "2023-05-10",
+      "url": "https://cdsc.com.np/news_notice_files/2023_05_10_16_47_37_Quotation%20for%20Insurance%20of%20Fixed%20Assets.pdf",
+      "source": "cdsc",
+      "body_sha256": "eae4f19e9cad20d9261857c2a005917f6739e217c7c041919b09eaba4e12d154",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "दरभाउपत्र पेश गर्ने सम्बन्धी सूचना"
+    },
+    {
+      "title": "Notice regarding WACC for Merger/Acquisition 2079-10-18",
+      "published_date": "2079-10-18",
+      "url": "https://cdsc.com.np/news_notice_files/2023_02_01_17_21_52_notice_regarding_wacc_for_merger_acquisition_20791018.pdf",
+      "source": "cdsc",
+      "body_sha256": "f49c3fdc70460aed5c1249a88b9a1cff1bcfa06c82a07b1d13af0c95b671dd81",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding WACC for Merger/Acquisition 2079-10-18"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना",
+      "published_date": "2023-01-26",
+      "url": "https://cdsc.com.np/news_notice_files/2023_02_02_12_03_08_suchi%20darta.pdf",
+      "source": "cdsc",
+      "body_sha256": "9bdc671f596b7ea3a995f77aa9f2929f9037054db8f3eeab875b1d4731305a69",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना"
+    },
+    {
+      "title": "सूची दर्ता सम्बन्धी सूचना",
+      "published_date": "2022-12-23",
+      "url": "https://cdsc.com.np/news_notice_files/2022_12_23_16_27_42_%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "69972b9dfe4c08a5a2e5b7907ff1266551cc7b61cffb90dade72ba83a77a9e4c",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सूची दर्ता सम्बन्धी सूचना"
+    },
+    {
+      "title": "Invitation For Sealed Quotation",
+      "published_date": "2022-12-20",
+      "url": "https://cdsc.com.np/news_notice_files/2022_12_20_10_42_32_Invitation%20For%20Sealed%20Quotation.pdf",
+      "source": "cdsc",
+      "body_sha256": "bf868c47c53b2cdec4907bd82cb66024e7d76cfa66a3491e657e421286d4c6c4",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation For Sealed Quotation"
+    },
+    {
+      "title": "बाहौ वार्षिक साधारण सभाको सूचना",
+      "published_date": "2022-12-20",
+      "url": "https://cdsc.com.np/news_notice_files/2022_12_29_11_02_36_12th%20agm%20notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "f35e76750283f4eb9dfa95afdf14dd8e9d48b837420288935fc1aa5f5b961e04",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "बाहौ वार्षिक साधारण सभाको सूचना"
+    },
+    {
+      "title": "Invitation for Bids",
+      "published_date": "2022-12-09",
+      "url": "https://cdsc.com.np/news_notice_files/2022_12_11_10_49_12_CDS%20Invitation%20for%20Bids.pdf",
+      "source": "cdsc",
+      "body_sha256": "8387c3fd844ea8d3118a953f85c3918edcd1475e72b23bf72d1d8873a2bd25eb",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids"
+    },
+    {
+      "title": "वैदेशिक रोजगारीमा रहेका नेपालीका लागि सार्वजनिक निष्कासन सम्बन्धी जिज्ञासाहरू !!!",
+      "published_date": "2022-12-04",
+      "url": "https://cdsc.com.np/news_notice_files/2022_12_04_16_07_25_%E0%A4%B5%E0%A5%88%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%BF%E0%A4%95%20%E0%A4%B0%E0%A5%8B%E0%A4%9C%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%BE%20%E0%A4%B0%E0%A4%B9%E0%A5%87%E0%A4%95%E0%A4%BE%20%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%95%E0%A4%BE%20%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%BF%20%E0%A4%B8%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%9C%E0%A4%A8%E0%A4%BF%E0%A4%95%20%E0%A4%A8%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B8%E0%A4%A8%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%9C%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%B0%E0%A5%82.pdf",
+      "source": "cdsc",
+      "body_sha256": "68257c44721d61ea419324d67345c7e8ea42bbe88a0f437def7b15a62287fae0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वैदेशिक रोजगारीमा रहेका नेपालीका लागि सार्वजनिक निष्कासन सम्बन्धी जिज्ञासाहरू !!!"
+    },
+    {
+      "title": "विप्रेषण (रेमिट्यान्स) बचत खाता खोली सिआरएन नम्बर लिने बारे सूचना ।",
+      "published_date": "2022-11-27",
+      "url": "https://cdsc.com.np/news_notice_files/2022_11_27_15_37_41_%E0%A4%B5%E0%A4%BF%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B7%E0%A4%A3%20(%E0%A4%B0%E0%A5%87%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%B8)%20%E0%A4%AC%E0%A4%9A%E0%A4%A4%20%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%96%E0%A5%8B%E0%A4%B2%E0%A5%80%20%E0%A4%B8%E0%A4%BF%E0%A4%86%E0%A4%B0%E0%A4%8F%E0%A4%A8%20%E0%A4%A8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%B0%20%E0%A4%B2%E0%A4%BF%E0%A4%A8%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE%20%E0%A5%A4.pdf",
+      "source": "cdsc",
+      "body_sha256": "2c6a3592160f1c00f119c4ff60f12d81aa4e2d81e61431d20c58b6f597dcb57b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "विप्रेषण (रेमिट्यान्स) बचत खाता खोली सिआरएन नम्बर लिने बारे सूचना ।"
+    },
+    {
+      "title": "सिलबन्दी दरभाउपत्र आव्हान गरिएको सम्बन्धी सूचना",
+      "published_date": "2022-11-01",
+      "url": "https://cdsc.com.np/news_notice_files/2022_11_01_12_46_16_%E0%A4%B8%E0%A4%BF%E0%A4%B2%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A4%A6%E0%A4%B0%E0%A4%AD%E0%A4%BE%E0%A4%89%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%86%E0%A4%B5%E0%A5%8D%E0%A4%B9%E0%A4%BE%E0%A4%A8%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "45672eef5bf2c9a3518dacd0af9776bb8e81e55e8674aa7bd579f66f8870c1eb",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "सिलबन्दी दरभाउपत्र आव्हान गरिएको सम्बन्धी सूचना"
+    },
+    {
+      "title": "मासिक रकम तथा EDIS सम्बन्धमा ।",
+      "published_date": "2022-09-05",
+      "url": "https://cdsc.com.np/news_notice_files/2022_09_05_10_32_56_DP%20Notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "3821f04d49733727e03acd38bc5a320e964893f3e400e8a94cc32ec14bbe6397",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "मासिक रकम तथा EDIS सम्बन्धमा ।"
+    },
+    {
+      "title": "गाभिएका कम्पनीको लागतको भारित औसत गणना सम्बन्धमा |",
+      "published_date": "2022-08-26",
+      "url": "https://cdsc.com.np/news_notice_files/2022_08_26_16_13_17_WACC.pdf",
+      "source": "cdsc",
+      "body_sha256": "5c6c7f8a3de780d7bf12fd8eaa2e183d1385b3d8998859ff19e87c48a0b8bb36",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "गाभिएका कम्पनीको लागतको भारित औसत गणना सम्बन्धमा |"
+    },
+    {
+      "title": "मेरो शेयर एप iOS भर्जनमा सञ्चालन गरिएको सूचना |",
+      "published_date": "2022-08-22",
+      "url": "https://cdsc.com.np/news_notice_files/2022_08_22_18_12_49_%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%8B%20%E0%A4%B6%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%8F%E0%A4%AA%20iOS%20%E0%A4%AD%E0%A4%B0%E0%A5%8D%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%BE%20%E0%A4%B8%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE.pdf",
+      "source": "cdsc",
+      "body_sha256": "95728635240c886255f89454252f010d70cf0ec34552df6daef5cd8dfd45a79a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "मेरो शेयर एप iOS भर्जनमा सञ्चालन गरिएको सूचना |"
+    },
+    {
+      "title": "Notice Regarding BID For Fixed Deposit 2079-04-18",
+      "published_date": "2079-04-18",
+      "url": "https://cdsc.com.np/news_notice_files/2022_08_03_11_17_20_Bid-Notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "d6f54db781212ee7079761bd6de515f94a91d6363dbfd79a8a52e434cbeab6ee",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding BID For Fixed Deposit 2079-04-18"
+    },
+    {
+      "title": "वार्षिक शुल्क बुझाउने सम्बन्धमा ।",
+      "published_date": "2022-08-01",
+      "url": "https://cdsc.com.np/news_notice_files/2022_09_05_10_42_12_fee2.pdf",
+      "source": "cdsc",
+      "body_sha256": "25d44a5339b3194fa86f0b0de28ade2d7cbebc4e05d9c18cf3c4d9e87548518a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "वार्षिक शुल्क बुझाउने सम्बन्धमा ।"
+    },
+    {
+      "title": "Notice Regarding Listing",
+      "published_date": "2022-06-26",
+      "url": "https://cdsc.com.np/news_notice_files/2022_06_27_13_26_14_Notice%20Regarding%20Listing.pdf",
+      "source": "cdsc",
+      "body_sha256": "a5a2a0afa1b094e608f4b034903748bb386feef628a22aebdff883689103b165",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Listing"
+    },
+    {
+      "title": "Notice Regarding BID For Fixed Deposit 2079-02-23",
+      "published_date": "2079-02-23",
+      "url": "https://cdsc.com.np/news_notice_files/2022_06_06_10_51_41_bid%20document.pdf",
+      "source": "cdsc",
+      "body_sha256": "5b749438944f1fb602a052442283b232f6658eb89cbef97a1b4117f36165fcaf",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding BID For Fixed Deposit 2079-02-23"
+    },
+    {
+      "title": "Notice Regarding Time Extension of Electronic Bids For Supply and Delivery of Oracle Enterprise Edition License",
+      "published_date": "2022-01-09",
+      "url": "https://cdsc.com.np/news_notice_files",
+      "source": "cdsc",
+      "body_sha256": "c1536a3a22e4dbccfd9dd24eac21c4d685d91fca0d424652eb943c1d6f34d78e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Time Extension of Electronic Bids For Supply and Delivery of Oracle Enterprise Edition License"
+    },
+    {
+      "title": "Notice Regarding BID For Fixed Deposit 2078-07-14",
+      "published_date": "2078-07-14",
+      "url": "https://cdsc.com.np/news_notice_files/2021_10_31_07_01_00_BID%20for%20Fixed%20Deposit%202078-07-14.pdf",
+      "source": "cdsc",
+      "body_sha256": "2442dc818588ceb1f63d80bf00b2a72d5bcc72781c69aa503d371c285974dd24",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding BID For Fixed Deposit 2078-07-14"
+    },
+    {
+      "title": "Notice regarding Invitation for Bids for the Construction and Renovation of Interior Works of CDS and Clearing Limited",
+      "published_date": "2021-10-19",
+      "url": "https://cdsc.com.np/news_notice_files/2021_10_19_16_16_10_invitation_for_bids_construction_renovation_interior_works_cdsc.pdf",
+      "source": "cdsc",
+      "body_sha256": "3b2fa18376c9a6f9b082c379ae5547b742b2295413c8c3fd732c0ecd0a29fe7e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Invitation for Bids for the Construction and Renovation of Interior Works of CDS and Clearing Limited"
+    },
+    {
+      "title": "Meroshare Forgot Your Password User Guide",
+      "published_date": "2021-08-20",
+      "url": "https://cdsc.com.np/news_notice_files/2021_08_20_07_43_25_Meroshare%20-%20Forgot%20your%20password%20-%20User%20Guide%20(Nepali).pdf",
+      "source": "cdsc",
+      "body_sha256": "75b1430a94901018d76dd4b6d50ffd933d6812ddba1a757ce10fa51bff1659b5",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Meroshare Forgot Your Password User Guide"
+    },
+    {
+      "title": "Notice regarding Annual Fee Payment 2077-78 - 2078-04-28",
+      "published_date": "2078-04-28",
+      "url": "https://cdsc.com.np/news_notice_files/2021_08_13_06_46_11_Letter%20For%20Annual%20Fees%20For%20FY%202077-78%20Date%202078-04-28.pdf",
+      "source": "cdsc",
+      "body_sha256": "58b844d92aa7b90ba5a007a41fdca38a3ac26ef94012f6405c97feedcddac854",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Annual Fee Payment 2077-78 - 2078-04-28"
+    },
+    {
+      "title": "Notice Regarding CGT And MY Holding Calculation for Broker",
+      "published_date": "2021-07-18",
+      "url": "https://cdsc.com.np/news_notice_files/2021_07_18_11_31_58_Letter%20related%20to%20CGT.pdf",
+      "source": "cdsc",
+      "body_sha256": "f1fd053d6141b53cddfbf6d2c5e955de8bc2cba45ea59a0ce561b02f86bdae63",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding CGT And MY Holding Calculation for Broker"
+    },
+    {
+      "title": "Manual For CGT And My Holding Calculation",
+      "published_date": "2021-07-18",
+      "url": "https://cdsc.com.np/news_notice_files/2021_07_18_11_33_25_My%20Holdings%20Manual.pdf",
+      "source": "cdsc",
+      "body_sha256": "3278e74757f5a10578ec96a3b6982ce70bf09a8ad9bd261ac1eaf7bf80cd0231",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Manual For CGT And My Holding Calculation"
+    },
+    {
+      "title": "Opening Notice of Death and Family Trasfer",
+      "published_date": "2021-07-08",
+      "url": "https://cdsc.com.np/news_notice_files/2021_07_08_11_02_49_opening%20notice%20of%20death%20and%20family%20trasfer.pdf",
+      "source": "cdsc",
+      "body_sha256": "63ebb7979e8be04893cc735dab53531a6665159612abb93ea3039e0206328c58",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Opening Notice of Death and Family Trasfer"
+    },
+    {
+      "title": "Notice Regarding Supply, Delivery, Installation and Commencement of Servers and Storage 2078-07-06",
+      "published_date": "2078-07-06",
+      "url": "https://cdsc.com.np/news_notice_files/2021_07_06_10_53_05_Notice%20Regarding%20Supply,%20Delivery,%20Installation%20and%20Commencement%20of%20Servers%20and%20Storage%202078-07-06.PDF",
+      "source": "cdsc",
+      "body_sha256": "500d4d6e8c0b2de4398ca4263e0242b8a5a906adfb790614307eef921a9d3ffc",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Supply, Delivery, Installation and Commencement of Servers and Storage 2078-07-06"
+    },
+    {
+      "title": "Notice Regarding Suchi Darta 2021-06-29",
+      "published_date": "2021-06-29",
+      "url": "https://cdsc.com.np/news_notice_files/2021_07_08_06_19_48_suchi%20darta.pdf",
+      "source": "cdsc",
+      "body_sha256": "6aebf653fc4e6e9c2b110af7690b81fcb9b3b7d001a81c11413c4ba8b476929d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Suchi Darta 2021-06-29"
+    },
+    {
+      "title": "Notice regarding Annual Fee Payment 2077-78",
+      "published_date": "2021-06-23",
+      "url": "https://cdsc.com.np/news_notice_files/2021_06_23_09_44_23_Annual%20Fees%20For%20FY%202077-78.pdf",
+      "source": "cdsc",
+      "body_sha256": "f88c2ca34f74dd354ac7a2d774d3c4143662b0467abb3e5dbd19929642c3c376",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Annual Fee Payment 2077-78"
+    },
+    {
+      "title": "Notice Regarding Invitation for Electronic Bids for the Supply, Delivery, Installation and Commencement of Servers and Storage",
+      "published_date": "2021-05-04",
+      "url": "https://cdsc.com.np/news_notice_files/2021_05_07_05_57_58_notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "7d1a1db18cc54afdf8db9d7b9cea6dde8772bd5c71e934b875ff9d4c95a51c53",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Invitation for Electronic Bids for the Supply, Delivery, Installation and Commencement of Servers and Storage"
+    },
+    {
+      "title": "Notice Regarding List Of Shortlisted Companies For Digital KYC",
+      "published_date": "2021-05-03",
+      "url": "https://cdsc.com.np/news_notice_files/2021_05_03_09_58_24_kyc.PDF",
+      "source": "cdsc",
+      "body_sha256": "a239341690d90f8968a37735c466084c15d6d62b6f84ad3d90041446aacd3339",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding List Of Shortlisted Companies For Digital KYC"
+    },
+    {
+      "title": "Expression Of Interest (EOI) For Centralized Digital KYC Upgrade/Development Commissioning And Operation",
+      "published_date": "2021-04-18",
+      "url": "https://cdsc.com.np/news_notice_files/2021_04_20_06_34_13_EOI-compressed_compressed%20(1).pdf",
+      "source": "cdsc",
+      "body_sha256": "de2960955dbc5f2253f8e830b327e1aa91a0e562049ef30cecf1bcd90859d855",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Expression Of Interest (EOI) For Centralized Digital KYC Upgrade/Development Commissioning And Operation"
+    },
+    {
+      "title": "Notice Regarding Expression Of Interest For Centralized Digital KYC Upgrade/Development Commissioning And Operation",
+      "published_date": "2021-04-06",
+      "url": "https://cdsc.com.np/news_notice_files/2021_04_06_06_57_56_CDS%20notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "864007922b7fd8ec60cba9a01bb8fe81753c6361e7c396b3b2642306a4fe8f2a",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Expression Of Interest For Centralized Digital KYC Upgrade/Development Commissioning And Operation"
+    },
+    {
+      "title": "Notice Regarding Invitation for Bids For Centralized Digital KYC Upgrade/Development Commissioning And Operation",
+      "published_date": "2021-04-01",
+      "url": "https://cdsc.com.np/news_notice_files/2021_04_01_08_13_57_notice%20for%20invitation%20regading%20KYC.pdf",
+      "source": "cdsc",
+      "body_sha256": "72582186a4de5f72a46d6f5142324be683f153b5ec74f1ee0cdcb814b889963c",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Invitation for Bids For Centralized Digital KYC Upgrade/Development Commissioning And Operation"
+    },
+    {
+      "title": "Notice Regarding Cancellation of Bids For Centralized Digital KYC Upgrade/Development Commissioning And Operation",
+      "published_date": "2021-04-01",
+      "url": "https://cdsc.com.np/news_notice_files/2021_04_01_10_21_57_cancel%20notice.pdf",
+      "source": "cdsc",
+      "body_sha256": "be888fd15a4ac018b9ae1f1929a516dd2f3c23b37249284a9dbe55d467253772",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Cancellation of Bids For Centralized Digital KYC Upgrade/Development Commissioning And Operation"
+    },
+    {
+      "title": "Notice Regarding Invitation for Bids for the Supply, Delivery, Installation and Commencement of Servers 2077-12-05",
+      "published_date": "2077-12-05",
+      "url": "https://cdsc.com.np/news_notice_files/2021_03_18_06_49_06_Invitation%20for%20Bids.pdf",
+      "source": "cdsc",
+      "body_sha256": "d2159d5217369133e0ebbc91d851355fc5df50c054b6267b1b411ecfe0d9212e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Invitation for Bids for the Supply, Delivery, Installation and Commencement of Servers 2077-12-05"
+    },
+    {
+      "title": "Notice regarding Payment Integration in Meroshare 2077-12-05",
+      "published_date": "2077-12-05",
+      "url": "https://cdsc.com.np/news_notice_files/2021_03_18_13_13_22_Notice%20regarding%20Payment%20Integration%20in%20Meroshare%202077-12-05.pdf",
+      "source": "cdsc",
+      "body_sha256": "53737d98315a40001fb91ea85a72621e0c36ded2f4aacf5c14e5df68d2fcc0ac",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Payment Integration in Meroshare 2077-12-05"
+    },
+    {
+      "title": "Notice Regarding New Portal for IPO Allotment Result - 2077-11-15",
+      "published_date": "2077-11-15",
+      "url": "https://cdsc.com.np/news_notice_files/2021_02_27_03_50_51_Notice%20Regarding%20New%20Portal%20for%20IPO%20Allotment%20Result%20-%202077-11-15.pdf",
+      "source": "cdsc",
+      "body_sha256": "ef1c681e1f3a7713021cb5d7728c27b1c491e93cd07390d120b7cca43f5071e0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding New Portal for IPO Allotment Result - 2077-11-15"
+    },
+    {
+      "title": "Notice regarding cancellation of house rent proposal(2021-02-19)",
+      "published_date": "2021-02-19",
+      "url": "https://cdsc.com.np/news_notice_files/2021_02_21_10_17_20_Notice%20regarding%20cancellation%20of%20house%20rent%20proposal(2021-02-19).pdf",
+      "source": "cdsc",
+      "body_sha256": "6f967899a2f527f96f3d450ea5d1b87667d15417147a54fdb26088a839962558",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding cancellation of house rent proposal(2021-02-19)"
+    },
+    {
+      "title": "Notice Regarding Request For Proposal (FOR API)",
+      "published_date": "2021-01-28",
+      "url": "https://cdsc.com.np/news_notice_files/2021_01_28_10_18_25_RFP.pdf",
+      "source": "cdsc",
+      "body_sha256": "a65fc87b4f24cd1a2aacfbda03ed710926bf2207346939a3f8337aff691501e6",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Request For Proposal (FOR API)"
+    },
+    {
+      "title": "Notice Regarding Estimated Cost For Centralized Digital KYC 2077-10-09",
+      "published_date": "2077-10-09",
+      "url": "https://cdsc.com.np/news_notice_files/2021_01_22_07_56_13_Notice%20Regarding%20Estimated%20Cost%202077-10-09.pdf",
+      "source": "cdsc",
+      "body_sha256": "8a00ea30d16347737dbe143627c96dbf5f200f25cab33b9a9c6826b5d989a78a",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Estimated Cost For Centralized Digital KYC 2077-10-09"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Cycle on T+2",
+      "published_date": "2021-01-18",
+      "url": "https://cdsc.com.np/news_notice_files/2021_01_18_12_58_18_Notice%20regarding%20Clearing%20and%20Settlement%20Cycle%20on%20T+2.pdf",
+      "source": "cdsc",
+      "body_sha256": "4061bab2ef4f53214569a60f1ec213b12dfa44d40362e178d5a92d3cd7198acc",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Cycle on T+2"
+    },
+    {
+      "title": "Notice Regarding Quotation",
+      "published_date": "2020-12-27",
+      "url": "https://cdsc.com.np/news_notice_files/2020_12_27_05_58_04_Notice%20Regarding%20Quotation.pdf",
+      "source": "cdsc",
+      "body_sha256": "828757b4366e859a1c6ce54235efcde769b5832860f302e1464db19363500630",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Quotation"
+    },
+    {
+      "title": "Notice Regarding Estimated Cost",
+      "published_date": "2020-12-27",
+      "url": "https://cdsc.com.np/news_notice_files/2020_12_27_10_19_24_notices.pdf",
+      "source": "cdsc",
+      "body_sha256": "adccfe2fcb7a54118087627eaaf9c05cd95990fb27da27baa5b403fa27365100",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Estimated Cost"
+    },
+    {
+      "title": "Notice Regarding Appointment Letter 2077-08-29",
+      "published_date": "2077-08-29",
+      "url": "https://cdsc.com.np/news_notice_files/2020_12_14_09_31_20_Notice%20Regarding%20Appointment%20Letter%202077-08-29.pdf",
+      "source": "cdsc",
+      "body_sha256": "9e61a53d6fdaa1f7511b260bdc425e38ff806bbdf5ce51ba42aa4db61a52775d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Appointment Letter 2077-08-29"
+    },
+    {
+      "title": "Notice regarding My ASBA service in Meroshare App - 2077-08-28",
+      "published_date": "2077-08-28",
+      "url": "https://cdsc.com.np/news_notice_files/2020_12_13_12_11_19_Notice%20regarding%20My%20ASBA%20service%20in%20Meroshare%20App%20-%202077-08-28.pdf",
+      "source": "cdsc",
+      "body_sha256": "51891c764eccb3200d1a7cc5552a31d901c5e18f6171e2c2fb3ac88736944b4e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding My ASBA service in Meroshare App - 2077-08-28"
+    },
+    {
+      "title": "Invitation for Bids 2077-07-26",
+      "published_date": "2077-07-26",
+      "url": "https://cdsc.com.np/news_notice_files/2020_11_11_11_41_33_advertisement.pdf",
+      "source": "cdsc",
+      "body_sha256": "6aaf8de98f52ee256cb2ffff2f26b8264476d0cb5c61a45b923fca11dd8e3720",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for Bids 2077-07-26"
+    },
+    {
+      "title": "Notice Regarding Meroshare Halt 2020-09-24",
+      "published_date": "2020-09-24",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_24_11_02_52_Notice%20Regarding%20Meroshare%20Halt.pdf",
+      "source": "cdsc",
+      "body_sha256": "d7838d82ac0eca160cfdef7b09a4a66cedd3b16f8a588dbbf0328951d9b65f0d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Meroshare Halt 2020-09-24"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement of Suspended Trades dated 2077-05-25 and 2077-05-28",
+      "published_date": "2077-05-25",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_23_09_55_27_Notice%20regarding%20Clearing%20and%20Settlement%20of%20Trades%20dated%202077-05-25%20and%202077-05-28%20.pdf",
+      "source": "cdsc",
+      "body_sha256": "a197125acdb915e1bff0a3d2f12c0b5e2d918f0692ed5ed81a23526d29e72f78",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement of Suspended Trades dated 2077-05-25 and 2077-05-28"
+    },
+    {
+      "title": "Notice regarding Mero Share PIN Code Implementation - 2077-06-04",
+      "published_date": "2077-06-04",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_20_10_54_47_Notice%20regarding%20Mero%20Share%20PIN%20Code%20Implementation%20-%202077-06-04.pdf",
+      "source": "cdsc",
+      "body_sha256": "8b0ae54b10b2fef25742002b3e73e20c9f49f9d883bd57a1d50fe0f0e457bad2",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Mero Share PIN Code Implementation - 2077-06-04"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Process Resume 2077-05-30",
+      "published_date": "2077-05-30",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_15_12_24_07_Notice%20regarding%20Clearing%20and%20Settlement%20Process%20Resume%202077-05-30.pdf",
+      "source": "cdsc",
+      "body_sha256": "3b7fc53dfedf45abdc778364fde6ee68bdb92adb1f24de523439afd4f1b52d4f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Process Resume 2077-05-30"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-05-29",
+      "published_date": "2077-05-29",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_14_06_41_05_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-05-29.pdf",
+      "source": "cdsc",
+      "body_sha256": "2e6cc2d2b487508774e86da50da0b867c8db95e866a5bfa0d2d90d50534b5061",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-05-29"
+    },
+    {
+      "title": "Notice Regarding Appointment Letter 2077-05-19",
+      "published_date": "2077-05-19",
+      "url": "https://cdsc.com.np/news_notice_files/2020_09_04_06_34_52_CDSC_Notice_Regarding_Appointment_Letter.pdf",
+      "source": "cdsc",
+      "body_sha256": "2a892783e8ef3fca878e7c3302aa8bf718704a1fdc0f20a267998f25da95be6d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Appointment Letter 2077-05-19"
+    },
+    {
+      "title": "Notice Regarding Family & Death Transfer Postpone",
+      "published_date": "2020-08-16",
+      "url": "https://cdsc.com.np/news_notice_files/2020_08_16_06_26_39_All%20DPs%20family%20&%20death%20trnsfr.pdf",
+      "source": "cdsc",
+      "body_sha256": "541e99218d074d11c4ce362ede3970da91780952c2e2ad962b371d69a28aee40",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Family & Death Transfer Postpone"
+    },
+    {
+      "title": "Notice For Issuer Companies for Annual Fees -FY 2076-77",
+      "published_date": "2020-08-14",
+      "url": "https://cdsc.com.np/news_notice_files/2020_08_14_08_43_50_Letter%20to%20Issuer%20Companies%20for%20Annual%20Fees%20-FY%202076-77.pdf",
+      "source": "cdsc",
+      "body_sha256": "0ccb7375ff350a236fbcd65a3d55437e5977f3128831bc4e445fb127b023d65e",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice For Issuer Companies for Annual Fees -FY 2076-77"
+    },
+    {
+      "title": "Notice regarding Meroshare Auto Renewal Service (2077-04-01)",
+      "published_date": "2077-04-01",
+      "url": "https://cdsc.com.np/news_notice_files/2020_07_16_16_10_45_Notice%20regarding%20Meroshare%20Auto%20Renewal%20Service%20(2077-04-01).pdf",
+      "source": "cdsc",
+      "body_sha256": "90858f1e77a45ed4bbccfc5f4c0db1027649c781d1dcaf2f8eedd7c7da8af0d4",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Meroshare Auto Renewal Service (2077-04-01)"
+    },
+    {
+      "title": "Notice For Practical Exam And Interview 2077-03-23",
+      "published_date": "2077-03-23",
+      "url": "https://cdsc.com.np/news_notice_files/2020_07_07_07_28_40_Notice%20For%20Practical%20Exam%20And%20%20Interview%202077%2003%2023.pdf",
+      "source": "cdsc",
+      "body_sha256": "08758998a64087ce077f3d0cf4790532d493b18795c3bcce465a74c2e98689e5",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice For Practical Exam And Interview 2077-03-23"
+    },
+    {
+      "title": "Vacancy Announcement For CEO-2077-03-16",
+      "published_date": "2077-03-16",
+      "url": "https://cdsc.com.np/news_notice_files/2020_07_03_11_46_07_Vacancy__Notice_CEO.pdf",
+      "source": "cdsc",
+      "body_sha256": "8f0b6a957db277b7ec650739cf2eece82d18aedaf06339a6f2d9ff3ad8c9f101",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Vacancy Announcement For CEO-2077-03-16"
+    },
+    {
+      "title": "Notice regarding Annual Fee Payment - 2077-03-04",
+      "published_date": "2077-03-04",
+      "url": "https://cdsc.com.np/news_notice_files/2020_06_18_10_39_46_Notice%20regarding%20Annual%20Fee%20Payment%202077-03-04.pdf",
+      "source": "cdsc",
+      "body_sha256": "27a1c5bde13dd2cef2f7b878f6a8a0e3434787f98ca50fb435aa24422f597310",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Annual Fee Payment - 2077-03-04"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Process Resume 2077-02-32",
+      "published_date": "2077-02-32",
+      "url": "https://cdsc.com.np/news_notice_files/2020_06_14_14_56_41_Notice%20regarding%20Clearing%20and%20Settlement%20Process%20Resume%202077-02-32.pdf",
+      "source": "cdsc",
+      "body_sha256": "339412debac6a05e49ff4bef62f3c5542be40b4f7f9aafd405f766d86b25c05d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Process Resume 2077-02-32"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-02-20",
+      "published_date": "2077-02-20",
+      "url": "https://cdsc.com.np/news_notice_files/2020_06_02_13_56_16_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-02-20.pdf",
+      "source": "cdsc",
+      "body_sha256": "5cf1adb4e1bca1ba8ae8fc7040f63fb38e98117ebabe4d144bb8cb15489a9a09",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-02-20"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-02-05",
+      "published_date": "2077-02-05",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_18_14_18_24_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-02-05.pdf",
+      "source": "cdsc",
+      "body_sha256": "841f95696c92515b97797668613295c456f63ebd43f48c6c8acad249b1acf2c5",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-02-05"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-02-01",
+      "published_date": "2077-02-01",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_14_12_36_21_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-02-01.pdf",
+      "source": "cdsc",
+      "body_sha256": "71d2dd1018b2623cdbf95acc4d4a62e155e0061019b437f7837a952169f02cb3",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-02-01"
+    },
+    {
+      "title": "Notice regarding procurement of HP Support and Maintenance 2077-01-30",
+      "published_date": "2077-01-30",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_12_05_22_33_Notice%20regarding%20procurement%20of%20HP%20Support%20and%20Maintenance%202077-01-30.pdf",
+      "source": "cdsc",
+      "body_sha256": "dccf87fc7c5dd39ecd901d7b350f41da5d2e478720b2f6a5aeb9df31f9877f19",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding procurement of HP Support and Maintenance 2077-01-30"
+    },
+    {
+      "title": "Notice regarding Ammendment of CDS Byelaws 2077 (2077-01-30)",
+      "published_date": "2077-01-30",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_12_10_32_54_Notice%20regarding%20Ammendment%20of%20CDS%20Byelaws%202077%20(2077-01-30).pdf",
+      "source": "cdsc",
+      "body_sha256": "dcbdeb8e333162a6ec6f42afaae45cd4d8fda10f3025f01a518f807c736ec73f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Ammendment of CDS Byelaws 2077 (2077-01-30)"
+    },
+    {
+      "title": "Notice regarding Meroshare Registration Fee 2077-01-30",
+      "published_date": "2077-01-30",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_12_10_50_20_Notice%20regarding%20Meroshare%20Registration%20Fee%202077-01-30.pdf",
+      "source": "cdsc",
+      "body_sha256": "a72d4a063cd120de1506db758345e676225a34c3882293e71b3a559a586301db",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Meroshare Registration Fee 2077-01-30"
+    },
+    {
+      "title": "Notice regarding Help Desk 2077-01-29",
+      "published_date": "2077-01-29",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_11_13_03_13_Notice%20regarding%20Help%20Desk%202077-01-29.pdf",
+      "source": "cdsc",
+      "body_sha256": "e4f53dd8df2d72b2462d901ba06378b9a3072141d50341dbef6a1d9ec949a00b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Help Desk 2077-01-29"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Process Resume 2077-01-26",
+      "published_date": "2077-01-26",
+      "url": "https://cdsc.com.np/news_notice_files/2020_05_08_15_18_57_Notice%20regarding%20Clearing%20and%20Settlement%20Process%20Resume%202077-01-26.pdf",
+      "source": "cdsc",
+      "body_sha256": "0aa2626843e3bb79dc90f77b1675362d4bea6c3bb9032bab16a750438ea2a9cf",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Process Resume 2077-01-26"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-01-15",
+      "published_date": "2077-01-15",
+      "url": "https://cdsc.com.np/news_notice_files/2020_04_27_11_05_24_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-01-15.pdf",
+      "source": "cdsc",
+      "body_sha256": "ef72e411a3e8515e7db7f298405bfcd1cf57e4c64007312d5ac5dac77dfdd2ca",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-01-15"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2077-01-03",
+      "published_date": "2077-01-03",
+      "url": "https://cdsc.com.np/news_notice_files/2020_04_15_13_06_40_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202077-01-03.pdf",
+      "source": "cdsc",
+      "body_sha256": "abcf2ddb71862852f6695625e7f27503d906263710b6f6ff60fc5ee1786e6bad",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2077-01-03"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2076-12-25",
+      "published_date": "2076-12-25",
+      "url": "https://cdsc.com.np/news_notice_files/2020_04_07_14_35_30_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202076-12-25.pdf",
+      "source": "cdsc",
+      "body_sha256": "57fe7738462af18edcb1b64a75accb4a679be2efc5102add8a6dfae4a01f9eb5",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2076-12-25"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2076-12-17",
+      "published_date": "2076-12-17",
+      "url": "https://cdsc.com.np/news_notice_files/2020_03_30_15_41_50_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202076-12-17.pdf",
+      "source": "cdsc",
+      "body_sha256": "5cf524980e86aea91cbde60dfa800dd84351222782e0b9483226c3252e20b3f3",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2076-12-17"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement Suspension 2076-12-11",
+      "published_date": "2076-12-11",
+      "url": "https://cdsc.com.np/news_notice_files/2020_03_24_09_14_15_Notice%20regarding%20Clearing%20and%20Settlement%20Suspension%202076-12-11.pdf",
+      "source": "cdsc",
+      "body_sha256": "64aaeecca59738003dbc29ace0b87dc7ca20697c09a5392590fad52a0dc00087",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement Suspension 2076-12-11"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement 2076-12-10",
+      "published_date": "2076-12-10",
+      "url": "https://cdsc.com.np/news_notice_files/2020_03_23_06_32_30_Notice%20regarding%20Clearing%20and%20Settlement%202076-12-10.pdf",
+      "source": "cdsc",
+      "body_sha256": "c83f4ec76075a53e0f49859600e7119e2767f737f8ff91a17c3d6a53914f54e2",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement 2076-12-10"
+    },
+    {
+      "title": "Notice regarding E-DIS Obligation within T+2",
+      "published_date": "2020-03-05",
+      "url": "https://cdsc.com.np/news_notice_files/2020_03_05_12_38_37_EDIS%20Obligation%20Notice%2020761122.pdf",
+      "source": "cdsc",
+      "body_sha256": "9f0a9f2fbdcae16dcd2c7a46d4861876a92cbf5d0ffd1683785ba1291bf39f5c",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding E-DIS Obligation within T+2"
+    },
+    {
+      "title": "Notice regarding CDSC 9th AGM",
+      "published_date": "2020-01-02",
+      "url": "https://cdsc.com.np/news_notice_files/2020_01_02_10_16_05_Notice%20CDSC%209th%20AGM.pdf",
+      "source": "cdsc",
+      "body_sha256": "97601d4e2967512e3cfa5320f17cb4a746b517c3d401dd6251887e59de255251",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding CDSC 9th AGM"
+    },
+    {
+      "title": "Notice regarding Clearing and Settlement (2076-08-18)",
+      "published_date": "2076-08-18",
+      "url": "https://cdsc.com.np/news_notice_files/2019_12_04_10_25_28_Notice%20regarding%20Clearing%20and%20Settlement%20(2076-08-18).pdf",
+      "source": "cdsc",
+      "body_sha256": "a596708c0a7ff5da982d112f923145c3acd23f51482949122292728d2cb597c9",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Clearing and Settlement (2076-08-18)"
+    },
+    {
+      "title": "Notice regardig acting CEO",
+      "published_date": "2019-12-02",
+      "url": "https://cdsc.com.np/news_notice_files/2019_12_02_08_57_44_Notice%20regardig%20acting%20CEO.pdf",
+      "source": "cdsc",
+      "body_sha256": "f60a06599b0a63c81b4c2feca11e071f60679a2e0aa7c2da72d4d0c3846d67c8",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regardig acting CEO"
+    },
+    {
+      "title": "Notice regarding Service Closure (2076-08-12)",
+      "published_date": "2076-08-12",
+      "url": "https://cdsc.com.np/news_notice_files/2019_11_28_11_52_57_Notice%20regarding%20Service%20Closure%20(2076-08-12).pdf",
+      "source": "cdsc",
+      "body_sha256": "43725c718342f42b18be6539525d3ecf84c4da667a2d7771d888d18beb87b850",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Service Closure (2076-08-12)"
+    },
+    {
+      "title": "Notice regarding Service Interruption",
+      "published_date": "2019-11-26",
+      "url": "https://cdsc.com.np/news_notice_files/2019_11_26_10_42_50_notice_regarding_service_interruption.pdf",
+      "source": "cdsc",
+      "body_sha256": "8090bf7b32261e9fbdfa98ff015f56479c56cd4c8d8c53d891040024312bf28d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Service Interruption"
+    },
+    {
+      "title": "Notice regarding quotation for various services",
+      "published_date": "2019-08-18",
+      "url": "https://cdsc.com.np/news_notice_files/2020_01_03_07_36_10_notice%20quotation%20for%20various%20services.pdf",
+      "source": "cdsc",
+      "body_sha256": "ab77a47abcc2fda40306105757f5f80670a97a271631cd4f965f087f49a8f8ad",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding quotation for various services"
+    },
+    {
+      "title": "Notice to Issuer Companies regarding Annual Fees (2076-03-03)",
+      "published_date": "2076-03-03",
+      "url": "https://cdsc.com.np/news_notice_files/2019_06_19_10_16_44_Notice%20to%20Issuer%20Companies%20regarding%20Annual%20Fees%20(2076-03-03).pdf",
+      "source": "cdsc",
+      "body_sha256": "8fe2ce1abce79669983ff0bed2acc641be7f671afb353cc5dc3505d8aebeb1bf",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice to Issuer Companies regarding Annual Fees (2076-03-03)"
+    },
+    {
+      "title": "Notice on Invitation for Electronic Bids for the Supply, Delivery, Installation and Commencement of Network Equipments and Software System",
+      "published_date": "2019-06-12",
+      "url": "https://cdsc.com.np/news_notice_files/2019_06_13_05_33_49_notice_on_invitation_electronic_bids_network_equipments_and_software_system.pdf",
+      "source": "cdsc",
+      "body_sha256": "952da1950e4d4f70e4608fa95d1874ebc05a1b5105b3696018cf06bf312bcb79",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice on Invitation for Electronic Bids for the Supply, Delivery, Installation and Commencement of Network Equipments and Software System"
+    },
+    {
+      "title": "Notice on Collection of Death and Family Transfer Certificate (2076-02-21)",
+      "published_date": "2076-02-21",
+      "url": "https://cdsc.com.np/news_notice_files/2019_06_04_06_57_34_Notice%20on%20Collection%20of%20Death%20and%20Family%20Transfer%20Certificate%20(2076-02-21).pdf",
+      "source": "cdsc",
+      "body_sha256": "539fb3cba0f7ea7c0dde9167b9b939e617ac36e3e0e7fe1623039ca170d9b022",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice on Collection of Death and Family Transfer Certificate (2076-02-21)"
+    },
+    {
+      "title": "Notice for Bidding - Oracle Enterprise Edition License with Active Data Guard",
+      "published_date": "2019-05-27",
+      "url": "https://cdsc.com.np/news_notice_files/2019_05_27_11_29_24_notice_for_bid_oracle_enterprise_ed.pdf",
+      "source": "cdsc",
+      "body_sha256": "26cf3cecb48403d152b855afd1118b3a83a141068e0543e9a814ba2cf828fbf8",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice for Bidding - Oracle Enterprise Edition License with Active Data Guard"
+    },
+    {
+      "title": "Quotation for Due Diligence Audit (2075-09-10)",
+      "published_date": "2075-09-10",
+      "url": "https://cdsc.com.np/news_notice_files/2018_12_25_07_22_53_quotation_due_diligence_audit_20750910.PDF",
+      "source": "cdsc",
+      "body_sha256": "c0f336fd483b590e3a88f333857ea7a46e8b7e1ac3d0f407208c679219d322a9",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Quotation for Due Diligence Audit (2075-09-10)"
+    },
+    {
+      "title": "Notice regarding 8th AGM (2075-09-04)",
+      "published_date": "2075-09-04",
+      "url": "https://cdsc.com.np/news_notice_files/2018_12_18_12_31_26_notice_20750904_8th_agm.pdf",
+      "source": "cdsc",
+      "body_sha256": "e463dab3fedf219fc618eb44bbb26bbbccc4db1c4c184cd94fb1352a2d5188f3",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding 8th AGM (2075-09-04)"
+    },
+    {
+      "title": "Notice regarding Supply, Delivery and Commissioning of SUV (2075-07-28)",
+      "published_date": "2075-07-28",
+      "url": "https://cdsc.com.np/news_notice_files/2018_11_14_04_24_38_CDC%203x15.pdf",
+      "source": "cdsc",
+      "body_sha256": "6af2d5119e618bfc2f6f664b72374f0d96b823ef997bba631e6c2cfe4e71bedc",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Supply, Delivery and Commissioning of SUV (2075-07-28)"
+    },
+    {
+      "title": "Notice regarding registration of Standing List (2075-03-08)",
+      "published_date": "2075-03-08",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_29_47_notice_20750308_standing_list.pdf",
+      "source": "cdsc",
+      "body_sha256": "8984cdee77d53808e70afc32a2f3c485e7b25986d157a09f7d9d468d71e763e3",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding registration of Standing List (2075-03-08)"
+    },
+    {
+      "title": "Invitation for bids for the supply, delivery, installation and commencement of Hardware & Software System (2075-01-04)",
+      "published_date": "2075-01-04",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_28_27_notice_20750104_invitation_for_bids.pdf",
+      "source": "cdsc",
+      "body_sha256": "57a77ad3e1d184fd729ba7af41341e836b0a715976b01f2cf9600531e1a30132",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Invitation for bids for the supply, delivery, installation and commencement of Hardware & Software System (2075-01-04)"
+    },
+    {
+      "title": "Important Notice regarding C-ASBA work procedure to investors (2074-01-04)",
+      "published_date": "2074-01-04",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_28_07_notice_20741213_casba_work_procedure_for_investors.pdf",
+      "source": "cdsc",
+      "body_sha256": "8e70afd9983d84e101b0869a43a46f93b5808461c9be55e03ee6fe10ca65eb2d",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Important Notice regarding C-ASBA work procedure to investors (2074-01-04)"
+    },
+    {
+      "title": "Notice regarding interviews for different positions of CDS & Clearing Limited (2074-12-27)",
+      "published_date": "2074-12-27",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_28_56_notice_20750121_interview.pdf",
+      "source": "cdsc",
+      "body_sha256": "dfde75a14087f6698c43181c5ee063f2b203ce57b5f64b47c35eca80139f2644",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding interviews for different positions of CDS & Clearing Limited (2074-12-27)"
+    },
+    {
+      "title": "Notice regarding Candidate nomination list for different position under the agreement (2074-12-27)",
+      "published_date": "2074-12-27",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_29_23_notice_20750128_result.pdf",
+      "source": "cdsc",
+      "body_sha256": "b99d8a737bd4d39cd3bc1b13abff680a780dc941d3a7e514dffff9af61496611",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Candidate nomination list for different position under the agreement (2074-12-27)"
+    },
+    {
+      "title": "Notice regarding Interview (2073-06-06)",
+      "published_date": "2073-06-06",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_16_50_notice_2073_06_06_notice_for_interview.pdf",
+      "source": "cdsc",
+      "body_sha256": "3280e84a6e66a8069ef8120eb524667e7d2bdaeb7f923778fb49e0f6650cad9f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Interview (2073-06-06)"
+    },
+    {
+      "title": "Notice regarding Final Result of Bigyapan (2073-04-14)",
+      "published_date": "2073-04-14",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_18_16_notice_2073_06_15_notice_final_result_bigyapan_2073-74-02.pdf",
+      "source": "cdsc",
+      "body_sha256": "996e0d9280252d5ff9486ab942d7df705800e0aaad107c3911077b6bde37c83a",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Final Result of Bigyapan (2073-04-14)"
+    },
+    {
+      "title": "Notice regarding appointment of IT Officer for CDS and Clearing Limited (2073-04-14)",
+      "published_date": "2073-04-14",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_18_38_notice_2073_07_19_notice_final_result_bigyapan_2073-74-1.pdf",
+      "source": "cdsc",
+      "body_sha256": "624ff7842947b3c7c6bac73b0ba1489678bb2a48379ada89298daca4050413ac",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding appointment of IT Officer for CDS and Clearing Limited (2073-04-14)"
+    },
+    {
+      "title": "Notice regarding Ammendment of Law (2073-11-11)",
+      "published_date": "2073-11-11",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_19_04_notice_2073_11_14_notice_byelaw_ammendment.pdf",
+      "source": "cdsc",
+      "body_sha256": "17763216ff6a413c1f6ba0a498ba64e7867ea84b2e877dd080a6255a7c795a54",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Ammendment of Law (2073-11-11)"
+    },
+    {
+      "title": "Notice Regarding Close Out (2074-01-07)",
+      "published_date": "2074-01-07",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_19_54_notice_2074_01_07_regarding_closeou.pdf",
+      "source": "cdsc",
+      "body_sha256": "17a67e1c78d57ce67e5888d79069e627689410cf655ebb624d3d1375d0ad9779",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice Regarding Close Out (2074-01-07)"
+    },
+    {
+      "title": "Notice regarding Vacancy of Driver (2074-02-30)",
+      "published_date": "2074-02-30",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_20_22_notice_2074_02_30_vacancy_driver.pdf",
+      "source": "cdsc",
+      "body_sha256": "b038ef40c64b316689227a5b879a86d14cff42b24a0f5801931fde3619c10331",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Vacancy of Driver (2074-02-30)"
+    },
+    {
+      "title": "Notice regarding DRN Verification (2074-09-09)",
+      "published_date": "2074-09-09",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_21_07_notice_2074_09-09_In_Person_Verification_Form_RTAs.pdf",
+      "source": "cdsc",
+      "body_sha256": "a18e701c2da067813f5f7d71fb2518ee43f14c418a86eb914abf312121ce815f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding DRN Verification (2074-09-09)"
+    },
+    {
+      "title": "Notice regarding Standing List (2074-03-09 )",
+      "published_date": "2074-03-09",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_21_44_notice_20740309_standing_list.pdf",
+      "source": "cdsc",
+      "body_sha256": "21d8e7a766aac1e7a42bafb185eeef1a3a278b549ff39ef4d8ecc5aa6330138b",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Standing List (2074-03-09 )"
+    },
+    {
+      "title": "Notice regarding Annual Fee (2074-03-18)",
+      "published_date": "2074-03-18",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_22_12_notice_20740318_annual_fee.pdf",
+      "source": "cdsc",
+      "body_sha256": "563c6b7e3615f4baf19aec57d78944c8f9ea2aa159b7e987d431285314dfd567",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Annual Fee (2074-03-18)"
+    },
+    {
+      "title": "Notice regarding Multiple Clearing Bank with Net Settlement (2074-03-21)",
+      "published_date": "2074-03-21",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_22_39_notice_20740321_net_settlement_and_securities_funds_payin.pdf",
+      "source": "cdsc",
+      "body_sha256": "d62bbd98c212fbf888fb0abf98e8c44410300dab1371b8ab29b337e41a672800",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Multiple Clearing Bank with Net Settlement (2074-03-21)"
+    },
+    {
+      "title": "Notice regarding Demat Account Annual Fee (2074-03-30)",
+      "published_date": "2074-03-30",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_23_01_notice_20740330_demat_account_annual_fee.pdf",
+      "source": "cdsc",
+      "body_sha256": "b4463e5f3b37d5dc55d6a2b4931fb2ddeac8fd968c17e95ffd8dbcfdcb5c63d0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Demat Account Annual Fee (2074-03-30)"
+    },
+    {
+      "title": "Notice regarding renew of Demat Account and KYC Update (2073-11-15)",
+      "published_date": "2073-11-15",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_23_32_notice_20740416_demat_account_annual_fee_and_kyc.pdf",
+      "source": "cdsc",
+      "body_sha256": "975bdf381b93c66c5ced31f5a72ed8e60e9faf66d9948c284dccfe4768a8d464",
+      "category": "kyc",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding renew of Demat Account and KYC Update (2073-11-15)"
+    },
+    {
+      "title": "Notice regarding Special AGM (2074-06-01)",
+      "published_date": "2074-06-01",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_24_01_notice_20740516_special_agm.pdf",
+      "source": "cdsc",
+      "body_sha256": "4bc16a7825cd362bfe8e4c9317a52119a35aa758cd92f9d98e367a711e485fb9",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Special AGM (2074-06-01)"
+    },
+    {
+      "title": "Notice regarding Special AGM (2074-06-01)",
+      "published_date": "2074-06-01",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_24_32_notice_20740526_special_agm_revised.pdf",
+      "source": "cdsc",
+      "body_sha256": "36b6796e6ab26c0d7303c7ed1f060d390374bcd99622f0d2fe337cd0e06718cd",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding Special AGM (2074-06-01)"
+    },
+    {
+      "title": "Notice regarding opening of multiple demat account (2074-03-11)",
+      "published_date": "2074-03-11",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_24_58_notice_20740726_multiple_demat_account.pdf",
+      "source": "cdsc",
+      "body_sha256": "ac421faf16a2df2d42c9160cffc4954f545248c5d7da05c05fe1a64a97937af0",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding opening of multiple demat account (2074-03-11)"
+    },
+    {
+      "title": "notice regarding 7th AGM of CDS and Clearing Limited (2074-09-27)",
+      "published_date": "2074-09-27",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_25_35_notice_20740806_cds_7th_agm.pdf",
+      "source": "cdsc",
+      "body_sha256": "e40d38c431467d4023b1ddce166fbd2db27616308efda794e3b7291b18253bec",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "notice regarding 7th AGM of CDS and Clearing Limited (2074-09-27)"
+    },
+    {
+      "title": "Notice regarding C-ASBA (2074-09-07)",
+      "published_date": "2074-09-07",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_26_07_notice_20740912_casba.pdf",
+      "source": "cdsc",
+      "body_sha256": "22ddede29a79964c436d7efa1b57018ad1a3f67e2d3363abb00a8fa05609f2b4",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding C-ASBA (2074-09-07)"
+    },
+    {
+      "title": "Notice regarding operation of C-ASBA (2074-10-09)",
+      "published_date": "2074-10-09",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_26_34_notice_20741009_casba_mandatory.pdf",
+      "source": "cdsc",
+      "body_sha256": "9947b502c2b55fbf2c7862d9d37673ec134e6d34f057fdd6cbe3694ee7ece729",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding operation of C-ASBA (2074-10-09)"
+    },
+    {
+      "title": "Notice regarding mandatory of C-ASBA (2074-11-11)",
+      "published_date": "2074-11-11",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_27_01_notice_20741011_casba_mandatory.pdf",
+      "source": "cdsc",
+      "body_sha256": "0c5d2b37e7999fd9efd79acf0d9323fc1b6f43b7d36c47c3a2618e83663204c7",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding mandatory of C-ASBA (2074-11-11)"
+    },
+    {
+      "title": "Notice regarding C-ASBA work procedure for banks (2074-12-13)",
+      "published_date": "2074-12-13",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_27_37_notice_20741213_casba_work_procedure_for_banks.pdf",
+      "source": "cdsc",
+      "body_sha256": "877d9017129b05f7e34d48b69654522dfc062646b44951e7213d7590adf6dbca",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding C-ASBA work procedure for banks (2074-12-13)"
+    },
+    {
+      "title": "Notice regarding refund of Bonus and Public Share(2073-09-12)",
+      "published_date": "2073-09-12",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_30_19_notice_regarding_bank_account_2073_09_12.pdf",
+      "source": "cdsc",
+      "body_sha256": "43f460faea0373450d4e1926e5ddcb68631a492d8661cf68985e446fb2acc66f",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding refund of Bonus and Public Share(2073-09-12)"
+    },
+    {
+      "title": "Notice regarding selection of commercial banks for clearing and settlement banking services (20730-11-15)",
+      "published_date": "2018-09-11",
+      "url": "https://cdsc.com.np/news_notice_files/2018_09_11_07_31_00_notice_regarding_selection_of_clearing_and_settlement_banks.pdf",
+      "source": "cdsc",
+      "body_sha256": "37f0188f5404ced93f7ab7232f22ac77263079f29321196968683ceb1e101fc8",
+      "category": "other",
+      "effective_date": null,
+      "raw_title_verbatim": "Notice regarding selection of commercial banks for clearing and settlement banking services (20730-11-15)"
+    },
+    {
+      "title": "जानकारी गराईएको सम्बन्धमा -2082-12-22",
+      "published_date": "2082-12-22",
+      "url": "https://cdsc.com.np/downloads_files/2026_04_08_06_42_10_Paripatra.pdf",
+      "source": "cdsc",
+      "body_sha256": "21e62e8f542e0972e7c062307996551909f92e36779092b0769eb9535adda756",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "जानकारी गराईएको सम्बन्धमा -2082-12-22"
+    },
+    {
+      "title": "जानकारी गराउने सम्बन्धमा -2082-05-17",
+      "published_date": "2082-05-17",
+      "url": "https://cdsc.com.np/downloads_files/2025_09_04_15_21_02_CDSC%20Circular%2048.pdf",
+      "source": "cdsc",
+      "body_sha256": "18515f5bfbf8578c9009de4da548b7687425135095ba792e33431cac326f90b5",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "जानकारी गराउने सम्बन्धमा -2082-05-17"
+    },
+    {
+      "title": "Circular regarding API Procedure (2080-08-20)",
+      "published_date": "2080-08-20",
+      "url": "https://cdsc.com.np/downloads_files/2023_12_14_16_23_33_Circular%20regarding%20API%20Procedure%20(2080-08-20).pdf",
+      "source": "cdsc",
+      "body_sha256": "04263f24e7b8609859278a52342b60a7ba88036f9ee928764fe79342f74d9ad3",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular regarding API Procedure (2080-08-20)"
+    },
+    {
+      "title": "Circular Regarding Death Transfer and Bo-Bo Transfer Halt (2078-01-12)",
+      "published_date": "2078-01-12",
+      "url": "https://cdsc.com.np/downloads_files/2021_04_25_10_55_43_Family%20Transfer%20Letter.pdf",
+      "source": "cdsc",
+      "body_sha256": "0e0b44df68779240dd5a70698b162fab632c80a3e4d71eaf409b95b609aab247",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "Circular Regarding Death Transfer and Bo-Bo Transfer Halt (2078-01-12)"
+    },
+    {
+      "title": "circular regarding death transfer and bo-bo transfer(2076-09-01)",
+      "published_date": "2076-09-01",
+      "url": "https://cdsc.com.np/downloads_files/2019_12_17_09_07_03_circular%20regarding%20death%20transfer%20and%20bo-bo%20transfer.pdf",
+      "source": "cdsc",
+      "body_sha256": "ddbe7d1e802cbd8fe4e720a5499d05c1fb2c01dc02dc55bd7109d9625db4e21c",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding death transfer and bo-bo transfer(2076-09-01)"
+    },
+    {
+      "title": "circular regarding capital gain tax (2075-03-32)",
+      "published_date": "2075-03-32",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_57_21_circular_20750332_clearing_members_capital_gain_tax.pdf",
+      "source": "cdsc",
+      "body_sha256": "e3355a63fc982eaca887fb66d56fcc5d75e47ec28b8760eb08660708fa2c3878",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding capital gain tax (2075-03-32)"
+    },
+    {
+      "title": "circular regarding capital windfall gain tax (2075-03-31)",
+      "published_date": "2075-03-31",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_57_03_circular_20750331_clearing_member_windfall_gain_tax.pdf",
+      "source": "cdsc",
+      "body_sha256": "199510ff4330fb4ebfada8ef0f6a5b024bde48040aa106e5592094680adcccee",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding capital windfall gain tax (2075-03-31)"
+    },
+    {
+      "title": "circular regarding bonus and right share (2075-02-23)",
+      "published_date": "2075-02-23",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_56_40_circular_20750223_clearing_member.pdf",
+      "source": "cdsc",
+      "body_sha256": "9de50aa70ae1657d4914c042c76229d556dbbcb432f3d54526e6ae4f3b073748",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding bonus and right share (2075-02-23)"
+    },
+    {
+      "title": "circular regarding bonus and right share (2075-02-20)",
+      "published_date": "2075-02-20",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_56_21_circular_20750220_clearing_member.pdf",
+      "source": "cdsc",
+      "body_sha256": "8f10b9618d40f6326715c83ae7057904f3cf1283d68e62bab5d7b12c1219a651",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding bonus and right share (2075-02-20)"
+    },
+    {
+      "title": "circular regarding client mapping (2073-06-02)",
+      "published_date": "2073-06-02",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_55_45_circular_2073060602.pdf",
+      "source": "cdsc",
+      "body_sha256": "3a99ba5e2b41ed3e205d1e39ddada76051ad228f3d04b846f9d1e793c41a95d4",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding client mapping (2073-06-02)"
+    },
+    {
+      "title": "circular regarding BO-BO transfer (2073-06-06)",
+      "published_date": "2073-06-06",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_55_28_circular_2073060601.pdf",
+      "source": "cdsc",
+      "body_sha256": "d0971c3544b1b847341e883931fbe30cfb155c7a8b24fefc16ac38ce30b1f02f",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding BO-BO transfer (2073-06-06)"
+    },
+    {
+      "title": "circular regarding annual charge (2073-07-03)",
+      "published_date": "2073-07-03",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_54_40_circular_20730703.pdf",
+      "source": "cdsc",
+      "body_sha256": "a5551718215fce9621b6c2ae1352b0d24cbbfb0ed729e884f2fc13c2e013832d",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding annual charge (2073-07-03)"
+    },
+    {
+      "title": "circular regarding clearing and settlement time (2073-05-24)",
+      "published_date": "2073-05-24",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_54_18_circular_20730524.pdf",
+      "source": "cdsc",
+      "body_sha256": "38047b52ddf06c15756ae0e8b7ecc377622d943d2bde0aa31e6a59f8285117e0",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding clearing and settlement time (2073-05-24)"
+    },
+    {
+      "title": "circular regarding instruction slip(2073-05-14)",
+      "published_date": "2073-05-14",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_54_00_circular_20730514.pdf",
+      "source": "cdsc",
+      "body_sha256": "b621ce5d8e4a855e1752151bd219a4fe00b4ba50fde87e95499b5c6b2647b1e0",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding instruction slip(2073-05-14)"
+    },
+    {
+      "title": "circular regarding online service meroshare work procedure (2074-03-07)",
+      "published_date": "2074-03-07",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_53_46_circular_207374_17_online_service_meroshare_work_procedure.pdf",
+      "source": "cdsc",
+      "body_sha256": "4aa3e12722323b4c9d8fff812193065fd228a772dd572ceeb47a1117f028e7a4",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding online service meroshare work procedure (2074-03-07)"
+    },
+    {
+      "title": "circular regarding fee and details(2074-02-31)",
+      "published_date": "2074-02-31",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_53_25_circular_207374_16.pdf",
+      "source": "cdsc",
+      "body_sha256": "46077a8658293660785a57168b5aabf2b6436116cb784b5322e9d59de544efac",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding fee and details(2074-02-31)"
+    },
+    {
+      "title": "circular regarding corporate action (2073-10-26)",
+      "published_date": "2073-10-26",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_53_07_circular_207374_12_corporate_action.pdf",
+      "source": "cdsc",
+      "body_sha256": "8042656342e7fe0ff7a8ffbedfdbd3a5757b598b43bfa9266218627f00e42ac4",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding corporate action (2073-10-26)"
+    },
+    {
+      "title": "circular regarding beneficial owner bank account (2073-09-26)",
+      "published_date": "2073-09-26",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_52_53_circular_207374_11_bo_bank_account.pdf",
+      "source": "cdsc",
+      "body_sha256": "69972a4106195312fa08ca8d64fc3d266601c2d30880f5703b39832f34ee1b26",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding beneficial owner bank account (2073-09-26)"
+    },
+    {
+      "title": "circular regarding transaction fee (2073-09-26)",
+      "published_date": "2073-09-26",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_52_32_circular_207374_10_transaction_fee.pdf",
+      "source": "cdsc",
+      "body_sha256": "e1200eb09dc150c1cd69e4f76e0d64b3a847680805910a45dfa2b72406cffa75",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding transaction fee (2073-09-26)"
+    },
+    {
+      "title": "circular regarding EOD Time (2073-07-19)",
+      "published_date": "2073-07-19",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_52_04_circular_207374_08.pdf",
+      "source": "cdsc",
+      "body_sha256": "bd5b3c56eadd44e1583e2ce8938387330af401ce102a4e0eeaa1580c70921d41",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding EOD Time (2073-07-19)"
+    },
+    {
+      "title": "circular regarding valuation of demat shares (2072-06-06)",
+      "published_date": "2072-06-06",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_51_09_circular_20720606.pdf",
+      "source": "cdsc",
+      "body_sha256": "14daac2011410544ce08d291cd1fcd1d6fc9a1536fcea4cd4931df130f4becb9",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding valuation of demat shares (2072-06-06)"
+    },
+    {
+      "title": "circular regarding charge for correction (2072-06-05)",
+      "published_date": "2072-06-05",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_50_52_circular_20720605.pdf",
+      "source": "cdsc",
+      "body_sha256": "6468a5bc8184b28099809f54d76001d0673a29e5988a66f0c20dfa445db46978",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding charge for correction (2072-06-05)"
+    },
+    {
+      "title": "circular regarding transaction fee (2072-05-28)",
+      "published_date": "2072-05-28",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_50_35_circular_20720528.pdf",
+      "source": "cdsc",
+      "body_sha256": "5c49b29ee6ffff1e1c81dd5c07dd0b0e60584876cd1c892ec3abe722578fd9cd",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding transaction fee (2072-05-28)"
+    },
+    {
+      "title": "circular regarding clearing and settlement (2072-03-08)",
+      "published_date": "2072-03-08",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_50_17_circular_20720308.pdf",
+      "source": "cdsc",
+      "body_sha256": "50773e34219cb755506f3a26335122c1b540a02917c33127adfc8294690119b6",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding clearing and settlement (2072-03-08)"
+    },
+    {
+      "title": "circular regarding Demat Marking (2072-02-02)",
+      "published_date": "2072-02-02",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_49_54_circular_20720222.pdf",
+      "source": "cdsc",
+      "body_sha256": "8b27e6d1324a6629cd66ac88c3614949abec66bea4a8c8f2895b9fccb1eae651",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding Demat Marking (2072-02-02)"
+    },
+    {
+      "title": "circular regarding start of official work (2072-01-25)",
+      "published_date": "2072-01-25",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_49_36_circular_20720125.pdf",
+      "source": "cdsc",
+      "body_sha256": "aad930997acd3767e03d4df663a4091d021d9cc3fc9c0aadf598f04cc46d9ed8",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding start of official work (2072-01-25)"
+    },
+    {
+      "title": "circular regarding transaction fee (2072-01-02)",
+      "published_date": "2072-01-02",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_49_15_circular_20720102.pdf",
+      "source": "cdsc",
+      "body_sha256": "a939d842b7023f7215c32943c581ff4a92760437fd31d071af900ab6a94a8e44",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding transaction fee (2072-01-02)"
+    },
+    {
+      "title": "circular regarding instruction slip (2071-09-20)",
+      "published_date": "2071-09-20",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_48_54_circular_2071092002.pdf",
+      "source": "cdsc",
+      "body_sha256": "230f4a417c449d54d177e9cafc4a45dbda9d93eb4feb21e754bb55103eacd1fe",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding instruction slip (2071-09-20)"
+    },
+    {
+      "title": "circular regarding dematerialisation (2072-09-20)",
+      "published_date": "2072-09-20",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_48_32_circular_2071092001.pdf",
+      "source": "cdsc",
+      "body_sha256": "adb67f94badb10fc4e8c03d9d4d0046543f86e015c5250eb3277d4c83573d843",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding dematerialisation (2072-09-20)"
+    },
+    {
+      "title": "circular regarding client wise pay out and balance enquiry module (2071-12-27)",
+      "published_date": "2071-12-27",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_48_09_circular_20711227.pdf",
+      "source": "cdsc",
+      "body_sha256": "3046d88cd8267220d51bff0e7a5595761a88157f614eb0a4516a1a2ef30dff1c",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding client wise pay out and balance enquiry module (2071-12-27)"
+    },
+    {
+      "title": "circular regarding additional share dematerialisation (2071-12-09)",
+      "published_date": "2071-12-09",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_47_37_circular_20711209.pdf",
+      "source": "cdsc",
+      "body_sha256": "43332fcec09c62d1b6f45518546ece640a5645a0bf2e4b0a1c52535c37506580",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding additional share dematerialisation (2071-12-09)"
+    },
+    {
+      "title": "circular regarding DRF Number (2071-10-26)",
+      "published_date": "2071-10-26",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_46_57_circular_20711027.pdf",
+      "source": "cdsc",
+      "body_sha256": "cd7f75c5c024d78bbcedf997b5122edee2298a2b8300ea29c05e2fb72960b917",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding DRF Number (2071-10-26)"
+    },
+    {
+      "title": "circular regarding Demat Request Number (DRN) (2071-10-15)",
+      "published_date": "2071-10-15",
+      "url": "https://cdsc.com.np/downloads_files/2018_09_11_07_46_37_circular_20711015.pdf",
+      "source": "cdsc",
+      "body_sha256": "30b8e5eb01c3454e38bf2e9baeef89737c85fce433376cb538bb6b37c5f63570",
+      "category": "circular",
+      "effective_date": null,
+      "raw_title_verbatim": "circular regarding Demat Request Number (DRN) (2071-10-15)"
+    }
+  ]
+}

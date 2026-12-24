@@ -49,3 +49,21 @@ No secrets are required; all endpoints are public.
 ## External Floorsheet References (URL Only — Do Not Fetch Into This Repo)
 - `https://github.com/viking303/nepse-data` (`nepse_daily_floorsheet/`)
 - Kaggle NEPSE floorsheet archives (search externally; do not commit raw floorsheet CSV/JSON here).
+
+### 5. `data/notices/YYYY-MM-DD.json` (`scripts/fetch-notices.ts`)
+- Purpose: capture regulatory notices (e.g., Re-KYC deadlines, circulars, directives, holidays) that can block trading or change rules.
+- Public sources (no auth):
+  - `https://sebon.gov.np/notices` and `https://sebon.gov.np/circulars`
+  - `https://cdsc.com.np/Home/news` and `https://cdsc.com.np/circulars`
+  - `https://www.nepalstock.com/` — `www.nepalstock.com` is an Angular SPA: zero server-rendered notice rows. It cannot be scraped without a browser. Recorded as a **permanent gap**, not a transient failure.
+- `www.cdsc.com.np` times out; `cdsc.com.np` (bare domain) returns 200. Use the bare domain.
+- Envelope fields: `date`, `fetched_at` (ISO UTC), `status` (`"ok"` | `"partial"` | `"failed"`), `complete` (boolean), `gaps[]`, `sources[]` (`url`, `http_status`, `raw_sha256`, `error`, `extracted_count`), `notices[]`.
+- Notice fields: `title`, `published_date` (AD only, mirrors `ad_date`), `ad_date` (`null` or `YYYY-MM-DD`, years `1990..2049` only; years outside `1990..2100` or `>= 2050` are rejected as AD), `bs_date_raw` (`null` or verbatim unconverted Bikram Sambat string), `url`, `source` (`"sebon"` | `"cdsc"` | `"nepalstock"`), `body_sha256`, `category` (`"kyc"` | `"circular"` | `"directive"` | `"holiday"` | `"other"`), `effective_date` (`null` or `YYYY-MM-DD`), `raw_title_verbatim`.
+- Rules:
+  - AD dates from filename/URL prefixes (`YYYY_MM_DD_` or `YYYY-MM-DD`) take precedence over dates in title text; BS dates are never converted to AD without a verified conversion table.
+  - Devanagari titles are preserved **verbatim** in `raw_title_verbatim` (never transliterated or translated).
+  - `category` is a heuristic guess stored separately from `raw_title_verbatim`.
+  - `effective_date` remains `null` unless the notice text explicitly states one.
+  - **Append-only** across days: prior notices are never removed.
+  - On any source failure, the failure is recorded in `sources[]` and `gaps[]`, `complete` is `false`, and the script exits `0`.
+
