@@ -1,0 +1,31 @@
+name: Collect NEPSE Data
+on:
+  schedule:
+    - cron: '15 10 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: |
+          npx tsx scripts/fetch-prices.ts
+          npx tsx scripts/fetch-nav.ts
+          npx tsx scripts/fetch-calendar.ts
+      - run: |
+          DATE=$(TZ=Asia/Kathmandu date +%F)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit --allow-empty -m "DATA: ${DATE}"
+          git pull --rebase --autostash
+          git push
