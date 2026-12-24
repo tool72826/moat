@@ -1,7 +1,9 @@
 {
   "symbol": "BANDIPUR",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:47.939Z",
+  "fetched_at": "2026-12-24T14:13:09.036Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BANDIPUR?time=5Y",
   "raw_sha256": "d3f0217de4de6dea85972f6d732edc08d66aa81cfa1bf35a3816b9241e85c55c",
   "bar_count": 259,

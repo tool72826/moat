@@ -1,7 +1,9 @@
 {
   "symbol": "BOKL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:27.443Z",
+  "fetched_at": "2026-12-24T14:14:49.836Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BOKL?time=ALL",
   "raw_sha256": "487aa08dfdfe596a24563982174a0a1f8fa02f955177420643e494e9fc06ea8c",
   "bar_count": 71,

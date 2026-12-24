@@ -1,7 +1,9 @@
 {
   "symbol": "BOKD86KA",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:26.716Z",
+  "fetched_at": "2026-12-24T14:14:49.087Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BOKD86KA?time=ALL",
   "raw_sha256": "79b14fca02ec92ded2ff78239504b851f9dce7eb9295776f3c9725c7971e2857",
   "bar_count": 39,

@@ -1,7 +1,9 @@
 {
   "symbol": "BHPL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:05.356Z",
+  "fetched_at": "2026-12-24T14:13:26.687Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BHPL?time=5Y",
   "raw_sha256": "f852a519821d0a042c32d8782a99f3b9ffb5083dec504cad72289d3c6918f096",
   "bar_count": 905,

@@ -1,7 +1,9 @@
 {
   "symbol": "ALICLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:36.750Z",
+  "fetched_at": "2026-12-24T14:12:57.906Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALICLP?time=5Y",
   "raw_sha256": "c24771d1f22a64d19fa6ddd2a87653882de41eaa9aa81dac874a324d9da345df",
   "bar_count": 16,

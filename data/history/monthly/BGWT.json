@@ -1,7 +1,9 @@
 {
   "symbol": "BGWT",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:13.782Z",
+  "fetched_at": "2026-12-24T14:14:35.910Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BGWT?time=ALL",
   "raw_sha256": "89b469d79cf26a5f5700ea873440337ebc089559d5ddf838b2b7b92f7d7956af",
   "bar_count": 39,

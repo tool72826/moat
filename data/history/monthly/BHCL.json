@@ -1,7 +1,9 @@
 {
   "symbol": "BHCL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:15.933Z",
+  "fetched_at": "2026-12-24T14:14:38.120Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BHCL?time=ALL",
   "raw_sha256": "0b3372d8c8bbc29725dc3f525cb904631228c5fcd9ea571c2c73d5e2392d5fb1",
   "bar_count": 17,

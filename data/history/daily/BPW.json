@@ -1,7 +1,9 @@
 {
   "symbol": "BPW",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:17.495Z",
+  "fetched_at": "2026-12-24T14:13:39.010Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BPW?time=5Y",
   "raw_sha256": "4cd75f6f7f87f4a3b63f1a4a35ad41eadb28694ddbd32edc4af931f00d2abdc2",
   "bar_count": 190,

@@ -1,7 +1,9 @@
 {
   "symbol": "BFCPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:57.013Z",
+  "fetched_at": "2026-12-24T14:13:18.256Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BFCPO?time=5Y",
   "raw_sha256": "6cfcca620a7891c9f719291e61a8d1be638804100bda83a33a6df186f909ece6",
   "bar_count": 14,

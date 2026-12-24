@@ -1,7 +1,9 @@
 {
   "symbol": "ADBL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:34.069Z",
+  "fetched_at": "2026-12-24T14:13:55.735Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ADBL?time=ALL",
   "raw_sha256": "146ea040889af9c68dc87c6eebe53a802969c300073fe111f2bf0c3df8ccee11",
   "bar_count": 179,

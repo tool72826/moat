@@ -1,7 +1,9 @@
 {
   "symbol": "BNT",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:23.847Z",
+  "fetched_at": "2026-12-24T14:14:46.131Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BNT?time=ALL",
   "raw_sha256": "ca8af6581407b5d1aedb9364a70e19a286ce7c84fb7336e1c4a0f490ac4986df",
   "bar_count": 154,

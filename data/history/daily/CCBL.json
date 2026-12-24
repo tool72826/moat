@@ -1,7 +1,9 @@
 {
   "symbol": "CCBL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:29.430Z",
+  "fetched_at": "2026-12-24T14:13:50.995Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CCBL?time=5Y",
   "raw_sha256": "2d4dc33dc9a8551e1275ad2b8bde63bee76062df7a3347d56f75d39194436177",
   "bar_count": 179,

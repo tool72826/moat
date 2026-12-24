@@ -1,7 +1,9 @@
 {
   "symbol": "AIL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:42.741Z",
+  "fetched_at": "2026-12-24T14:14:04.515Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AIL?time=ALL",
   "raw_sha256": "2e39b54b7eeb13a8a40b4a613bfc170a51531b0503df4bedc028dd86a6815b79",
   "bar_count": 30,

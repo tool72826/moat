@@ -1,7 +1,9 @@
 {
   "symbol": "ADBLD83",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:22.158Z",
+  "fetched_at": "2026-12-24T14:12:43.405Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ADBLD83?time=5Y",
   "raw_sha256": "60294832ae270da3199b020cbdc86ce3899c04261426e88e9abfe8bc8db0a113",
   "bar_count": 563,

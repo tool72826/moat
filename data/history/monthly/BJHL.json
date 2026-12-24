@@ -1,7 +1,9 @@
 {
   "symbol": "BJHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:19.514Z",
+  "fetched_at": "2026-12-24T14:14:41.834Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BJHL?time=ALL",
   "raw_sha256": "721a8cc8fa99a9c7be001f54b86c73da887113d9ed9e5790d2dd067187589eba",
   "bar_count": 10,

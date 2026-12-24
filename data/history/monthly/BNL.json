@@ -1,7 +1,9 @@
 {
   "symbol": "BNL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:23.092Z",
+  "fetched_at": "2026-12-24T14:14:45.392Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BNL?time=ALL",
   "raw_sha256": "48066da2d77cec1ae34e2fd696e935b0935d68d75339dd9071f5f8ca70ed7461",
   "bar_count": 53,

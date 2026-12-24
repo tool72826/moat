@@ -1,7 +1,9 @@
 {
   "symbol": "AKPL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:32.049Z",
+  "fetched_at": "2026-12-24T14:12:53.363Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AKPL?time=5Y",
   "raw_sha256": "68c803e9b829abf9c8e2fab46b21c6c4204ea8fdc80de829677b7e039e4f3e9b",
   "bar_count": 1154,

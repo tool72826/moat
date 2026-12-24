@@ -1,7 +1,9 @@
 {
   "symbol": "AHPC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:42.013Z",
+  "fetched_at": "2026-12-24T14:14:03.769Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AHPC?time=ALL",
   "raw_sha256": "ad12d9e98918721c21ef53d3efbd694d424d04179aced4e27ff5615fc4619973",
   "bar_count": 179,

@@ -1,7 +1,9 @@
 {
   "symbol": "BOKLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:15.898Z",
+  "fetched_at": "2026-12-24T14:13:37.406Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BOKLPO?time=5Y",
   "raw_sha256": "799ee3c8b782403db50b33b8ce03c4eeab0c02d3e4d706df90d1cc74bcbc40a9",
   "bar_count": 3,

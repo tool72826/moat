@@ -1,7 +1,9 @@
 {
   "symbol": "ANLB",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:52.985Z",
+  "fetched_at": "2026-12-24T14:14:14.756Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ANLB?time=ALL",
   "raw_sha256": "114090eb3322f4afad25b53ad41d96ed85969dabadaa4c8f2962303aff103998",
   "bar_count": 44,

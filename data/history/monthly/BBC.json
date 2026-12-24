@@ -1,7 +1,9 @@
 {
   "symbol": "BBC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:05.927Z",
+  "fetched_at": "2026-12-24T14:14:28.016Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BBC?time=ALL",
   "raw_sha256": "3884b9d20bc66ed35117a452a53d4c507e2ff7967ea0eed1f61cd9a64d7cfd71",
   "bar_count": 150,

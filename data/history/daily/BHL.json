@@ -1,7 +1,9 @@
 {
   "symbol": "BHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:04.503Z",
+  "fetched_at": "2026-12-24T14:13:25.856Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BHL?time=5Y",
   "raw_sha256": "2f95edfc5cc9a1d10c00d1fba646d3010a0d3e477b3bafbb7a225bdf090d453f",
   "bar_count": 1057,

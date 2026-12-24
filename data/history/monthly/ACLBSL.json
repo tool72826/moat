@@ -1,7 +1,9 @@
 {
   "symbol": "ACLBSL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:32.595Z",
+  "fetched_at": "2026-12-24T14:13:54.241Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ACLBSL?time=ALL",
   "raw_sha256": "475cbfe03613f3ceba0483fe3b1a53763b88598a514df0da7ab5f3c1980371df",
   "bar_count": 75,

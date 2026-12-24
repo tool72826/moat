@@ -1,7 +1,9 @@
 {
   "symbol": "ALBSL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:47.013Z",
+  "fetched_at": "2026-12-24T14:14:08.768Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALBSL?time=ALL",
   "raw_sha256": "88d0f620acaa437c64402f5656e4d91a019ff99e4df0ed3637dda359232efb7b",
   "bar_count": 93,

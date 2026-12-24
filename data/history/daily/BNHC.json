@@ -1,7 +1,9 @@
 {
   "symbol": "BNHC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:09.788Z",
+  "fetched_at": "2026-12-24T14:13:31.104Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BNHC?time=5Y",
   "raw_sha256": "2166008b12acb5b7e2c52551bcbceed2d5ee7f600774aeeb01b44faae69c6217",
   "bar_count": 1137,

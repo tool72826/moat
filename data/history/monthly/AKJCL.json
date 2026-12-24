@@ -1,7 +1,9 @@
 {
   "symbol": "AKJCL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:45.577Z",
+  "fetched_at": "2026-12-24T14:14:07.332Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AKJCL?time=ALL",
   "raw_sha256": "20a03bd730d43e29f4473a61c171c70a9f367b2ee07d265d37f12635b1c8b3ff",
   "bar_count": 96,

@@ -1,7 +1,9 @@
 {
   "symbol": "ALBSLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:47.723Z",
+  "fetched_at": "2026-12-24T14:14:09.473Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALBSLP?time=ALL",
   "raw_sha256": "75ed738c475984e9abec8b2afe06e2fee0e914b110755a73f6e532327f3255ae",
   "bar_count": 7,

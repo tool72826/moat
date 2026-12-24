@@ -1,7 +1,9 @@
 {
   "symbol": "AMFI",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:51.554Z",
+  "fetched_at": "2026-12-24T14:14:13.153Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AMFI?time=ALL",
   "raw_sha256": "70623efbed59d6a319c73c87f050ab3aec04c77f0e75fc35edddd5e3d1c64179",
   "bar_count": 16,

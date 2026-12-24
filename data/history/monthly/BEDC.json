@@ -1,7 +1,9 @@
 {
   "symbol": "BEDC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:06.641Z",
+  "fetched_at": "2026-12-24T14:14:28.761Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BEDC?time=ALL",
   "raw_sha256": "9818265641d6b106f0302fd3550ab3fccbb828da7830b72245e56c1c07b52f5d",
   "bar_count": 43,

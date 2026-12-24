@@ -1,7 +1,9 @@
 {
   "symbol": "BPCL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:28.904Z",
+  "fetched_at": "2026-12-24T14:14:51.293Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BPCL?time=ALL",
   "raw_sha256": "5915ced84d30c4587bb731e4456aa9f5248fcf86a77c59dc8ca474a6c380d77f",
   "bar_count": 179,

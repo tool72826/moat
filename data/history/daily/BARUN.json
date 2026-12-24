@@ -1,7 +1,9 @@
 {
   "symbol": "BARUN",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:41:48.781Z",
+  "fetched_at": "2026-12-24T14:13:09.901Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BARUN?time=5Y",
   "raw_sha256": "8006b6bb32e1e538c12e2cc3dc6485405c31de64203b3c90608cc0522cfebc38",
   "bar_count": 1154,

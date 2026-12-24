@@ -1,7 +1,9 @@
 {
   "symbol": "BUNGAL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:23.251Z",
+  "fetched_at": "2026-12-24T14:13:44.795Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BUNGAL?time=5Y",
   "raw_sha256": "143a356095cdf2bb914b2c9ed011cc61520d0c2edf89be9eeaf31ecf5ada7745",
   "bar_count": 260,

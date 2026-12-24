@@ -1,7 +1,9 @@
 {
   "symbol": "BHDC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:16.641Z",
+  "fetched_at": "2026-12-24T14:14:38.870Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BHDC?time=ALL",
   "raw_sha256": "2057ea48a632d56b3da53e9d262af838b6c498c4f774c7fe55df629b5bff8881",
   "bar_count": 54,

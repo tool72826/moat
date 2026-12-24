@@ -1,7 +1,9 @@
 {
   "symbol": "AHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:41.229Z",
+  "fetched_at": "2026-12-24T14:14:03.001Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AHL?time=ALL",
   "raw_sha256": "d13489946c543d22495a1b6330f9ac60390327eb42f447e6955975b1139a1a09",
   "bar_count": 46,

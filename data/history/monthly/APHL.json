@@ -1,7 +1,9 @@
 {
   "symbol": "APHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:55.851Z",
+  "fetched_at": "2026-12-24T14:14:17.804Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/APHL?time=ALL",
   "raw_sha256": "cb66458a06259dde7179ea394c90efcce6a0c455d1c2c9e39dc37014533a8c87",
   "bar_count": 7,

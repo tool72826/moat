@@ -1,7 +1,9 @@
 {
   "symbol": "BFC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:08.070Z",
+  "fetched_at": "2026-12-24T14:14:30.204Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BFC?time=ALL",
   "raw_sha256": "b1c8338081642ab6a32d79300d33ac7af7ac10b976ced18bfed4b3526c854298",
   "bar_count": 109,

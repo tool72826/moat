@@ -1,7 +1,9 @@
 {
   "symbol": "CBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T05:42:27.860Z",
+  "fetched_at": "2026-12-24T14:13:49.386Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CBLPO?time=5Y",
   "raw_sha256": "e19cae6c50b49cbdadd0f24fcdb481c888173491dea5be0205b5314aeb862667",
   "bar_count": 9,

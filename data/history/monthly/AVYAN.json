@@ -1,7 +1,9 @@
 {
   "symbol": "AVYAN",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:42:59.462Z",
+  "fetched_at": "2026-12-24T14:14:21.406Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AVYAN?time=ALL",
   "raw_sha256": "8109f735f577f14649fc5d6283bf893451b767e151514dc23d221b90c0dad069",
   "bar_count": 52,

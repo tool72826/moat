@@ -1,7 +1,9 @@
 {
   "symbol": "BENH",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T05:43:07.356Z",
+  "fetched_at": "2026-12-24T14:14:29.496Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BENH?time=ALL",
   "raw_sha256": "20c598475e194062f7b4e631c7946371468b86bd61c5e22ecdb4f8199a53c9bc",
   "bar_count": 3,
