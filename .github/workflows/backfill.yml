@@ -1,0 +1,53 @@
+name: Backfill Prices
+on:
+  workflow_dispatch:
+    inputs:
+      start_date: { required: true, default: "2026-12-23" }
+      end_date:   { required: true, default: "2026-12-23" }
+permissions:
+  contents: write
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - env:
+          START: ${{ inputs.start_date }}
+          END: ${{ inputs.end_date }}
+        run: |
+          cat > /tmp/bf.mjs <<'EOF'
+          import fs from 'node:fs'; import crypto from 'node:crypto';
+          const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          fs.mkdirSync('data/prices',{recursive:true}); fs.mkdirSync('data/meta',{recursive:true});
+          const d1=new Date(process.env.END+'T00:00:00Z');
+          let ok=0,skip=0,miss=0;
+          for(let d=new Date(process.env.START+'T00:00:00Z'); d<=d1; d.setUTCDate(d.getUTCDate()+1)){
+            const date=d.toISOString().slice(0,10), pf=`data/prices/${date}.json`;
+            if(fs.existsSync(pf)){skip++;continue;}
+            const url=`https://raw.githubusercontent.com/viking303/nepse-data/main/daily_price_data/data_${date}_todays_price.csv`;
+            const now=new Date().toISOString(); let r,buf;
+            try{ r=await fetch(url); buf=Buffer.from(await r.arrayBuffer()); }
+            catch(e){ fs.writeFileSync(`data/meta/${date}.json`,JSON.stringify({date,status:'failed',fetched_at:now,source_url:url,error:String(e)},null,2)); continue; }
+            if(r.status!==200){ fs.writeFileSync(`data/meta/${date}.json`,JSON.stringify({date,status:'missing',fetched_at:now,source_url:url,http_status:r.status},null,2)); miss++; continue; }
+            const lines=buf.toString('utf8').trim().split(/\r?\n/);
+            const head=lines[0].split(',').map(s=>s.trim());
+            const sv=head.length>12?'viking303-csv-post-2026-07-23':'viking303-csv-pre-2026-07-23';
+            const rows=lines.slice(1).map(l=>{const c=l.split(',');const o={};head.forEach((h,i)=>o[h]=c[i]??null);return o;});
+            const env={date,fetched_at:now,source_url:url,raw_sha256:sha(buf),schema_version:sv,price_basis:'UNADJUSTED',row_count:rows.length};
+            fs.writeFileSync(pf,JSON.stringify({...env,rows},null,2));
+            fs.writeFileSync(`data/meta/${date}.json`,JSON.stringify({...env,status:'ok',http_status:200,gaps:[],warnings:['UNADJUSTED; isAdjust non-functional.','viking303 and ShareHub share merolagani upstream — not independent.','Raw CSV headers preserved verbatim; close never aliased to LTP.']},null,2));
+            ok++; await new Promise(r=>setTimeout(r,400));
+          }
+          console.log(JSON.stringify({ok,skip,miss}));
+          EOF
+          node /tmp/bf.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit --allow-empty -m "BACKFILL: ${{ inputs.start_date }}..${{ inputs.end_date }}"
+          git pull --rebase --autostash
+          git push
