@@ -1,0 +1,139 @@
+{
+  "symbol": "AMFI",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:42:51.554Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AMFI?time=ALL",
+  "raw_sha256": "70623efbed59d6a319c73c87f050ab3aec04c77f0e75fc35edddd5e3d1c64179",
+  "bar_count": 16,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2018-04-05",
+      "open": 246,
+      "high": 333,
+      "low": 246,
+      "close": 333,
+      "volume": 160
+    },
+    {
+      "date": "2018-05-02",
+      "open": 333,
+      "high": 376,
+      "low": 0,
+      "close": 376,
+      "volume": 70
+    },
+    {
+      "date": "2018-06-17",
+      "open": 383,
+      "high": 459,
+      "low": 383,
+      "close": 459,
+      "volume": 60
+    },
+    {
+      "date": "2018-07-01",
+      "open": 468,
+      "high": 634,
+      "low": 468,
+      "close": 622,
+      "volume": 140
+    },
+    {
+      "date": "2018-08-02",
+      "open": 634,
+      "high": 930,
+      "low": 634,
+      "close": 845,
+      "volume": 24516
+    },
+    {
+      "date": "2018-09-02",
+      "open": 855,
+      "high": 1000,
+      "low": 835,
+      "close": 895,
+      "volume": 28639
+    },
+    {
+      "date": "2018-10-01",
+      "open": 892,
+      "high": 919,
+      "low": 820,
+      "close": 854,
+      "volume": 10418
+    },
+    {
+      "date": "2018-11-01",
+      "open": 850,
+      "high": 905,
+      "low": 705,
+      "close": 705,
+      "volume": 11546
+    },
+    {
+      "date": "2018-12-02",
+      "open": 710,
+      "high": 788,
+      "low": 571,
+      "close": 720,
+      "volume": 22815
+    },
+    {
+      "date": "2019-01-01",
+      "open": 720,
+      "high": 790,
+      "low": 690,
+      "close": 751,
+      "volume": 11087
+    },
+    {
+      "date": "2019-02-03",
+      "open": 737,
+      "high": 751,
+      "low": 668,
+      "close": 672,
+      "volume": 4585
+    },
+    {
+      "date": "2019-03-03",
+      "open": 659,
+      "high": 673,
+      "low": 618,
+      "close": 655,
+      "volume": 5960
+    },
+    {
+      "date": "2019-04-01",
+      "open": 643,
+      "high": 678,
+      "low": 550,
+      "close": 590,
+      "volume": 10391
+    },
+    {
+      "date": "2019-05-02",
+      "open": 580,
+      "high": 591,
+      "low": 528,
+      "close": 540,
+      "volume": 8678
+    },
+    {
+      "date": "2019-06-02",
+      "open": 530,
+      "high": 536,
+      "low": 507,
+      "close": 529,
+      "volume": 1165
+    },
+    {
+      "date": "2019-10-22",
+      "open": 529,
+      "high": 529,
+      "low": 529,
+      "close": 529,
+      "volume": 10
+    }
+  ]
+}

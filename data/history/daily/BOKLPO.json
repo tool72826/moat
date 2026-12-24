@@ -1,0 +1,35 @@
+{
+  "symbol": "BOKLPO",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-24T05:42:15.898Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BOKLPO?time=5Y",
+  "raw_sha256": "799ee3c8b782403db50b33b8ce03c4eeab0c02d3e4d706df90d1cc74bcbc40a9",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-04-11",
+      "open": 141,
+      "high": 141,
+      "low": 141,
+      "close": 141,
+      "volume": 26352
+    },
+    {
+      "date": "2022-05-10",
+      "open": 141,
+      "high": 141,
+      "low": 141,
+      "close": 141,
+      "volume": 32000
+    },
+    {
+      "date": "2022-06-13",
+      "open": 141,
+      "high": 141,
+      "low": 141,
+      "close": 141,
+      "volume": 5755
+    }
+  ]
+}

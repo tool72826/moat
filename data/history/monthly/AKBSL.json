@@ -1,0 +1,107 @@
+{
+  "symbol": "AKBSL",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:42:44.149Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AKBSL?time=ALL",
+  "raw_sha256": "1820b357ade31a6cc52fb7f48981271cc43fca4de12fcd0c0367a82592f365da",
+  "bar_count": 12,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2019-08-26",
+      "open": 263,
+      "high": 318,
+      "low": 263,
+      "close": 318,
+      "volume": 130
+    },
+    {
+      "date": "2019-09-01",
+      "open": 324,
+      "high": 488,
+      "low": 324,
+      "close": 411,
+      "volume": 55663
+    },
+    {
+      "date": "2019-10-01",
+      "open": 409,
+      "high": 423,
+      "low": 397,
+      "close": 407,
+      "volume": 5820
+    },
+    {
+      "date": "2019-11-03",
+      "open": 414,
+      "high": 450,
+      "low": 403,
+      "close": 425,
+      "volume": 20415
+    },
+    {
+      "date": "2019-12-01",
+      "open": 425,
+      "high": 497,
+      "low": 421,
+      "close": 465,
+      "volume": 40736
+    },
+    {
+      "date": "2022-01-02",
+      "open": 1548,
+      "high": 1610,
+      "low": 1539,
+      "close": 1575,
+      "volume": 5594
+    },
+    {
+      "date": "2022-06-10",
+      "open": 390.76,
+      "high": 1111.9,
+      "low": 390.76,
+      "close": 1111.9,
+      "volume": 54118
+    },
+    {
+      "date": "2022-07-01",
+      "open": 1134,
+      "high": 1407.6,
+      "low": 1134,
+      "close": 1370,
+      "volume": 50396
+    },
+    {
+      "date": "2022-12-20",
+      "open": 1397.4,
+      "high": 1790,
+      "low": 1397.4,
+      "close": 1555.1,
+      "volume": 70784
+    },
+    {
+      "date": "2023-01-01",
+      "open": 1555,
+      "high": 1907,
+      "low": 1216,
+      "close": 1217,
+      "volume": 96930
+    },
+    {
+      "date": "2023-02-01",
+      "open": 1201,
+      "high": 1249,
+      "low": 847,
+      "close": 1045,
+      "volume": 29651
+    },
+    {
+      "date": "2023-03-01",
+      "open": 1060,
+      "high": 1060,
+      "low": 888,
+      "close": 919,
+      "volume": 14603
+    }
+  ]
+}

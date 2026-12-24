@@ -1,0 +1,67 @@
+{
+  "symbol": "APHL",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:42:55.851Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/APHL?time=ALL",
+  "raw_sha256": "cb66458a06259dde7179ea394c90efcce6a0c455d1c2c9e39dc37014533a8c87",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-06-10",
+      "open": 299.7,
+      "high": 1053.4,
+      "low": 299.7,
+      "close": 849.9,
+      "volume": 286233
+    },
+    {
+      "date": "2026-07-01",
+      "open": 807.5,
+      "high": 954.8,
+      "low": 800,
+      "close": 839,
+      "volume": 597158
+    },
+    {
+      "date": "2026-08-03",
+      "open": 815,
+      "high": 860,
+      "low": 651,
+      "close": 670.6,
+      "volume": 213685
+    },
+    {
+      "date": "2026-09-01",
+      "open": 655.1,
+      "high": 731,
+      "low": 611,
+      "close": 617.1,
+      "volume": 129542
+    },
+    {
+      "date": "2026-10-01",
+      "open": 613,
+      "high": 632,
+      "low": 550,
+      "close": 584.6,
+      "volume": 97668
+    },
+    {
+      "date": "2026-11-02",
+      "open": 584.6,
+      "high": 616,
+      "low": 545.6,
+      "close": 571.1,
+      "volume": 76200
+    },
+    {
+      "date": "2026-12-01",
+      "open": 555.2,
+      "high": 575,
+      "low": 508,
+      "close": 534.9,
+      "volume": 90360
+    }
+  ]
+}

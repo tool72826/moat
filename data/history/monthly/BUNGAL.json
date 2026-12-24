@@ -1,0 +1,123 @@
+{
+  "symbol": "BUNGAL",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:43:35.273Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BUNGAL?time=ALL",
+  "raw_sha256": "5790a4b9937206e1769c9ddb3474dfad91a67240780f74a5491cb58b8fadc322",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-11-10",
+      "open": 302.4,
+      "high": 647.6,
+      "low": 302.4,
+      "close": 555.2,
+      "volume": 650369
+    },
+    {
+      "date": "2025-12-01",
+      "open": 550,
+      "high": 675,
+      "low": 544,
+      "close": 592,
+      "volume": 1240815
+    },
+    {
+      "date": "2026-01-01",
+      "open": 587,
+      "high": 822,
+      "low": 587,
+      "close": 720,
+      "volume": 1954201
+    },
+    {
+      "date": "2026-02-01",
+      "open": 710,
+      "high": 752,
+      "low": 616,
+      "close": 642,
+      "volume": 470094
+    },
+    {
+      "date": "2026-03-01",
+      "open": 629.2,
+      "high": 727,
+      "low": 614,
+      "close": 626,
+      "volume": 430867
+    },
+    {
+      "date": "2026-04-01",
+      "open": 620,
+      "high": 648.7,
+      "low": 555,
+      "close": 571,
+      "volume": 377614
+    },
+    {
+      "date": "2026-05-04",
+      "open": 550,
+      "high": 841,
+      "low": 550,
+      "close": 841,
+      "volume": 1159174
+    },
+    {
+      "date": "2026-06-01",
+      "open": 799,
+      "high": 895,
+      "low": 625.7,
+      "close": 639,
+      "volume": 2089467
+    },
+    {
+      "date": "2026-07-01",
+      "open": 639,
+      "high": 723,
+      "low": 555.8,
+      "close": 597,
+      "volume": 1237303
+    },
+    {
+      "date": "2026-08-03",
+      "open": 608,
+      "high": 627,
+      "low": 510,
+      "close": 510.1,
+      "volume": 394112
+    },
+    {
+      "date": "2026-09-01",
+      "open": 505,
+      "high": 559,
+      "low": 499.3,
+      "close": 500.3,
+      "volume": 230497
+    },
+    {
+      "date": "2026-10-01",
+      "open": 500,
+      "high": 505,
+      "low": 451,
+      "close": 470,
+      "volume": 184835
+    },
+    {
+      "date": "2026-11-02",
+      "open": 461,
+      "high": 491,
+      "low": 453,
+      "close": 470,
+      "volume": 179685
+    },
+    {
+      "date": "2026-12-01",
+      "open": 464,
+      "high": 488.6,
+      "low": 449,
+      "close": 464,
+      "volume": 162554
+    }
+  ]
+}

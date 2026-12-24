@@ -1,0 +1,59 @@
+{
+  "symbol": "BHBLPO",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:43:15.206Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BHBLPO?time=ALL",
+  "raw_sha256": "470eed3f5194acd9169e14618d8201518f08fb7831bf1f98597c0761f8364317",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2015-03-23",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 10500
+    },
+    {
+      "date": "2015-12-02",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 160301
+    },
+    {
+      "date": "2016-06-26",
+      "open": 295,
+      "high": 290,
+      "low": 266,
+      "close": 266,
+      "volume": 99068
+    },
+    {
+      "date": "2016-12-12",
+      "open": 261,
+      "high": 261,
+      "low": 261,
+      "close": 261,
+      "volume": 5600
+    },
+    {
+      "date": "2017-10-30",
+      "open": 163,
+      "high": 163,
+      "low": 163,
+      "close": 163,
+      "volume": 8400
+    },
+    {
+      "date": "2017-12-28",
+      "open": 163,
+      "high": 163,
+      "low": 163,
+      "close": 163,
+      "volume": 200
+    }
+  ]
+}

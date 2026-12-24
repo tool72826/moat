@@ -1,0 +1,99 @@
+{
+  "symbol": "BPW",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:43:29.606Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BPW?time=ALL",
+  "raw_sha256": "fa0453c585e441e2095f4f96f4e5f66e6f20f500072be2af0f86534b62b416f0",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-05-04",
+      "open": 233.1,
+      "high": 379.8,
+      "low": 233.1,
+      "close": 379.8,
+      "volume": 350
+    },
+    {
+      "date": "2023-06-01",
+      "open": 387.3,
+      "high": 1285,
+      "low": 387.3,
+      "close": 1285,
+      "volume": 3985
+    },
+    {
+      "date": "2023-07-02",
+      "open": 1310.7,
+      "high": 1710,
+      "low": 1108,
+      "close": 1265,
+      "volume": 47094
+    },
+    {
+      "date": "2023-08-01",
+      "open": 1265,
+      "high": 1290,
+      "low": 1093,
+      "close": 1170.9,
+      "volume": 12069
+    },
+    {
+      "date": "2023-09-03",
+      "open": 1150,
+      "high": 1265,
+      "low": 1088.2,
+      "close": 1135,
+      "volume": 6341
+    },
+    {
+      "date": "2023-10-01",
+      "open": 1130,
+      "high": 1139,
+      "low": 840,
+      "close": 922,
+      "volume": 9811
+    },
+    {
+      "date": "2023-11-01",
+      "open": 906.1,
+      "high": 1117.9,
+      "low": 843.3,
+      "close": 985,
+      "volume": 7459
+    },
+    {
+      "date": "2023-12-03",
+      "open": 972,
+      "high": 1718,
+      "low": 951.6,
+      "close": 1364.4,
+      "volume": 26384
+    },
+    {
+      "date": "2024-01-01",
+      "open": 1337.2,
+      "high": 1600,
+      "low": 1337.2,
+      "close": 1406,
+      "volume": 32154
+    },
+    {
+      "date": "2024-02-01",
+      "open": 1430,
+      "high": 1450,
+      "low": 1035,
+      "close": 1300,
+      "volume": 23909
+    },
+    {
+      "date": "2024-03-03",
+      "open": 1326,
+      "high": 1326,
+      "low": 1140.1,
+      "close": 1141.5,
+      "volume": 3824
+    }
+  ]
+}

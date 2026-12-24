@@ -1,0 +1,67 @@
+{
+  "symbol": "ALBSLP",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:42:47.723Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALBSLP?time=ALL",
+  "raw_sha256": "75ed738c475984e9abec8b2afe06e2fee0e914b110755a73f6e532327f3255ae",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-06-27",
+      "open": 542,
+      "high": 542,
+      "low": 542,
+      "close": 542,
+      "volume": 64414
+    },
+    {
+      "date": "2024-08-15",
+      "open": 542,
+      "high": 542,
+      "low": 542,
+      "close": 542,
+      "volume": 106573
+    },
+    {
+      "date": "2024-09-29",
+      "open": 542,
+      "high": 542,
+      "low": 531.2,
+      "close": 531.2,
+      "volume": 13269
+    },
+    {
+      "date": "2024-10-20",
+      "open": 531.2,
+      "high": 531.2,
+      "low": 531.2,
+      "close": 531.2,
+      "volume": 75585
+    },
+    {
+      "date": "2025-05-27",
+      "open": 442,
+      "high": 442,
+      "low": 442,
+      "close": 442,
+      "volume": 4204
+    },
+    {
+      "date": "2025-06-08",
+      "open": 442,
+      "high": 442,
+      "low": 442,
+      "close": 442,
+      "volume": 12000
+    },
+    {
+      "date": "2025-08-18",
+      "open": 549,
+      "high": 549,
+      "low": 549,
+      "close": 549,
+      "volume": 39171
+    }
+  ]
+}

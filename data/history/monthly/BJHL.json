@@ -1,0 +1,91 @@
+{
+  "symbol": "BJHL",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:43:19.514Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BJHL?time=ALL",
+  "raw_sha256": "721a8cc8fa99a9c7be001f54b86c73da887113d9ed9e5790d2dd067187589eba",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-03-22",
+      "open": 270.1,
+      "high": 578.6,
+      "low": 270.1,
+      "close": 578.6,
+      "volume": 1708
+    },
+    {
+      "date": "2026-04-01",
+      "open": 590.1,
+      "high": 1305,
+      "low": 590.1,
+      "close": 1035,
+      "volume": 690989
+    },
+    {
+      "date": "2026-05-04",
+      "open": 1035,
+      "high": 1064.9,
+      "low": 906,
+      "close": 936,
+      "volume": 231220
+    },
+    {
+      "date": "2026-06-01",
+      "open": 936,
+      "high": 946.9,
+      "low": 772,
+      "close": 790.2,
+      "volume": 215097
+    },
+    {
+      "date": "2026-07-01",
+      "open": 795,
+      "high": 935,
+      "low": 608.2,
+      "close": 731.3,
+      "volume": 239538
+    },
+    {
+      "date": "2026-08-03",
+      "open": 731,
+      "high": 757,
+      "low": 626,
+      "close": 639,
+      "volume": 224164
+    },
+    {
+      "date": "2026-09-01",
+      "open": 639,
+      "high": 685,
+      "low": 580,
+      "close": 599,
+      "volume": 174941
+    },
+    {
+      "date": "2026-10-01",
+      "open": 582,
+      "high": 597.9,
+      "low": 527,
+      "close": 572,
+      "volume": 87574
+    },
+    {
+      "date": "2026-11-02",
+      "open": 543.4,
+      "high": 598.9,
+      "low": 475,
+      "close": 482.9,
+      "volume": 81045
+    },
+    {
+      "date": "2026-12-01",
+      "open": 469.2,
+      "high": 509.9,
+      "low": 466.4,
+      "close": 498,
+      "volume": 55790
+    }
+  ]
+}

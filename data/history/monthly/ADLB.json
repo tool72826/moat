@@ -1,0 +1,99 @@
+{
+  "symbol": "ADLB",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-24T05:42:37.642Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ADLB?time=ALL",
+  "raw_sha256": "69151095b1f37db807247c58f84a1e1c5589e0ebca5f8f429d7e5077225e36f6",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-02",
+      "open": 511.2,
+      "high": 521.4,
+      "low": 511.2,
+      "close": 521.4,
+      "volume": 20
+    },
+    {
+      "date": "2022-07-22",
+      "open": 256.8,
+      "high": 261.9,
+      "low": 256.8,
+      "close": 261.9,
+      "volume": 30
+    },
+    {
+      "date": "2022-08-08",
+      "open": 267.1,
+      "high": 277.8,
+      "low": 267.1,
+      "close": 277.8,
+      "volume": 52
+    },
+    {
+      "date": "2022-09-01",
+      "open": 277.8,
+      "high": 318.7,
+      "low": 277.8,
+      "close": 318.7,
+      "volume": 110
+    },
+    {
+      "date": "2022-12-01",
+      "open": 325,
+      "high": 481.8,
+      "low": 325,
+      "close": 481.8,
+      "volume": 210
+    },
+    {
+      "date": "2023-01-01",
+      "open": 491.4,
+      "high": 1594.2,
+      "low": 491.4,
+      "close": 1594.2,
+      "volume": 1210
+    },
+    {
+      "date": "2023-02-01",
+      "open": 1626,
+      "high": 2705,
+      "low": 1402,
+      "close": 1512.5,
+      "volume": 27422
+    },
+    {
+      "date": "2023-03-01",
+      "open": 1542.7,
+      "high": 1675,
+      "low": 1161,
+      "close": 1161,
+      "volume": 11660
+    },
+    {
+      "date": "2023-04-02",
+      "open": 1161,
+      "high": 1731,
+      "low": 955.5,
+      "close": 1340,
+      "volume": 11319
+    },
+    {
+      "date": "2023-05-02",
+      "open": 1313.2,
+      "high": 1367.9,
+      "low": 1134,
+      "close": 1153,
+      "volume": 8476
+    },
+    {
+      "date": "2023-06-01",
+      "open": 1155,
+      "high": 1267,
+      "low": 1090,
+      "close": 1180,
+      "volume": 7140
+    }
+  ]
+}

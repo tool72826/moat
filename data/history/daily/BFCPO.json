@@ -1,0 +1,123 @@
+{
+  "symbol": "BFCPO",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-24T05:41:57.013Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BFCPO?time=5Y",
+  "raw_sha256": "6cfcca620a7891c9f719291e61a8d1be638804100bda83a33a6df186f909ece6",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-02-13",
+      "open": 275,
+      "high": 275,
+      "low": 275,
+      "close": 275,
+      "volume": 25000
+    },
+    {
+      "date": "2022-04-19",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 14709
+    },
+    {
+      "date": "2022-06-01",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 33954
+    },
+    {
+      "date": "2023-03-23",
+      "open": 183,
+      "high": 183,
+      "low": 183,
+      "close": 183,
+      "volume": 63437
+    },
+    {
+      "date": "2023-06-27",
+      "open": 188,
+      "high": 188,
+      "low": 188,
+      "close": 188,
+      "volume": 3000
+    },
+    {
+      "date": "2025-03-04",
+      "open": 350,
+      "high": 350,
+      "low": 350,
+      "close": 350,
+      "volume": 2000
+    },
+    {
+      "date": "2025-03-12",
+      "open": 350,
+      "high": 350,
+      "low": 350,
+      "close": 350,
+      "volume": 54000
+    },
+    {
+      "date": "2025-04-24",
+      "open": 343,
+      "high": 343,
+      "low": 336.2,
+      "close": 336.2,
+      "volume": 29220
+    },
+    {
+      "date": "2025-05-15",
+      "open": 330,
+      "high": 330,
+      "low": 330,
+      "close": 330,
+      "volume": 100000
+    },
+    {
+      "date": "2025-05-18",
+      "open": 324,
+      "high": 324,
+      "low": 324,
+      "close": 324,
+      "volume": 100000
+    },
+    {
+      "date": "2025-06-02",
+      "open": 324,
+      "high": 324,
+      "low": 324,
+      "close": 324,
+      "volume": 185000
+    },
+    {
+      "date": "2025-08-07",
+      "open": 285,
+      "high": 285,
+      "low": 279.3,
+      "close": 279.3,
+      "volume": 83700
+    },
+    {
+      "date": "2025-08-11",
+      "open": 273.8,
+      "high": 273.8,
+      "low": 273.8,
+      "close": 273.8,
+      "volume": 71160
+    },
+    {
+      "date": "2026-05-19",
+      "open": 250,
+      "high": 250,
+      "low": 250,
+      "close": 250,
+      "volume": 37193
+    }
+  ]
+}

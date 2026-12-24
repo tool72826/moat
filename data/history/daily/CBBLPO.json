@@ -1,0 +1,67 @@
+{
+  "symbol": "CBBLPO",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-24T05:42:25.602Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CBBLPO?time=5Y",
+  "raw_sha256": "2ed25476d249c61f04a167e0c65a67085892c2e025cd43c4be7a545d34ec4f42",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-03-24",
+      "open": 696,
+      "high": 696,
+      "low": 696,
+      "close": 696,
+      "volume": 83000
+    },
+    {
+      "date": "2024-12-08",
+      "open": 526,
+      "high": 526,
+      "low": 526,
+      "close": 526,
+      "volume": 2500
+    },
+    {
+      "date": "2025-07-14",
+      "open": 526,
+      "high": 526,
+      "low": 526,
+      "close": 391.25,
+      "volume": 244480
+    },
+    {
+      "date": "2025-09-21",
+      "open": 391.25,
+      "high": 391.25,
+      "low": 391.25,
+      "close": 391.25,
+      "volume": 142290
+    },
+    {
+      "date": "2025-12-11",
+      "open": 391.25,
+      "high": 391.25,
+      "low": 391.25,
+      "close": 391.25,
+      "volume": 1000
+    },
+    {
+      "date": "2026-02-24",
+      "open": 390,
+      "high": 395,
+      "low": 390,
+      "close": 395,
+      "volume": 151612
+    },
+    {
+      "date": "2026-09-03",
+      "open": 511,
+      "high": 511,
+      "low": 511,
+      "close": 511,
+      "volume": 4414
+    }
+  ]
+}
