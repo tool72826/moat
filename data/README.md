@@ -80,3 +80,12 @@ No secrets are required; all endpoints are public.
   - Raw ShareHub `activeStatus` mapping: `A`/`N` → `"active"` (`N` = open-ended SIP mutual funds), `D` → `"delisted"`, `M` → `"merged"`, `S`/`I` → `"suspended"` (`I` = inactive).
   - On partial or complete fetch failure, `master.json` is never overwritten; failure metadata is written to `data/meta/securities-YYYY-MM-DD.json` and the script exits `0`.
 
+### 7. `data/history/daily/{symbol}.json` & `data/history/monthly/{symbol}.json` (`scripts/fetch-history.ts`, `.github/workflows/history.yml`)
+- Trigger: manual `workflow_dispatch` only with inputs `symbols_per_run` (default `100`) and `offset` (default `0`). Run ~10 times (`offset` `0, 100, ..., 900`) to cover 945 symbols in `data/securities/master.json`.
+- Endpoint (no auth): `https://sharehubnepal.com/data/api/v1/price-history/graph/candle/{symbol}?time=5Y` (daily) and `?time=ALL` (monthly).
+  - Note: `/live/api/v1/price-history/graph/candle/{symbol}` returns HTTP `404`; `/data/api/v1/...` returns HTTP `200`.
+- Daily schema (`data/history/daily/{symbol}.json`): `{ symbol, granularity: "DAILY", fetched_at, source_url, raw_sha256, bar_count, price_basis: "UNADJUSTED", bars: [{ date, open, high, low, close, volume }] }`.
+- Monthly schema (`data/history/monthly/{symbol}.json`): same envelope with `granularity: "MONTHLY"` explicitly — never mixed with daily bars.
+- Failure/run ledger: `data/meta/history-YYYY-MM-DD.json` records per-run counts and any failed symbols while continuing the slice and exiting `0`.
+- Absent fields remain `null`; `close` is never aliased to `ltp`; symbols containing `/` (e.g., `GBILD86/87`) are URL-encoded in requests and sanitized with `_` in filenames.
+
