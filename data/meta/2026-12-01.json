@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "fetched_at": "2026-12-24T01:57:32.585Z",
+  "source_url": "https://raw.githubusercontent.com/viking303/nepse-data/main/daily_price_data/data_2026-12-01_todays_price.csv",
+  "raw_sha256": "11dc4aed9ecc425cf8ec8511a1d6b2b46e184381ed7f988e8d203eea21cd792a",
+  "schema_version": "viking303-csv-post-2026-07-23",
+  "price_basis": "UNADJUSTED",
+  "row_count": 358,
+  "status": "ok",
+  "http_status": 200,
+  "gaps": [],
+  "warnings": [
+    "UNADJUSTED; isAdjust non-functional.",
+    "viking303 and ShareHub share merolagani upstream — not independent.",
+    "Raw CSV headers preserved verbatim; close never aliased to LTP."
+  ]
+}
