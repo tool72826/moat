@@ -1,6 +1,6 @@
 {
   "schema_version": "sharehub-corporate-actions-v1",
-  "updated_at": "2026-12-24T17:15:10.022Z",
+  "updated_at": "2026-12-25T17:14:52.083Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
   "source_urls": [
     "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
@@ -9,7 +9,7 @@
     "https://sharehubnepal.com/data/api/v1/announcement?Page=2&Size=100",
     "https://sharehubnepal.com/data/api/v1/announcement?Page=3&Size=100"
   ],
-  "raw_sha256": "e1ba50b7df87dbd236f799c0dc99085cea7285c86f97279ee79428ae4b0d53bc",
+  "raw_sha256": "22f3491177f195279079bfa3899057cb26f2a7953f3e7725ae3c323b55f47368",
   "entry_count": 263,
   "warnings": [
     "Append-only ledger: existing entries are never overwritten or removed.",
@@ -17,13 +17,13 @@
     "ShareHub announcement timestamps (time field) are unix MILLISECONDS when present."
   ],
   "last_run": {
-    "fetched_at": "2026-12-24T17:15:10.022Z",
+    "fetched_at": "2026-12-25T17:14:52.083Z",
     "appended_total": 0,
     "sources": [
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "4d78235c1feab766b3017d5f592fd4efffe7930d19f3d1c68b509c3f9ea3fd38",
+        "raw_sha256": "224cf56b401bc050e7d18e7aaa62724157526e554aee7a9f2b187b005a3af15e",
         "extracted": 166,
         "appended": 0,
         "error": null
@@ -31,7 +31,7 @@
       {
         "source_url": "https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100",
         "http_status": 200,
-        "raw_sha256": "b90246accb81109671051c775a22a95c6692cacdf9d83418d1f7ad72a51abe30",
+        "raw_sha256": "de279c72fa1c00cb0458bfd8480acecfea693e509f2906300833e0693323be3d",
         "extracted": 11,
         "appended": 0,
         "error": null

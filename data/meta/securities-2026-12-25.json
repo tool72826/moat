@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-25",
+  "fetched_at": "2026-12-25T17:15:01.716Z",
+  "status": "ok",
+  "source_url": "https://sharehubnepal.com/data/api/v1/security?Page=1..10&Size=100",
+  "http_status": 200,
+  "raw_sha256": "3ed4175807c0ddee904397d48a3f2bffebc0c26696c4343b6b8212c5f407a360",
+  "total_items_reported": 981,
+  "fetched_count": 981,
+  "master_total": 981,
+  "newly_added": 0,
+  "disappeared_symbols": [],
+  "name_changes": [],
+  "counts_by_status": {
+    "active": 663,
+    "delisted": 283,
+    "merged": 1,
+    "suspended": 34
+  },
+  "counts_by_share_class": {
+    "public": 698,
+    "promoter": 283
+  },
+  "source_active_status_counts": {
+    "N": 50,
+    "A": 613,
+    "D": 283,
+    "S": 29,
+    "I": 5,
+    "M": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=1&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "ef87a843c054c25d90bd61a81f6c74f1b12ef889e3ace6d94071cd046b941878",
+      "error": null
+    },
+    {
+      "page": 2,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=2&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "16388159c9a85b0afee94dbaabf7e63b5743d8eebffbf0e9b6c7a9a3f54142d7",
+      "error": null
+    },
+    {
+      "page": 3,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=3&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "b7b6b18d9961b83f5452f307a284f30cc9c7e4062ab46188db20fc7c5331fc42",
+      "error": null
+    },
+    {
+      "page": 4,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=4&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "3a3aa855506d75ab0eb6e170370dc11104feed131cae4fa065cc53fcb0528534",
+      "error": null
+    },
+    {
+      "page": 5,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=5&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "5ec266b6026f189a8356eb42d459536558dbe9d75c11d8c0b6823652071a1b85",
+      "error": null
+    },
+    {
+      "page": 6,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=6&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "8f2030c39d957956557cf3f75f77160548f75994bddf8c4c3456333403638784",
+      "error": null
+    },
+    {
+      "page": 7,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=7&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "98efa5135cbacd17b1698957f8ab2d9556e98c74537339b34674e9c3890eefe8",
+      "error": null
+    },
+    {
+      "page": 8,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=8&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "4235c8ef8526a8dc0e949293abba9c1d1b98b5ec1edf2e6fbbdda98899cb634b",
+      "error": null
+    },
+    {
+      "page": 9,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=9&Size=100",
+      "http_status": 200,
+      "item_count": 100,
+      "raw_sha256": "cfe71fd12f07e33365d6f7f2a691447a20897ce4badcea3a3925df568619519a",
+      "error": null
+    },
+    {
+      "page": 10,
+      "url": "https://sharehubnepal.com/data/api/v1/security?Page=10&Size=100",
+      "http_status": 200,
+      "item_count": 81,
+      "raw_sha256": "5924bbbccee9e0a98c7917c841d4e39b47e2cdafca571c0f50c57c6b3b4737d9",
+      "error": null
+    }
+  ],
+  "gaps": [
+    "https://www.nepalstock.com/: Angular SPA — not scraped without a browser (permanent gap)."
+  ],
+  "warnings": [
+    "ShareHub v1/security does not provide listed_date, delisted_date, merged_into, or swap_ratio; these remain null unless stated by a verified source.",
+    "activeStatus mapping: A/N->active (N=Open Ended Mutual Fund SIP), D->delisted, M->merged, S/I->suspended (I=inactive)."
+  ]
+}
