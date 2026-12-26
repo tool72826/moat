@@ -1,0 +1,165 @@
+{
+  "symbol": "EICPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:42:23.406Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EICPO?time=ALL",
+  "raw_sha256": "a7ccb1c71a24102823b15e9f367ceede5c7815cc35259a304a4b7da361c9f30a",
+  "bar_count": 19,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2020-11-26",
+      "open": 315,
+      "high": 321,
+      "low": 289,
+      "close": 303,
+      "volume": 7215
+    },
+    {
+      "date": "2020-12-01",
+      "open": 303,
+      "high": 308,
+      "low": 241,
+      "close": 279,
+      "volume": 212233
+    },
+    {
+      "date": "2021-01-03",
+      "open": 274,
+      "high": 432,
+      "low": 267,
+      "close": 432,
+      "volume": 294246
+    },
+    {
+      "date": "2021-02-01",
+      "open": 424,
+      "high": 511,
+      "low": 401,
+      "close": 409,
+      "volume": 392153
+    },
+    {
+      "date": "2021-03-01",
+      "open": 415,
+      "high": 428,
+      "low": 366,
+      "close": 400,
+      "volume": 128142
+    },
+    {
+      "date": "2021-04-01",
+      "open": 400,
+      "high": 424,
+      "low": 345,
+      "close": 392,
+      "volume": 112373
+    },
+    {
+      "date": "2021-05-02",
+      "open": 385,
+      "high": 409,
+      "low": 361,
+      "close": 386,
+      "volume": 109466
+    },
+    {
+      "date": "2021-06-01",
+      "open": 391,
+      "high": 436,
+      "low": 362,
+      "close": 404,
+      "volume": 244718
+    },
+    {
+      "date": "2021-07-01",
+      "open": 396,
+      "high": 519,
+      "low": 389,
+      "close": 470,
+      "volume": 459316
+    },
+    {
+      "date": "2021-08-01",
+      "open": 479.4,
+      "high": 530.1,
+      "low": 451.9,
+      "close": 479,
+      "volume": 243898
+    },
+    {
+      "date": "2021-09-01",
+      "open": 469.5,
+      "high": 488.9,
+      "low": 363,
+      "close": 403.6,
+      "volume": 52843
+    },
+    {
+      "date": "2021-10-04",
+      "open": 395.6,
+      "high": 484,
+      "low": 348.3,
+      "close": 460,
+      "volume": 139156
+    },
+    {
+      "date": "2021-11-01",
+      "open": 465,
+      "high": 477.4,
+      "low": 393.4,
+      "close": 408,
+      "volume": 74142
+    },
+    {
+      "date": "2021-12-01",
+      "open": 410,
+      "high": 443,
+      "low": 325.9,
+      "close": 412.8,
+      "volume": 70393
+    },
+    {
+      "date": "2022-01-02",
+      "open": 421,
+      "high": 514.8,
+      "low": 394.5,
+      "close": 470,
+      "volume": 139210
+    },
+    {
+      "date": "2022-02-01",
+      "open": 475,
+      "high": 510,
+      "low": 432.5,
+      "close": 442.4,
+      "volume": 82538
+    },
+    {
+      "date": "2022-03-02",
+      "open": 440,
+      "high": 499.4,
+      "low": 423.1,
+      "close": 441,
+      "volume": 38738
+    },
+    {
+      "date": "2022-04-07",
+      "open": 433,
+      "high": 441.6,
+      "low": 366.4,
+      "close": 394.9,
+      "volume": 9378
+    },
+    {
+      "date": "2022-05-04",
+      "open": 387.1,
+      "high": 387.1,
+      "low": 325.2,
+      "close": 325.2,
+      "volume": 1984
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "symbol": "CMB",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:41:46.927Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CMB?time=ALL",
+  "raw_sha256": "bff58b0c3c65327ccc7086909175d78006b1e055d6b659ea050103861771b403",
+  "bar_count": 1,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2019-05-21",
+      "open": 22,
+      "high": 140,
+      "low": 140,
+      "close": 140,
+      "volume": 328568
+    }
+  ]
+}

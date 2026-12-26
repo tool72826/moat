@@ -1,0 +1,125 @@
+{
+  "symbol": "FMDBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:41:18.475Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/FMDBLP?time=5Y",
+  "raw_sha256": "b46b6352471fde066c739fd0b498fa45df1e5e09abf3502cc986a2c5eaf6e75e",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-09",
+      "open": 447,
+      "high": 447,
+      "low": 447,
+      "close": 447,
+      "volume": 18000
+    },
+    {
+      "date": "2022-01-16",
+      "open": 447,
+      "high": 447,
+      "low": 447,
+      "close": 447,
+      "volume": 14054
+    },
+    {
+      "date": "2023-05-21",
+      "open": 292,
+      "high": 292,
+      "low": 292,
+      "close": 292,
+      "volume": 24620
+    },
+    {
+      "date": "2023-05-22",
+      "open": 292,
+      "high": 292,
+      "low": 292,
+      "close": 292,
+      "volume": 19000
+    },
+    {
+      "date": "2023-05-23",
+      "open": 292,
+      "high": 292,
+      "low": 292,
+      "close": 292,
+      "volume": 65000
+    },
+    {
+      "date": "2023-09-17",
+      "open": 349,
+      "high": 349,
+      "low": 349,
+      "close": 349,
+      "volume": 15400
+    },
+    {
+      "date": "2024-05-05",
+      "open": 349,
+      "high": 349,
+      "low": 349,
+      "close": 349,
+      "volume": 150000
+    },
+    {
+      "date": "2024-07-08",
+      "open": 370,
+      "high": 370,
+      "low": 370,
+      "close": 370,
+      "volume": 9000
+    },
+    {
+      "date": "2025-02-16",
+      "open": 370,
+      "high": 370,
+      "low": 370,
+      "close": 370,
+      "volume": 71915
+    },
+    {
+      "date": "2025-03-16",
+      "open": 370,
+      "high": 370,
+      "low": 370,
+      "close": 280.5,
+      "volume": 140000
+    },
+    {
+      "date": "2025-08-12",
+      "open": 280.5,
+      "high": 280.5,
+      "low": 280.5,
+      "close": 280.5,
+      "volume": 30000
+    },
+    {
+      "date": "2026-10-12",
+      "open": 403,
+      "high": 403,
+      "low": 403,
+      "close": 403,
+      "volume": 97972
+    },
+    {
+      "date": "2026-11-27",
+      "open": 391,
+      "high": 391,
+      "low": 391,
+      "close": 391,
+      "volume": 21870
+    },
+    {
+      "date": "2026-11-30",
+      "open": 380,
+      "high": 380,
+      "low": 380,
+      "close": 380,
+      "volume": 25000
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "symbol": "CFCLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:41:35.184Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CFCLPO?time=ALL",
+  "raw_sha256": "5b2bde3db77b8e69a01519b50aba454b3ba954afd65662622d73657b042af841",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2018-01-04",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 2670
+    },
+    {
+      "date": "2018-02-20",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 4029
+    },
+    {
+      "date": "2019-04-16",
+      "open": 113,
+      "high": 113,
+      "low": 113,
+      "close": 113,
+      "volume": 20886
+    },
+    {
+      "date": "2021-09-02",
+      "open": 425,
+      "high": 425,
+      "low": 425,
+      "close": 425,
+      "volume": 13000
+    },
+    {
+      "date": "2023-11-08",
+      "open": 168,
+      "high": 168,
+      "low": 168,
+      "close": 168,
+      "volume": 9000
+    }
+  ]
+}

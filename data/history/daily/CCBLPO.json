@@ -1,0 +1,141 @@
+{
+  "symbol": "CCBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:40:13.802Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CCBLPO?time=5Y",
+  "raw_sha256": "9d92111cd1f146d7033fcd2467722590b5b98411592cacc8c27080c2f353e54e",
+  "bar_count": 16,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-12-28",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 662
+    },
+    {
+      "date": "2022-01-02",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 143008
+    },
+    {
+      "date": "2022-01-05",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 31556
+    },
+    {
+      "date": "2022-01-06",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 632
+    },
+    {
+      "date": "2022-02-20",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 27917
+    },
+    {
+      "date": "2022-03-28",
+      "open": 118,
+      "high": 118,
+      "low": 118,
+      "close": 118,
+      "volume": 34560
+    },
+    {
+      "date": "2022-04-17",
+      "open": 120,
+      "high": 120,
+      "low": 118,
+      "close": 118,
+      "volume": 142122
+    },
+    {
+      "date": "2022-04-18",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 60017
+    },
+    {
+      "date": "2022-05-24",
+      "open": 118,
+      "high": 118,
+      "low": 118,
+      "close": 118,
+      "volume": 12237
+    },
+    {
+      "date": "2022-05-30",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 118500
+    },
+    {
+      "date": "2022-05-31",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 7414
+    },
+    {
+      "date": "2022-06-08",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 12102
+    },
+    {
+      "date": "2022-06-14",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 12526
+    },
+    {
+      "date": "2022-06-24",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 1898
+    },
+    {
+      "date": "2022-07-15",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 1769
+    },
+    {
+      "date": "2022-12-14",
+      "open": 103,
+      "high": 103,
+      "low": 103,
+      "close": 103,
+      "volume": 17852
+    }
+  ]
+}

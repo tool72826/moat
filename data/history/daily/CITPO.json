@@ -1,0 +1,12 @@
+{
+  "symbol": "CITPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:40:25.640Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CITPO?time=5Y",
+  "raw_sha256": "874a1744948b17ff47f07093e9e129f6a9b1f3735f5fe8e5fac7991b9c494f98",
+  "bar_count": 0,
+  "price_basis": "UNADJUSTED",
+  "bars": []
+}

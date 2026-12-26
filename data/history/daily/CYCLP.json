@@ -1,0 +1,77 @@
+{
+  "symbol": "CYCLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:40:47.028Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CYCLP?time=5Y",
+  "raw_sha256": "c938f6d77fc765f6e7a4ad547fbb195a633cc077ac2c8b266d05320e27c5118a",
+  "bar_count": 8,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-01-23",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 864,
+      "volume": 8000
+    },
+    {
+      "date": "2025-12-24",
+      "open": 864,
+      "high": 864,
+      "low": 864,
+      "close": 864,
+      "volume": 5400
+    },
+    {
+      "date": "2026-01-01",
+      "open": 864,
+      "high": 864,
+      "low": 864,
+      "close": 864,
+      "volume": 5300
+    },
+    {
+      "date": "2026-02-24",
+      "open": 864,
+      "high": 864,
+      "low": 864,
+      "close": 864,
+      "volume": 4331
+    },
+    {
+      "date": "2026-03-16",
+      "open": 864,
+      "high": 864,
+      "low": 864,
+      "close": 864,
+      "volume": 1083
+    },
+    {
+      "date": "2026-04-06",
+      "open": 847,
+      "high": 847,
+      "low": 847,
+      "close": 847,
+      "volume": 6994
+    },
+    {
+      "date": "2026-04-07",
+      "open": 831,
+      "high": 831,
+      "low": 831,
+      "close": 831,
+      "volume": 8944
+    },
+    {
+      "date": "2026-04-09",
+      "open": 831,
+      "high": 831,
+      "low": 831,
+      "close": 831,
+      "volume": 5000
+    }
+  ]
+}

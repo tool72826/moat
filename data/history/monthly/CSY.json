@@ -1,0 +1,101 @@
+{
+  "symbol": "CSY",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:41:59.212Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CSY?time=ALL",
+  "raw_sha256": "9723d13a31f73cd27c08f10b19bef5328a88aef64f2c16e3f37d831ceffb3892",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-02-17",
+      "open": 10,
+      "high": 10,
+      "low": 8.87,
+      "close": 9.28,
+      "volume": 311430
+    },
+    {
+      "date": "2026-03-01",
+      "open": 9.25,
+      "high": 9.88,
+      "low": 8.99,
+      "close": 9.45,
+      "volume": 631825
+    },
+    {
+      "date": "2026-04-01",
+      "open": 9.45,
+      "high": 9.7,
+      "low": 9.1,
+      "close": 9.32,
+      "volume": 209886
+    },
+    {
+      "date": "2026-05-04",
+      "open": 9.2,
+      "high": 9.81,
+      "low": 8.87,
+      "close": 9.35,
+      "volume": 139750
+    },
+    {
+      "date": "2026-06-01",
+      "open": 9.14,
+      "high": 9.7,
+      "low": 8.91,
+      "close": 9.35,
+      "volume": 212260
+    },
+    {
+      "date": "2026-07-01",
+      "open": 9.07,
+      "high": 9.38,
+      "low": 8.78,
+      "close": 9.34,
+      "volume": 180170
+    },
+    {
+      "date": "2026-08-03",
+      "open": 9.06,
+      "high": 9.52,
+      "low": 8.2,
+      "close": 8.21,
+      "volume": 242292
+    },
+    {
+      "date": "2026-09-01",
+      "open": 8.01,
+      "high": 9.13,
+      "low": 8.01,
+      "close": 8.75,
+      "volume": 356912
+    },
+    {
+      "date": "2026-10-01",
+      "open": 8.75,
+      "high": 9.14,
+      "low": 8.03,
+      "close": 9,
+      "volume": 227361
+    },
+    {
+      "date": "2026-11-02",
+      "open": 8.75,
+      "high": 9.27,
+      "low": 8.6,
+      "close": 8.72,
+      "volume": 92910
+    },
+    {
+      "date": "2026-12-01",
+      "open": 8.72,
+      "high": 9.06,
+      "low": 8.4,
+      "close": 8.6,
+      "volume": 149750
+    }
+  ]
+}

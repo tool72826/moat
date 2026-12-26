@@ -1,0 +1,181 @@
+{
+  "symbol": "EBLCP",
+  "instrument_class": "preference_share",
+  "source_instrument_type": "Preference Shares",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:40:59.559Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EBLCP?time=5Y",
+  "raw_sha256": "f65ac23efe9b25589ea6d7f517edcaf51a14938e77fb73bb6e36487f02b7d032",
+  "bar_count": 21,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-10",
+      "open": 609.9,
+      "high": 609.9,
+      "low": 609.9,
+      "close": 609.9,
+      "volume": 10
+    },
+    {
+      "date": "2022-01-27",
+      "open": 600,
+      "high": 600,
+      "low": 600,
+      "close": 600,
+      "volume": 15
+    },
+    {
+      "date": "2022-03-31",
+      "open": 600,
+      "high": 600,
+      "low": 600,
+      "close": 600,
+      "volume": 11
+    },
+    {
+      "date": "2022-04-20",
+      "open": 588.09,
+      "high": 588.09,
+      "low": 588.09,
+      "close": 588.09,
+      "volume": 11
+    },
+    {
+      "date": "2022-04-24",
+      "open": 599.8,
+      "high": 599.8,
+      "low": 599.8,
+      "close": 599.8,
+      "volume": 10
+    },
+    {
+      "date": "2022-05-05",
+      "open": 587.9,
+      "high": 587.9,
+      "low": 587.9,
+      "close": 587.9,
+      "volume": 20
+    },
+    {
+      "date": "2022-05-08",
+      "open": 587.9,
+      "high": 587.9,
+      "low": 587.9,
+      "close": 587.9,
+      "volume": 24
+    },
+    {
+      "date": "2022-05-24",
+      "open": 587.9,
+      "high": 587.9,
+      "low": 587.9,
+      "close": 587.9,
+      "volume": 4
+    },
+    {
+      "date": "2022-06-01",
+      "open": 587.9,
+      "high": 587.9,
+      "low": 587.9,
+      "close": 587.9,
+      "volume": 4
+    },
+    {
+      "date": "2022-06-09",
+      "open": 576.2,
+      "high": 576.2,
+      "low": 576.2,
+      "close": 576.2,
+      "volume": 20
+    },
+    {
+      "date": "2022-06-23",
+      "open": 564.7,
+      "high": 564.7,
+      "low": 564.7,
+      "close": 564.7,
+      "volume": 10
+    },
+    {
+      "date": "2022-07-12",
+      "open": 553.5,
+      "high": 553.5,
+      "low": 553.5,
+      "close": 553.5,
+      "volume": 268
+    },
+    {
+      "date": "2022-07-13",
+      "open": 542.5,
+      "high": 542.5,
+      "low": 498.2,
+      "close": 498.2,
+      "volume": 580
+    },
+    {
+      "date": "2022-07-14",
+      "open": 488.3,
+      "high": 488.3,
+      "low": 488.3,
+      "close": 488.3,
+      "volume": 20
+    },
+    {
+      "date": "2022-07-21",
+      "open": 498,
+      "high": 498,
+      "low": 498,
+      "close": 498,
+      "volume": 10
+    },
+    {
+      "date": "2022-07-27",
+      "open": 488.1,
+      "high": 488.1,
+      "low": 488.1,
+      "close": 488.1,
+      "volume": 12
+    },
+    {
+      "date": "2022-07-31",
+      "open": 497.8,
+      "high": 507.7,
+      "low": 497.8,
+      "close": 507.7,
+      "volume": 20
+    },
+    {
+      "date": "2022-08-02",
+      "open": 500,
+      "high": 500,
+      "low": 500,
+      "close": 500,
+      "volume": 50
+    },
+    {
+      "date": "2022-08-03",
+      "open": 510,
+      "high": 510,
+      "low": 510,
+      "close": 510,
+      "volume": 20
+    },
+    {
+      "date": "2022-08-23",
+      "open": 499.8,
+      "high": 499.8,
+      "low": 480.2,
+      "close": 480.2,
+      "volume": 290
+    },
+    {
+      "date": "2022-08-25",
+      "open": 475,
+      "high": 475,
+      "low": 475,
+      "close": 475,
+      "volume": 10
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "symbol": "CORBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:41:54.876Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CORBLP?time=ALL",
+  "raw_sha256": "06eb2abd98f7af19e7053ef0c922c6fc201fa455056fbf9323edfa31817b35d8",
+  "bar_count": 2,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-06-24",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 10000
+    },
+    {
+      "date": "2026-08-12",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 56175
+    }
+  ]
+}

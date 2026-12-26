@@ -1,0 +1,693 @@
+{
+  "symbol": "EIC",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:41:09.486Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EIC?time=5Y",
+  "raw_sha256": "e29b6ce276eacab3f523d95876fe545eebff20808eb5c4d69386a49ab3646e16",
+  "bar_count": 85,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-12-26",
+      "open": 620,
+      "high": 676.5,
+      "low": 620,
+      "close": 676.5,
+      "volume": 23557
+    },
+    {
+      "date": "2021-12-27",
+      "open": 690,
+      "high": 700,
+      "low": 635,
+      "close": 635,
+      "volume": 18518
+    },
+    {
+      "date": "2021-12-28",
+      "open": 625.5,
+      "high": 647,
+      "low": 622.4,
+      "close": 640,
+      "volume": 5747
+    },
+    {
+      "date": "2021-12-29",
+      "open": 628,
+      "high": 649.8,
+      "low": 628,
+      "close": 645,
+      "volume": 6351
+    },
+    {
+      "date": "2022-01-02",
+      "open": 637,
+      "high": 680.9,
+      "low": 637,
+      "close": 664.3,
+      "volume": 7054
+    },
+    {
+      "date": "2022-01-03",
+      "open": 665,
+      "high": 685,
+      "low": 660,
+      "close": 661,
+      "volume": 12599
+    },
+    {
+      "date": "2022-01-04",
+      "open": 665,
+      "high": 683,
+      "low": 660,
+      "close": 667,
+      "volume": 5801
+    },
+    {
+      "date": "2022-01-05",
+      "open": 667.1,
+      "high": 678,
+      "low": 655,
+      "close": 660,
+      "volume": 11100
+    },
+    {
+      "date": "2022-01-06",
+      "open": 660,
+      "high": 676,
+      "low": 650.1,
+      "close": 676,
+      "volume": 4180
+    },
+    {
+      "date": "2022-01-09",
+      "open": 689.5,
+      "high": 702,
+      "low": 679,
+      "close": 702,
+      "volume": 24924
+    },
+    {
+      "date": "2022-01-10",
+      "open": 712,
+      "high": 720,
+      "low": 700,
+      "close": 715.5,
+      "volume": 34522
+    },
+    {
+      "date": "2022-01-11",
+      "open": 720,
+      "high": 763,
+      "low": 710,
+      "close": 748,
+      "volume": 40844
+    },
+    {
+      "date": "2022-01-12",
+      "open": 754,
+      "high": 754,
+      "low": 714,
+      "close": 719.9,
+      "volume": 28453
+    },
+    {
+      "date": "2022-01-13",
+      "open": 733,
+      "high": 750,
+      "low": 711.1,
+      "close": 735,
+      "volume": 31797
+    },
+    {
+      "date": "2022-01-16",
+      "open": 735,
+      "high": 779,
+      "low": 735,
+      "close": 764,
+      "volume": 39461
+    },
+    {
+      "date": "2022-01-17",
+      "open": 755,
+      "high": 776.9,
+      "low": 750,
+      "close": 773,
+      "volume": 31966
+    },
+    {
+      "date": "2022-01-18",
+      "open": 775,
+      "high": 775,
+      "low": 751,
+      "close": 755,
+      "volume": 18497
+    },
+    {
+      "date": "2022-01-19",
+      "open": 740,
+      "high": 764.9,
+      "low": 736,
+      "close": 737,
+      "volume": 19306
+    },
+    {
+      "date": "2022-01-20",
+      "open": 727,
+      "high": 758,
+      "low": 727,
+      "close": 750,
+      "volume": 33063
+    },
+    {
+      "date": "2022-01-23",
+      "open": 764.9,
+      "high": 770,
+      "low": 751,
+      "close": 753,
+      "volume": 22869
+    },
+    {
+      "date": "2022-01-24",
+      "open": 738,
+      "high": 741,
+      "low": 709.6,
+      "close": 719,
+      "volume": 27796
+    },
+    {
+      "date": "2022-01-25",
+      "open": 713,
+      "high": 739,
+      "low": 712,
+      "close": 720.2,
+      "volume": 11920
+    },
+    {
+      "date": "2022-01-26",
+      "open": 715.1,
+      "high": 720,
+      "low": 704,
+      "close": 710,
+      "volume": 13814
+    },
+    {
+      "date": "2022-01-27",
+      "open": 720,
+      "high": 729,
+      "low": 709,
+      "close": 710,
+      "volume": 4224
+    },
+    {
+      "date": "2022-01-30",
+      "open": 724,
+      "high": 752,
+      "low": 723,
+      "close": 738,
+      "volume": 18755
+    },
+    {
+      "date": "2022-01-31",
+      "open": 738,
+      "high": 738,
+      "low": 721,
+      "close": 729.5,
+      "volume": 10001
+    },
+    {
+      "date": "2022-02-01",
+      "open": 720,
+      "high": 735,
+      "low": 720,
+      "close": 734.5,
+      "volume": 7063
+    },
+    {
+      "date": "2022-02-03",
+      "open": 740,
+      "high": 754.8,
+      "low": 730.5,
+      "close": 738,
+      "volume": 22447
+    },
+    {
+      "date": "2022-02-06",
+      "open": 725,
+      "high": 725,
+      "low": 712,
+      "close": 713,
+      "volume": 5270
+    },
+    {
+      "date": "2022-02-07",
+      "open": 701,
+      "high": 728,
+      "low": 701,
+      "close": 727,
+      "volume": 6662
+    },
+    {
+      "date": "2022-02-08",
+      "open": 741.5,
+      "high": 756,
+      "low": 708,
+      "close": 720,
+      "volume": 14469
+    },
+    {
+      "date": "2022-02-09",
+      "open": 720,
+      "high": 720,
+      "low": 710.1,
+      "close": 718,
+      "volume": 4191
+    },
+    {
+      "date": "2022-02-10",
+      "open": 720,
+      "high": 720,
+      "low": 707,
+      "close": 707,
+      "volume": 4126
+    },
+    {
+      "date": "2022-02-13",
+      "open": 707,
+      "high": 707,
+      "low": 663,
+      "close": 670,
+      "volume": 22114
+    },
+    {
+      "date": "2022-02-14",
+      "open": 668,
+      "high": 683,
+      "low": 665,
+      "close": 677.8,
+      "volume": 5900
+    },
+    {
+      "date": "2022-02-15",
+      "open": 675,
+      "high": 695,
+      "low": 667,
+      "close": 695,
+      "volume": 8135
+    },
+    {
+      "date": "2022-02-16",
+      "open": 682,
+      "high": 704,
+      "low": 682,
+      "close": 687,
+      "volume": 5230
+    },
+    {
+      "date": "2022-02-17",
+      "open": 699,
+      "high": 699,
+      "low": 674,
+      "close": 678,
+      "volume": 5654
+    },
+    {
+      "date": "2022-02-20",
+      "open": 665,
+      "high": 669.9,
+      "low": 652,
+      "close": 657,
+      "volume": 12832
+    },
+    {
+      "date": "2022-02-21",
+      "open": 665,
+      "high": 670,
+      "low": 657,
+      "close": 670,
+      "volume": 23972
+    },
+    {
+      "date": "2022-02-22",
+      "open": 670,
+      "high": 680,
+      "low": 655,
+      "close": 670,
+      "volume": 27730
+    },
+    {
+      "date": "2022-02-23",
+      "open": 660,
+      "high": 680,
+      "low": 649,
+      "close": 651,
+      "volume": 7631
+    },
+    {
+      "date": "2022-02-24",
+      "open": 645,
+      "high": 645,
+      "low": 628,
+      "close": 633,
+      "volume": 9219
+    },
+    {
+      "date": "2022-02-27",
+      "open": 630,
+      "high": 645,
+      "low": 624,
+      "close": 631.8,
+      "volume": 3952
+    },
+    {
+      "date": "2022-02-28",
+      "open": 632,
+      "high": 632,
+      "low": 610,
+      "close": 614.5,
+      "volume": 2950
+    },
+    {
+      "date": "2022-03-02",
+      "open": 603,
+      "high": 604,
+      "low": 588,
+      "close": 596.8,
+      "volume": 9456
+    },
+    {
+      "date": "2022-03-06",
+      "open": 606,
+      "high": 606,
+      "low": 590,
+      "close": 590,
+      "volume": 2590
+    },
+    {
+      "date": "2022-03-07",
+      "open": 600.6,
+      "high": 610,
+      "low": 591,
+      "close": 591,
+      "volume": 3216
+    },
+    {
+      "date": "2022-03-09",
+      "open": 585,
+      "high": 585,
+      "low": 570,
+      "close": 571,
+      "volume": 5307
+    },
+    {
+      "date": "2022-03-10",
+      "open": 582.4,
+      "high": 591,
+      "low": 564,
+      "close": 585.2,
+      "volume": 7350
+    },
+    {
+      "date": "2022-03-13",
+      "open": 596.9,
+      "high": 632,
+      "low": 596.9,
+      "close": 632,
+      "volume": 118577
+    },
+    {
+      "date": "2022-03-14",
+      "open": 640,
+      "high": 643,
+      "low": 620,
+      "close": 633,
+      "volume": 9764
+    },
+    {
+      "date": "2022-03-15",
+      "open": 633,
+      "high": 641,
+      "low": 605,
+      "close": 641,
+      "volume": 84386
+    },
+    {
+      "date": "2022-03-16",
+      "open": 640,
+      "high": 652,
+      "low": 636,
+      "close": 647,
+      "volume": 23021
+    },
+    {
+      "date": "2022-03-20",
+      "open": 655.9,
+      "high": 657,
+      "low": 626,
+      "close": 626,
+      "volume": 8831
+    },
+    {
+      "date": "2022-03-21",
+      "open": 626.1,
+      "high": 648,
+      "low": 622.7,
+      "close": 647,
+      "volume": 17298
+    },
+    {
+      "date": "2022-03-22",
+      "open": 658,
+      "high": 658,
+      "low": 630,
+      "close": 646,
+      "volume": 35659
+    },
+    {
+      "date": "2022-03-23",
+      "open": 639,
+      "high": 650,
+      "low": 636.2,
+      "close": 644,
+      "volume": 80405
+    },
+    {
+      "date": "2022-03-24",
+      "open": 646.9,
+      "high": 660,
+      "low": 633.2,
+      "close": 659,
+      "volume": 78605
+    },
+    {
+      "date": "2022-03-27",
+      "open": 672,
+      "high": 699.1,
+      "low": 654,
+      "close": 664.9,
+      "volume": 244345
+    },
+    {
+      "date": "2022-03-28",
+      "open": 670,
+      "high": 670,
+      "low": 643,
+      "close": 649,
+      "volume": 57313
+    },
+    {
+      "date": "2022-03-29",
+      "open": 650,
+      "high": 650,
+      "low": 636.1,
+      "close": 639,
+      "volume": 9096
+    },
+    {
+      "date": "2022-03-30",
+      "open": 635,
+      "high": 647.7,
+      "low": 617.5,
+      "close": 644,
+      "volume": 49397
+    },
+    {
+      "date": "2022-03-31",
+      "open": 645,
+      "high": 645,
+      "low": 622,
+      "close": 640,
+      "volume": 143759
+    },
+    {
+      "date": "2022-04-03",
+      "open": 640,
+      "high": 640,
+      "low": 623,
+      "close": 623.3,
+      "volume": 11815
+    },
+    {
+      "date": "2022-04-04",
+      "open": 617.7,
+      "high": 627,
+      "low": 611,
+      "close": 611,
+      "volume": 15427
+    },
+    {
+      "date": "2022-04-05",
+      "open": 602.3,
+      "high": 602.3,
+      "low": 585,
+      "close": 596,
+      "volume": 37085
+    },
+    {
+      "date": "2022-04-06",
+      "open": 590,
+      "high": 607,
+      "low": 584.3,
+      "close": 599,
+      "volume": 8271
+    },
+    {
+      "date": "2022-04-07",
+      "open": 609.9,
+      "high": 614,
+      "low": 597,
+      "close": 611.2,
+      "volume": 13831
+    },
+    {
+      "date": "2022-04-11",
+      "open": 612,
+      "high": 623,
+      "low": 591,
+      "close": 597,
+      "volume": 12781
+    },
+    {
+      "date": "2022-04-12",
+      "open": 608.9,
+      "high": 608.9,
+      "low": 580,
+      "close": 585,
+      "volume": 7076
+    },
+    {
+      "date": "2022-04-13",
+      "open": 585,
+      "high": 593.5,
+      "low": 573.3,
+      "close": 593.5,
+      "volume": 10581
+    },
+    {
+      "date": "2022-04-17",
+      "open": 585,
+      "high": 586,
+      "low": 573,
+      "close": 577.7,
+      "volume": 6510
+    },
+    {
+      "date": "2022-04-18",
+      "open": 577,
+      "high": 581,
+      "low": 555,
+      "close": 562.9,
+      "volume": 12205
+    },
+    {
+      "date": "2022-04-19",
+      "open": 560,
+      "high": 568,
+      "low": 550,
+      "close": 551,
+      "volume": 10778
+    },
+    {
+      "date": "2022-04-20",
+      "open": 562,
+      "high": 562,
+      "low": 535.2,
+      "close": 558,
+      "volume": 15585
+    },
+    {
+      "date": "2022-04-21",
+      "open": 547,
+      "high": 560,
+      "low": 530.1,
+      "close": 548,
+      "volume": 7149
+    },
+    {
+      "date": "2022-04-24",
+      "open": 550,
+      "high": 577,
+      "low": 545,
+      "close": 577,
+      "volume": 26060
+    },
+    {
+      "date": "2022-04-25",
+      "open": 550,
+      "high": 560,
+      "low": 536,
+      "close": 545,
+      "volume": 8530
+    },
+    {
+      "date": "2022-04-26",
+      "open": 538,
+      "high": 544,
+      "low": 530,
+      "close": 544,
+      "volume": 2412
+    },
+    {
+      "date": "2022-04-27",
+      "open": 544,
+      "high": 549.8,
+      "low": 533.3,
+      "close": 545,
+      "volume": 2199
+    },
+    {
+      "date": "2022-04-28",
+      "open": 551.8,
+      "high": 555,
+      "low": 525.3,
+      "close": 541,
+      "volume": 6891
+    },
+    {
+      "date": "2022-05-02",
+      "open": 540,
+      "high": 540,
+      "low": 525,
+      "close": 529.9,
+      "volume": 6419
+    },
+    {
+      "date": "2022-05-04",
+      "open": 529,
+      "high": 530,
+      "low": 505,
+      "close": 521,
+      "volume": 5832
+    },
+    {
+      "date": "2022-05-05",
+      "open": 511,
+      "high": 512,
+      "low": 494,
+      "close": 500,
+      "volume": 8992
+    }
+  ]
+}

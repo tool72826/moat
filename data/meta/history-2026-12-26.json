@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-26",
+  "updated_at": "2026-12-26T02:42:37.324Z",
+  "price_basis": "UNADJUSTED",
+  "endpoint_note": "Using /data/api/v1/price-history/graph/candle/{symbol} (HTTP 200); /live/api/v1/price-history/graph/candle/{symbol} returns HTTP 404.",
+  "warnings": [
+    "Prices are UNADJUSTED; ShareHub isAdjust is non-functional.",
+    "time=5Y returns daily bars; time=ALL returns MONTHLY bars (stored separately with granularity: \"MONTHLY\").",
+    "Symbols containing \"/\" (e.g. GBILD86/87) are URL-encoded in requests and sanitized with \"_\" in filenames.",
+    "Numeric-code entries (e.g. 000011, 00002) are legacy ShareHub promoter codes (not leaked security_id values); they are never skipped."
+  ],
+  "counts_by_instrument_class": {
+    "equity": 52,
+    "promoter": 31,
+    "debenture": 11,
+    "mutual_fund": 5,
+    "preference_share": 1,
+    "numeric_code": 0,
+    "unknown": 0
+  },
+  "zero_bar_counts": {
+    "daily": 42,
+    "monthly": 36,
+    "daily_by_class": {
+      "equity": 21,
+      "promoter": 18,
+      "debenture": 1,
+      "mutual_fund": 2,
+      "preference_share": 0,
+      "numeric_code": 0,
+      "unknown": 0
+    },
+    "monthly_by_class": {
+      "equity": 18,
+      "promoter": 15,
+      "debenture": 1,
+      "mutual_fund": 2,
+      "preference_share": 0,
+      "numeric_code": 0,
+      "unknown": 0
+    }
+  },
+  "runs": [
+    {
+      "fetched_at": "2026-12-26T02:40:07.716Z",
+      "offset": 100,
+      "symbols_per_run": 100,
+      "slice_size": 100,
+      "master_total": 981,
+      "daily_ok": 100,
+      "daily_empty": 42,
+      "daily_failed": 0,
+      "monthly_ok": 100,
+      "monthly_empty": 36,
+      "monthly_failed": 0,
+      "counts_by_instrument_class": {
+        "equity": 52,
+        "promoter": 31,
+        "debenture": 11,
+        "mutual_fund": 5,
+        "preference_share": 1,
+        "numeric_code": 0,
+        "unknown": 0
+      },
+      "zero_bar_counts": {
+        "daily": 42,
+        "monthly": 36,
+        "daily_by_class": {
+          "equity": 21,
+          "promoter": 18,
+          "debenture": 1,
+          "mutual_fund": 2,
+          "preference_share": 0,
+          "numeric_code": 0,
+          "unknown": 0
+        },
+        "monthly_by_class": {
+          "equity": 18,
+          "promoter": 15,
+          "debenture": 1,
+          "mutual_fund": 2,
+          "preference_share": 0,
+          "numeric_code": 0,
+          "unknown": 0
+        }
+      },
+      "failures": []
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,117 @@
+{
+  "symbol": "DBBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:42:05.095Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DBBLPO?time=ALL",
+  "raw_sha256": "c58071e99ec5b6812580d70cc3e2a38a2bf6b7c8c131a1e04a7ec046b8e92e45",
+  "bar_count": 13,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2016-06-28",
+      "open": 160,
+      "high": 160,
+      "low": 160,
+      "close": 160,
+      "volume": 18201
+    },
+    {
+      "date": "2016-07-27",
+      "open": 160,
+      "high": 160,
+      "low": 160,
+      "close": 160,
+      "volume": 60671
+    },
+    {
+      "date": "2016-12-05",
+      "open": 170,
+      "high": 181,
+      "low": 170,
+      "close": 181,
+      "volume": 51141
+    },
+    {
+      "date": "2017-10-16",
+      "open": 152,
+      "high": 152,
+      "low": 152,
+      "close": 152,
+      "volume": 1267
+    },
+    {
+      "date": "2018-04-17",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 148498
+    },
+    {
+      "date": "2018-05-07",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 11532
+    },
+    {
+      "date": "2018-06-20",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 1267
+    },
+    {
+      "date": "2018-09-04",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 9000
+    },
+    {
+      "date": "2019-04-09",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 1972
+    },
+    {
+      "date": "2019-08-22",
+      "open": 75,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 131498
+    },
+    {
+      "date": "2019-10-03",
+      "open": 105,
+      "high": 105,
+      "low": 105,
+      "close": 105,
+      "volume": 26626
+    },
+    {
+      "date": "2019-11-03",
+      "open": 103,
+      "high": 103,
+      "low": 103,
+      "close": 103,
+      "volume": 139600
+    },
+    {
+      "date": "2019-12-29",
+      "open": 103,
+      "high": 103,
+      "low": 102,
+      "close": 102,
+      "volume": 82538
+    }
+  ]
+}

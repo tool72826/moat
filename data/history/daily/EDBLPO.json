@@ -1,0 +1,101 @@
+{
+  "symbol": "EDBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:41:06.507Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EDBLPO?time=5Y",
+  "raw_sha256": "9774a0e163f357b18a6726d4b6ae482fcc60acf5c15b8cb88dcb47ae1f056f92",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-03-13",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 10000
+    },
+    {
+      "date": "2022-03-15",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 7500
+    },
+    {
+      "date": "2022-03-21",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 35000
+    },
+    {
+      "date": "2022-03-22",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 17500
+    },
+    {
+      "date": "2022-03-28",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 10000
+    },
+    {
+      "date": "2022-05-25",
+      "open": 250,
+      "high": 250,
+      "low": 250,
+      "close": 250,
+      "volume": 10000
+    },
+    {
+      "date": "2022-06-22",
+      "open": 250,
+      "high": 250,
+      "low": 250,
+      "close": 250,
+      "volume": 60000
+    },
+    {
+      "date": "2023-06-19",
+      "open": 172,
+      "high": 172,
+      "low": 172,
+      "close": 172,
+      "volume": 27718
+    },
+    {
+      "date": "2023-10-11",
+      "open": 172,
+      "high": 172,
+      "low": 172,
+      "close": 172,
+      "volume": 16275
+    },
+    {
+      "date": "2025-02-12",
+      "open": 408,
+      "high": 408,
+      "low": 408,
+      "close": 408,
+      "volume": 8704
+    },
+    {
+      "date": "2026-08-06",
+      "open": 324,
+      "high": 324,
+      "low": 324,
+      "close": 324,
+      "volume": 84485
+    }
+  ]
+}

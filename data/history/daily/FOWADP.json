@@ -1,0 +1,69 @@
+{
+  "symbol": "FOWADP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-26T02:41:20.010Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/FOWADP?time=5Y",
+  "raw_sha256": "5a95eecbe9c9d13a50b31d90310e2afd5193d55c974d3005dd2332159e322101",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-03-21",
+      "open": 1199,
+      "high": 1199,
+      "low": 1199,
+      "close": 250,
+      "volume": 133700
+    },
+    {
+      "date": "2024-03-26",
+      "open": 250,
+      "high": 250,
+      "low": 250,
+      "close": 300,
+      "volume": 4300
+    },
+    {
+      "date": "2026-01-05",
+      "open": 660,
+      "high": 660,
+      "low": 660,
+      "close": 660,
+      "volume": 6000
+    },
+    {
+      "date": "2026-01-25",
+      "open": 660,
+      "high": 660,
+      "low": 660,
+      "close": 660,
+      "volume": 362000
+    },
+    {
+      "date": "2026-07-15",
+      "open": 550,
+      "high": 550,
+      "low": 550,
+      "close": 550,
+      "volume": 17232
+    },
+    {
+      "date": "2026-07-16",
+      "open": 550,
+      "high": 550,
+      "low": 550,
+      "close": 550,
+      "volume": 5324
+    },
+    {
+      "date": "2026-07-17",
+      "open": 550,
+      "high": 550,
+      "low": 550,
+      "close": 550,
+      "volume": 4350
+    }
+  ]
+}

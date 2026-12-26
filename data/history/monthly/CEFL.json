@@ -1,0 +1,189 @@
+{
+  "symbol": "CEFL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:41:32.262Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CEFL?time=ALL",
+  "raw_sha256": "15f10ad920eadfcd00c003240d95d37c97d27e1ba69b6208e8d872c180496c74",
+  "bar_count": 22,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2018-04-19",
+      "open": 189,
+      "high": 206,
+      "low": 187,
+      "close": 195,
+      "volume": 2772
+    },
+    {
+      "date": "2018-05-06",
+      "open": 192,
+      "high": 201,
+      "low": 186,
+      "close": 190,
+      "volume": 851
+    },
+    {
+      "date": "2018-06-21",
+      "open": 193,
+      "high": 193,
+      "low": 190,
+      "close": 190,
+      "volume": 190
+    },
+    {
+      "date": "2018-07-01",
+      "open": 135,
+      "high": 189,
+      "low": 112,
+      "close": 137,
+      "volume": 5090
+    },
+    {
+      "date": "2018-08-01",
+      "open": 135,
+      "high": 135,
+      "low": 101,
+      "close": 110,
+      "volume": 18018
+    },
+    {
+      "date": "2018-09-02",
+      "open": 112,
+      "high": 116,
+      "low": 100,
+      "close": 110,
+      "volume": 7525
+    },
+    {
+      "date": "2018-10-03",
+      "open": 112,
+      "high": 112,
+      "low": 104,
+      "close": 105,
+      "volume": 3319
+    },
+    {
+      "date": "2018-11-01",
+      "open": 107,
+      "high": 109,
+      "low": 107,
+      "close": 109,
+      "volume": 1300
+    },
+    {
+      "date": "2018-12-06",
+      "open": 111,
+      "high": 111,
+      "low": 107,
+      "close": 111,
+      "volume": 2682
+    },
+    {
+      "date": "2019-01-10",
+      "open": 111,
+      "high": 135,
+      "low": 109,
+      "close": 111,
+      "volume": 12468
+    },
+    {
+      "date": "2019-02-03",
+      "open": 111,
+      "high": 112,
+      "low": 95,
+      "close": 95,
+      "volume": 9534
+    },
+    {
+      "date": "2019-03-06",
+      "open": 94,
+      "high": 100,
+      "low": 94,
+      "close": 99,
+      "volume": 9844
+    },
+    {
+      "date": "2019-04-01",
+      "open": 100,
+      "high": 104,
+      "low": 97,
+      "close": 97,
+      "volume": 3726
+    },
+    {
+      "date": "2019-05-02",
+      "open": 96,
+      "high": 107,
+      "low": 92,
+      "close": 102,
+      "volume": 39280
+    },
+    {
+      "date": "2019-06-02",
+      "open": 100,
+      "high": 109,
+      "low": 98,
+      "close": 98,
+      "volume": 24593
+    },
+    {
+      "date": "2019-07-04",
+      "open": 99,
+      "high": 107,
+      "low": 99,
+      "close": 103,
+      "volume": 21205
+    },
+    {
+      "date": "2019-08-01",
+      "open": 105,
+      "high": 119,
+      "low": 104,
+      "close": 106,
+      "volume": 57846
+    },
+    {
+      "date": "2019-09-02",
+      "open": 103,
+      "high": 103,
+      "low": 97,
+      "close": 103,
+      "volume": 14487
+    },
+    {
+      "date": "2019-10-01",
+      "open": 106,
+      "high": 119,
+      "low": 104,
+      "close": 105,
+      "volume": 29253
+    },
+    {
+      "date": "2019-11-04",
+      "open": 106,
+      "high": 106,
+      "low": 99,
+      "close": 100,
+      "volume": 6574
+    },
+    {
+      "date": "2019-12-03",
+      "open": 98,
+      "high": 106,
+      "low": 97,
+      "close": 101,
+      "volume": 15177
+    },
+    {
+      "date": "2020-01-01",
+      "open": 103,
+      "high": 103,
+      "low": 101,
+      "close": 101,
+      "volume": 930
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "symbol": "ECL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:42:18.272Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ECL?time=ALL",
+  "raw_sha256": "6b1c3cec04344cf8b89c17768b502cd53d4f4f0210c15f737d1027c937ff2778",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-07-17",
+      "open": 296.6,
+      "high": 1309.3,
+      "low": 296.6,
+      "close": 1309.3,
+      "volume": 18890
+    },
+    {
+      "date": "2026-08-03",
+      "open": 1374.7,
+      "high": 1980,
+      "low": 1313,
+      "close": 1320,
+      "volume": 605764
+    },
+    {
+      "date": "2026-09-01",
+      "open": 1320,
+      "high": 1450,
+      "low": 1218,
+      "close": 1275,
+      "volume": 233476
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1274,
+      "high": 1349,
+      "low": 1130.5,
+      "close": 1291,
+      "volume": 283620
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1235,
+      "high": 1346,
+      "low": 938,
+      "close": 950,
+      "volume": 245884
+    },
+    {
+      "date": "2026-12-01",
+      "open": 930,
+      "high": 1020,
+      "low": 867.7,
+      "close": 924,
+      "volume": 128079
+    }
+  ]
+}

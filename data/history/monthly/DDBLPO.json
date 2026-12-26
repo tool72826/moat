@@ -1,0 +1,45 @@
+{
+  "symbol": "DDBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-26T02:42:06.633Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DDBLPO?time=ALL",
+  "raw_sha256": "ed265f98e33654428acb821264ca66ede60683cdf7624b1451cac66a3931d582",
+  "bar_count": 4,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-06-18",
+      "open": 0,
+      "high": 600,
+      "low": 600,
+      "close": 600,
+      "volume": 4200
+    },
+    {
+      "date": "2021-03-17",
+      "open": 545,
+      "high": 545,
+      "low": 545,
+      "close": 545,
+      "volume": 24000
+    },
+    {
+      "date": "2021-09-23",
+      "open": 545,
+      "high": 545,
+      "low": 545,
+      "close": 545,
+      "volume": 35000
+    },
+    {
+      "date": "2023-07-13",
+      "open": 440,
+      "high": 440,
+      "low": 440,
+      "close": 440,
+      "volume": 119000
+    }
+  ]
+}
