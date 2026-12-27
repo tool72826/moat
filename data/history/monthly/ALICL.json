@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-24T14:14:11.754Z",
+  "fetched_at": "2026-12-27T11:24:18.052Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALICL?time=ALL",
   "raw_sha256": "a0f9283bb7c69a4a327dc909934c422c4c8a41720ef383db19be780b5383d88e",
   "bar_count": 179,

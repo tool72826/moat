@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:13:13.690Z",
+  "fetched_at": "2026-12-27T11:23:25.515Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BBC?time=5Y",
-  "raw_sha256": "1a41712fd9d535a4e4fccf91a6361edc981a88c7480ec6bdf2ac2bd1929106f8",
-  "bar_count": 1145,
+  "raw_sha256": "6f7bf15317f307fcea8b6f5cfe78524fbf329faba050cf020aa5a588efff4f6b",
+  "bar_count": 1144,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 5030,
-      "high": 5130,
-      "low": 4802,
-      "close": 4802,
-      "volume": 565
-    },
     {
       "date": "2021-12-27",
       "open": 4898,

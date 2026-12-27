@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:12:49.460Z",
+  "fetched_at": "2026-12-27T11:23:00.668Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AIL?time=5Y",
-  "raw_sha256": "54ecd2e599f6b9a8e78caf19fc69aa5881a0a401f983b4aeae05978226bbf0d6",
-  "bar_count": 247,
+  "raw_sha256": "246017e1272bf62235cd91a868fec289b09f3dbf048835de9b138262d6ed2f9e",
+  "bar_count": 246,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 662,
-      "high": 731,
-      "low": 662,
-      "close": 727,
-      "volume": 17012
-    },
     {
       "date": "2021-12-27",
       "open": 741.5,

@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:12:57.233Z",
+  "fetched_at": "2026-12-27T11:23:07.895Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALICL?time=5Y",
-  "raw_sha256": "908cfc82b770bd532a3260fbe2e7109871aec16b109bfd52605d84f7998bc8e2",
-  "bar_count": 1154,
+  "raw_sha256": "a7d99539f7fbe7ab466690a97a20b09691e165bb212055b958f6e0e3454aaa9f",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 1100,
-      "high": 1188,
-      "low": 1079,
-      "close": 1188,
-      "volume": 43361
-    },
     {
       "date": "2021-12-27",
       "open": 1211,

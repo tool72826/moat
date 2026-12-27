@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:12:54.196Z",
+  "fetched_at": "2026-12-27T11:23:05.050Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ALBSL?time=5Y",
-  "raw_sha256": "d8d1938c7fc3847074f63e98988ce5b55c9098bac217cfe4cb3d4716fb47276e",
-  "bar_count": 1153,
+  "raw_sha256": "d0598d2f4146e1e248078662a88051131b86c57a05d35e86d09790a9c40e772a",
+  "bar_count": 1152,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 1400,
-      "high": 1441,
-      "low": 1400,
-      "close": 1433,
-      "volume": 2662
-    },
     {
       "date": "2021-12-27",
       "open": 1433,

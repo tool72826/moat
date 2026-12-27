@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:12:53.363Z",
+  "fetched_at": "2026-12-27T11:23:04.265Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AKPL?time=5Y",
-  "raw_sha256": "68c803e9b829abf9c8e2fab46b21c6c4204ea8fdc80de829677b7e039e4f3e9b",
-  "bar_count": 1154,
+  "raw_sha256": "47696b2bedd23b68518bd389041c2066948f97e12697447498ed6cacda91f791",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 525,
-      "high": 530,
-      "low": 512,
-      "close": 516,
-      "volume": 124529
-    },
     {
       "date": "2021-12-27",
       "open": 521,

@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:13:32.806Z",
+  "fetched_at": "2026-12-27T11:23:44.055Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/BNT?time=5Y",
-  "raw_sha256": "be0cd110334d6f9d3347b3898f117234202766becc40b0b4581a0a4d6fd63d6a",
-  "bar_count": 1122,
+  "raw_sha256": "e5fbedeb75338d2138e0f42652bf21cf27e0f8bca2782b46c5645cc2914661d4",
+  "bar_count": 1121,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 13566,
-      "high": 14630,
-      "low": 13566,
-      "close": 14598,
-      "volume": 1484
-    },
     {
       "date": "2021-12-27",
       "open": 14889,

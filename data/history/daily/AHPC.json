@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-24T14:12:48.731Z",
+  "fetched_at": "2026-12-27T11:22:59.953Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/AHPC?time=5Y",
-  "raw_sha256": "b0049e47fe8331929b491fad913af6f83aaf35f8265d2284596accd85c24e6d8",
-  "bar_count": 1154,
+  "raw_sha256": "1c17f71534751880892dd1af45878937348b71ed0af20c6fa239fdc300ff6381",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 447,
-      "high": 455,
-      "low": 435,
-      "close": 440.9,
-      "volume": 241558
-    },
     {
       "date": "2021-12-27",
       "open": 441,
