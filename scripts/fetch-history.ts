@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -160,14 +160,129 @@ function emptyClassCounts(): Record<InstrumentClass, number> {
   };
 }
 
-function addClassCounts(
-  target: Record<InstrumentClass, number>,
-  source: Partial<Record<InstrumentClass, number>> | undefined,
-): void {
-  if (!source) return;
-  for (const key of Object.keys(target) as InstrumentClass[]) {
-    target[key] += source[key] ?? 0;
+const VALID_INSTRUMENT_CLASSES: ReadonlySet<InstrumentClass> = new Set([
+  'equity',
+  'promoter',
+  'debenture',
+  'mutual_fund',
+  'preference_share',
+  'numeric_code',
+  'unknown',
+]);
+
+function asInstrumentClass(value: unknown): InstrumentClass {
+  return typeof value === 'string' && VALID_INSTRUMENT_CLASSES.has(value as InstrumentClass)
+    ? (value as InstrumentClass)
+    : 'unknown';
+}
+
+export function deriveArchiveStatsFromDisk(
+  dailyDir: string,
+  monthlyDir: string,
+): {
+  dailyFileCount: number;
+  dailyUniqueCount: number;
+  monthlyFileCount: number;
+  counts_by_instrument_class: Record<InstrumentClass, number>;
+  zero_bar_counts: ZeroBarCounts;
+  warnings: string[];
+} {
+  const countsByClass = emptyClassCounts();
+  const dailyZeroByClass = emptyClassCounts();
+  const monthlyZeroByClass = emptyClassCounts();
+  const seenDaily = new Set<string>();
+  const seenMonthly = new Set<string>();
+  const warnings: string[] = [];
+  let dailyZero = 0;
+  let monthlyZero = 0;
+
+  const dailyFiles = existsSync(dailyDir)
+    ? readdirSync(dailyDir).filter((f) => f.endsWith('.json'))
+    : [];
+  for (const file of dailyFiles) {
+    try {
+      const parsed = JSON.parse(readFileSync(path.join(dailyDir, file), 'utf8')) as Partial<HistoryOutputFile>;
+      const sym =
+        typeof parsed.symbol === 'string' && parsed.symbol.trim()
+          ? parsed.symbol.trim().toUpperCase()
+          : file.replace(/\.json$/, '').toUpperCase();
+      if (seenDaily.has(sym)) {
+        warnings.push(`Duplicate symbol "${sym}" found in data/history/daily/ (${file}); counted once.`);
+        continue;
+      }
+      seenDaily.add(sym);
+      const cls = asInstrumentClass(parsed.instrument_class);
+      countsByClass[cls]++;
+      const barCount =
+        typeof parsed.bar_count === 'number'
+          ? parsed.bar_count
+          : Array.isArray(parsed.bars)
+          ? parsed.bars.length
+          : 0;
+      if (barCount === 0) {
+        dailyZero++;
+        dailyZeroByClass[cls]++;
+      }
+    } catch (err) {
+      warnings.push(
+        `Failed to read data/history/daily/${file} while deriving counts: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
   }
+
+  const monthlyFiles = existsSync(monthlyDir)
+    ? readdirSync(monthlyDir).filter((f) => f.endsWith('.json'))
+    : [];
+  for (const file of monthlyFiles) {
+    try {
+      const parsed = JSON.parse(readFileSync(path.join(monthlyDir, file), 'utf8')) as Partial<HistoryOutputFile>;
+      const sym =
+        typeof parsed.symbol === 'string' && parsed.symbol.trim()
+          ? parsed.symbol.trim().toUpperCase()
+          : file.replace(/\.json$/, '').toUpperCase();
+      if (seenMonthly.has(sym)) {
+        warnings.push(`Duplicate symbol "${sym}" found in data/history/monthly/ (${file}); counted once.`);
+        continue;
+      }
+      seenMonthly.add(sym);
+      const cls = asInstrumentClass(parsed.instrument_class);
+      const barCount =
+        typeof parsed.bar_count === 'number'
+          ? parsed.bar_count
+          : Array.isArray(parsed.bars)
+          ? parsed.bars.length
+          : 0;
+      if (barCount === 0) {
+        monthlyZero++;
+        monthlyZeroByClass[cls]++;
+      }
+    } catch (err) {
+      warnings.push(
+        `Failed to read data/history/monthly/${file} while deriving counts: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  const dailyUniqueCount = Object.values(countsByClass).reduce((sum, n) => sum + n, 0);
+  if (dailyUniqueCount !== dailyFiles.length) {
+    warnings.push(
+      `Sanity check failed: top-level daily count (${dailyUniqueCount}) does not equal data/history/daily/ file count (${dailyFiles.length}).`,
+    );
+  }
+
+  return {
+    dailyFileCount: dailyFiles.length,
+    dailyUniqueCount,
+    monthlyFileCount: monthlyFiles.length,
+    counts_by_instrument_class: countsByClass,
+    zero_bar_counts: {
+      daily: dailyZero,
+      monthly: monthlyZero,
+      daily_by_class: dailyZeroByClass,
+      monthly_by_class: monthlyZeroByClass,
+    },
+    warnings,
+  };
 }
 
 export function classifyInstrument(entry: MasterSecurityEntry): InstrumentClass {
@@ -325,18 +440,6 @@ function loadExistingMeta(metaPath: string, date: string): HistoryMetaFile {
     try {
       const parsed = JSON.parse(readFileSync(metaPath, 'utf8')) as Partial<HistoryMetaFile>;
       const runs = Array.isArray(parsed.runs) ? parsed.runs : [];
-      const countsByClass = emptyClassCounts();
-      const zeroDailyByClass = emptyClassCounts();
-      const zeroMonthlyByClass = emptyClassCounts();
-      let zeroDaily = 0;
-      let zeroMonthly = 0;
-      for (const r of runs) {
-        addClassCounts(countsByClass, r.counts_by_instrument_class);
-        zeroDaily += r.zero_bar_counts?.daily ?? r.daily_empty ?? 0;
-        zeroMonthly += r.zero_bar_counts?.monthly ?? r.monthly_empty ?? 0;
-        addClassCounts(zeroDailyByClass, r.zero_bar_counts?.daily_by_class);
-        addClassCounts(zeroMonthlyByClass, r.zero_bar_counts?.monthly_by_class);
-      }
       const existingWarnings = Array.isArray(parsed.warnings) ? parsed.warnings : [];
       const mergedWarnings = Array.from(new Set([...defaultWarnings, ...existingWarnings]));
       return {
@@ -346,12 +449,12 @@ function loadExistingMeta(metaPath: string, date: string): HistoryMetaFile {
         endpoint_note:
           'Using /data/api/v1/price-history/graph/candle/{symbol} (HTTP 200); /live/api/v1/price-history/graph/candle/{symbol} returns HTTP 404.',
         warnings: mergedWarnings,
-        counts_by_instrument_class: countsByClass,
+        counts_by_instrument_class: emptyClassCounts(),
         zero_bar_counts: {
-          daily: zeroDaily,
-          monthly: zeroMonthly,
-          daily_by_class: zeroDailyByClass,
-          monthly_by_class: zeroMonthlyByClass,
+          daily: 0,
+          monthly: 0,
+          daily_by_class: emptyClassCounts(),
+          monthly_by_class: emptyClassCounts(),
         },
         runs,
         failures: Array.isArray(parsed.failures) ? parsed.failures : [],
@@ -442,6 +545,10 @@ async function main(): Promise<void> {
       failures: [failure],
     });
     meta.failures.push(failure);
+    const derived = deriveArchiveStatsFromDisk(dailyDir, monthlyDir);
+    meta.counts_by_instrument_class = derived.counts_by_instrument_class;
+    meta.zero_bar_counts = derived.zero_bar_counts;
+    meta.warnings = Array.from(new Set([...meta.warnings, ...derived.warnings]));
     meta.updated_at = new Date().toISOString();
     writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
     writeGithubOutput('daily_ok', 0);
@@ -609,11 +716,11 @@ async function main(): Promise<void> {
     failures: runFailures,
   };
   meta.runs.push(runSummary);
-  addClassCounts(meta.counts_by_instrument_class, runClassCounts);
-  meta.zero_bar_counts.daily += dailyEmpty;
-  meta.zero_bar_counts.monthly += monthlyEmpty;
-  addClassCounts(meta.zero_bar_counts.daily_by_class, dailyZeroByClass);
-  addClassCounts(meta.zero_bar_counts.monthly_by_class, monthlyZeroByClass);
+  // Re-derive top-level aggregates from actual files on disk so re-runs never double-count.
+  const derived = deriveArchiveStatsFromDisk(dailyDir, monthlyDir);
+  meta.counts_by_instrument_class = derived.counts_by_instrument_class;
+  meta.zero_bar_counts = derived.zero_bar_counts;
+  meta.warnings = Array.from(new Set([...meta.warnings, ...derived.warnings]));
   meta.failures.push(...runFailures);
   meta.updated_at = new Date().toISOString();
   writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
@@ -635,8 +742,9 @@ async function main(): Promise<void> {
       monthly_ok: monthlyOk,
       monthly_empty: monthlyEmpty,
       monthly_failed: monthlyFailed,
-      counts_by_instrument_class: runClassCounts,
-      zero_bar_counts: runZeroBarCounts,
+      counts_by_instrument_class: derived.counts_by_instrument_class,
+      zero_bar_counts: derived.zero_bar_counts,
+      daily_file_count: derived.dailyFileCount,
       meta_path: `data/meta/history-${targetDate}.json`,
     }),
   );
@@ -666,6 +774,12 @@ if (isDirectRun) {
         at: new Date().toISOString(),
       };
       meta.failures.push(failure);
+      const dailyDir = path.join(process.cwd(), 'data', 'history', 'daily');
+      const monthlyDir = path.join(process.cwd(), 'data', 'history', 'monthly');
+      const derived = deriveArchiveStatsFromDisk(dailyDir, monthlyDir);
+      meta.counts_by_instrument_class = derived.counts_by_instrument_class;
+      meta.zero_bar_counts = derived.zero_bar_counts;
+      meta.warnings = Array.from(new Set([...meta.warnings, ...derived.warnings]));
       meta.updated_at = new Date().toISOString();
       writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
     } catch (writeErr) {
