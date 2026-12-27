@@ -71,3 +71,15 @@ node --experimental-strip-types scripts/analyze-correlation.ts
 - **Effective number of independent bets (`effective_number_of_bets`):** Computes eigenvalues via cyclic Jacobi symmetric eigendecomposition on the correlation matrix, then `ENB = exp(-sum(p_i * ln(p_i)))` where `p_i = lambda_i / sum(lambda)`. If differing pairwise date overlaps produce small negative eigenvalues (non-PSD), they are clipped to `0` for Shannon entropy normalization and counted explicitly in `negative_eigenvalues_count`.
 - **Least-correlated pairs:** Reports the 20 lowest signed-`r` pairs (`least_correlated_pairs_n_gte_500`) and 20 lowest `|r|` pairs (`least_correlated_pairs_by_abs_r_n_gte_500`), restricted to pairs with `n_obs >= 500`, each with `n_obs` and both regime flags.
 
+---
+
+## `data/derived/correlation-robustness.json` (`scripts/analyze-correlation.ts`)
+
+Same 219-equity universe (`bar_count >= 750`), generated alongside `correlation-matrix.json`:
+- **Variant A (`variant_a_exclude_vwap`):** Drops bars dated `2025-03-20..2025-09-23` before computing returns and skips the single cross-gap return bridging across the excluded window (no 6-month return injected). Reports mean/within/cross `r`, ENB, and delta vs full window.
+- **Variant B (`variant_b_balanced_panel`):** Computes the correlation matrix and full eigenvalue spectrum on the single common return-date intersection shared by all 219 symbols (`n_obs_common`). Reports whether any eigenvalue is negative and the PSD ENB.
+- **Variant C (`variant_c_liquidity_screen`):** Reports each leg's `median_daily_turnover` and `zero_volume_pct` (from `equity-panel-stats.json`) for the 20 least-correlated pairs (both signed `r` and `|r|`), flagging any pair where either leg is below the 25th percentile of `median_daily_turnover` across the 219 universe (or missing turnover).
+- **Schema-break split (`schema_break_split_2026_07_23`):** Splits return dates `< 2026-07-23` vs `>= 2026-07-23` using matched `min_obs = 50` on both sides (post-break spans ~5 months) and reports `post_minus_pre_delta`.
+- **Numbers only:** No verdict is asserted on NRB's diversification claim.
+
+
