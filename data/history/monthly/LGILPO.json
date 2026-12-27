@@ -1,0 +1,61 @@
+{
+  "symbol": "LGILPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:14:22.840Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LGILPO?time=ALL",
+  "raw_sha256": "ea0283c719472597ae3b012755d7c02f3cab7d8200922db0c35e7bb45e77c914",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2019-07-28",
+      "open": 228,
+      "high": 228,
+      "low": 227,
+      "close": 227,
+      "volume": 28542
+    },
+    {
+      "date": "2020-07-27",
+      "open": 266,
+      "high": 266,
+      "low": 256,
+      "close": 256,
+      "volume": 134638
+    },
+    {
+      "date": "2020-11-26",
+      "open": 331,
+      "high": 331,
+      "low": 331,
+      "close": 331,
+      "volume": 272959
+    },
+    {
+      "date": "2020-12-01",
+      "open": 331,
+      "high": 331,
+      "low": 331,
+      "close": 331,
+      "volume": 256468
+    },
+    {
+      "date": "2021-01-03",
+      "open": 331,
+      "high": 331,
+      "low": 331,
+      "close": 331,
+      "volume": 117416
+    },
+    {
+      "date": "2021-03-08",
+      "open": 331,
+      "high": 331,
+      "low": 331,
+      "close": 331,
+      "volume": 26355
+    }
+  ]
+}

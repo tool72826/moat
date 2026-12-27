@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T05:56:40.427Z",
+  "fetched_at": "2026-12-27T06:07:49.216Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EDBLPO?time=5Y",
   "raw_sha256": "9774a0e163f357b18a6726d4b6ae482fcc60acf5c15b8cb88dcb47ae1f056f92",
   "bar_count": 11,

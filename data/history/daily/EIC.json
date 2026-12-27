@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T05:56:43.366Z",
+  "fetched_at": "2026-12-27T06:07:52.114Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EIC?time=5Y",
   "raw_sha256": "85d4338e4ab30b79d9a488384ab110203119c98f5fa50f61d2643ab5a10098b1",
   "bar_count": 84,

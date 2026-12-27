@@ -1,0 +1,269 @@
+{
+  "symbol": "KSY",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:14:09.972Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KSY?time=ALL",
+  "raw_sha256": "2438d528912abc48024878a8b796f354e2b1487840ba208c2457f4b950f873ab",
+  "bar_count": 32,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-05-05",
+      "open": 10,
+      "high": 10,
+      "low": 7.88,
+      "close": 8.13,
+      "volume": 49897
+    },
+    {
+      "date": "2024-06-02",
+      "open": 7.99,
+      "high": 8.64,
+      "low": 7.77,
+      "close": 8.33,
+      "volume": 45960
+    },
+    {
+      "date": "2024-07-01",
+      "open": 8.17,
+      "high": 10.1,
+      "low": 7.87,
+      "close": 9.14,
+      "volume": 184760
+    },
+    {
+      "date": "2024-08-01",
+      "open": 9.3,
+      "high": 9.7,
+      "low": 8.72,
+      "close": 9.28,
+      "volume": 662501
+    },
+    {
+      "date": "2024-09-01",
+      "open": 9.3,
+      "high": 9.92,
+      "low": 8.42,
+      "close": 9.92,
+      "volume": 60513
+    },
+    {
+      "date": "2024-10-01",
+      "open": 9.73,
+      "high": 10.91,
+      "low": 8.62,
+      "close": 9.18,
+      "volume": 85821
+    },
+    {
+      "date": "2024-11-05",
+      "open": 9.01,
+      "high": 9.99,
+      "low": 8.85,
+      "close": 9.38,
+      "volume": 71800
+    },
+    {
+      "date": "2024-12-01",
+      "open": 9.2,
+      "high": 9.54,
+      "low": 8.78,
+      "close": 9.05,
+      "volume": 99040
+    },
+    {
+      "date": "2025-01-01",
+      "open": 9.1,
+      "high": 9.15,
+      "low": 8.4,
+      "close": 8.54,
+      "volume": 65000
+    },
+    {
+      "date": "2025-02-02",
+      "open": 8.37,
+      "high": 10.64,
+      "low": 8.25,
+      "close": 9.4,
+      "volume": 122982
+    },
+    {
+      "date": "2025-03-02",
+      "open": 9.22,
+      "high": 9.8,
+      "low": 8.55,
+      "close": 9.16,
+      "volume": 58576
+    },
+    {
+      "date": "2025-04-01",
+      "open": 9.3,
+      "high": 9.65,
+      "low": 8.66,
+      "close": 8.93,
+      "volume": 1091448
+    },
+    {
+      "date": "2025-05-04",
+      "open": 8.9,
+      "high": 9.54,
+      "low": 8.75,
+      "close": 9.33,
+      "volume": 39973
+    },
+    {
+      "date": "2025-06-02",
+      "open": 9.15,
+      "high": 9.54,
+      "low": 8.67,
+      "close": 8.97,
+      "volume": 39850
+    },
+    {
+      "date": "2025-07-01",
+      "open": 9.02,
+      "high": 10.51,
+      "low": 8.97,
+      "close": 10.02,
+      "volume": 5407172
+    },
+    {
+      "date": "2025-08-03",
+      "open": 9.82,
+      "high": 10.12,
+      "low": 9.2,
+      "close": 9.39,
+      "volume": 133390
+    },
+    {
+      "date": "2025-09-01",
+      "open": 9.21,
+      "high": 9.39,
+      "low": 8.66,
+      "close": 8.9,
+      "volume": 23380
+    },
+    {
+      "date": "2025-10-07",
+      "open": 9.07,
+      "high": 9.11,
+      "low": 8.7,
+      "close": 9.1,
+      "volume": 18180
+    },
+    {
+      "date": "2025-11-02",
+      "open": 8.92,
+      "high": 9.15,
+      "low": 8.21,
+      "close": 8.7,
+      "volume": 164900
+    },
+    {
+      "date": "2025-12-01",
+      "open": 8.55,
+      "high": 9.18,
+      "low": 8.41,
+      "close": 9.1,
+      "volume": 135268
+    },
+    {
+      "date": "2026-01-01",
+      "open": 8.96,
+      "high": 9.83,
+      "low": 8.85,
+      "close": 9.83,
+      "volume": 131491
+    },
+    {
+      "date": "2026-02-01",
+      "open": 9.65,
+      "high": 9.79,
+      "low": 8.83,
+      "close": 9.32,
+      "volume": 651355
+    },
+    {
+      "date": "2026-03-01",
+      "open": 9.15,
+      "high": 10.04,
+      "low": 9.15,
+      "close": 9.75,
+      "volume": 221275
+    },
+    {
+      "date": "2026-04-01",
+      "open": 9.6,
+      "high": 10.26,
+      "low": 9.28,
+      "close": 9.51,
+      "volume": 82224
+    },
+    {
+      "date": "2026-05-04",
+      "open": 9.23,
+      "high": 10,
+      "low": 9.22,
+      "close": 9.83,
+      "volume": 145614
+    },
+    {
+      "date": "2026-06-01",
+      "open": 9.56,
+      "high": 10.03,
+      "low": 9.5,
+      "close": 9.65,
+      "volume": 48050
+    },
+    {
+      "date": "2026-07-01",
+      "open": 9.7,
+      "high": 10.03,
+      "low": 8.86,
+      "close": 9.79,
+      "volume": 145522
+    },
+    {
+      "date": "2026-08-03",
+      "open": 9.54,
+      "high": 10.08,
+      "low": 8.85,
+      "close": 8.85,
+      "volume": 791724
+    },
+    {
+      "date": "2026-09-01",
+      "open": 8.85,
+      "high": 9.53,
+      "low": 8.59,
+      "close": 9,
+      "volume": 11120
+    },
+    {
+      "date": "2026-10-01",
+      "open": 8.89,
+      "high": 9.32,
+      "low": 8.75,
+      "close": 9.29,
+      "volume": 272060
+    },
+    {
+      "date": "2026-11-02",
+      "open": 9.31,
+      "high": 9.44,
+      "low": 8.7,
+      "close": 8.79,
+      "volume": 466831
+    },
+    {
+      "date": "2026-12-01",
+      "open": 8.79,
+      "high": 9.32,
+      "low": 8.75,
+      "close": 9,
+      "volume": 24378
+    }
+  ]
+}

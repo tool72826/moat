@@ -1,0 +1,37 @@
+{
+  "symbol": "LFCPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:14:19.931Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LFCPO?time=ALL",
+  "raw_sha256": "8441dee5857c2656448500c85254cb40de66e1c7712eb25eb74c14d6cbcc5b88",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2015-08-23",
+      "open": 165,
+      "high": 165,
+      "low": 165,
+      "close": 165,
+      "volume": 400
+    },
+    {
+      "date": "2017-05-24",
+      "open": 119,
+      "high": 119,
+      "low": 119,
+      "close": 119,
+      "volume": 444185
+    },
+    {
+      "date": "2018-09-18",
+      "open": 103,
+      "high": 103,
+      "low": 103,
+      "close": 103,
+      "volume": 100
+    }
+  ]
+}

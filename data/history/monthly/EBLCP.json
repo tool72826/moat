@@ -3,7 +3,7 @@
   "instrument_class": "preference_share",
   "source_instrument_type": "Preference Shares",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T05:59:02.833Z",
+  "fetched_at": "2026-12-27T06:11:34.748Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EBLCP?time=ALL",
   "raw_sha256": "274b00bc90ce0d135109bdd39965b36257d61a36c8504167d15286732fda39b6",
   "bar_count": 106,

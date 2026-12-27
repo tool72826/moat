@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T05:55:53.792Z",
+  "fetched_at": "2026-12-27T06:07:02.112Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CFCL?time=5Y",
   "raw_sha256": "cc48f8217abacb888797712338e8e2d7496807fa8ff720cffe29ebb050bd4ae1",
   "bar_count": 1150,

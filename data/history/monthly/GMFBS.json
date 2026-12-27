@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T05:59:48.202Z",
+  "fetched_at": "2026-12-27T06:12:21.018Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GMFBS?time=ALL",
   "raw_sha256": "e859f1e67360d1cd5ee4d216a69dd650a9a7a064262a4d0be36ccc67af53f86e",
   "bar_count": 89,

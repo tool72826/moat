@@ -1,0 +1,93 @@
+{
+  "symbol": "JBLBP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:13:24.842Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JBLBP?time=ALL",
+  "raw_sha256": "fe42baa4d0ac5b867648dc7bb62851795de3e01d75d1446aa4292f3fff6b70a5",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-12-08",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 46250
+    },
+    {
+      "date": "2025-02-09",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 202140
+    },
+    {
+      "date": "2025-04-20",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 28150
+    },
+    {
+      "date": "2025-06-25",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 151520
+    },
+    {
+      "date": "2025-07-01",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 29250
+    },
+    {
+      "date": "2025-08-12",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 78500
+    },
+    {
+      "date": "2025-11-04",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 253200
+    },
+    {
+      "date": "2025-12-23",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 12550
+    },
+    {
+      "date": "2026-02-12",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 137386
+    },
+    {
+      "date": "2026-05-26",
+      "open": 716,
+      "high": 716,
+      "low": 716,
+      "close": 716,
+      "volume": 1140
+    }
+  ]
+}

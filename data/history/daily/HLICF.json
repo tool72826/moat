@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T05:58:01.164Z",
+  "fetched_at": "2026-12-27T06:09:16.252Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLICF?time=5Y",
   "raw_sha256": "341112cc0f9ee4e33236dacc546da3befb16bc070c0cc43687699664aa22411d",
   "bar_count": 262,

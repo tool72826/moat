@@ -1,0 +1,45 @@
+{
+  "symbol": "JSLBBP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:13:34.763Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JSLBBP?time=ALL",
+  "raw_sha256": "0200ef4909a83e096e932be0103843d31fd3a0bbf90c5009419147156bdcb850",
+  "bar_count": 4,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-04-21",
+      "open": 2464,
+      "high": 2464,
+      "low": 2464,
+      "close": 2464,
+      "volume": 20856
+    },
+    {
+      "date": "2024-04-02",
+      "open": 546,
+      "high": 546,
+      "low": 546,
+      "close": 546,
+      "volume": 3500
+    },
+    {
+      "date": "2025-08-21",
+      "open": 740,
+      "high": 740,
+      "low": 740,
+      "close": 740,
+      "volume": 25000
+    },
+    {
+      "date": "2025-11-09",
+      "open": 636.1,
+      "high": 636.1,
+      "low": 636.1,
+      "close": 636.1,
+      "volume": 18000
+    }
+  ]
+}
