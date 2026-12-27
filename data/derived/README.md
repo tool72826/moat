@@ -82,4 +82,19 @@ Same 219-equity universe (`bar_count >= 750`), generated alongside `correlation-
 - **Schema-break split (`schema_break_split_2026_07_23`):** Splits return dates `< 2026-07-23` vs `>= 2026-07-23` using matched `min_obs = 50` on both sides (post-break spans ~5 months) and reports `post_minus_pre_delta`.
 - **Numbers only:** No verdict is asserted on NRB's diversification claim.
 
+---
 
+## `data/derived/capacity-universe.json` (`scripts/analyze-capacity.ts`)
+
+Run locally (Node 22+):
+```bash
+node --experimental-strip-types scripts/analyze-capacity.ts
+```
+
+### Method & Rules
+- **Universe:** Same 219 equities from `data/derived/equity-panel-stats.json` with `bar_count >= 750`, paired with `sector` and `status` from `data/securities/master.json`.
+- **Turnover source:** Exclusively from `data/prices/*.json` (both `viking303` CSV `Symbol`/`Turnover` and ShareHub live v1 `symbol`/`turnover` schemas, deduplicated by `symbol|trading_date`). `zero_volume_pct` is never used as a liquidity proxy.
+- **Per-symbol capacity fields:** `median_daily_turnover`, `p10_daily_turnover` (10th percentile worst-day liquidity), `max_position_at_1pct_adv`, `max_position_at_5pct_adv`, `days_to_liquidate_500k` (`500000 / (0.05 * median_daily_turnover)`), `sector`, and `bar_count`. Null or non-positive turnover stays `null` and is excluded with an explicit `exclusion_reason`.
+- **Target portfolio subsets (Rs 1M, 5M, 20M):** Finds the largest integer `k` such that the top-`k` names by `max_position_at_5pct_adv` each satisfy `max_position_at_5pct_adv >= target_portfolio_size_rs / k` (i.e. equal-weight slot `<= 5% ADV`). Also reports `p10_worst_day_stress_pass_count`.
+- **Achievable ENB & eigenvalue validity:** Recomputes cyclic Jacobi eigenvalues and Shannon-entropy ENB on the exact balanced-panel common return-date intersection of **only** each liquid subset (unadjusted close-to-close log returns, no forward-fill), reporting `n_obs_common`, `is_psd`, `is_full_rank`, and min/max eigenvalues.
+- **Sector composition:** Reports counts, subset shares, retention pct vs the 219 universe, `sector_hhi`, and `top_3_sectors_share_pct` for each liquid subset.
