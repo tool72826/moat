@@ -1,0 +1,69 @@
+{
+  "symbol": "GFCLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T05:59:36.185Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GFCLPO?time=ALL",
+  "raw_sha256": "468fccb21719624a9b42c3fe0c52d206a427b8f9500514772d952ecd592cd9b5",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2013-06-27",
+      "open": 185,
+      "high": 108,
+      "low": 108,
+      "close": 108,
+      "volume": 24530
+    },
+    {
+      "date": "2013-10-21",
+      "open": 108,
+      "high": 108,
+      "low": 108,
+      "close": 108,
+      "volume": 1053
+    },
+    {
+      "date": "2014-12-10",
+      "open": 130,
+      "high": 129,
+      "low": 129,
+      "close": 129,
+      "volume": 12950
+    },
+    {
+      "date": "2015-05-25",
+      "open": 129,
+      "high": 110,
+      "low": 110,
+      "close": 110,
+      "volume": 21423
+    },
+    {
+      "date": "2019-02-10",
+      "open": 110,
+      "high": 110,
+      "low": 110,
+      "close": 110,
+      "volume": 67733
+    },
+    {
+      "date": "2019-05-27",
+      "open": 110,
+      "high": 110,
+      "low": 110,
+      "close": 110,
+      "volume": 10000
+    },
+    {
+      "date": "2022-04-24",
+      "open": 110,
+      "high": 110,
+      "low": 110,
+      "close": 110,
+      "volume": 93489
+    }
+  ]
+}

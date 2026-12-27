@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:54.010Z",
+  "fetched_at": "2026-12-27T05:56:28.347Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DHPL?time=5Y",
-  "raw_sha256": "8e8da59100ea820fb583a3023077f76bf1a9d2635d55a6dac6d7d319460115e3",
-  "bar_count": 1154,
+  "raw_sha256": "efd7a3b0c4bd940191e6899f99b270b0f69bc521de07eeb7c2ceb8585ea4ebb9",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 290,
-      "high": 295.9,
-      "low": 285,
-      "close": 287,
-      "volume": 16097
-    },
     {
       "date": "2021-12-27",
       "open": 287,

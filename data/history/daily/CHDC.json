@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:23.126Z",
+  "fetched_at": "2026-12-27T05:55:58.419Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CHDC?time=5Y",
-  "raw_sha256": "3ca2cdce94e097b52da735d67458a5e5c540f954f9bcd2e686cd528360a03071",
-  "bar_count": 1154,
+  "raw_sha256": "75a48126841b6aae9afdb07f0b216dd13c347fe57088d0a612627c018dd0c3aa",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 780,
-      "high": 818,
-      "low": 770,
-      "close": 815,
-      "volume": 24733
-    },
     {
       "date": "2021-12-27",
       "open": 831,

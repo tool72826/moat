@@ -1,0 +1,53 @@
+{
+  "symbol": "HAMROP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:00:05.876Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HAMROP?time=ALL",
+  "raw_sha256": "10eab8b61e2797d85a60c86732f306d818d575e0ba1e11c7bf4d597d9b4d805b",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2017-06-27",
+      "open": 140,
+      "high": 140,
+      "low": 140,
+      "close": 140,
+      "volume": 5700
+    },
+    {
+      "date": "2017-07-13",
+      "open": 140,
+      "high": 140,
+      "low": 140,
+      "close": 140,
+      "volume": 27750
+    },
+    {
+      "date": "2018-04-04",
+      "open": 110,
+      "high": 110,
+      "low": 108,
+      "close": 108,
+      "volume": 64765
+    },
+    {
+      "date": "2018-05-06",
+      "open": 108,
+      "high": 108,
+      "low": 108,
+      "close": 108,
+      "volume": 11289
+    },
+    {
+      "date": "2018-07-03",
+      "open": 108,
+      "high": 108,
+      "low": 108,
+      "close": 108,
+      "volume": 30000
+    }
+  ]
+}

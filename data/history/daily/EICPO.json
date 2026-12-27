@@ -3,20 +3,12 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:41:10.214Z",
+  "fetched_at": "2026-12-27T05:56:44.070Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EICPO?time=5Y",
-  "raw_sha256": "e99ab0adacf399e773a5598280644b796ccbf76e2fe15192e3d6b57750f18ae2",
-  "bar_count": 78,
+  "raw_sha256": "0901131a0f5f9394e283e1279dda2f358ba70f680c23437f52b8fbd5121dff31",
+  "bar_count": 77,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 405.4,
-      "high": 438,
-      "low": 381.7,
-      "close": 435.9,
-      "volume": 24664
-    },
     {
       "date": "2021-12-27",
       "open": 443,

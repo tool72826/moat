@@ -1,0 +1,149 @@
+{
+  "symbol": "GLICLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T05:59:47.496Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GLICLP?time=ALL",
+  "raw_sha256": "92a466cbef2f8d25bad75308b0091922aeaf08afd5509a0691887cdf2e8c41c3",
+  "bar_count": 17,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-10-27",
+      "open": 100,
+      "high": 308,
+      "low": 308,
+      "close": 308,
+      "volume": 6478
+    },
+    {
+      "date": "2015-07-22",
+      "open": 302,
+      "high": 302,
+      "low": 278,
+      "close": 278,
+      "volume": 15975
+    },
+    {
+      "date": "2016-01-24",
+      "open": 335,
+      "high": 335,
+      "low": 335,
+      "close": 335,
+      "volume": 5000
+    },
+    {
+      "date": "2016-06-16",
+      "open": 450,
+      "high": 450,
+      "low": 450,
+      "close": 450,
+      "volume": 13888
+    },
+    {
+      "date": "2017-05-31",
+      "open": 615,
+      "high": 615,
+      "low": 615,
+      "close": 615,
+      "volume": 200
+    },
+    {
+      "date": "2017-06-04",
+      "open": 615,
+      "high": 615,
+      "low": 569,
+      "close": 569,
+      "volume": 28905
+    },
+    {
+      "date": "2017-07-02",
+      "open": 558,
+      "high": 558,
+      "low": 517,
+      "close": 517,
+      "volume": 8637
+    },
+    {
+      "date": "2017-08-17",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 300,
+      "volume": 274739
+    },
+    {
+      "date": "2017-09-06",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 300,
+      "volume": 174977
+    },
+    {
+      "date": "2017-10-29",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 300,
+      "volume": 138539
+    },
+    {
+      "date": "2017-11-13",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 300,
+      "volume": 374755
+    },
+    {
+      "date": "2018-01-16",
+      "open": 520,
+      "high": 520,
+      "low": 520,
+      "close": 520,
+      "volume": 24750
+    },
+    {
+      "date": "2021-06-13",
+      "open": 494.06,
+      "high": 494,
+      "low": 494,
+      "close": 494,
+      "volume": 25000
+    },
+    {
+      "date": "2021-07-07",
+      "open": 494,
+      "high": 494,
+      "low": 494,
+      "close": 494,
+      "volume": 15000
+    },
+    {
+      "date": "2021-11-02",
+      "open": 334,
+      "high": 334,
+      "low": 334,
+      "close": 334,
+      "volume": 134423
+    },
+    {
+      "date": "2022-02-15",
+      "open": 382,
+      "high": 382,
+      "low": 382,
+      "close": 382,
+      "volume": 55220
+    },
+    {
+      "date": "2022-03-16",
+      "open": 382,
+      "high": 382,
+      "low": 382,
+      "close": 382,
+      "volume": 46118
+    }
+  ]
+}

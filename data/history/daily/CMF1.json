@@ -3,20 +3,12 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:36.474Z",
+  "fetched_at": "2026-12-27T05:56:11.099Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CMF1?time=5Y",
-  "raw_sha256": "a67f80fe78cf2e274730866006d36895a22a9394252708de9b7949ec2a04e349",
-  "bar_count": 726,
+  "raw_sha256": "32728d1db85e383eb23c8819c8ff85b811d807669cb0ef8a5bc2dad58310b680",
+  "bar_count": 725,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 9.44,
-      "high": 9.6,
-      "low": 9.44,
-      "close": 9.6,
-      "volume": 16200
-    },
     {
       "date": "2021-12-27",
       "open": 9.7,

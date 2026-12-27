@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:24.938Z",
+  "fetched_at": "2026-12-27T05:56:00.097Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CIT?time=5Y",
-  "raw_sha256": "463fb4aace8ff5cfb19b4b408ccf24a87c2e1575ce4bc2ff635bb92ad254086c",
-  "bar_count": 1154,
+  "raw_sha256": "97a38450d36dc60cc00806cf22213bf68ed4c6c42798aa0342c7de4e9b3b810c",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 3081,
-      "high": 3276,
-      "low": 3020,
-      "close": 3240,
-      "volume": 24797
-    },
     {
       "date": "2021-12-27",
       "open": 3250,

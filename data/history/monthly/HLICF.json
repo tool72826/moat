@@ -1,0 +1,125 @@
+{
+  "symbol": "HLICF",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:00:23.855Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLICF?time=ALL",
+  "raw_sha256": "d33192db7750ba03d19da2381f41c84e257efcb8725b20a39ee1f528aa0db941",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-11-05",
+      "open": 10,
+      "high": 10,
+      "low": 8.8,
+      "close": 9.07,
+      "volume": 81320
+    },
+    {
+      "date": "2025-12-01",
+      "open": 9,
+      "high": 9.4,
+      "low": 8.74,
+      "close": 9.29,
+      "volume": 589400
+    },
+    {
+      "date": "2026-01-01",
+      "open": 9.11,
+      "high": 9.94,
+      "low": 8.82,
+      "close": 9.4,
+      "volume": 88550
+    },
+    {
+      "date": "2026-02-01",
+      "open": 9.25,
+      "high": 10.55,
+      "low": 8.97,
+      "close": 9.08,
+      "volume": 10402158
+    },
+    {
+      "date": "2026-03-01",
+      "open": 9.26,
+      "high": 9.91,
+      "low": 9.02,
+      "close": 9.67,
+      "volume": 206720
+    },
+    {
+      "date": "2026-04-01",
+      "open": 9.5,
+      "high": 9.6,
+      "low": 8.8,
+      "close": 8.93,
+      "volume": 179525
+    },
+    {
+      "date": "2026-05-04",
+      "open": 8.93,
+      "high": 9.37,
+      "low": 8.77,
+      "close": 9,
+      "volume": 521516
+    },
+    {
+      "date": "2026-06-01",
+      "open": 9,
+      "high": 9.88,
+      "low": 8.5,
+      "close": 8.69,
+      "volume": 212324
+    },
+    {
+      "date": "2026-07-01",
+      "open": 8.69,
+      "high": 9.16,
+      "low": 8.25,
+      "close": 8.55,
+      "volume": 68069
+    },
+    {
+      "date": "2026-08-03",
+      "open": 8.43,
+      "high": 9.02,
+      "low": 8,
+      "close": 8.5,
+      "volume": 58239
+    },
+    {
+      "date": "2026-09-01",
+      "open": 8.3,
+      "high": 8.81,
+      "low": 7.88,
+      "close": 8.33,
+      "volume": 14938477
+    },
+    {
+      "date": "2026-10-01",
+      "open": 8.2,
+      "high": 8.67,
+      "low": 8.01,
+      "close": 8.41,
+      "volume": 50819
+    },
+    {
+      "date": "2026-11-02",
+      "open": 8.4,
+      "high": 8.88,
+      "low": 8.06,
+      "close": 8.43,
+      "volume": 34255
+    },
+    {
+      "date": "2026-12-01",
+      "open": 8.45,
+      "high": 8.9,
+      "low": 8,
+      "close": 8.24,
+      "volume": 313929
+    }
+  ]
+}

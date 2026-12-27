@@ -1,0 +1,69 @@
+{
+  "symbol": "HLIPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:00:24.563Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLIPO?time=ALL",
+  "raw_sha256": "7738b780f0f8a9858347ff98ea82c3060a444ce921a4c2f093b7b8b003c7353c",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-06-24",
+      "open": 237,
+      "high": 237,
+      "low": 237,
+      "close": 237,
+      "volume": 64509
+    },
+    {
+      "date": "2024-07-15",
+      "open": 237,
+      "high": 251.4,
+      "low": 237,
+      "close": 251.4,
+      "volume": 281111
+    },
+    {
+      "date": "2024-09-23",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 21304
+    },
+    {
+      "date": "2024-11-13",
+      "open": 256,
+      "high": 261,
+      "low": 241,
+      "close": 241,
+      "volume": 653507
+    },
+    {
+      "date": "2024-12-01",
+      "open": 241,
+      "high": 241,
+      "low": 241,
+      "close": 241,
+      "volume": 79492
+    },
+    {
+      "date": "2025-05-22",
+      "open": 226,
+      "high": 226,
+      "low": 226,
+      "close": 226,
+      "volume": 181012
+    },
+    {
+      "date": "2025-07-01",
+      "open": 221.5,
+      "high": 221.5,
+      "low": 221.5,
+      "close": 221.5,
+      "volume": 439347
+    }
+  ]
+}

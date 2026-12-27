@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:22.269Z",
+  "fetched_at": "2026-12-27T05:55:57.574Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CHCL?time=5Y",
-  "raw_sha256": "bfc8335ec956433181e125b7d5c3c3f9d0b5f7e2e28762b62c3a8d98d9c9f2e5",
-  "bar_count": 1154,
+  "raw_sha256": "925536b767cca1851924c44044c007356e729950cc4248597b1179f9a63c5e35",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 506,
-      "high": 516,
-      "low": 502.1,
-      "close": 515.9,
-      "volume": 19048
-    },
     {
       "date": "2021-12-27",
       "open": 518,

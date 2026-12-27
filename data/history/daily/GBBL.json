@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:41:23.152Z",
+  "fetched_at": "2026-12-27T05:56:57.332Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GBBL?time=5Y",
-  "raw_sha256": "6341a302ba23e8a04d48aef10f6884c6c3c113f838e569c596fd1011a3e73805",
-  "bar_count": 1154,
+  "raw_sha256": "a1abe380c42b8e4495f52d4cc14183741a412336e22102064623864b3e0da368",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 526.9,
-      "high": 535.5,
-      "low": 515,
-      "close": 524,
-      "volume": 88807
-    },
     {
       "date": "2021-12-27",
       "open": 532,

@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:41:09.486Z",
+  "fetched_at": "2026-12-27T05:56:43.366Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EIC?time=5Y",
-  "raw_sha256": "e29b6ce276eacab3f523d95876fe545eebff20808eb5c4d69386a49ab3646e16",
-  "bar_count": 85,
+  "raw_sha256": "85d4338e4ab30b79d9a488384ab110203119c98f5fa50f61d2643ab5a10098b1",
+  "bar_count": 84,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 620,
-      "high": 676.5,
-      "low": 620,
-      "close": 676.5,
-      "volume": 23557
-    },
     {
       "date": "2021-12-27",
       "open": 690,

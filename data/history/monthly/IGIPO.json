@@ -1,0 +1,125 @@
+{
+  "symbol": "IGIPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:00:35.967Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/IGIPO?time=ALL",
+  "raw_sha256": "887c3fb0f40e376a9b210666ceb28649fab8eff2a768ef4794df54498dc5cc7b",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2018-04-12",
+      "open": 470,
+      "high": 470,
+      "low": 470,
+      "close": 470,
+      "volume": 100
+    },
+    {
+      "date": "2018-12-12",
+      "open": 470,
+      "high": 470,
+      "low": 250,
+      "close": 250,
+      "volume": 300000
+    },
+    {
+      "date": "2019-04-30",
+      "open": 248,
+      "high": 248,
+      "low": 248,
+      "close": 248,
+      "volume": 1000
+    },
+    {
+      "date": "2019-06-26",
+      "open": 248,
+      "high": 248,
+      "low": 248,
+      "close": 248,
+      "volume": 97200
+    },
+    {
+      "date": "2019-07-18",
+      "open": 248,
+      "high": 248,
+      "low": 248,
+      "close": 248,
+      "volume": 25000
+    },
+    {
+      "date": "2020-09-22",
+      "open": 316,
+      "high": 316,
+      "low": 304,
+      "close": 304,
+      "volume": 96129
+    },
+    {
+      "date": "2022-05-04",
+      "open": 296,
+      "high": 296,
+      "low": 296,
+      "close": 296,
+      "volume": 20000
+    },
+    {
+      "date": "2022-06-26",
+      "open": 296,
+      "high": 296,
+      "low": 296,
+      "close": 296,
+      "volume": 1000
+    },
+    {
+      "date": "2024-02-20",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 3108
+    },
+    {
+      "date": "2024-07-01",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 100
+    },
+    {
+      "date": "2024-12-22",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 1000
+    },
+    {
+      "date": "2025-04-24",
+      "open": 340,
+      "high": 340,
+      "low": 340,
+      "close": 340,
+      "volume": 80000
+    },
+    {
+      "date": "2025-05-26",
+      "open": 340,
+      "high": 340,
+      "low": 340,
+      "close": 340,
+      "volume": 14000
+    },
+    {
+      "date": "2026-09-18",
+      "open": 227.6,
+      "high": 241,
+      "low": 227.6,
+      "close": 241,
+      "volume": 94797
+    }
+  ]
+}

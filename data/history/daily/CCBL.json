@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:13.060Z",
+  "fetched_at": "2026-12-27T05:55:48.638Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CCBL?time=5Y",
-  "raw_sha256": "2d4dc33dc9a8551e1275ad2b8bde63bee76062df7a3347d56f75d39194436177",
-  "bar_count": 179,
+  "raw_sha256": "0ea375636efa2e32b83cf04bdf7e9adb4965a6ae46d70a0dc9fe5340db11fc0d",
+  "bar_count": 178,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 229,
-      "high": 232.5,
-      "low": 225,
-      "close": 230.2,
-      "volume": 107873
-    },
     {
       "date": "2021-12-27",
       "open": 228,

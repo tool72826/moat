@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:47.877Z",
+  "fetched_at": "2026-12-27T05:56:22.377Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CZBIL?time=5Y",
-  "raw_sha256": "110fe42acb5901397e0c0534dc2f44a0d971a4a8b14ce27821b172857f2eb70d",
-  "bar_count": 1154,
+  "raw_sha256": "d9a645b2391b5e10305b91637f112a7d3855496063576815e9062c1bed3127f0",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 283,
-      "high": 283,
-      "low": 275,
-      "close": 279.9,
-      "volume": 104929
-    },
     {
       "date": "2021-12-27",
       "open": 279,

@@ -1,0 +1,85 @@
+{
+  "symbol": "GRDBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T05:57:28.262Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GRDBLP?time=5Y",
+  "raw_sha256": "47bb2cc46b43159a2e62e8439a393af12ec33d313742d2bb6e314867a0457a28",
+  "bar_count": 9,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-06",
+      "open": 177,
+      "high": 177,
+      "low": 177,
+      "close": 177,
+      "volume": 7500
+    },
+    {
+      "date": "2022-02-27",
+      "open": 177,
+      "high": 177,
+      "low": 177,
+      "close": 177,
+      "volume": 2500
+    },
+    {
+      "date": "2022-06-08",
+      "open": 135,
+      "high": 135,
+      "low": 135,
+      "close": 135,
+      "volume": 5000
+    },
+    {
+      "date": "2022-07-22",
+      "open": 135,
+      "high": 135,
+      "low": 135,
+      "close": 135,
+      "volume": 1000
+    },
+    {
+      "date": "2022-09-02",
+      "open": 135,
+      "high": 135,
+      "low": 135,
+      "close": 135,
+      "volume": 1000
+    },
+    {
+      "date": "2023-01-12",
+      "open": 153,
+      "high": 153,
+      "low": 153,
+      "close": 153,
+      "volume": 5000
+    },
+    {
+      "date": "2024-01-08",
+      "open": 178,
+      "high": 178,
+      "low": 178,
+      "close": 178,
+      "volume": 5190
+    },
+    {
+      "date": "2024-07-08",
+      "open": 277,
+      "high": 277,
+      "low": 277,
+      "close": 277,
+      "volume": 10340
+    },
+    {
+      "date": "2026-07-24",
+      "open": 570,
+      "high": 570,
+      "low": 570,
+      "close": 570,
+      "volume": 1998
+    }
+  ]
+}

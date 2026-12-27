@@ -1,0 +1,77 @@
+{
+  "symbol": "IGIPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T05:58:13.898Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/IGIPO?time=5Y",
+  "raw_sha256": "6d4bb056a1b2ebe32fc0979faa11ff8dbd8294c8c0b8e06a6f771f38579820f8",
+  "bar_count": 8,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-05-04",
+      "open": 296,
+      "high": 296,
+      "low": 296,
+      "close": 296,
+      "volume": 20000
+    },
+    {
+      "date": "2022-06-26",
+      "open": 296,
+      "high": 296,
+      "low": 296,
+      "close": 296,
+      "volume": 1000
+    },
+    {
+      "date": "2024-02-20",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 3108
+    },
+    {
+      "date": "2024-07-01",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 100
+    },
+    {
+      "date": "2024-12-22",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 1000
+    },
+    {
+      "date": "2025-04-24",
+      "open": 340,
+      "high": 340,
+      "low": 340,
+      "close": 340,
+      "volume": 80000
+    },
+    {
+      "date": "2025-05-26",
+      "open": 340,
+      "high": 340,
+      "low": 340,
+      "close": 340,
+      "volume": 14000
+    },
+    {
+      "date": "2026-09-18",
+      "open": 227.6,
+      "high": 241,
+      "low": 227.6,
+      "close": 241,
+      "volume": 94797
+    }
+  ]
+}

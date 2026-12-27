@@ -1,0 +1,133 @@
+{
+  "symbol": "HLIPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T05:58:01.883Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLIPO?time=5Y",
+  "raw_sha256": "8985d75b17dbf028b836373b9d6f671d49c1d2da9637631b9e8d6f245fdfbcf4",
+  "bar_count": 15,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-06-24",
+      "open": 237,
+      "high": 237,
+      "low": 237,
+      "close": 237,
+      "volume": 64509
+    },
+    {
+      "date": "2024-07-15",
+      "open": 237,
+      "high": 237,
+      "low": 237,
+      "close": 237,
+      "volume": 156871
+    },
+    {
+      "date": "2024-07-30",
+      "open": 237,
+      "high": 237,
+      "low": 237,
+      "close": 237,
+      "volume": 9240
+    },
+    {
+      "date": "2024-07-31",
+      "open": 237,
+      "high": 251.4,
+      "low": 237,
+      "close": 251.4,
+      "volume": 115000
+    },
+    {
+      "date": "2024-09-23",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 21304
+    },
+    {
+      "date": "2024-11-13",
+      "open": 256,
+      "high": 261,
+      "low": 256,
+      "close": 261,
+      "volume": 196973
+    },
+    {
+      "date": "2024-11-24",
+      "open": 255.8,
+      "high": 255.8,
+      "low": 245.7,
+      "close": 245.7,
+      "volume": 85000
+    },
+    {
+      "date": "2024-11-26",
+      "open": 241,
+      "high": 241,
+      "low": 241,
+      "close": 241,
+      "volume": 85000
+    },
+    {
+      "date": "2024-11-27",
+      "open": 242,
+      "high": 242,
+      "low": 241,
+      "close": 241,
+      "volume": 286534
+    },
+    {
+      "date": "2024-12-01",
+      "open": 241,
+      "high": 241,
+      "low": 241,
+      "close": 241,
+      "volume": 100
+    },
+    {
+      "date": "2024-12-16",
+      "open": 241,
+      "high": 241,
+      "low": 241,
+      "close": 241,
+      "volume": 79392
+    },
+    {
+      "date": "2025-05-22",
+      "open": 226,
+      "high": 226,
+      "low": 226,
+      "close": 226,
+      "volume": 181012
+    },
+    {
+      "date": "2025-07-01",
+      "open": 221.5,
+      "high": 221.5,
+      "low": 221.5,
+      "close": 221.5,
+      "volume": 163293
+    },
+    {
+      "date": "2025-07-02",
+      "open": 221.5,
+      "high": 221.5,
+      "low": 221.5,
+      "close": 221.5,
+      "volume": 163814
+    },
+    {
+      "date": "2025-07-16",
+      "open": 221.5,
+      "high": 221.5,
+      "low": 221.5,
+      "close": 221.5,
+      "volume": 112240
+    }
+  ]
+}

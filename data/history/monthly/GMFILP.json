@@ -1,0 +1,69 @@
+{
+  "symbol": "GMFILP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T05:59:50.340Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GMFILP?time=ALL",
+  "raw_sha256": "d6baa68c72f84001c1407570a7f58c39d4230d992c76508b6788295589f16f8f",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-07-16",
+      "open": 0,
+      "high": 140,
+      "low": 140,
+      "close": 140,
+      "volume": 74289
+    },
+    {
+      "date": "2016-08-02",
+      "open": 188,
+      "high": 188,
+      "low": 188,
+      "close": 188,
+      "volume": 50000
+    },
+    {
+      "date": "2016-12-20",
+      "open": 188,
+      "high": 188,
+      "low": 188,
+      "close": 188,
+      "volume": 4840
+    },
+    {
+      "date": "2018-02-07",
+      "open": 125,
+      "high": 125,
+      "low": 125,
+      "close": 125,
+      "volume": 11335
+    },
+    {
+      "date": "2021-12-29",
+      "open": 240,
+      "high": 240,
+      "low": 240,
+      "close": 240,
+      "volume": 61669
+    },
+    {
+      "date": "2023-01-12",
+      "open": 213,
+      "high": 213,
+      "low": 213,
+      "close": 213,
+      "volume": 200
+    },
+    {
+      "date": "2025-05-21",
+      "open": 264,
+      "high": 264,
+      "low": 264,
+      "close": 264,
+      "volume": 5000
+    }
+  ]
+}

@@ -3,20 +3,12 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-26T02:40:51.638Z",
+  "fetched_at": "2026-12-27T05:56:26.047Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DDBL?time=5Y",
-  "raw_sha256": "3aa53b7aeb2a266d3e65ac4b8caf5a8644713566d6d1d5a9af84a1f2213267f9",
-  "bar_count": 1154,
+  "raw_sha256": "d28d9da3409f3292f5fc7ce881d7f97e325f2a861ca9cd69305dfe6bc0c94a70",
+  "bar_count": 1153,
   "price_basis": "UNADJUSTED",
   "bars": [
-    {
-      "date": "2021-12-26",
-      "open": 1150,
-      "high": 1192,
-      "low": 1150,
-      "close": 1192,
-      "volume": 16899
-    },
     {
       "date": "2021-12-27",
       "open": 1200,
