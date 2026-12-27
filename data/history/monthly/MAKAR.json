@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:41:04.612Z",
+  "fetched_at": "2026-12-27T07:03:58.480Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MAKAR?time=ALL",
   "raw_sha256": "34f775e4ab6a08986f9364d97c5c6dea7301416dee3fffacda1b6515256e610a",
   "bar_count": 44,

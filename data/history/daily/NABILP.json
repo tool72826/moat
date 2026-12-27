@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:37:25.720Z",
+  "fetched_at": "2026-12-27T06:59:12.287Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NABILP?time=5Y",
   "raw_sha256": "50bc5226e041264c0efbfa4fe1b5b25413c21141002ca426a10ef2b3ac9fe87a",
   "bar_count": 8,

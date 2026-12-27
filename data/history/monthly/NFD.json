@@ -1,0 +1,37 @@
+{
+  "symbol": "NFD",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T07:05:23.729Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NFD?time=ALL",
+  "raw_sha256": "83119d96102502ce66a0d80faf634362edec87934de526317737712e10d0016f",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-03-25",
+      "open": 38,
+      "high": 38,
+      "low": 38,
+      "close": 38,
+      "volume": 81
+    },
+    {
+      "date": "2014-04-03",
+      "open": 38,
+      "high": 37,
+      "low": 35,
+      "close": 35,
+      "volume": 44
+    },
+    {
+      "date": "2014-08-03",
+      "open": 35.05,
+      "high": 34.35,
+      "low": 34.35,
+      "close": 34.35,
+      "volume": 20
+    }
+  ]
+}

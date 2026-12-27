@@ -1,0 +1,125 @@
+{
+  "symbol": "NCCBPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T06:59:30.276Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NCCBPO?time=5Y",
+  "raw_sha256": "f16114f945f53a6fcebe063fc8f72a319a0a395db088e229bd1fb0d528d23a5e",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-03-28",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 50000
+    },
+    {
+      "date": "2022-05-05",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 260000
+    },
+    {
+      "date": "2022-05-09",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 5403
+    },
+    {
+      "date": "2022-05-11",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 108000
+    },
+    {
+      "date": "2022-05-30",
+      "open": 123,
+      "high": 123,
+      "low": 123,
+      "close": 123,
+      "volume": 103284
+    },
+    {
+      "date": "2022-06-07",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 25000
+    },
+    {
+      "date": "2022-06-21",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 98322
+    },
+    {
+      "date": "2022-06-24",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 7625
+    },
+    {
+      "date": "2022-07-06",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 5085
+    },
+    {
+      "date": "2022-07-27",
+      "open": 121,
+      "high": 121,
+      "low": 121,
+      "close": 121,
+      "volume": 10167
+    },
+    {
+      "date": "2022-08-02",
+      "open": 123.4,
+      "high": 123.4,
+      "low": 123.4,
+      "close": 123.4,
+      "volume": 1000
+    },
+    {
+      "date": "2022-09-05",
+      "open": 123.4,
+      "high": 123.4,
+      "low": 123.4,
+      "close": 123.4,
+      "volume": 27750
+    },
+    {
+      "date": "2022-12-01",
+      "open": 119.38,
+      "high": 119.38,
+      "low": 119.38,
+      "close": 119.38,
+      "volume": 683116
+    },
+    {
+      "date": "2022-12-15",
+      "open": 119.38,
+      "high": 119.38,
+      "low": 119.38,
+      "close": 119.38,
+      "volume": 1922270
+    }
+  ]
+}

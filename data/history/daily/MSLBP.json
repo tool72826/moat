@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:37:17.461Z",
+  "fetched_at": "2026-12-27T06:59:03.753Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MSLBP?time=5Y",
   "raw_sha256": "ec55a97be8258673a2b9817c11cc8ba55434973f0f9506f7ab79bce5748d2026",
   "bar_count": 19,

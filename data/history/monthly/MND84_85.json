@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:41:44.739Z",
+  "fetched_at": "2026-12-27T07:04:39.491Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MND84%2F85?time=ALL",
   "raw_sha256": "55e54ae434f5ab1a963f9b72975aee59a7dbb22d2b59ee7f6b3e33c78cc502aa",
   "bar_count": 45,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:39:47.960Z",
+  "fetched_at": "2026-12-27T07:02:40.149Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/IGIPO?time=ALL",
   "raw_sha256": "887c3fb0f40e376a9b210666ceb28649fab8eff2a768ef4794df54498dc5cc7b",
   "bar_count": 14,

@@ -1,0 +1,29 @@
+{
+  "symbol": "NICEF",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T07:05:43.354Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NICEF?time=ALL",
+  "raw_sha256": "28e54c8f305d8f12c97d4222fdc809ff30eb6850ce6439f9e57c775f15071b9b",
+  "bar_count": 2,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-11-30",
+      "open": 10,
+      "high": 10,
+      "low": 9.6,
+      "close": 9.6,
+      "volume": 600
+    },
+    {
+      "date": "2026-12-01",
+      "open": 9.32,
+      "high": 9.32,
+      "low": 8.7,
+      "close": 9,
+      "volume": 90215
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:39:58.556Z",
+  "fetched_at": "2026-12-27T07:02:50.831Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JALPA?time=ALL",
   "raw_sha256": "31edd331c8643fbb41498d06c095fdc361ce10771d2a9e7fa48095b1a3d0575b",
   "bar_count": 29,

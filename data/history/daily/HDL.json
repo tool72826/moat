@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:34:43.091Z",
+  "fetched_at": "2026-12-27T06:56:26.758Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HDL?time=5Y",
   "raw_sha256": "a5cd42a69db0cf3cd795d32e27f8e3f19c3dbba5e56a6fc8729ce47d9ded7557",
   "bar_count": 1153,

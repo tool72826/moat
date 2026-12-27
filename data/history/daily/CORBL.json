@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:33:12.891Z",
+  "fetched_at": "2026-12-27T06:54:55.211Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CORBL?time=5Y",
   "raw_sha256": "ff4e9350fda08d6a7b8cdec1ab60b3e0a0a3ef9174db35781bf20b7680f51af6",
   "bar_count": 1153,

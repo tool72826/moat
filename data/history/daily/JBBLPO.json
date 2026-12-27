@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:35:19.417Z",
+  "fetched_at": "2026-12-27T06:57:05.803Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JBBLPO?time=5Y",
   "raw_sha256": "c9944117692cfc40087289c399b8b2371cacde47e92c7e30e8e90e8d5e34f7e4",
   "bar_count": 60,

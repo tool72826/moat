@@ -1,0 +1,117 @@
+{
+  "symbol": "NICLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T07:00:07.800Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NICLPO?time=5Y",
+  "raw_sha256": "9d78344106dca23c9ea63c3b51d84ad0005f60813196fe58480454317a69a02e",
+  "bar_count": 13,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-09-28",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 35000
+    },
+    {
+      "date": "2022-09-29",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 138000
+    },
+    {
+      "date": "2022-10-09",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 3100
+    },
+    {
+      "date": "2022-10-10",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 186500
+    },
+    {
+      "date": "2022-10-23",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 1100
+    },
+    {
+      "date": "2022-11-15",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 200
+    },
+    {
+      "date": "2022-11-23",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 140
+    },
+    {
+      "date": "2022-11-29",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 200
+    },
+    {
+      "date": "2022-12-12",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 200
+    },
+    {
+      "date": "2022-12-15",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 100
+    },
+    {
+      "date": "2023-08-13",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 423,
+      "volume": 1948538
+    },
+    {
+      "date": "2023-11-30",
+      "open": 423,
+      "high": 423,
+      "low": 423,
+      "close": 300,
+      "volume": 389041
+    },
+    {
+      "date": "2025-02-10",
+      "open": 300,
+      "high": 300,
+      "low": 300,
+      "close": 300,
+      "volume": 21133
+    }
+  ]
+}

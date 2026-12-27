@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:37:08.116Z",
+  "fetched_at": "2026-12-27T06:58:54.468Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MMKJL?time=5Y",
   "raw_sha256": "c79acd10c5ad2341cbe720125d913660ea8fb25c91c2661802408e4ff419910c",
   "bar_count": 708,

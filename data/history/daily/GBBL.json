@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:33:53.128Z",
+  "fetched_at": "2026-12-27T06:55:36.001Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GBBL?time=5Y",
   "raw_sha256": "a1abe380c42b8e4495f52d4cc14183741a412336e22102064623864b3e0da368",
   "bar_count": 1153,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:33:57.572Z",
+  "fetched_at": "2026-12-27T06:55:40.437Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GBIMEP?time=5Y",
   "raw_sha256": "daa33d1e9d34a2635a6d8d84308612baa768474885314afd32c0fc67ba9077e8",
   "bar_count": 139,

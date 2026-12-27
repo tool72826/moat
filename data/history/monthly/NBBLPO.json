@@ -1,0 +1,101 @@
+{
+  "symbol": "NBBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T07:05:02.342Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NBBLPO?time=ALL",
+  "raw_sha256": "cd126d10d1459df489b8b1a821068218aea0b227d7cc75517cbc71e413fd31bf",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2017-04-30",
+      "open": 1900,
+      "high": 1900,
+      "low": 1900,
+      "close": 1900,
+      "volume": 2400
+    },
+    {
+      "date": "2017-08-16",
+      "open": 1865,
+      "high": 1865,
+      "low": 1865,
+      "close": 1865,
+      "volume": 17100
+    },
+    {
+      "date": "2017-10-11",
+      "open": 1865,
+      "high": 1865,
+      "low": 1830,
+      "close": 1830,
+      "volume": 22620
+    },
+    {
+      "date": "2017-11-16",
+      "open": 1800,
+      "high": 1800,
+      "low": 1800,
+      "close": 1800,
+      "volume": 33314
+    },
+    {
+      "date": "2018-01-02",
+      "open": 1300,
+      "high": 1300,
+      "low": 1300,
+      "close": 1300,
+      "volume": 16344
+    },
+    {
+      "date": "2018-03-06",
+      "open": 1300,
+      "high": 1300,
+      "low": 1300,
+      "close": 1300,
+      "volume": 3248
+    },
+    {
+      "date": "2018-05-31",
+      "open": 1300,
+      "high": 1300,
+      "low": 1300,
+      "close": 1300,
+      "volume": 3020
+    },
+    {
+      "date": "2018-06-07",
+      "open": 1300,
+      "high": 1300,
+      "low": 1300,
+      "close": 1300,
+      "volume": 13058
+    },
+    {
+      "date": "2018-07-04",
+      "open": 1300,
+      "high": 1300,
+      "low": 750,
+      "close": 750,
+      "volume": 6290
+    },
+    {
+      "date": "2019-01-08",
+      "open": 750,
+      "high": 750,
+      "low": 750,
+      "close": 750,
+      "volume": 8000
+    },
+    {
+      "date": "2019-03-11",
+      "open": 365,
+      "high": 370,
+      "low": 360,
+      "close": 370,
+      "volume": 3500
+    }
+  ]
+}

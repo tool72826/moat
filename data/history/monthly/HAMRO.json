@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:39:19.289Z",
+  "fetched_at": "2026-12-27T07:02:11.174Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HAMRO?time=ALL",
   "raw_sha256": "397c7b6089f2eb0559756d295c70a4e781ff58aafa5a1615de9ba6c6c09f2d8a",
   "bar_count": 47,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:40:01.923Z",
+  "fetched_at": "2026-12-27T07:02:54.210Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JBLB?time=ALL",
   "raw_sha256": "7ff7035d83e570ba5b04695fd3ffc6bf3971f5fd82523603f7827fb447c6304f",
   "bar_count": 66,

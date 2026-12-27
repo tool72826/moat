@@ -1,0 +1,53 @@
+{
+  "symbol": "NBBPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T07:05:03.012Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NBBPO?time=ALL",
+  "raw_sha256": "e7d614adb07f1ffd19e957ad60f156eff38fcc91157e1c090aa83b3b2a84a6cf",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2015-11-03",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 100,
+      "volume": 67121
+    },
+    {
+      "date": "2017-03-29",
+      "open": 400,
+      "high": 400,
+      "low": 360,
+      "close": 360,
+      "volume": 1046867
+    },
+    {
+      "date": "2019-03-26",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 131929
+    },
+    {
+      "date": "2019-12-11",
+      "open": 116,
+      "high": 116,
+      "low": 114,
+      "close": 114,
+      "volume": 561428
+    },
+    {
+      "date": "2020-07-27",
+      "open": 116,
+      "high": 116,
+      "low": 116,
+      "close": 116,
+      "volume": 315254
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:40:07.254Z",
+  "fetched_at": "2026-12-27T07:02:59.651Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JHAPA?time=ALL",
   "raw_sha256": "9e81255debd68ecee907d6f7c603a16c29fee941982f79e90a4d30c93a71001b",
   "bar_count": 14,

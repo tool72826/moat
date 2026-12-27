@@ -1,0 +1,4645 @@
+{
+  "symbol": "NIBD84",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T06:59:51.099Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NIBD84?time=5Y",
+  "raw_sha256": "b900c6ea6506535cd50eedb53240438269283a94c042df478eb91e88dc930c9e",
+  "bar_count": 579,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-01-29",
+      "open": 776,
+      "high": 776,
+      "low": 776,
+      "close": 776,
+      "volume": 50
+    },
+    {
+      "date": "2023-01-30",
+      "open": 776,
+      "high": 776,
+      "low": 776,
+      "close": 776,
+      "volume": 75
+    },
+    {
+      "date": "2023-01-31",
+      "open": 760.7,
+      "high": 760.7,
+      "low": 760.7,
+      "close": 760.7,
+      "volume": 25
+    },
+    {
+      "date": "2023-02-01",
+      "open": 760.7,
+      "high": 760.7,
+      "low": 760.7,
+      "close": 760.7,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-02",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 25
+    },
+    {
+      "date": "2023-02-05",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-06",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-07",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-08",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-09",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-12",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-14",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-15",
+      "open": 753.4,
+      "high": 753.4,
+      "low": 753.4,
+      "close": 753.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-16",
+      "open": 760.1,
+      "high": 760.1,
+      "low": 760.1,
+      "close": 760.1,
+      "volume": 25
+    },
+    {
+      "date": "2023-02-20",
+      "open": 760,
+      "high": 763,
+      "low": 760,
+      "close": 763,
+      "volume": 150
+    },
+    {
+      "date": "2023-02-22",
+      "open": 760.2,
+      "high": 760.2,
+      "low": 760.2,
+      "close": 760.2,
+      "volume": 25
+    },
+    {
+      "date": "2023-02-23",
+      "open": 760.2,
+      "high": 760.2,
+      "low": 760.2,
+      "close": 760.2,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-26",
+      "open": 770,
+      "high": 785,
+      "low": 770,
+      "close": 785,
+      "volume": 50
+    },
+    {
+      "date": "2023-02-27",
+      "open": 794,
+      "high": 800.5,
+      "low": 794,
+      "close": 800.5,
+      "volume": 75
+    },
+    {
+      "date": "2023-02-28",
+      "open": 790,
+      "high": 790,
+      "low": 790,
+      "close": 790,
+      "volume": 130
+    },
+    {
+      "date": "2023-03-01",
+      "open": 790,
+      "high": 790,
+      "low": 790,
+      "close": 790,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-02",
+      "open": 790,
+      "high": 790,
+      "low": 790,
+      "close": 790,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-05",
+      "open": 790.1,
+      "high": 790.1,
+      "low": 790.1,
+      "close": 790.1,
+      "volume": 300
+    },
+    {
+      "date": "2023-03-07",
+      "open": 804,
+      "high": 805.9,
+      "low": 804,
+      "close": 805.9,
+      "volume": 110
+    },
+    {
+      "date": "2023-03-09",
+      "open": 805.9,
+      "high": 805.9,
+      "low": 805.9,
+      "close": 805.9,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-12",
+      "open": 805.9,
+      "high": 805.9,
+      "low": 805.9,
+      "close": 805.9,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-13",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 25
+    },
+    {
+      "date": "2023-03-14",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-15",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-16",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 50
+    },
+    {
+      "date": "2023-03-19",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-20",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-22",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-23",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-26",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-27",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-28",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-29",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-30",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-02",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 50
+    },
+    {
+      "date": "2023-04-03",
+      "open": 810,
+      "high": 810,
+      "low": 810,
+      "close": 810,
+      "volume": 100
+    },
+    {
+      "date": "2023-04-04",
+      "open": 805,
+      "high": 805,
+      "low": 805,
+      "close": 805,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-05",
+      "open": 790,
+      "high": 791,
+      "low": 790,
+      "close": 791,
+      "volume": 125
+    },
+    {
+      "date": "2023-04-06",
+      "open": 791,
+      "high": 791,
+      "low": 791,
+      "close": 791,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-09",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-10",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-11",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-12",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-13",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-16",
+      "open": 776.3,
+      "high": 776.3,
+      "low": 776.3,
+      "close": 776.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-17",
+      "open": 791.8,
+      "high": 791.8,
+      "low": 791.8,
+      "close": 791.8,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-18",
+      "open": 795.1,
+      "high": 811,
+      "low": 795.1,
+      "close": 811,
+      "volume": 40
+    },
+    {
+      "date": "2023-04-19",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-20",
+      "open": 830,
+      "high": 830,
+      "low": 825,
+      "close": 830,
+      "volume": 50
+    },
+    {
+      "date": "2023-04-23",
+      "open": 826,
+      "high": 826,
+      "low": 825,
+      "close": 825,
+      "volume": 75
+    },
+    {
+      "date": "2023-04-24",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-25",
+      "open": 827,
+      "high": 827,
+      "low": 827,
+      "close": 827,
+      "volume": 25
+    },
+    {
+      "date": "2023-04-26",
+      "open": 827,
+      "high": 827,
+      "low": 827,
+      "close": 827,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-27",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 50
+    },
+    {
+      "date": "2023-04-30",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-02",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 75
+    },
+    {
+      "date": "2023-05-03",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 15
+    },
+    {
+      "date": "2023-05-04",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 25
+    },
+    {
+      "date": "2023-05-07",
+      "open": 826,
+      "high": 826,
+      "low": 810,
+      "close": 811,
+      "volume": 75
+    },
+    {
+      "date": "2023-05-08",
+      "open": 811,
+      "high": 811,
+      "low": 811,
+      "close": 811,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-09",
+      "open": 811,
+      "high": 811,
+      "low": 811,
+      "close": 811,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-10",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 50
+    },
+    {
+      "date": "2023-05-11",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-14",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-15",
+      "open": 815,
+      "high": 815,
+      "low": 798.8,
+      "close": 805,
+      "volume": 100
+    },
+    {
+      "date": "2023-05-16",
+      "open": 801,
+      "high": 826,
+      "low": 801,
+      "close": 826,
+      "volume": 75
+    },
+    {
+      "date": "2023-05-17",
+      "open": 826,
+      "high": 826,
+      "low": 826,
+      "close": 826,
+      "volume": 25
+    },
+    {
+      "date": "2023-05-18",
+      "open": 825,
+      "high": 835,
+      "low": 825,
+      "close": 835,
+      "volume": 45
+    },
+    {
+      "date": "2023-05-21",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-22",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-23",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-24",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 30
+    },
+    {
+      "date": "2023-05-28",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 60
+    },
+    {
+      "date": "2023-05-30",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 100
+    },
+    {
+      "date": "2023-05-31",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-01",
+      "open": 815,
+      "high": 815.1,
+      "low": 815,
+      "close": 815.1,
+      "volume": 75
+    },
+    {
+      "date": "2023-06-04",
+      "open": 816,
+      "high": 816,
+      "low": 816,
+      "close": 816,
+      "volume": 100
+    },
+    {
+      "date": "2023-06-05",
+      "open": 817,
+      "high": 817,
+      "low": 817,
+      "close": 817,
+      "volume": 20
+    },
+    {
+      "date": "2023-06-06",
+      "open": 833.3,
+      "high": 833.3,
+      "low": 833.3,
+      "close": 833.3,
+      "volume": 25
+    },
+    {
+      "date": "2023-06-07",
+      "open": 833,
+      "high": 833,
+      "low": 833,
+      "close": 833,
+      "volume": 25
+    },
+    {
+      "date": "2023-06-08",
+      "open": 833,
+      "high": 833,
+      "low": 833,
+      "close": 833,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-11",
+      "open": 833,
+      "high": 833,
+      "low": 833,
+      "close": 833,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-12",
+      "open": 830,
+      "high": 830,
+      "low": 825,
+      "close": 825,
+      "volume": 50
+    },
+    {
+      "date": "2023-06-13",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 60
+    },
+    {
+      "date": "2023-06-14",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-15",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-18",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-19",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-20",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 25
+    },
+    {
+      "date": "2023-06-21",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-22",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-25",
+      "open": 825,
+      "high": 826,
+      "low": 825,
+      "close": 826,
+      "volume": 75
+    },
+    {
+      "date": "2023-06-26",
+      "open": 826,
+      "high": 826,
+      "low": 826,
+      "close": 826,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-27",
+      "open": 833,
+      "high": 844,
+      "low": 833,
+      "close": 844,
+      "volume": 50
+    },
+    {
+      "date": "2023-06-28",
+      "open": 844,
+      "high": 844,
+      "low": 844,
+      "close": 844,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-02",
+      "open": 833,
+      "high": 833,
+      "low": 833,
+      "close": 833,
+      "volume": 25
+    },
+    {
+      "date": "2023-07-03",
+      "open": 849.6,
+      "high": 852,
+      "low": 849.6,
+      "close": 852,
+      "volume": 50
+    },
+    {
+      "date": "2023-07-04",
+      "open": 865,
+      "high": 869,
+      "low": 865,
+      "close": 869,
+      "volume": 50
+    },
+    {
+      "date": "2023-07-05",
+      "open": 869,
+      "high": 869,
+      "low": 869,
+      "close": 869,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-06",
+      "open": 869,
+      "high": 869,
+      "low": 869,
+      "close": 869,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-09",
+      "open": 869,
+      "high": 869,
+      "low": 869,
+      "close": 869,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-10",
+      "open": 869,
+      "high": 869,
+      "low": 869,
+      "close": 869,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-11",
+      "open": 869,
+      "high": 869,
+      "low": 869,
+      "close": 869,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-12",
+      "open": 851.7,
+      "high": 851.7,
+      "low": 851.7,
+      "close": 851.7,
+      "volume": 25
+    },
+    {
+      "date": "2023-07-13",
+      "open": 835.2,
+      "high": 865,
+      "low": 835.2,
+      "close": 865,
+      "volume": 45
+    },
+    {
+      "date": "2023-07-16",
+      "open": 865,
+      "high": 865,
+      "low": 865,
+      "close": 865,
+      "volume": 25
+    },
+    {
+      "date": "2023-07-17",
+      "open": 847.7,
+      "high": 847.7,
+      "low": 830.8,
+      "close": 847.4,
+      "volume": 40
+    },
+    {
+      "date": "2023-07-18",
+      "open": 847.4,
+      "high": 847.4,
+      "low": 847.4,
+      "close": 847.4,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-19",
+      "open": 830.5,
+      "high": 830.5,
+      "low": 814,
+      "close": 815,
+      "volume": 70
+    },
+    {
+      "date": "2023-07-20",
+      "open": 800,
+      "high": 800,
+      "low": 800,
+      "close": 800,
+      "volume": 50
+    },
+    {
+      "date": "2023-07-23",
+      "open": 800,
+      "high": 800,
+      "low": 800,
+      "close": 800,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-24",
+      "open": 810,
+      "high": 810,
+      "low": 810,
+      "close": 810,
+      "volume": 25
+    },
+    {
+      "date": "2023-07-25",
+      "open": 810.6,
+      "high": 810.6,
+      "low": 810.6,
+      "close": 810.6,
+      "volume": 25
+    },
+    {
+      "date": "2023-07-26",
+      "open": 810.6,
+      "high": 810.6,
+      "low": 810.6,
+      "close": 810.6,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-27",
+      "open": 810.6,
+      "high": 810.6,
+      "low": 810.6,
+      "close": 810.6,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-30",
+      "open": 810,
+      "high": 826,
+      "low": 810,
+      "close": 826,
+      "volume": 50
+    },
+    {
+      "date": "2023-07-31",
+      "open": 826,
+      "high": 826,
+      "low": 826,
+      "close": 826,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-01",
+      "open": 842.5,
+      "high": 842.5,
+      "low": 840,
+      "close": 840,
+      "volume": 225
+    },
+    {
+      "date": "2023-08-02",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 50
+    },
+    {
+      "date": "2023-08-03",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-06",
+      "open": 836,
+      "high": 852.5,
+      "low": 836,
+      "close": 852.5,
+      "volume": 40
+    },
+    {
+      "date": "2023-08-07",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-08",
+      "open": 840,
+      "high": 840,
+      "low": 840,
+      "close": 840,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-09",
+      "open": 833,
+      "high": 833,
+      "low": 833,
+      "close": 833,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-10",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 50
+    },
+    {
+      "date": "2023-08-13",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-14",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-15",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-16",
+      "open": 814,
+      "high": 814,
+      "low": 814,
+      "close": 814,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-17",
+      "open": 814,
+      "high": 814,
+      "low": 814,
+      "close": 814,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-20",
+      "open": 810,
+      "high": 810,
+      "low": 810,
+      "close": 810,
+      "volume": 270
+    },
+    {
+      "date": "2023-08-21",
+      "open": 810,
+      "high": 810,
+      "low": 810,
+      "close": 810,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-22",
+      "open": 800.1,
+      "high": 800.1,
+      "low": 800,
+      "close": 800,
+      "volume": 75
+    },
+    {
+      "date": "2023-08-23",
+      "open": 806,
+      "high": 810,
+      "low": 805,
+      "close": 810,
+      "volume": 145
+    },
+    {
+      "date": "2023-08-24",
+      "open": 810,
+      "high": 810,
+      "low": 810,
+      "close": 810,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-27",
+      "open": 826.2,
+      "high": 826.2,
+      "low": 826.2,
+      "close": 826.2,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-28",
+      "open": 842,
+      "high": 842,
+      "low": 842,
+      "close": 842,
+      "volume": 25
+    },
+    {
+      "date": "2023-08-29",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 50
+    },
+    {
+      "date": "2023-08-30",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-03",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 50
+    },
+    {
+      "date": "2023-09-04",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 20
+    },
+    {
+      "date": "2023-09-05",
+      "open": 825,
+      "high": 838,
+      "low": 825,
+      "close": 838,
+      "volume": 65
+    },
+    {
+      "date": "2023-09-07",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-10",
+      "open": 840,
+      "high": 840,
+      "low": 840,
+      "close": 840,
+      "volume": 50
+    },
+    {
+      "date": "2023-09-11",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 50
+    },
+    {
+      "date": "2023-09-12",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-13",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-17",
+      "open": 830,
+      "high": 831.1,
+      "low": 830,
+      "close": 831.1,
+      "volume": 60
+    },
+    {
+      "date": "2023-09-18",
+      "open": 831.1,
+      "high": 831.1,
+      "low": 831.1,
+      "close": 831.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-19",
+      "open": 831.1,
+      "high": 831.1,
+      "low": 831.1,
+      "close": 831.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-21",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 80
+    },
+    {
+      "date": "2023-09-24",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 25
+    },
+    {
+      "date": "2023-09-25",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825,
+      "close": 825,
+      "volume": 100
+    },
+    {
+      "date": "2023-09-26",
+      "open": 829,
+      "high": 829,
+      "low": 829,
+      "close": 829,
+      "volume": 100
+    },
+    {
+      "date": "2023-09-27",
+      "open": 830,
+      "high": 830,
+      "low": 830,
+      "close": 830,
+      "volume": 25
+    },
+    {
+      "date": "2023-10-01",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 25
+    },
+    {
+      "date": "2023-10-02",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 25
+    },
+    {
+      "date": "2023-10-03",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-04",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-05",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825.1,
+      "close": 825.1,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-08",
+      "open": 825.1,
+      "high": 830,
+      "low": 825,
+      "close": 825,
+      "volume": 115
+    },
+    {
+      "date": "2023-10-09",
+      "open": 825.1,
+      "high": 825.1,
+      "low": 825,
+      "close": 825,
+      "volume": 50
+    },
+    {
+      "date": "2023-10-10",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-11",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 50
+    },
+    {
+      "date": "2023-10-12",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-16",
+      "open": 825,
+      "high": 825,
+      "low": 825,
+      "close": 825,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-17",
+      "open": 810.7,
+      "high": 810.7,
+      "low": 810.7,
+      "close": 810.7,
+      "volume": 25
+    },
+    {
+      "date": "2023-10-18",
+      "open": 810.7,
+      "high": 810.7,
+      "low": 810.7,
+      "close": 810.7,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-19",
+      "open": 810.7,
+      "high": 810.7,
+      "low": 810.7,
+      "close": 810.7,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-29",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 25
+    },
+    {
+      "date": "2023-10-30",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-31",
+      "open": 815,
+      "high": 815,
+      "low": 815,
+      "close": 815,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-01",
+      "open": 831,
+      "high": 831,
+      "low": 831,
+      "close": 831,
+      "volume": 10
+    },
+    {
+      "date": "2023-11-02",
+      "open": 831,
+      "high": 831,
+      "low": 831,
+      "close": 831,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-05",
+      "open": 830,
+      "high": 846.5,
+      "low": 830,
+      "close": 846.5,
+      "volume": 250
+    },
+    {
+      "date": "2023-11-06",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 25
+    },
+    {
+      "date": "2023-11-07",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-08",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-09",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-20",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-21",
+      "open": 835,
+      "high": 835,
+      "low": 835,
+      "close": 835,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-22",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 25
+    },
+    {
+      "date": "2023-11-23",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-26",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-27",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-28",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-29",
+      "open": 836,
+      "high": 836,
+      "low": 836,
+      "close": 836,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-30",
+      "open": 840,
+      "high": 840,
+      "low": 840,
+      "close": 840,
+      "volume": 40
+    },
+    {
+      "date": "2023-12-03",
+      "open": 831,
+      "high": 832,
+      "low": 831,
+      "close": 832,
+      "volume": 110
+    },
+    {
+      "date": "2023-12-04",
+      "open": 832,
+      "high": 832,
+      "low": 832,
+      "close": 832,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-05",
+      "open": 832,
+      "high": 832,
+      "low": 832,
+      "close": 832,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-06",
+      "open": 832,
+      "high": 832,
+      "low": 832,
+      "close": 832,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-07",
+      "open": 832,
+      "high": 832,
+      "low": 832,
+      "close": 832,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-10",
+      "open": 832,
+      "high": 832,
+      "low": 832,
+      "close": 832,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-11",
+      "open": 835.1,
+      "high": 835.1,
+      "low": 835.1,
+      "close": 835.1,
+      "volume": 27
+    },
+    {
+      "date": "2023-12-12",
+      "open": 851.8,
+      "high": 851.8,
+      "low": 851.8,
+      "close": 851.8,
+      "volume": 25
+    },
+    {
+      "date": "2023-12-13",
+      "open": 851.8,
+      "high": 851.8,
+      "low": 851.8,
+      "close": 851.8,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-14",
+      "open": 855.1,
+      "high": 855.1,
+      "low": 855,
+      "close": 855,
+      "volume": 50
+    },
+    {
+      "date": "2023-12-17",
+      "open": 846,
+      "high": 850,
+      "low": 846,
+      "close": 850,
+      "volume": 75
+    },
+    {
+      "date": "2023-12-18",
+      "open": 850,
+      "high": 850,
+      "low": 850,
+      "close": 850,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-19",
+      "open": 867,
+      "high": 867,
+      "low": 867,
+      "close": 867,
+      "volume": 10
+    },
+    {
+      "date": "2023-12-20",
+      "open": 857.2,
+      "high": 860,
+      "low": 857.1,
+      "close": 860,
+      "volume": 100
+    },
+    {
+      "date": "2023-12-21",
+      "open": 860,
+      "high": 877,
+      "low": 860,
+      "close": 877,
+      "volume": 35
+    },
+    {
+      "date": "2023-12-24",
+      "open": 865,
+      "high": 866,
+      "low": 865,
+      "close": 866,
+      "volume": 75
+    },
+    {
+      "date": "2023-12-27",
+      "open": 866,
+      "high": 879,
+      "low": 866,
+      "close": 879,
+      "volume": 35
+    },
+    {
+      "date": "2023-12-28",
+      "open": 879,
+      "high": 879,
+      "low": 879,
+      "close": 879,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-01",
+      "open": 862.1,
+      "high": 862.1,
+      "low": 862,
+      "close": 862,
+      "volume": 25
+    },
+    {
+      "date": "2024-01-02",
+      "open": 862,
+      "high": 862,
+      "low": 862,
+      "close": 862,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-03",
+      "open": 862,
+      "high": 862,
+      "low": 862,
+      "close": 862,
+      "volume": 25
+    },
+    {
+      "date": "2024-01-04",
+      "open": 862,
+      "high": 862,
+      "low": 862,
+      "close": 862,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-07",
+      "open": 862,
+      "high": 862,
+      "low": 862,
+      "close": 862,
+      "volume": 25
+    },
+    {
+      "date": "2024-01-08",
+      "open": 861,
+      "high": 861,
+      "low": 855.7,
+      "close": 855.7,
+      "volume": 75
+    },
+    {
+      "date": "2024-01-09",
+      "open": 855.7,
+      "high": 855.7,
+      "low": 855.7,
+      "close": 855.7,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-10",
+      "open": 855.7,
+      "high": 855.7,
+      "low": 855.7,
+      "close": 855.7,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-11",
+      "open": 872,
+      "high": 872,
+      "low": 872,
+      "close": 872,
+      "volume": 10
+    },
+    {
+      "date": "2024-01-14",
+      "open": 872,
+      "high": 872,
+      "low": 872,
+      "close": 872,
+      "volume": 25
+    },
+    {
+      "date": "2024-01-16",
+      "open": 872,
+      "high": 872,
+      "low": 845,
+      "close": 848,
+      "volume": 135
+    },
+    {
+      "date": "2024-01-17",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 25
+    },
+    {
+      "date": "2024-01-18",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-21",
+      "open": 838,
+      "high": 838,
+      "low": 838,
+      "close": 838,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-22",
+      "open": 854.7,
+      "high": 854.7,
+      "low": 845,
+      "close": 845,
+      "volume": 150
+    },
+    {
+      "date": "2024-01-23",
+      "open": 855,
+      "high": 855,
+      "low": 855,
+      "close": 855,
+      "volume": 100
+    },
+    {
+      "date": "2024-01-24",
+      "open": 850,
+      "high": 851,
+      "low": 850,
+      "close": 851,
+      "volume": 150
+    },
+    {
+      "date": "2024-01-25",
+      "open": 851,
+      "high": 851,
+      "low": 851,
+      "close": 851,
+      "volume": 113
+    },
+    {
+      "date": "2024-01-28",
+      "open": 860,
+      "high": 860,
+      "low": 860,
+      "close": 860,
+      "volume": 195
+    },
+    {
+      "date": "2024-01-29",
+      "open": 865,
+      "high": 865,
+      "low": 865,
+      "close": 865,
+      "volume": 125
+    },
+    {
+      "date": "2024-01-31",
+      "open": 865,
+      "high": 865,
+      "low": 865,
+      "close": 865,
+      "volume": 100
+    },
+    {
+      "date": "2024-02-01",
+      "open": 875,
+      "high": 899.9,
+      "low": 875,
+      "close": 892,
+      "volume": 130
+    },
+    {
+      "date": "2024-02-04",
+      "open": 890,
+      "high": 909.8,
+      "low": 890,
+      "close": 909.8,
+      "volume": 85
+    },
+    {
+      "date": "2024-02-05",
+      "open": 920,
+      "high": 930,
+      "low": 920,
+      "close": 930,
+      "volume": 240
+    },
+    {
+      "date": "2024-02-06",
+      "open": 930,
+      "high": 930,
+      "low": 925,
+      "close": 925,
+      "volume": 275
+    },
+    {
+      "date": "2024-02-07",
+      "open": 926.1,
+      "high": 926.1,
+      "low": 926.1,
+      "close": 926.1,
+      "volume": 200
+    },
+    {
+      "date": "2024-02-12",
+      "open": 902,
+      "high": 905,
+      "low": 902,
+      "close": 905,
+      "volume": 50
+    },
+    {
+      "date": "2024-02-13",
+      "open": 890,
+      "high": 890,
+      "low": 890,
+      "close": 890,
+      "volume": 25
+    },
+    {
+      "date": "2024-02-15",
+      "open": 900,
+      "high": 900,
+      "low": 900,
+      "close": 900,
+      "volume": 75
+    },
+    {
+      "date": "2024-02-18",
+      "open": 885,
+      "high": 885,
+      "low": 885,
+      "close": 885,
+      "volume": 50
+    },
+    {
+      "date": "2024-02-20",
+      "open": 895,
+      "high": 895,
+      "low": 893,
+      "close": 893,
+      "volume": 50
+    },
+    {
+      "date": "2024-02-21",
+      "open": 900,
+      "high": 900,
+      "low": 900,
+      "close": 900,
+      "volume": 50
+    },
+    {
+      "date": "2024-02-22",
+      "open": 900,
+      "high": 901,
+      "low": 900,
+      "close": 900,
+      "volume": 105
+    },
+    {
+      "date": "2024-02-27",
+      "open": 903.2,
+      "high": 910,
+      "low": 903.2,
+      "close": 910,
+      "volume": 75
+    },
+    {
+      "date": "2024-02-28",
+      "open": 905.5,
+      "high": 905.5,
+      "low": 905.5,
+      "close": 905.5,
+      "volume": 50
+    },
+    {
+      "date": "2024-03-03",
+      "open": 907,
+      "high": 907,
+      "low": 907,
+      "close": 906.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-05",
+      "open": 906.1,
+      "high": 906.1,
+      "low": 906.1,
+      "close": 906.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-06",
+      "open": 906,
+      "high": 906,
+      "low": 906,
+      "close": 906,
+      "volume": 100
+    },
+    {
+      "date": "2024-03-10",
+      "open": 906,
+      "high": 906,
+      "low": 906,
+      "close": 906,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-12",
+      "open": 906,
+      "high": 906,
+      "low": 906,
+      "close": 902.2,
+      "volume": 5
+    },
+    {
+      "date": "2024-03-13",
+      "open": 904.1,
+      "high": 904.1,
+      "low": 904.1,
+      "close": 904.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-14",
+      "open": 903.1,
+      "high": 921,
+      "low": 903.1,
+      "close": 921,
+      "volume": 75
+    },
+    {
+      "date": "2024-03-18",
+      "open": 915.1,
+      "high": 915.1,
+      "low": 915,
+      "close": 915,
+      "volume": 50
+    },
+    {
+      "date": "2024-03-19",
+      "open": 915,
+      "high": 915,
+      "low": 915,
+      "close": 915,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-21",
+      "open": 915,
+      "high": 915,
+      "low": 915,
+      "close": 915,
+      "volume": 25
+    },
+    {
+      "date": "2024-03-25",
+      "open": 915.1,
+      "high": 925,
+      "low": 915.1,
+      "close": 925,
+      "volume": 65
+    },
+    {
+      "date": "2024-03-26",
+      "open": 934.9,
+      "high": 935,
+      "low": 934.9,
+      "close": 935,
+      "volume": 195
+    },
+    {
+      "date": "2024-03-27",
+      "open": 935,
+      "high": 941,
+      "low": 935,
+      "close": 935,
+      "volume": 800
+    },
+    {
+      "date": "2024-03-28",
+      "open": 935.1,
+      "high": 935.1,
+      "low": 935.1,
+      "close": 935.1,
+      "volume": 100
+    },
+    {
+      "date": "2024-03-31",
+      "open": 935,
+      "high": 950,
+      "low": 935,
+      "close": 950,
+      "volume": 100
+    },
+    {
+      "date": "2024-04-02",
+      "open": 935,
+      "high": 935,
+      "low": 935,
+      "close": 935,
+      "volume": 25
+    },
+    {
+      "date": "2024-04-03",
+      "open": 920,
+      "high": 972.7,
+      "low": 920,
+      "close": 972.7,
+      "volume": 150
+    },
+    {
+      "date": "2024-04-07",
+      "open": 986,
+      "high": 1002,
+      "low": 982,
+      "close": 985,
+      "volume": 10234
+    },
+    {
+      "date": "2024-04-10",
+      "open": 985,
+      "high": 990,
+      "low": 985,
+      "close": 990,
+      "volume": 640
+    },
+    {
+      "date": "2024-04-14",
+      "open": 990,
+      "high": 1000,
+      "low": 990,
+      "close": 1000,
+      "volume": 944
+    },
+    {
+      "date": "2024-04-15",
+      "open": 980,
+      "high": 980,
+      "low": 980,
+      "close": 980,
+      "volume": 15
+    },
+    {
+      "date": "2024-04-18",
+      "open": 980.1,
+      "high": 980.1,
+      "low": 980.1,
+      "close": 980.1,
+      "volume": 13
+    },
+    {
+      "date": "2024-04-21",
+      "open": 982,
+      "high": 983,
+      "low": 982,
+      "close": 982.1,
+      "volume": 100
+    },
+    {
+      "date": "2024-04-22",
+      "open": 983.1,
+      "high": 983.1,
+      "low": 983.1,
+      "close": 983.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-04-28",
+      "open": 990,
+      "high": 990,
+      "low": 985,
+      "close": 985,
+      "volume": 210
+    },
+    {
+      "date": "2024-04-29",
+      "open": 1000,
+      "high": 1001,
+      "low": 1000,
+      "close": 1001,
+      "volume": 145
+    },
+    {
+      "date": "2024-04-30",
+      "open": 1001,
+      "high": 1001,
+      "low": 1001,
+      "close": 1001,
+      "volume": 25
+    },
+    {
+      "date": "2024-05-05",
+      "open": 1009,
+      "high": 1009,
+      "low": 1009,
+      "close": 1009,
+      "volume": 2720
+    },
+    {
+      "date": "2024-05-13",
+      "open": 988.9,
+      "high": 1010,
+      "low": 988.9,
+      "close": 1010,
+      "volume": 275
+    },
+    {
+      "date": "2024-05-26",
+      "open": 990,
+      "high": 990,
+      "low": 990,
+      "close": 990,
+      "volume": 75
+    },
+    {
+      "date": "2024-05-27",
+      "open": 974,
+      "high": 974,
+      "low": 974,
+      "close": 974,
+      "volume": 25
+    },
+    {
+      "date": "2024-05-29",
+      "open": 990,
+      "high": 990,
+      "low": 990,
+      "close": 990,
+      "volume": 100
+    },
+    {
+      "date": "2024-05-30",
+      "open": 974,
+      "high": 975,
+      "low": 974,
+      "close": 975,
+      "volume": 50
+    },
+    {
+      "date": "2024-06-02",
+      "open": 975.3,
+      "high": 994.5,
+      "low": 975.3,
+      "close": 994.5,
+      "volume": 175
+    },
+    {
+      "date": "2024-06-05",
+      "open": 990,
+      "high": 990,
+      "low": 990,
+      "close": 990,
+      "volume": 125
+    },
+    {
+      "date": "2024-06-09",
+      "open": 980.3,
+      "high": 990,
+      "low": 980.3,
+      "close": 984,
+      "volume": 225
+    },
+    {
+      "date": "2024-06-10",
+      "open": 984,
+      "high": 985,
+      "low": 984,
+      "close": 985,
+      "volume": 50
+    },
+    {
+      "date": "2024-06-11",
+      "open": 975.1,
+      "high": 985,
+      "low": 974,
+      "close": 985,
+      "volume": 110
+    },
+    {
+      "date": "2024-06-12",
+      "open": 985,
+      "high": 985,
+      "low": 985,
+      "close": 985,
+      "volume": 15
+    },
+    {
+      "date": "2024-06-16",
+      "open": 972.6,
+      "high": 972.6,
+      "low": 972.6,
+      "close": 972.6,
+      "volume": 25
+    },
+    {
+      "date": "2024-06-24",
+      "open": 983,
+      "high": 983,
+      "low": 983,
+      "close": 983,
+      "volume": 25
+    },
+    {
+      "date": "2024-06-27",
+      "open": 986,
+      "high": 1005,
+      "low": 986,
+      "close": 1005,
+      "volume": 325
+    },
+    {
+      "date": "2024-07-01",
+      "open": 1005,
+      "high": 1005,
+      "low": 1005,
+      "close": 1005,
+      "volume": 100
+    },
+    {
+      "date": "2024-07-02",
+      "open": 1006,
+      "high": 1006,
+      "low": 1006,
+      "close": 1006,
+      "volume": 50
+    },
+    {
+      "date": "2024-07-04",
+      "open": 992,
+      "high": 992,
+      "low": 992,
+      "close": 992,
+      "volume": 25
+    },
+    {
+      "date": "2024-07-08",
+      "open": 992,
+      "high": 992,
+      "low": 992,
+      "close": 992,
+      "volume": 10
+    },
+    {
+      "date": "2024-07-09",
+      "open": 976,
+      "high": 976,
+      "low": 976,
+      "close": 976,
+      "volume": 50
+    },
+    {
+      "date": "2024-07-10",
+      "open": 981.1,
+      "high": 981.1,
+      "low": 981.1,
+      "close": 981.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-07-11",
+      "open": 981.2,
+      "high": 981.2,
+      "low": 981.2,
+      "close": 981.2,
+      "volume": 40
+    },
+    {
+      "date": "2024-07-15",
+      "open": 981,
+      "high": 1000,
+      "low": 981,
+      "close": 980.1,
+      "volume": 155
+    },
+    {
+      "date": "2024-07-21",
+      "open": 980,
+      "high": 980,
+      "low": 980,
+      "close": 980,
+      "volume": 25
+    },
+    {
+      "date": "2024-07-22",
+      "open": 980,
+      "high": 980,
+      "low": 980,
+      "close": 980,
+      "volume": 100
+    },
+    {
+      "date": "2024-07-23",
+      "open": 961.9,
+      "high": 961.9,
+      "low": 961.9,
+      "close": 961.9,
+      "volume": 25
+    },
+    {
+      "date": "2024-07-25",
+      "open": 943,
+      "high": 981,
+      "low": 943,
+      "close": 981,
+      "volume": 77
+    },
+    {
+      "date": "2024-07-29",
+      "open": 962,
+      "high": 962,
+      "low": 962,
+      "close": 962,
+      "volume": 25
+    },
+    {
+      "date": "2024-07-30",
+      "open": 965,
+      "high": 979,
+      "low": 965,
+      "close": 979,
+      "volume": 175
+    },
+    {
+      "date": "2024-07-31",
+      "open": 983.9,
+      "high": 984,
+      "low": 983.9,
+      "close": 984,
+      "volume": 125
+    },
+    {
+      "date": "2024-08-01",
+      "open": 984,
+      "high": 999,
+      "low": 984,
+      "close": 999,
+      "volume": 640
+    },
+    {
+      "date": "2024-08-05",
+      "open": 990,
+      "high": 990,
+      "low": 980,
+      "close": 980,
+      "volume": 110
+    },
+    {
+      "date": "2024-08-06",
+      "open": 999.6,
+      "high": 999.6,
+      "low": 980,
+      "close": 980,
+      "volume": 175
+    },
+    {
+      "date": "2024-08-07",
+      "open": 999.6,
+      "high": 1015,
+      "low": 999,
+      "close": 1015,
+      "volume": 11610
+    },
+    {
+      "date": "2024-08-08",
+      "open": 1010,
+      "high": 1010,
+      "low": 1010,
+      "close": 1010,
+      "volume": 9658
+    },
+    {
+      "date": "2024-08-11",
+      "open": 996,
+      "high": 996,
+      "low": 995,
+      "close": 995,
+      "volume": 493
+    },
+    {
+      "date": "2024-08-12",
+      "open": 995,
+      "high": 995,
+      "low": 995,
+      "close": 995,
+      "volume": 425
+    },
+    {
+      "date": "2024-08-14",
+      "open": 999,
+      "high": 999,
+      "low": 999,
+      "close": 999,
+      "volume": 125
+    },
+    {
+      "date": "2024-08-15",
+      "open": 1000,
+      "high": 1000,
+      "low": 1000,
+      "close": 1000,
+      "volume": 100
+    },
+    {
+      "date": "2024-08-18",
+      "open": 1000,
+      "high": 1000,
+      "low": 999,
+      "close": 999,
+      "volume": 75
+    },
+    {
+      "date": "2024-08-21",
+      "open": 999.1,
+      "high": 999.1,
+      "low": 999.1,
+      "close": 999.1,
+      "volume": 200
+    },
+    {
+      "date": "2024-08-22",
+      "open": 999,
+      "high": 1009.9,
+      "low": 999,
+      "close": 1009.9,
+      "volume": 250
+    },
+    {
+      "date": "2024-08-25",
+      "open": 1000,
+      "high": 1000,
+      "low": 1000,
+      "close": 1000,
+      "volume": 50
+    },
+    {
+      "date": "2024-08-27",
+      "open": 1000.2,
+      "high": 1020,
+      "low": 1000.2,
+      "close": 1020,
+      "volume": 441
+    },
+    {
+      "date": "2024-08-28",
+      "open": 1000,
+      "high": 1000,
+      "low": 1000,
+      "close": 1000,
+      "volume": 100
+    },
+    {
+      "date": "2024-08-29",
+      "open": 1000,
+      "high": 1000,
+      "low": 1000,
+      "close": 1000,
+      "volume": 50
+    },
+    {
+      "date": "2024-09-01",
+      "open": 1000,
+      "high": 1015,
+      "low": 1000,
+      "close": 1005,
+      "volume": 405
+    },
+    {
+      "date": "2024-09-02",
+      "open": 1000,
+      "high": 1029,
+      "low": 1000,
+      "close": 1029,
+      "volume": 530
+    },
+    {
+      "date": "2024-09-03",
+      "open": 1011,
+      "high": 1012,
+      "low": 1011,
+      "close": 1011.1,
+      "volume": 325
+    },
+    {
+      "date": "2024-09-04",
+      "open": 999.3,
+      "high": 999.3,
+      "low": 999.3,
+      "close": 999.3,
+      "volume": 300
+    },
+    {
+      "date": "2024-09-05",
+      "open": 1019.2,
+      "high": 1019.2,
+      "low": 1019.2,
+      "close": 1019.2,
+      "volume": 100
+    },
+    {
+      "date": "2024-09-08",
+      "open": 1019,
+      "high": 1058,
+      "low": 1002,
+      "close": 1005,
+      "volume": 334
+    },
+    {
+      "date": "2024-09-09",
+      "open": 1020.7,
+      "high": 1020.7,
+      "low": 1020.7,
+      "close": 1020.7,
+      "volume": 9658
+    },
+    {
+      "date": "2024-09-11",
+      "open": 1005,
+      "high": 1005,
+      "low": 1005,
+      "close": 1005,
+      "volume": 25
+    },
+    {
+      "date": "2024-09-12",
+      "open": 1025,
+      "high": 1030,
+      "low": 1025,
+      "close": 1030,
+      "volume": 80
+    },
+    {
+      "date": "2024-09-15",
+      "open": 1020,
+      "high": 1028,
+      "low": 1020,
+      "close": 1028,
+      "volume": 500
+    },
+    {
+      "date": "2024-09-16",
+      "open": 1020,
+      "high": 1020,
+      "low": 1020,
+      "close": 1020,
+      "volume": 80
+    },
+    {
+      "date": "2024-09-18",
+      "open": 1013.3,
+      "high": 1030,
+      "low": 1013.3,
+      "close": 1030,
+      "volume": 100
+    },
+    {
+      "date": "2024-09-22",
+      "open": 1020,
+      "high": 1020,
+      "low": 1020,
+      "close": 1020,
+      "volume": 25
+    },
+    {
+      "date": "2024-09-23",
+      "open": 1020,
+      "high": 1028,
+      "low": 1020,
+      "close": 1025,
+      "volume": 610
+    },
+    {
+      "date": "2024-09-25",
+      "open": 1013,
+      "high": 1013,
+      "low": 1013,
+      "close": 1013,
+      "volume": 25
+    },
+    {
+      "date": "2024-09-26",
+      "open": 1015.1,
+      "high": 1015.1,
+      "low": 1015.1,
+      "close": 1015.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-09-29",
+      "open": 1016,
+      "high": 1017,
+      "low": 1016,
+      "close": 1017,
+      "volume": 200
+    },
+    {
+      "date": "2024-09-30",
+      "open": 1028,
+      "high": 1028,
+      "low": 1028,
+      "close": 1028,
+      "volume": 150
+    },
+    {
+      "date": "2024-10-07",
+      "open": 1020,
+      "high": 1048,
+      "low": 1020,
+      "close": 1048,
+      "volume": 179
+    },
+    {
+      "date": "2024-10-15",
+      "open": 1040,
+      "high": 1045,
+      "low": 1035,
+      "close": 1045,
+      "volume": 200
+    },
+    {
+      "date": "2024-10-16",
+      "open": 1027,
+      "high": 1045,
+      "low": 1027,
+      "close": 1045,
+      "volume": 155
+    },
+    {
+      "date": "2024-10-17",
+      "open": 1045.1,
+      "high": 1045.1,
+      "low": 1045,
+      "close": 1045,
+      "volume": 50
+    },
+    {
+      "date": "2024-10-20",
+      "open": 1027,
+      "high": 1045,
+      "low": 1027,
+      "close": 1045,
+      "volume": 70
+    },
+    {
+      "date": "2024-10-21",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 25
+    },
+    {
+      "date": "2024-10-22",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 60
+    },
+    {
+      "date": "2024-10-23",
+      "open": 1029,
+      "high": 1030,
+      "low": 1029,
+      "close": 1030,
+      "volume": 55
+    },
+    {
+      "date": "2024-10-28",
+      "open": 1031,
+      "high": 1031,
+      "low": 1031,
+      "close": 1031,
+      "volume": 25
+    },
+    {
+      "date": "2024-10-29",
+      "open": 1031,
+      "high": 1031,
+      "low": 1031,
+      "close": 1031,
+      "volume": 50
+    },
+    {
+      "date": "2024-10-30",
+      "open": 1031,
+      "high": 1031,
+      "low": 1031,
+      "close": 1031,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-05",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-06",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-10",
+      "open": 1021.1,
+      "high": 1021.1,
+      "low": 1021.1,
+      "close": 1021.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-11",
+      "open": 1021,
+      "high": 1040,
+      "low": 1021,
+      "close": 1040,
+      "volume": 50
+    },
+    {
+      "date": "2024-11-12",
+      "open": 1020.7,
+      "high": 1050,
+      "low": 1020.7,
+      "close": 1050,
+      "volume": 175
+    },
+    {
+      "date": "2024-11-13",
+      "open": 1044,
+      "high": 1045,
+      "low": 1025,
+      "close": 1025,
+      "volume": 250
+    },
+    {
+      "date": "2024-11-14",
+      "open": 1040,
+      "high": 1045.5,
+      "low": 1040,
+      "close": 1040,
+      "volume": 300
+    },
+    {
+      "date": "2024-11-17",
+      "open": 1025.1,
+      "high": 1025.1,
+      "low": 1025,
+      "close": 1025,
+      "volume": 50
+    },
+    {
+      "date": "2024-11-19",
+      "open": 1020,
+      "high": 1020,
+      "low": 1020,
+      "close": 1020,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-20",
+      "open": 1035,
+      "high": 1035,
+      "low": 1023,
+      "close": 1026,
+      "volume": 275
+    },
+    {
+      "date": "2024-11-21",
+      "open": 1027,
+      "high": 1027.1,
+      "low": 1027,
+      "close": 1027.1,
+      "volume": 75
+    },
+    {
+      "date": "2024-11-25",
+      "open": 1026,
+      "high": 1030,
+      "low": 1026,
+      "close": 1030,
+      "volume": 50
+    },
+    {
+      "date": "2024-11-26",
+      "open": 1031,
+      "high": 1031,
+      "low": 1031,
+      "close": 1031,
+      "volume": 25
+    },
+    {
+      "date": "2024-11-28",
+      "open": 1025,
+      "high": 1025,
+      "low": 1025,
+      "close": 1025,
+      "volume": 50
+    },
+    {
+      "date": "2024-12-02",
+      "open": 1023.1,
+      "high": 1026,
+      "low": 1023.1,
+      "close": 1026,
+      "volume": 60
+    },
+    {
+      "date": "2024-12-04",
+      "open": 1046.1,
+      "high": 1046.5,
+      "low": 1046.1,
+      "close": 1046.5,
+      "volume": 60
+    },
+    {
+      "date": "2024-12-05",
+      "open": 1045,
+      "high": 1067,
+      "low": 1045,
+      "close": 1067,
+      "volume": 115
+    },
+    {
+      "date": "2024-12-08",
+      "open": 1045.7,
+      "high": 1045.7,
+      "low": 1045.7,
+      "close": 1045.7,
+      "volume": 50
+    },
+    {
+      "date": "2024-12-09",
+      "open": 1045,
+      "high": 1050,
+      "low": 1045,
+      "close": 1050,
+      "volume": 275
+    },
+    {
+      "date": "2024-12-10",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 50
+    },
+    {
+      "date": "2024-12-11",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 25
+    },
+    {
+      "date": "2024-12-18",
+      "open": 1028.1,
+      "high": 1028.1,
+      "low": 1028.1,
+      "close": 1028.1,
+      "volume": 25
+    },
+    {
+      "date": "2024-12-22",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 40
+    },
+    {
+      "date": "2024-12-24",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 50
+    },
+    {
+      "date": "2024-12-29",
+      "open": 1033,
+      "high": 1043.2,
+      "low": 1033,
+      "close": 1043.1,
+      "volume": 100
+    },
+    {
+      "date": "2025-01-01",
+      "open": 1043,
+      "high": 1043.1,
+      "low": 1043,
+      "close": 1043.1,
+      "volume": 50
+    },
+    {
+      "date": "2025-01-02",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 25
+    },
+    {
+      "date": "2025-01-06",
+      "open": 1050,
+      "high": 1071,
+      "low": 1050,
+      "close": 1071,
+      "volume": 500
+    },
+    {
+      "date": "2025-01-09",
+      "open": 1070,
+      "high": 1070,
+      "low": 1070,
+      "close": 1070,
+      "volume": 65
+    },
+    {
+      "date": "2025-01-13",
+      "open": 1070,
+      "high": 1070,
+      "low": 1070,
+      "close": 1070,
+      "volume": 100
+    },
+    {
+      "date": "2025-01-19",
+      "open": 1070,
+      "high": 1070,
+      "low": 1070,
+      "close": 1048.6,
+      "volume": 1
+    },
+    {
+      "date": "2025-01-20",
+      "open": 1027.7,
+      "high": 1028.5,
+      "low": 1027.7,
+      "close": 1028.5,
+      "volume": 40
+    },
+    {
+      "date": "2025-01-22",
+      "open": 1028.5,
+      "high": 1035,
+      "low": 1028.5,
+      "close": 1035,
+      "volume": 285
+    },
+    {
+      "date": "2025-01-27",
+      "open": 1018,
+      "high": 1030,
+      "low": 1018,
+      "close": 1030,
+      "volume": 121
+    },
+    {
+      "date": "2025-01-28",
+      "open": 1023.2,
+      "high": 1023.2,
+      "low": 1023,
+      "close": 1023,
+      "volume": 50
+    },
+    {
+      "date": "2025-02-02",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 75
+    },
+    {
+      "date": "2025-02-03",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 50
+    },
+    {
+      "date": "2025-02-05",
+      "open": 1030.1,
+      "high": 1030.1,
+      "low": 1030,
+      "close": 1030,
+      "volume": 100
+    },
+    {
+      "date": "2025-02-06",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 50
+    },
+    {
+      "date": "2025-02-10",
+      "open": 1035,
+      "high": 1035,
+      "low": 1035,
+      "close": 1035,
+      "volume": 25
+    },
+    {
+      "date": "2025-02-12",
+      "open": 1048.7,
+      "high": 1055.7,
+      "low": 1048.7,
+      "close": 1055.7,
+      "volume": 324
+    },
+    {
+      "date": "2025-02-23",
+      "open": 1034.6,
+      "high": 1034.6,
+      "low": 1034.6,
+      "close": 1034.6,
+      "volume": 25
+    },
+    {
+      "date": "2025-02-24",
+      "open": 1021.4,
+      "high": 1021.4,
+      "low": 1021.4,
+      "close": 1021.4,
+      "volume": 25
+    },
+    {
+      "date": "2025-03-02",
+      "open": 1023,
+      "high": 1024,
+      "low": 1022,
+      "close": 1022,
+      "volume": 325
+    },
+    {
+      "date": "2025-03-03",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2025-03-05",
+      "open": 1025,
+      "high": 1036.2,
+      "low": 1025,
+      "close": 1028.1,
+      "volume": 227
+    },
+    {
+      "date": "2025-03-09",
+      "open": 1028.1,
+      "high": 1028.1,
+      "low": 1028.1,
+      "close": 1028.1,
+      "volume": 25
+    },
+    {
+      "date": "2025-03-11",
+      "open": 1027.5,
+      "high": 1027.5,
+      "low": 1027.1,
+      "close": 1027.1,
+      "volume": 225
+    },
+    {
+      "date": "2025-03-17",
+      "open": 1027.1,
+      "high": 1027.1,
+      "low": 1027.1,
+      "close": 1028.2,
+      "volume": 1
+    },
+    {
+      "date": "2025-03-25",
+      "open": 1048.7,
+      "high": 1048.7,
+      "low": 1040,
+      "close": 1040,
+      "volume": 125
+    },
+    {
+      "date": "2025-03-30",
+      "open": 1030,
+      "high": 1035,
+      "low": 1030,
+      "close": 1035,
+      "volume": 75
+    },
+    {
+      "date": "2025-04-02",
+      "open": 1025,
+      "high": 1025,
+      "low": 1022.1,
+      "close": 1022.1,
+      "volume": 50
+    },
+    {
+      "date": "2025-04-03",
+      "open": 1022.1,
+      "high": 1022.1,
+      "low": 1022.1,
+      "close": 1027,
+      "volume": 2
+    },
+    {
+      "date": "2025-04-07",
+      "open": 1025,
+      "high": 1025,
+      "low": 1024.1,
+      "close": 1025,
+      "volume": 100
+    },
+    {
+      "date": "2025-04-10",
+      "open": 1045.4,
+      "high": 1045.5,
+      "low": 1045.4,
+      "close": 1045.5,
+      "volume": 50
+    },
+    {
+      "date": "2025-04-16",
+      "open": 1045.5,
+      "high": 1046,
+      "low": 1036.2,
+      "close": 1036.2,
+      "volume": 100
+    },
+    {
+      "date": "2025-04-21",
+      "open": 1036.1,
+      "high": 1056.9,
+      "low": 1036.1,
+      "close": 1056.9,
+      "volume": 103
+    },
+    {
+      "date": "2025-04-24",
+      "open": 1077,
+      "high": 1077,
+      "low": 1055.5,
+      "close": 1055.5,
+      "volume": 33
+    },
+    {
+      "date": "2025-04-27",
+      "open": 1046.1,
+      "high": 1046.1,
+      "low": 1046.1,
+      "close": 1046.1,
+      "volume": 50
+    },
+    {
+      "date": "2025-04-28",
+      "open": 1053,
+      "high": 1066,
+      "low": 1053,
+      "close": 1066,
+      "volume": 75
+    },
+    {
+      "date": "2025-04-30",
+      "open": 1066,
+      "high": 1066,
+      "low": 1066,
+      "close": 1066,
+      "volume": 4
+    },
+    {
+      "date": "2025-05-08",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 25
+    },
+    {
+      "date": "2025-05-13",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1046,
+      "volume": 28
+    },
+    {
+      "date": "2025-05-14",
+      "open": 1045,
+      "high": 1045,
+      "low": 1042,
+      "close": 1042,
+      "volume": 50
+    },
+    {
+      "date": "2025-05-15",
+      "open": 1062.8,
+      "high": 1062.8,
+      "low": 1062.8,
+      "close": 1062.8,
+      "volume": 32
+    },
+    {
+      "date": "2025-05-20",
+      "open": 1042,
+      "high": 1042,
+      "low": 1042,
+      "close": 1042,
+      "volume": 25
+    },
+    {
+      "date": "2025-05-21",
+      "open": 1042.2,
+      "high": 1042.2,
+      "low": 1042.2,
+      "close": 1042.2,
+      "volume": 25
+    },
+    {
+      "date": "2025-05-22",
+      "open": 1055,
+      "high": 1055,
+      "low": 1051,
+      "close": 1051,
+      "volume": 85
+    },
+    {
+      "date": "2025-05-26",
+      "open": 1051,
+      "high": 1051,
+      "low": 1051,
+      "close": 1051,
+      "volume": 50
+    },
+    {
+      "date": "2025-05-28",
+      "open": 1051,
+      "high": 1051,
+      "low": 1051,
+      "close": 1036,
+      "volume": 2
+    },
+    {
+      "date": "2025-06-04",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 10
+    },
+    {
+      "date": "2025-06-08",
+      "open": 1047,
+      "high": 1050,
+      "low": 1047,
+      "close": 1050,
+      "volume": 50
+    },
+    {
+      "date": "2025-06-10",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1041,
+      "volume": 25
+    },
+    {
+      "date": "2025-06-12",
+      "open": 1032.5,
+      "high": 1038.1,
+      "low": 1032.5,
+      "close": 1052.9,
+      "volume": 51
+    },
+    {
+      "date": "2025-06-15",
+      "open": 1046.5,
+      "high": 1046.5,
+      "low": 1046.5,
+      "close": 1046.5,
+      "volume": 13
+    },
+    {
+      "date": "2025-06-16",
+      "open": 1046.6,
+      "high": 1046.6,
+      "low": 1046.6,
+      "close": 1046.6,
+      "volume": 26
+    },
+    {
+      "date": "2025-06-18",
+      "open": 1046.1,
+      "high": 1046.1,
+      "low": 1046.1,
+      "close": 1046.1,
+      "volume": 25
+    },
+    {
+      "date": "2025-06-19",
+      "open": 1055,
+      "high": 1055,
+      "low": 1051,
+      "close": 1051,
+      "volume": 50
+    },
+    {
+      "date": "2025-06-22",
+      "open": 1046,
+      "high": 1046,
+      "low": 1046,
+      "close": 1046,
+      "volume": 50
+    },
+    {
+      "date": "2025-06-23",
+      "open": 1060,
+      "high": 1063,
+      "low": 1055,
+      "close": 1072,
+      "volume": 77
+    },
+    {
+      "date": "2025-06-24",
+      "open": 1074,
+      "high": 1074,
+      "low": 1074,
+      "close": 1074,
+      "volume": 30
+    },
+    {
+      "date": "2025-06-25",
+      "open": 1055,
+      "high": 1055,
+      "low": 1055,
+      "close": 1055,
+      "volume": 300
+    },
+    {
+      "date": "2025-06-29",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-01",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 3
+    },
+    {
+      "date": "2025-07-02",
+      "open": 1033.2,
+      "high": 1033.2,
+      "low": 1033.2,
+      "close": 1033.2,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-03",
+      "open": 1035.1,
+      "high": 1050.1,
+      "low": 1035.1,
+      "close": 1050.1,
+      "volume": 55
+    },
+    {
+      "date": "2025-07-06",
+      "open": 1035.4,
+      "high": 1050,
+      "low": 1035.4,
+      "close": 1050,
+      "volume": 70
+    },
+    {
+      "date": "2025-07-09",
+      "open": 1055,
+      "high": 1055,
+      "low": 1055,
+      "close": 1055,
+      "volume": 50
+    },
+    {
+      "date": "2025-07-15",
+      "open": 1042,
+      "high": 1042,
+      "low": 1042,
+      "close": 1042,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-16",
+      "open": 1042,
+      "high": 1042,
+      "low": 1042,
+      "close": 1042,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-17",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 100
+    },
+    {
+      "date": "2025-07-20",
+      "open": 1026.1,
+      "high": 1026.1,
+      "low": 1025.7,
+      "close": 1025.7,
+      "volume": 175
+    },
+    {
+      "date": "2025-07-21",
+      "open": 1030,
+      "high": 1030,
+      "low": 1025.5,
+      "close": 1025.5,
+      "volume": 46
+    },
+    {
+      "date": "2025-07-22",
+      "open": 1025.4,
+      "high": 1025.4,
+      "low": 1025.4,
+      "close": 1025.4,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-23",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-24",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-27",
+      "open": 1022,
+      "high": 1022,
+      "low": 1022,
+      "close": 1022,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-28",
+      "open": 1013.1,
+      "high": 1023,
+      "low": 1013.1,
+      "close": 1023,
+      "volume": 180
+    },
+    {
+      "date": "2025-07-29",
+      "open": 1035,
+      "high": 1035,
+      "low": 1035,
+      "close": 1035,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-30",
+      "open": 1025,
+      "high": 1025,
+      "low": 1025,
+      "close": 1025,
+      "volume": 25
+    },
+    {
+      "date": "2025-07-31",
+      "open": 1020,
+      "high": 1020,
+      "low": 1020,
+      "close": 1020,
+      "volume": 25
+    },
+    {
+      "date": "2025-08-03",
+      "open": 1026.1,
+      "high": 1026.1,
+      "low": 1026.1,
+      "close": 1026.1,
+      "volume": 50
+    },
+    {
+      "date": "2025-08-04",
+      "open": 1013.7,
+      "high": 1035,
+      "low": 1013.7,
+      "close": 1024.6,
+      "volume": 75
+    },
+    {
+      "date": "2025-08-07",
+      "open": 1017.9,
+      "high": 1017.9,
+      "low": 1017.8,
+      "close": 1017.8,
+      "volume": 90
+    },
+    {
+      "date": "2025-08-11",
+      "open": 1017.8,
+      "high": 1030,
+      "low": 1017.8,
+      "close": 1030,
+      "volume": 26
+    },
+    {
+      "date": "2025-08-12",
+      "open": 1030.5,
+      "high": 1040,
+      "low": 1030.5,
+      "close": 1040,
+      "volume": 124
+    },
+    {
+      "date": "2025-08-13",
+      "open": 1058.5,
+      "high": 1058.5,
+      "low": 1058.5,
+      "close": 1058.5,
+      "volume": 15
+    },
+    {
+      "date": "2025-08-20",
+      "open": 1039.5,
+      "high": 1039.5,
+      "low": 1039,
+      "close": 1037.4,
+      "volume": 25
+    },
+    {
+      "date": "2025-08-21",
+      "open": 1040,
+      "high": 1040,
+      "low": 1039.9,
+      "close": 1039.9,
+      "volume": 50
+    },
+    {
+      "date": "2025-08-24",
+      "open": 1039.9,
+      "high": 1039.9,
+      "low": 1033,
+      "close": 1033,
+      "volume": 75
+    },
+    {
+      "date": "2025-08-25",
+      "open": 1035,
+      "high": 1035,
+      "low": 1033,
+      "close": 1033,
+      "volume": 60
+    },
+    {
+      "date": "2025-08-27",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2025-08-31",
+      "open": 1042.1,
+      "high": 1042.1,
+      "low": 1042.1,
+      "close": 1042.1,
+      "volume": 25
+    },
+    {
+      "date": "2025-09-01",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 50
+    },
+    {
+      "date": "2025-09-04",
+      "open": 1045.1,
+      "high": 1045.2,
+      "low": 1045.1,
+      "close": 1045.2,
+      "volume": 50
+    },
+    {
+      "date": "2025-09-21",
+      "open": 1045.2,
+      "high": 1071,
+      "low": 1045.2,
+      "close": 1071,
+      "volume": 245
+    },
+    {
+      "date": "2025-10-16",
+      "open": 1051,
+      "high": 1051,
+      "low": 1051,
+      "close": 1051,
+      "volume": 25
+    },
+    {
+      "date": "2025-10-19",
+      "open": 1060,
+      "high": 1060,
+      "low": 1060,
+      "close": 1060,
+      "volume": 15
+    },
+    {
+      "date": "2025-10-26",
+      "open": 1060.1,
+      "high": 1060.1,
+      "low": 1060.1,
+      "close": 1060.1,
+      "volume": 25
+    },
+    {
+      "date": "2025-10-29",
+      "open": 1055,
+      "high": 1055,
+      "low": 1055,
+      "close": 1055,
+      "volume": 25
+    },
+    {
+      "date": "2025-11-02",
+      "open": 1065,
+      "high": 1065,
+      "low": 1065,
+      "close": 1065,
+      "volume": 25
+    },
+    {
+      "date": "2025-11-05",
+      "open": 1065,
+      "high": 1065,
+      "low": 1065,
+      "close": 1065,
+      "volume": 25
+    },
+    {
+      "date": "2025-11-06",
+      "open": 1061.3,
+      "high": 1061.3,
+      "low": 1061.3,
+      "close": 1061.3,
+      "volume": 25
+    },
+    {
+      "date": "2025-11-13",
+      "open": 1046.3,
+      "high": 1060.1,
+      "low": 1046.3,
+      "close": 1060,
+      "volume": 75
+    },
+    {
+      "date": "2025-11-16",
+      "open": 1081.2,
+      "high": 1081.2,
+      "low": 1081.2,
+      "close": 1081.2,
+      "volume": 30
+    },
+    {
+      "date": "2025-11-17",
+      "open": 1085,
+      "high": 1085,
+      "low": 1085,
+      "close": 1085,
+      "volume": 25
+    },
+    {
+      "date": "2025-11-18",
+      "open": 1064,
+      "high": 1084,
+      "low": 1063.6,
+      "close": 1084,
+      "volume": 50
+    },
+    {
+      "date": "2025-11-24",
+      "open": 1104.5,
+      "high": 1105.5,
+      "low": 1104.5,
+      "close": 1105.5,
+      "volume": 40
+    },
+    {
+      "date": "2025-11-27",
+      "open": 1105,
+      "high": 1127,
+      "low": 1105,
+      "close": 1127,
+      "volume": 321
+    },
+    {
+      "date": "2025-12-02",
+      "open": 1130,
+      "high": 1130,
+      "low": 1130,
+      "close": 1130,
+      "volume": 15
+    },
+    {
+      "date": "2026-01-27",
+      "open": 1107.4,
+      "high": 1107.4,
+      "low": 1107.4,
+      "close": 1107.4,
+      "volume": 70
+    },
+    {
+      "date": "2026-02-12",
+      "open": 1086,
+      "high": 1086,
+      "low": 1086,
+      "close": 1086,
+      "volume": 25
+    },
+    {
+      "date": "2026-02-22",
+      "open": 1065,
+      "high": 1065,
+      "low": 1065,
+      "close": 1065,
+      "volume": 26
+    },
+    {
+      "date": "2026-02-23",
+      "open": 1061.19,
+      "high": 1061.19,
+      "low": 1061.19,
+      "close": 1061.19,
+      "volume": 25
+    },
+    {
+      "date": "2026-02-24",
+      "open": 1050,
+      "high": 1055.1,
+      "low": 1050,
+      "close": 1055.1,
+      "volume": 55
+    },
+    {
+      "date": "2026-03-01",
+      "open": 1057.1,
+      "high": 1057.1,
+      "low": 1050,
+      "close": 1050,
+      "volume": 200
+    },
+    {
+      "date": "2026-03-11",
+      "open": 1052.1,
+      "high": 1052.1,
+      "low": 1052.1,
+      "close": 1052.1,
+      "volume": 50
+    },
+    {
+      "date": "2026-03-12",
+      "open": 1056,
+      "high": 1056,
+      "low": 1056,
+      "close": 1056,
+      "volume": 25
+    },
+    {
+      "date": "2026-03-15",
+      "open": 1056,
+      "high": 1056,
+      "low": 1056,
+      "close": 1056,
+      "volume": 25
+    },
+    {
+      "date": "2026-03-17",
+      "open": 1074.9,
+      "high": 1074.9,
+      "low": 1074.9,
+      "close": 1074.9,
+      "volume": 226
+    },
+    {
+      "date": "2026-03-19",
+      "open": 1071.5,
+      "high": 1071.5,
+      "low": 1071.5,
+      "close": 1071.5,
+      "volume": 100
+    },
+    {
+      "date": "2026-03-22",
+      "open": 1070,
+      "high": 1070,
+      "low": 1056.1,
+      "close": 1056.1,
+      "volume": 50
+    },
+    {
+      "date": "2026-03-23",
+      "open": 1056,
+      "high": 1070,
+      "low": 1056,
+      "close": 1070,
+      "volume": 107
+    },
+    {
+      "date": "2026-03-24",
+      "open": 1050,
+      "high": 1057,
+      "low": 1050,
+      "close": 1057,
+      "volume": 75
+    },
+    {
+      "date": "2026-03-25",
+      "open": 1054,
+      "high": 1054,
+      "low": 1054,
+      "close": 1054,
+      "volume": 25
+    },
+    {
+      "date": "2026-03-26",
+      "open": 1074,
+      "high": 1074,
+      "low": 1074,
+      "close": 1074,
+      "volume": 25
+    },
+    {
+      "date": "2026-03-31",
+      "open": 1052.6,
+      "high": 1052.6,
+      "low": 1052.6,
+      "close": 1052.6,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-01",
+      "open": 1065,
+      "high": 1065,
+      "low": 1052,
+      "close": 1052,
+      "volume": 225
+    },
+    {
+      "date": "2026-04-05",
+      "open": 1053,
+      "high": 1053,
+      "low": 1053,
+      "close": 1053,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-07",
+      "open": 1060,
+      "high": 1060,
+      "low": 1060,
+      "close": 1060,
+      "volume": 58
+    },
+    {
+      "date": "2026-04-08",
+      "open": 1050.8,
+      "high": 1050.8,
+      "low": 1050.8,
+      "close": 1050.8,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-09",
+      "open": 1048.2,
+      "high": 1055,
+      "low": 1048.2,
+      "close": 1050,
+      "volume": 75
+    },
+    {
+      "date": "2026-04-10",
+      "open": 1053.7,
+      "high": 1053.7,
+      "low": 1053.7,
+      "close": 1053.7,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-13",
+      "open": 1052.1,
+      "high": 1052.1,
+      "low": 1052,
+      "close": 1052,
+      "volume": 75
+    },
+    {
+      "date": "2026-04-15",
+      "open": 1070,
+      "high": 1073,
+      "low": 1070,
+      "close": 1073,
+      "volume": 75
+    },
+    {
+      "date": "2026-04-16",
+      "open": 1053.9,
+      "high": 1053.9,
+      "low": 1053.9,
+      "close": 1053.9,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-20",
+      "open": 1052.1,
+      "high": 1052.1,
+      "low": 1052.1,
+      "close": 1052.1,
+      "volume": 25
+    },
+    {
+      "date": "2026-04-29",
+      "open": 1083,
+      "high": 1083.6,
+      "low": 1053.1,
+      "close": 1056,
+      "volume": 325
+    },
+    {
+      "date": "2026-04-30",
+      "open": 1087.5,
+      "high": 1087.5,
+      "low": 1055,
+      "close": 1055,
+      "volume": 125
+    },
+    {
+      "date": "2026-05-05",
+      "open": 1052,
+      "high": 1052,
+      "low": 1052,
+      "close": 1052,
+      "volume": 25
+    },
+    {
+      "date": "2026-05-07",
+      "open": 1067,
+      "high": 1067,
+      "low": 1067,
+      "close": 1067,
+      "volume": 25
+    },
+    {
+      "date": "2026-05-11",
+      "open": 1049.5,
+      "high": 1049.5,
+      "low": 1049.5,
+      "close": 1049.5,
+      "volume": 25
+    },
+    {
+      "date": "2026-05-15",
+      "open": 1049.1,
+      "high": 1049.1,
+      "low": 1048.8,
+      "close": 1048.8,
+      "volume": 50
+    },
+    {
+      "date": "2026-05-20",
+      "open": 1048.1,
+      "high": 1060,
+      "low": 1048.1,
+      "close": 1060,
+      "volume": 55
+    },
+    {
+      "date": "2026-05-21",
+      "open": 1055,
+      "high": 1055,
+      "low": 1053.2,
+      "close": 1053.2,
+      "volume": 175
+    },
+    {
+      "date": "2026-05-22",
+      "open": 1050.2,
+      "high": 1050.2,
+      "low": 1050.1,
+      "close": 1050.1,
+      "volume": 50
+    },
+    {
+      "date": "2026-05-25",
+      "open": 1052.1,
+      "high": 1052.1,
+      "low": 1052.1,
+      "close": 1052.1,
+      "volume": 25
+    },
+    {
+      "date": "2026-05-26",
+      "open": 1051.1,
+      "high": 1055,
+      "low": 1048,
+      "close": 1048,
+      "volume": 96803
+    },
+    {
+      "date": "2026-06-01",
+      "open": 1079.4,
+      "high": 1083,
+      "low": 1079.4,
+      "close": 1083,
+      "volume": 96667
+    },
+    {
+      "date": "2026-06-02",
+      "open": 1084,
+      "high": 1090,
+      "low": 1084,
+      "close": 1090,
+      "volume": 610
+    },
+    {
+      "date": "2026-06-08",
+      "open": 1057.3,
+      "high": 1057.3,
+      "low": 1045,
+      "close": 1052,
+      "volume": 230
+    },
+    {
+      "date": "2026-06-10",
+      "open": 1052,
+      "high": 1052,
+      "low": 1052,
+      "close": 1052,
+      "volume": 25
+    },
+    {
+      "date": "2026-06-15",
+      "open": 1050.4,
+      "high": 1050.4,
+      "low": 1050.4,
+      "close": 1050.4,
+      "volume": 25
+    },
+    {
+      "date": "2026-06-16",
+      "open": 1048,
+      "high": 1048,
+      "low": 1047.3,
+      "close": 1047.3,
+      "volume": 50
+    },
+    {
+      "date": "2026-06-17",
+      "open": 1074,
+      "high": 1075,
+      "low": 1074,
+      "close": 1075,
+      "volume": 75
+    },
+    {
+      "date": "2026-06-19",
+      "open": 1055.8,
+      "high": 1055.8,
+      "low": 1055.8,
+      "close": 1055.8,
+      "volume": 50
+    },
+    {
+      "date": "2026-06-22",
+      "open": 1060,
+      "high": 1065,
+      "low": 1060,
+      "close": 1065,
+      "volume": 50
+    },
+    {
+      "date": "2026-06-30",
+      "open": 1051.3,
+      "high": 1065,
+      "low": 1051.3,
+      "close": 1065,
+      "volume": 155
+    },
+    {
+      "date": "2026-07-02",
+      "open": 1075,
+      "high": 1085,
+      "low": 1075,
+      "close": 1085,
+      "volume": 14178
+    },
+    {
+      "date": "2026-07-06",
+      "open": 1079.9,
+      "high": 1109.9,
+      "low": 1079.9,
+      "close": 1109.9,
+      "volume": 486043
+    },
+    {
+      "date": "2026-07-08",
+      "open": 1077,
+      "high": 1099,
+      "low": 1077,
+      "close": 1077,
+      "volume": 10962
+    },
+    {
+      "date": "2026-07-10",
+      "open": 1062,
+      "high": 1062.1,
+      "low": 1062,
+      "close": 1062,
+      "volume": 48206
+    },
+    {
+      "date": "2026-07-13",
+      "open": 1077,
+      "high": 1077,
+      "low": 1045.1,
+      "close": 1055,
+      "volume": 48399
+    },
+    {
+      "date": "2026-07-14",
+      "open": 1082,
+      "high": 1084,
+      "low": 1064.1,
+      "close": 1064.1,
+      "volume": 134
+    },
+    {
+      "date": "2026-07-16",
+      "open": 1096,
+      "high": 1102,
+      "low": 1096,
+      "close": 1102,
+      "volume": 48315
+    },
+    {
+      "date": "2026-07-22",
+      "open": 1069,
+      "high": 1069,
+      "low": 1040,
+      "close": 1040,
+      "volume": 80
+    },
+    {
+      "date": "2026-07-23",
+      "open": 1034,
+      "high": 1040,
+      "low": 1034,
+      "close": 1036,
+      "volume": 75
+    },
+    {
+      "date": "2026-07-24",
+      "open": 1066.1,
+      "high": 1066.1,
+      "low": 1050,
+      "close": 1050,
+      "volume": 85
+    },
+    {
+      "date": "2026-07-27",
+      "open": 1063.3,
+      "high": 1063.3,
+      "low": 1063.3,
+      "close": 1063.3,
+      "volume": 30
+    },
+    {
+      "date": "2026-07-29",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 25
+    },
+    {
+      "date": "2026-07-30",
+      "open": 1042,
+      "high": 1042,
+      "low": 1042,
+      "close": 1042,
+      "volume": 25
+    },
+    {
+      "date": "2026-07-31",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 75
+    },
+    {
+      "date": "2026-08-03",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-05",
+      "open": 1040.1,
+      "high": 1040.1,
+      "low": 1040.1,
+      "close": 1040.1,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-06",
+      "open": 1035.3,
+      "high": 1035.3,
+      "low": 1035.3,
+      "close": 1035.3,
+      "volume": 50
+    },
+    {
+      "date": "2026-08-10",
+      "open": 1035.1,
+      "high": 1035.1,
+      "low": 1035,
+      "close": 1035,
+      "volume": 100
+    },
+    {
+      "date": "2026-08-12",
+      "open": 1030.3,
+      "high": 1030.3,
+      "low": 1030.3,
+      "close": 1030.3,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-14",
+      "open": 1030,
+      "high": 1034.1,
+      "low": 1030,
+      "close": 1034.1,
+      "volume": 50
+    },
+    {
+      "date": "2026-08-17",
+      "open": 1035,
+      "high": 1035,
+      "low": 1035,
+      "close": 1035,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-18",
+      "open": 1030.1,
+      "high": 1030.1,
+      "low": 1030.1,
+      "close": 1030.1,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-21",
+      "open": 1035,
+      "high": 1035,
+      "low": 1035,
+      "close": 1035,
+      "volume": 25
+    },
+    {
+      "date": "2026-08-25",
+      "open": 1030,
+      "high": 1033.3,
+      "low": 1030,
+      "close": 1033.1,
+      "volume": 190
+    },
+    {
+      "date": "2026-08-26",
+      "open": 1022.6,
+      "high": 1030,
+      "low": 1022.5,
+      "close": 1030,
+      "volume": 100
+    },
+    {
+      "date": "2026-09-01",
+      "open": 1017.2,
+      "high": 1017.2,
+      "low": 1017.2,
+      "close": 1017.2,
+      "volume": 25
+    },
+    {
+      "date": "2026-09-02",
+      "open": 1031.1,
+      "high": 1031.1,
+      "low": 1031.1,
+      "close": 1031.1,
+      "volume": 55
+    },
+    {
+      "date": "2026-09-17",
+      "open": 1026.3,
+      "high": 1035,
+      "low": 1026.3,
+      "close": 1035,
+      "volume": 75
+    },
+    {
+      "date": "2026-09-24",
+      "open": 1060.9,
+      "high": 1064.9,
+      "low": 1060.9,
+      "close": 1064.9,
+      "volume": 730
+    },
+    {
+      "date": "2026-09-28",
+      "open": 1045,
+      "high": 1045,
+      "low": 1045,
+      "close": 1045,
+      "volume": 1306
+    },
+    {
+      "date": "2026-09-29",
+      "open": 1045,
+      "high": 1069,
+      "low": 1045,
+      "close": 1069,
+      "volume": 50
+    },
+    {
+      "date": "2026-10-02",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 20
+    },
+    {
+      "date": "2026-10-07",
+      "open": 1040,
+      "high": 1065,
+      "low": 1040,
+      "close": 1065,
+      "volume": 125
+    },
+    {
+      "date": "2026-10-27",
+      "open": 1035.3,
+      "high": 1035.3,
+      "low": 1035.3,
+      "close": 1035.3,
+      "volume": 25
+    },
+    {
+      "date": "2026-10-28",
+      "open": 1041,
+      "high": 1041,
+      "low": 1041,
+      "close": 1041,
+      "volume": 25
+    },
+    {
+      "date": "2026-10-29",
+      "open": 1040,
+      "high": 1040,
+      "low": 1040,
+      "close": 1040,
+      "volume": 25
+    },
+    {
+      "date": "2026-11-04",
+      "open": 1065,
+      "high": 1065,
+      "low": 1065,
+      "close": 1065,
+      "volume": 50
+    },
+    {
+      "date": "2026-11-23",
+      "open": 1033.2,
+      "high": 1033.2,
+      "low": 1033.2,
+      "close": 1033.2,
+      "volume": 25
+    },
+    {
+      "date": "2026-11-24",
+      "open": 1033.2,
+      "high": 1033.2,
+      "low": 1033.2,
+      "close": 1033.2,
+      "volume": 25
+    },
+    {
+      "date": "2026-11-25",
+      "open": 1035.1,
+      "high": 1035.1,
+      "low": 1035.1,
+      "close": 1035.1,
+      "volume": 25
+    },
+    {
+      "date": "2026-11-26",
+      "open": 1055,
+      "high": 1055,
+      "low": 1055,
+      "close": 1055,
+      "volume": 25
+    },
+    {
+      "date": "2026-12-02",
+      "open": 1031.1,
+      "high": 1035.3,
+      "low": 1031.1,
+      "close": 1035.3,
+      "volume": 65
+    },
+    {
+      "date": "2026-12-03",
+      "open": 1060,
+      "high": 1075,
+      "low": 1042.8,
+      "close": 1070,
+      "volume": 111
+    },
+    {
+      "date": "2026-12-04",
+      "open": 1065,
+      "high": 1070,
+      "low": 1065,
+      "close": 1070,
+      "volume": 35
+    },
+    {
+      "date": "2026-12-07",
+      "open": 1055.1,
+      "high": 1055.1,
+      "low": 1055.1,
+      "close": 1055.1,
+      "volume": 50
+    },
+    {
+      "date": "2026-12-10",
+      "open": 1050,
+      "high": 1052,
+      "low": 1050,
+      "close": 1051.1,
+      "volume": 120
+    },
+    {
+      "date": "2026-12-14",
+      "open": 1082,
+      "high": 1082,
+      "low": 1080,
+      "close": 1080,
+      "volume": 674
+    },
+    {
+      "date": "2026-12-15",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 25
+    },
+    {
+      "date": "2026-12-17",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 5
+    },
+    {
+      "date": "2026-12-18",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 25
+    },
+    {
+      "date": "2026-12-21",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 25
+    },
+    {
+      "date": "2026-12-22",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 50
+    },
+    {
+      "date": "2026-12-23",
+      "open": 1080,
+      "high": 1080,
+      "low": 1080,
+      "close": 1080,
+      "volume": 25
+    }
+  ]
+}

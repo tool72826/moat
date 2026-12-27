@@ -1,0 +1,21 @@
+{
+  "symbol": "NLGPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T07:05:58.911Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NLGPO?time=ALL",
+  "raw_sha256": "6b40742fd98da715c966bb52e905fb9671b3c869f691110b5e05363121f7781a",
+  "bar_count": 1,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2016-12-18",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 176,
+      "volume": 19984
+    }
+  ]
+}

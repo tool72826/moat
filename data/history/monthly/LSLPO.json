@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:40:58.657Z",
+  "fetched_at": "2026-12-27T07:03:52.046Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LSLPO?time=ALL",
   "raw_sha256": "e32bb936abbc6bb9fd622d4f1a9b1ff3179e11a09583ea7d3ba56a727792c6eb",
   "bar_count": 17,
