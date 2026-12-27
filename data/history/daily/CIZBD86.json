@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:45:15.782Z",
+  "fetched_at": "2026-12-27T10:28:04.971Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CIZBD86?time=5Y",
   "raw_sha256": "7fc2e2ebc0281ce60d834fc2eec71646eec12e07e436c66aa01c5cf74a91ff6d",
   "bar_count": 346,

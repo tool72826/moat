@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:01:09.581Z",
+  "fetched_at": "2026-12-27T10:44:58.956Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMIC?time=ALL",
   "raw_sha256": "752f4cfd3ed61b9cb27c96146f5a14798ce0cc784b1c3bde40ae412c63f4de5f",
   "bar_count": 21,

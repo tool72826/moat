@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:58:26.680Z",
+  "fetched_at": "2026-12-27T10:42:18.580Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LEC?time=ALL",
   "raw_sha256": "b0cef5b88db98f0967ecc289f61465bfc260855e34a7c3e25954733a50734c52",
   "bar_count": 76,

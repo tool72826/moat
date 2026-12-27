@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:02.237Z",
+  "fetched_at": "2026-12-27T10:46:53.335Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SARBTM?time=ALL",
   "raw_sha256": "ed5e43509c858df22e6291469bdc61e0397d85ee5038883b2ee4f7890002dd42",
   "bar_count": 34,

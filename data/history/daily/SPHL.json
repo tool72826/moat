@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:56.556Z",
+  "fetched_at": "2026-12-27T10:37:46.491Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SPHL?time=5Y",
   "raw_sha256": "78783f5c61276460f64efce0ba10532e1ac12f2a21a18ca773401a9d2ef935ae",
   "bar_count": 951,

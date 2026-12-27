@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T10:04:34.826Z",
+  "updated_at": "2026-12-27T10:49:26.238Z",
   "price_basis": "UNADJUSTED",
   "endpoint_note": "Using /data/api/v1/price-history/graph/candle/{symbol} (HTTP 200); /live/api/v1/price-history/graph/candle/{symbol} returns HTTP 404.",
   "warnings": [
@@ -11,32 +11,32 @@
     "Instrument label disagreement for SBLD78: source_instrument_type=\"Mutual Fund\", instrument_class=\"debenture\" (name=\"7.5% sbl debenture\")"
   ],
   "counts_by_instrument_class": {
-    "equity": 1785,
-    "promoter": 1031,
-    "debenture": 362,
-    "mutual_fund": 310,
-    "preference_share": 12,
+    "equity": 2245,
+    "promoter": 1286,
+    "debenture": 446,
+    "mutual_fund": 389,
+    "preference_share": 15,
     "numeric_code": 0,
     "unknown": 0
   },
   "zero_bar_counts": {
-    "daily": 1410,
-    "monthly": 1219,
+    "daily": 1763,
+    "monthly": 1520,
     "daily_by_class": {
-      "equity": 732,
-      "promoter": 579,
-      "debenture": 9,
-      "mutual_fund": 85,
-      "preference_share": 5,
+      "equity": 912,
+      "promoter": 726,
+      "debenture": 11,
+      "mutual_fund": 107,
+      "preference_share": 7,
       "numeric_code": 0,
       "unknown": 0
     },
     "monthly_by_class": {
-      "equity": 641,
-      "promoter": 485,
-      "debenture": 9,
-      "mutual_fund": 79,
-      "preference_share": 5,
+      "equity": 795,
+      "promoter": 608,
+      "debenture": 11,
+      "mutual_fund": 99,
+      "preference_share": 7,
       "numeric_code": 0,
       "unknown": 0
     }
@@ -351,6 +351,51 @@
           "debenture": 2,
           "mutual_fund": 19,
           "preference_share": 1,
+          "numeric_code": 0,
+          "unknown": 0
+        }
+      },
+      "failures": []
+    },
+    {
+      "fetched_at": "2026-12-27T10:27:45.553Z",
+      "offset": 100,
+      "symbols_per_run": 900,
+      "slice_size": 881,
+      "master_total": 981,
+      "daily_ok": 881,
+      "daily_empty": 353,
+      "daily_failed": 0,
+      "monthly_ok": 881,
+      "monthly_empty": 301,
+      "monthly_failed": 0,
+      "counts_by_instrument_class": {
+        "equity": 460,
+        "promoter": 255,
+        "debenture": 84,
+        "mutual_fund": 79,
+        "preference_share": 3,
+        "numeric_code": 0,
+        "unknown": 0
+      },
+      "zero_bar_counts": {
+        "daily": 353,
+        "monthly": 301,
+        "daily_by_class": {
+          "equity": 180,
+          "promoter": 147,
+          "debenture": 2,
+          "mutual_fund": 22,
+          "preference_share": 2,
+          "numeric_code": 0,
+          "unknown": 0
+        },
+        "monthly_by_class": {
+          "equity": 154,
+          "promoter": 123,
+          "debenture": 2,
+          "mutual_fund": 20,
+          "preference_share": 2,
           "numeric_code": 0,
           "unknown": 0
         }

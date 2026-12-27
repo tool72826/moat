@@ -1,0 +1,213 @@
+{
+  "symbol": "SRLIP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T10:37:53.229Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SRLIP?time=5Y",
+  "raw_sha256": "38c9b47df37089bd6777dc6581244aac61e29f3709594eba935036ae0597f4e4",
+  "bar_count": 25,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-06-09",
+      "open": 223,
+      "high": 223,
+      "low": 223,
+      "close": 223,
+      "volume": 36400
+    },
+    {
+      "date": "2025-06-10",
+      "open": 218.6,
+      "high": 218.6,
+      "low": 214.3,
+      "close": 214.3,
+      "volume": 68250
+    },
+    {
+      "date": "2025-06-11",
+      "open": 210.1,
+      "high": 210.1,
+      "low": 205.9,
+      "close": 205.9,
+      "volume": 68200
+    },
+    {
+      "date": "2025-06-12",
+      "open": 204,
+      "high": 204,
+      "low": 201,
+      "close": 201,
+      "volume": 1187143
+    },
+    {
+      "date": "2025-06-17",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 50000
+    },
+    {
+      "date": "2025-06-26",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 68244
+    },
+    {
+      "date": "2025-07-06",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 43125
+    },
+    {
+      "date": "2025-07-14",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 19447
+    },
+    {
+      "date": "2025-08-11",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 18200
+    },
+    {
+      "date": "2025-08-24",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 8625
+    },
+    {
+      "date": "2025-08-25",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 86249
+    },
+    {
+      "date": "2025-10-19",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 299996
+    },
+    {
+      "date": "2026-04-07",
+      "open": 215,
+      "high": 215,
+      "low": 215,
+      "close": 215,
+      "volume": 43486
+    },
+    {
+      "date": "2026-04-21",
+      "open": 210,
+      "high": 210,
+      "low": 210,
+      "close": 210,
+      "volume": 71000
+    },
+    {
+      "date": "2026-07-01",
+      "open": 208,
+      "high": 208,
+      "low": 208,
+      "close": 208,
+      "volume": 88402
+    },
+    {
+      "date": "2026-08-26",
+      "open": 197.6,
+      "high": 197.6,
+      "low": 197.6,
+      "close": 197.6,
+      "volume": 27138
+    },
+    {
+      "date": "2026-08-27",
+      "open": 197.6,
+      "high": 197.6,
+      "low": 197.6,
+      "close": 197.6,
+      "volume": 910
+    },
+    {
+      "date": "2026-08-31",
+      "open": 197.6,
+      "high": 197.6,
+      "low": 197.6,
+      "close": 197.6,
+      "volume": 910
+    },
+    {
+      "date": "2026-10-01",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 18199
+    },
+    {
+      "date": "2026-10-02",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 22749
+    },
+    {
+      "date": "2026-10-05",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 7279
+    },
+    {
+      "date": "2026-10-06",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 22749
+    },
+    {
+      "date": "2026-10-09",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 20474
+    },
+    {
+      "date": "2026-10-12",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 11374
+    },
+    {
+      "date": "2026-10-29",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 60659
+    }
+  ]
+}

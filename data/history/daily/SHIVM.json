@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:07.283Z",
+  "fetched_at": "2026-12-27T10:36:56.121Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SHIVM?time=5Y",
   "raw_sha256": "e4942ac2a77c63766afcfb4d183f2cb43455bb326f60e8d4d66ee4b77f884881",
   "bar_count": 1153,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:52:42.080Z",
+  "fetched_at": "2026-12-27T10:35:31.005Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RFPL?time=5Y",
   "raw_sha256": "a946eeac87d76dc6e746bdea1260b98a6d8309bd322cc37a9d45794204cc75d9",
   "bar_count": 1042,

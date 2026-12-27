@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:47:12.636Z",
+  "fetched_at": "2026-12-27T10:30:01.573Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLIPO?time=5Y",
   "raw_sha256": "8985d75b17dbf028b836373b9d6f671d49c1d2da9637631b9e8d6f245fdfbcf4",
   "bar_count": 15,

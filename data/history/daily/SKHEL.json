@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:27.049Z",
+  "fetched_at": "2026-12-27T10:37:17.093Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SKHEL?time=5Y",
   "raw_sha256": "dedcb8a0e9b3183ea190ccecaa271de1174288e02ea78453dc8a7283f843603d",
   "bar_count": 175,

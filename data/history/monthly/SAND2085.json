@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:57.974Z",
+  "fetched_at": "2026-12-27T10:46:49.063Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAND2085?time=ALL",
   "raw_sha256": "523e8da0dcf6b5ec8d2490d8b290c332fffa5031cf06de1bfeb3aef3a1afc2c6",
   "bar_count": 45,

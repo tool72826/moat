@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:51.007Z",
+  "fetched_at": "2026-12-27T10:47:42.259Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SIFC?time=ALL",
   "raw_sha256": "8cbdea0669a659136c02fc1f3e190250bf4e39e47ef8352e3924fdea819981dc",
   "bar_count": 152,

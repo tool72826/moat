@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:01:30.055Z",
+  "fetched_at": "2026-12-27T10:45:19.509Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/OHL?time=ALL",
   "raw_sha256": "375ba227d6b7de99b5392127a77dc507a148de0711bb2a00b53862feea7c15cf",
   "bar_count": 177,

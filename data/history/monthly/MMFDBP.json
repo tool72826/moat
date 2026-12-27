@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:59:25.924Z",
+  "fetched_at": "2026-12-27T10:43:17.345Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MMFDBP?time=ALL",
   "raw_sha256": "948cbaa7fc5973dfd469955d38be112b1823d585dab48f1a039c27a5201b0101",
   "bar_count": 19,

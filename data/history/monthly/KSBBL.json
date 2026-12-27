@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:58:18.919Z",
+  "fetched_at": "2026-12-27T10:42:10.921Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KSBBL?time=ALL",
   "raw_sha256": "83fee204117adba6d9aac68f8e442d89fad8b0f1a6bd2a62b5fda6252bcfd0a7",
   "bar_count": 111,

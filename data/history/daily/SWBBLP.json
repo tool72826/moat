@@ -1,0 +1,53 @@
+{
+  "symbol": "SWBBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T10:38:02.820Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SWBBLP?time=5Y",
+  "raw_sha256": "d950fe16785ae039e68bb835e99b34e845c50e16dbe57ebd1dbccdb653fefc6c",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-12-27",
+      "open": 782,
+      "high": 782,
+      "low": 782,
+      "close": 782,
+      "volume": 4000
+    },
+    {
+      "date": "2022-06-28",
+      "open": 782,
+      "high": 782,
+      "low": 782,
+      "close": 782,
+      "volume": 3810
+    },
+    {
+      "date": "2023-04-19",
+      "open": 782,
+      "high": 782,
+      "low": 782,
+      "close": 782,
+      "volume": 159000
+    },
+    {
+      "date": "2023-11-02",
+      "open": 782,
+      "high": 782,
+      "low": 782,
+      "close": 782,
+      "volume": 936
+    },
+    {
+      "date": "2024-08-06",
+      "open": 782,
+      "high": 782,
+      "low": 782,
+      "close": 782,
+      "volume": 16528
+    }
+  ]
+}

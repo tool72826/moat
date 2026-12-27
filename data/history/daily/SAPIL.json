@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:53:20.946Z",
+  "fetched_at": "2026-12-27T10:36:10.084Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAPIL?time=5Y",
   "raw_sha256": "e2b4bf630136e1ba240422f7a411d18427273e0da09cbc90780216316e0eb7b3",
   "bar_count": 80,

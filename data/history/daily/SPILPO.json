@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:58.080Z",
+  "fetched_at": "2026-12-27T10:37:47.995Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SPILPO?time=5Y",
   "raw_sha256": "90bae4d7e7024e96cb588f75efb7b6a98938bb5d946defcf1ade5b5abb5dce64",
   "bar_count": 5,

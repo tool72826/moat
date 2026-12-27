@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:50:23.315Z",
+  "fetched_at": "2026-12-27T10:33:11.752Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NESDO?time=5Y",
   "raw_sha256": "31282d867271c38cb94b2bd1992e4156903d64292c9d509d870a850804732e34",
   "bar_count": 1094,

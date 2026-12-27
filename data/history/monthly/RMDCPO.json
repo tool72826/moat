@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:34.662Z",
+  "fetched_at": "2026-12-27T10:46:24.253Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RMDCPO?time=ALL",
   "raw_sha256": "6d7b2fd550a69020a7f2975512672a9061e602eed3459ea5e089717b925b5dd9",
   "bar_count": 12,

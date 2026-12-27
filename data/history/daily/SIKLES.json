@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:17.246Z",
+  "fetched_at": "2026-12-27T10:37:06.190Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SIKLES?time=5Y",
   "raw_sha256": "680d07f0b99416496e36f6a37d54619e1d6276915a6aaf37e9fee0b49fb85cd0",
   "bar_count": 937,

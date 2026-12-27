@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:47:16.492Z",
+  "fetched_at": "2026-12-27T10:30:05.460Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HURJA?time=5Y",
   "raw_sha256": "e097d5d83f859847e0a9902082892f0180f5c458762ebbd9649b65ef9fe63dab",
   "bar_count": 1153,

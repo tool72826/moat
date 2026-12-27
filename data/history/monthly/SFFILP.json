@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:34.668Z",
+  "fetched_at": "2026-12-27T10:47:25.864Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SFFILP?time=ALL",
   "raw_sha256": "f9f80d86f62c6fdb906de5e00eeb32061da7115c7eb0e9ab8be288cc18d4606e",
   "bar_count": 10,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:45:41.828Z",
+  "fetched_at": "2026-12-27T10:28:31.000Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DLBS?time=5Y",
   "raw_sha256": "bf3c4513587606e66c07b20cc6bd21d127685ecc0eab5be9b5bbdc7b005221e9",
   "bar_count": 906,

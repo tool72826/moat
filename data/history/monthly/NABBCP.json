@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:59:41.056Z",
+  "fetched_at": "2026-12-27T10:43:32.507Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NABBCP?time=ALL",
   "raw_sha256": "502ad9fd4dfae5bda8b3bbc2c56ba3e01e5529c82653776f3eba7aa5613e69d5",
   "bar_count": 3,

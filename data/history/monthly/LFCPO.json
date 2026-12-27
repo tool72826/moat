@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:58:29.477Z",
+  "fetched_at": "2026-12-27T10:42:21.387Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LFCPO?time=ALL",
   "raw_sha256": "8441dee5857c2656448500c85254cb40de66e1c7712eb25eb74c14d6cbcc5b88",
   "bar_count": 3,

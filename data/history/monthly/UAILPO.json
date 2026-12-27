@@ -1,0 +1,61 @@
+{
+  "symbol": "UAILPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:56.402Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/UAILPO?time=ALL",
+  "raw_sha256": "822e3385d8f69feefce3882a833a04492bbe87bcb06015b7fb9854d789b18671",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-06-25",
+      "open": 307,
+      "high": 307,
+      "low": 307,
+      "close": 307,
+      "volume": 3313
+    },
+    {
+      "date": "2024-07-08",
+      "open": 307,
+      "high": 307,
+      "low": 307,
+      "close": 307,
+      "volume": 13280
+    },
+    {
+      "date": "2025-02-16",
+      "open": 382,
+      "high": 382,
+      "low": 382,
+      "close": 382,
+      "volume": 61613
+    },
+    {
+      "date": "2025-03-25",
+      "open": 382,
+      "high": 382,
+      "low": 382,
+      "close": 382,
+      "volume": 92320
+    },
+    {
+      "date": "2025-10-14",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 19881
+    },
+    {
+      "date": "2026-08-06",
+      "open": 251,
+      "high": 251,
+      "low": 251,
+      "close": 251,
+      "volume": 38272
+    }
+  ]
+}

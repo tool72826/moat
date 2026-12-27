@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:47:03.501Z",
+  "fetched_at": "2026-12-27T10:29:52.430Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HFIN?time=5Y",
   "raw_sha256": "20c04bbf9658b4d3ef97a9093f6f87ce8a96df537d0a2688f98671414d732406",
   "bar_count": 185,

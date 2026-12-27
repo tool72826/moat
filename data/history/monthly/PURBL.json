@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:09.638Z",
+  "fetched_at": "2026-12-27T10:46:00.441Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PURBL?time=ALL",
   "raw_sha256": "e6f894b120056e41955bd9b996de70f7385677f27a5b10899fd2138677663685",
   "bar_count": 86,

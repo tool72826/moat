@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:55.973Z",
+  "fetched_at": "2026-12-27T10:47:47.176Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SILPO?time=ALL",
   "raw_sha256": "654d32aff3f4aee8bc402058d4bdd27c17d990b0b96856a226dcd9cd79930de4",
   "bar_count": 6,

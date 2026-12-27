@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:52:30.921Z",
+  "fetched_at": "2026-12-27T10:35:19.732Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RADHI?time=5Y",
   "raw_sha256": "1c585a63ccc4aaf6765a4a7fbe03cece3124f499ff4b38b9f682d6a538bd20cc",
   "bar_count": 1153,

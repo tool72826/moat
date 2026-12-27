@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:47:26.273Z",
+  "fetched_at": "2026-12-27T10:30:16.380Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ILBS?time=5Y",
   "raw_sha256": "e6ef85f757dd08e3e3fef3f279a7960f614729a2ed2296e0589a16fafe5db1c4",
   "bar_count": 1152,

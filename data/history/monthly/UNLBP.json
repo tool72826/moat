@@ -1,0 +1,37 @@
+{
+  "symbol": "UNLBP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:49:11.516Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/UNLBP?time=ALL",
+  "raw_sha256": "b1e734b515312fd14ea85fc99fa43961938ae9cd60fda722c01a0e56c1e933fd",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-10-02",
+      "open": 1368,
+      "high": 1368,
+      "low": 1368,
+      "close": 1368,
+      "volume": 23565
+    },
+    {
+      "date": "2024-12-22",
+      "open": 1383,
+      "high": 1383,
+      "low": 1383,
+      "close": 1383,
+      "volume": 6000
+    },
+    {
+      "date": "2025-04-01",
+      "open": 1211,
+      "high": 1211,
+      "low": 1211,
+      "close": 1211,
+      "volume": 3000
+    }
+  ]
+}

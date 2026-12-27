@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:56.730Z",
+  "fetched_at": "2026-12-27T10:47:47.917Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SINDU?time=ALL",
   "raw_sha256": "e94c97b7c0b7272544bbcbebf4667a96afbdaa7cf191746a574a6e865f077f40",
   "bar_count": 154,

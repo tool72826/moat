@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:04:22.871Z",
+  "fetched_at": "2026-12-27T10:48:15.599Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SNMAPO?time=ALL",
   "raw_sha256": "082650aeaca6c362e15be707599d6d91625f17e2597c51d1618ac22d1f8664a6",
   "bar_count": 7,

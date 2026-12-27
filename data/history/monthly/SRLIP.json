@@ -1,0 +1,77 @@
+{
+  "symbol": "SRLIP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:30.336Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SRLIP?time=ALL",
+  "raw_sha256": "db65d958d196f6639349438c61d45d6e1c913ddc0e246745beee473c944d2add",
+  "bar_count": 8,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-06-09",
+      "open": 223,
+      "high": 223,
+      "low": 201,
+      "close": 201,
+      "volume": 1478237
+    },
+    {
+      "date": "2025-07-06",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 62572
+    },
+    {
+      "date": "2025-08-11",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 113074
+    },
+    {
+      "date": "2025-10-19",
+      "open": 200,
+      "high": 200,
+      "low": 200,
+      "close": 200,
+      "volume": 299996
+    },
+    {
+      "date": "2026-04-07",
+      "open": 215,
+      "high": 215,
+      "low": 210,
+      "close": 210,
+      "volume": 114486
+    },
+    {
+      "date": "2026-07-01",
+      "open": 208,
+      "high": 208,
+      "low": 208,
+      "close": 208,
+      "volume": 88402
+    },
+    {
+      "date": "2026-08-26",
+      "open": 197.6,
+      "high": 197.6,
+      "low": 197.6,
+      "close": 197.6,
+      "volume": 28958
+    },
+    {
+      "date": "2026-10-01",
+      "open": 196,
+      "high": 196,
+      "low": 196,
+      "close": 196,
+      "volume": 163483
+    }
+  ]
+}

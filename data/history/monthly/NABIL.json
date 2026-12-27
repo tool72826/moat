@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:59:42.507Z",
+  "fetched_at": "2026-12-27T10:43:33.967Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NABIL?time=ALL",
   "raw_sha256": "d630eb80f12a8baa005959febd019e99af3ab981974b53dad68ad530a3dd2e8a",
   "bar_count": 179,

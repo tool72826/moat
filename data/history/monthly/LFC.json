@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:58:28.781Z",
+  "fetched_at": "2026-12-27T10:42:20.675Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LFC?time=ALL",
   "raw_sha256": "8f03b6acd2003bba2550febc3949f01bab15c4bc37003c2da4197c9a930291fb",
   "bar_count": 39,

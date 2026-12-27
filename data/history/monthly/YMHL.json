@@ -1,0 +1,69 @@
+{
+  "symbol": "YMHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:49:25.489Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/YMHL?time=ALL",
+  "raw_sha256": "037a9ecc2c7f13b81d9e7456f17968904dcc74f99e1b6edc185426b50988b372",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-06-22",
+      "open": 300,
+      "high": 797.6,
+      "low": 300,
+      "close": 636.5,
+      "volume": 131400
+    },
+    {
+      "date": "2026-07-01",
+      "open": 635,
+      "high": 718,
+      "low": 541.6,
+      "close": 644,
+      "volume": 785523
+    },
+    {
+      "date": "2026-08-03",
+      "open": 644,
+      "high": 670,
+      "low": 558.4,
+      "close": 571,
+      "volume": 466909
+    },
+    {
+      "date": "2026-09-01",
+      "open": 560,
+      "high": 599,
+      "low": 510,
+      "close": 512,
+      "volume": 406717
+    },
+    {
+      "date": "2026-10-01",
+      "open": 506,
+      "high": 524,
+      "low": 431,
+      "close": 458,
+      "volume": 314225
+    },
+    {
+      "date": "2026-11-02",
+      "open": 452.1,
+      "high": 469.3,
+      "low": 412.1,
+      "close": 423,
+      "volume": 187241
+    },
+    {
+      "date": "2026-12-01",
+      "open": 423,
+      "high": 442,
+      "low": 400.2,
+      "close": 421.3,
+      "volume": 233709
+    }
+  ]
+}

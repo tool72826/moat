@@ -1,0 +1,213 @@
+{
+  "symbol": "SRBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:28.238Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SRBLPO?time=ALL",
+  "raw_sha256": "1894530f6b05782ec0db71717a9cbc309e08ee494db75d02279164c28b0619ba",
+  "bar_count": 25,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2012-12-09",
+      "open": 0,
+      "high": 101,
+      "low": 101,
+      "close": 101,
+      "volume": 16250
+    },
+    {
+      "date": "2013-03-21",
+      "open": 101,
+      "high": 101,
+      "low": 101,
+      "close": 101,
+      "volume": 20150
+    },
+    {
+      "date": "2013-06-06",
+      "open": 101,
+      "high": 101,
+      "low": 101,
+      "close": 101,
+      "volume": 4030
+    },
+    {
+      "date": "2013-10-02",
+      "open": 101,
+      "high": 101,
+      "low": 101,
+      "close": 101,
+      "volume": 9375
+    },
+    {
+      "date": "2013-12-01",
+      "open": 101,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 150150
+    },
+    {
+      "date": "2015-03-29",
+      "open": 194,
+      "high": 194,
+      "low": 144,
+      "close": 144,
+      "volume": 127473
+    },
+    {
+      "date": "2016-07-04",
+      "open": 358,
+      "high": 362,
+      "low": 158,
+      "close": 362,
+      "volume": 40184
+    },
+    {
+      "date": "2016-11-30",
+      "open": 362,
+      "high": 362,
+      "low": 362,
+      "close": 362,
+      "volume": 4670
+    },
+    {
+      "date": "2016-12-22",
+      "open": 362,
+      "high": 362,
+      "low": 362,
+      "close": 362,
+      "volume": 122337
+    },
+    {
+      "date": "2017-03-05",
+      "open": 369,
+      "high": 369,
+      "low": 369,
+      "close": 369,
+      "volume": 65000
+    },
+    {
+      "date": "2017-07-24",
+      "open": 370,
+      "high": 370,
+      "low": 362,
+      "close": 362,
+      "volume": 74783
+    },
+    {
+      "date": "2017-10-29",
+      "open": 362,
+      "high": 362,
+      "low": 362,
+      "close": 362,
+      "volume": 17383
+    },
+    {
+      "date": "2018-01-22",
+      "open": 365,
+      "high": 365,
+      "low": 365,
+      "close": 365,
+      "volume": 44737
+    },
+    {
+      "date": "2018-12-23",
+      "open": 165,
+      "high": 165,
+      "low": 165,
+      "close": 165,
+      "volume": 495443
+    },
+    {
+      "date": "2019-05-08",
+      "open": 165,
+      "high": 165,
+      "low": 165,
+      "close": 165,
+      "volume": 19666
+    },
+    {
+      "date": "2019-08-15",
+      "open": 165,
+      "high": 165,
+      "low": 165,
+      "close": 165,
+      "volume": 292635
+    },
+    {
+      "date": "2019-11-11",
+      "open": 162,
+      "high": 162,
+      "low": 162,
+      "close": 162,
+      "volume": 47064
+    },
+    {
+      "date": "2021-03-03",
+      "open": 161,
+      "high": 161,
+      "low": 161,
+      "close": 161,
+      "volume": 260000
+    },
+    {
+      "date": "2021-05-06",
+      "open": 161,
+      "high": 161,
+      "low": 161,
+      "close": 161,
+      "volume": 130122
+    },
+    {
+      "date": "2021-08-16",
+      "open": 215,
+      "high": 215,
+      "low": 215,
+      "close": 215,
+      "volume": 283786
+    },
+    {
+      "date": "2021-09-21",
+      "open": 211,
+      "high": 211,
+      "low": 211,
+      "close": 211,
+      "volume": 48864
+    },
+    {
+      "date": "2021-12-28",
+      "open": 162,
+      "high": 162,
+      "low": 162,
+      "close": 187,
+      "volume": 9000
+    },
+    {
+      "date": "2022-05-08",
+      "open": 132,
+      "high": 132,
+      "low": 132,
+      "close": 132,
+      "volume": 1895
+    },
+    {
+      "date": "2022-06-27",
+      "open": 130,
+      "high": 130,
+      "low": 130,
+      "close": 130,
+      "volume": 195756
+    },
+    {
+      "date": "2022-07-07",
+      "open": 128,
+      "high": 128,
+      "low": 128,
+      "close": 128,
+      "volume": 200126
+    }
+  ]
+}

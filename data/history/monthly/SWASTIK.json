@@ -1,0 +1,125 @@
+{
+  "symbol": "SWASTIK",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:38.063Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SWASTIK?time=ALL",
+  "raw_sha256": "e6772f3fdee0e4a09868ba398152af20866b88cc00fa52184a10515b983f334c",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-11-11",
+      "open": 391.7,
+      "high": 897.4,
+      "low": 391.7,
+      "close": 897.4,
+      "volume": 680
+    },
+    {
+      "date": "2025-12-01",
+      "open": 896.2,
+      "high": 3400,
+      "low": 896.2,
+      "close": 2764,
+      "volume": 107698
+    },
+    {
+      "date": "2026-01-01",
+      "open": 2750,
+      "high": 3300,
+      "low": 2736,
+      "close": 3031,
+      "volume": 124112
+    },
+    {
+      "date": "2026-02-01",
+      "open": 2972,
+      "high": 3050,
+      "low": 2730.1,
+      "close": 2790,
+      "volume": 42249
+    },
+    {
+      "date": "2026-03-01",
+      "open": 2752,
+      "high": 3100,
+      "low": 2742,
+      "close": 2798,
+      "volume": 35782
+    },
+    {
+      "date": "2026-04-01",
+      "open": 2751.1,
+      "high": 2800,
+      "low": 2420,
+      "close": 2455,
+      "volume": 37289
+    },
+    {
+      "date": "2026-05-04",
+      "open": 2407,
+      "high": 2500,
+      "low": 2300.1,
+      "close": 2390,
+      "volume": 13405
+    },
+    {
+      "date": "2026-06-01",
+      "open": 2380,
+      "high": 2440,
+      "low": 2060,
+      "close": 2071,
+      "volume": 13269
+    },
+    {
+      "date": "2026-07-01",
+      "open": 2100,
+      "high": 2205,
+      "low": 1920.9,
+      "close": 2020,
+      "volume": 14059
+    },
+    {
+      "date": "2026-08-03",
+      "open": 2052,
+      "high": 2070,
+      "low": 1807,
+      "close": 1859.9,
+      "volume": 9731
+    },
+    {
+      "date": "2026-09-01",
+      "open": 1810,
+      "high": 1961.1,
+      "low": 1760.3,
+      "close": 1790,
+      "volume": 8621
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1790,
+      "high": 1798.5,
+      "low": 1590,
+      "close": 1680,
+      "volume": 9317
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1730.4,
+      "high": 1730.4,
+      "low": 1315,
+      "close": 1315,
+      "volume": 12854
+    },
+    {
+      "date": "2026-12-01",
+      "open": 1310,
+      "high": 1443,
+      "low": 1310,
+      "close": 1360,
+      "volume": 5818
+    }
+  ]
+}

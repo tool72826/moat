@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:55:29.828Z",
+  "fetched_at": "2026-12-27T10:39:21.195Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CORBLP?time=ALL",
   "raw_sha256": "06eb2abd98f7af19e7053ef0c922c6fc201fa455056fbf9323edfa31817b35d8",
   "bar_count": 2,

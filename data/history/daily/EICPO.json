@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:45:56.769Z",
+  "fetched_at": "2026-12-27T10:28:45.834Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EICPO?time=5Y",
   "raw_sha256": "0901131a0f5f9394e283e1279dda2f358ba70f680c23437f52b8fbd5121dff31",
   "bar_count": 77,

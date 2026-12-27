@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:53:00.760Z",
+  "fetched_at": "2026-12-27T10:35:49.742Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RULB?time=5Y",
   "raw_sha256": "44056dcdd3d18b43fb82488cfcac731baebfd8a0155314a74960d686cba05154",
   "bar_count": 321,

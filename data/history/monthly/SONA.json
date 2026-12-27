@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:04:27.072Z",
+  "fetched_at": "2026-12-27T10:48:19.804Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SONA?time=ALL",
   "raw_sha256": "fec68e999e6b6b5b1fac185e97d34da59e2f16df09169fe01362032cac429103",
   "bar_count": 39,

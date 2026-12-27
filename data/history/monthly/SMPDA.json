@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:04:20.067Z",
+  "fetched_at": "2026-12-27T10:48:12.812Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SMPDA?time=ALL",
   "raw_sha256": "fdcaba6bbafc4ab4057782c17cb8b174b9b322a9dc46104369650502b316a3fc",
   "bar_count": 29,

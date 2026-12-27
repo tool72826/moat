@@ -1,0 +1,149 @@
+{
+  "symbol": "SRD80",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:28.935Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SRD80?time=ALL",
+  "raw_sha256": "4996c27eed517e5b46e03649db64c9bd2319c912e6fa5a177940235d5d10816c",
+  "bar_count": 17,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-01-29",
+      "open": 990,
+      "high": 990,
+      "low": 970.3,
+      "close": 970.3,
+      "volume": 50
+    },
+    {
+      "date": "2023-02-01",
+      "open": 970.3,
+      "high": 989.1,
+      "low": 970.3,
+      "close": 989.1,
+      "volume": 25
+    },
+    {
+      "date": "2023-03-01",
+      "open": 989.1,
+      "high": 989.1,
+      "low": 970,
+      "close": 970,
+      "volume": 50
+    },
+    {
+      "date": "2023-04-02",
+      "open": 970,
+      "high": 970,
+      "low": 952.3,
+      "close": 952.3,
+      "volume": 75
+    },
+    {
+      "date": "2023-05-02",
+      "open": 971.3,
+      "high": 999.6,
+      "low": 971.3,
+      "close": 999.6,
+      "volume": 60
+    },
+    {
+      "date": "2023-06-01",
+      "open": 999.6,
+      "high": 1019.5,
+      "low": 990,
+      "close": 990,
+      "volume": 151
+    },
+    {
+      "date": "2023-07-02",
+      "open": 990,
+      "high": 1020,
+      "low": 980,
+      "close": 980,
+      "volume": 1145
+    },
+    {
+      "date": "2023-08-01",
+      "open": 980,
+      "high": 980,
+      "low": 965.3,
+      "close": 965.3,
+      "volume": 387
+    },
+    {
+      "date": "2023-09-03",
+      "open": 965.3,
+      "high": 965.3,
+      "low": 965.3,
+      "close": 965.3,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-01",
+      "open": 965.3,
+      "high": 985.1,
+      "low": 965.3,
+      "close": 985.1,
+      "volume": 550
+    },
+    {
+      "date": "2023-11-01",
+      "open": 985.1,
+      "high": 1004.7,
+      "low": 985,
+      "close": 1000.2,
+      "volume": 66
+    },
+    {
+      "date": "2023-12-03",
+      "open": 1000.1,
+      "high": 1020,
+      "low": 1000.1,
+      "close": 1020,
+      "volume": 4043
+    },
+    {
+      "date": "2024-01-01",
+      "open": 1020,
+      "high": 1040.3,
+      "low": 982.2,
+      "close": 982.2,
+      "volume": 1106
+    },
+    {
+      "date": "2024-02-01",
+      "open": 985.1,
+      "high": 987.6,
+      "low": 985.1,
+      "close": 987.6,
+      "volume": 75
+    },
+    {
+      "date": "2024-03-21",
+      "open": 999,
+      "high": 1001,
+      "low": 999,
+      "close": 1001,
+      "volume": 35
+    },
+    {
+      "date": "2024-04-01",
+      "open": 1011,
+      "high": 1049,
+      "low": 1011,
+      "close": 1049,
+      "volume": 300
+    },
+    {
+      "date": "2024-05-09",
+      "open": 1030,
+      "high": 1030,
+      "low": 1030,
+      "close": 1030,
+      "volume": 185
+    }
+  ]
+}

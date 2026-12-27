@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:59.568Z",
+  "fetched_at": "2026-12-27T10:47:50.731Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SJLIC?time=ALL",
   "raw_sha256": "5b9a49e9d7abc4fde4194fc1c518a5f34aa94c4a1e68f88b5509e859ec076f3e",
   "bar_count": 48,

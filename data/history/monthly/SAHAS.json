@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:52.328Z",
+  "fetched_at": "2026-12-27T10:46:43.352Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAHAS?time=ALL",
   "raw_sha256": "12440084ab2a3d10b52dd772315e31dfb99419bbcef634e13b5d40ea57145cc1",
   "bar_count": 63,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:22.067Z",
+  "fetched_at": "2026-12-27T10:47:13.280Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SDESI?time=ALL",
   "raw_sha256": "8539f2d30bf325b32653b2f8ee475a284efed4bd00bece19c7a20481135c1aed",
   "bar_count": 34,

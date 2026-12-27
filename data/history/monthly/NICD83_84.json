@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:00:35.777Z",
+  "fetched_at": "2026-12-27T10:44:25.508Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NICD83%2F84?time=ALL",
   "raw_sha256": "696694cd527647a99f327bf2e5b67ba67fd970422867692361cde6e2624168f4",
   "bar_count": 43,

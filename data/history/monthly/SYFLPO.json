@@ -1,0 +1,29 @@
+{
+  "symbol": "SYFLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:48:42.324Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SYFLPO?time=ALL",
+  "raw_sha256": "a1f332e9a61b12e0b94b948dffd0209bde3cc70cb1546eef90e62724245c7efe",
+  "bar_count": 2,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2015-07-28",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 290
+    },
+    {
+      "date": "2017-04-18",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 4100
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:49:23.444Z",
+  "fetched_at": "2026-12-27T10:32:14.230Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MLBL?time=5Y",
   "raw_sha256": "44467b115467ead9d85c1c623a37e4116c382ca378887d6f9f044c373600f431",
   "bar_count": 1153,

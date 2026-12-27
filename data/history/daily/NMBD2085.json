@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:51:11.206Z",
+  "fetched_at": "2026-12-27T10:34:01.780Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMBD2085?time=5Y",
   "raw_sha256": "cfcb808a44d8c1390bc021b41383c08ee90e6ee1d00dc73f9265b76c2b81275a",
   "bar_count": 341,

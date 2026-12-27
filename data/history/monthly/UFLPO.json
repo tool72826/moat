@@ -1,0 +1,37 @@
+{
+  "symbol": "UFLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:49:02.748Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/UFLPO?time=ALL",
+  "raw_sha256": "62f7692b066e3f40f3b01cca3157c9cf397fb75840825fa4f21c1f20c7c0d8ef",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-06-15",
+      "open": 425,
+      "high": 274,
+      "low": 274,
+      "close": 274,
+      "volume": 23446
+    },
+    {
+      "date": "2020-08-03",
+      "open": 107,
+      "high": 107,
+      "low": 107,
+      "close": 107,
+      "volume": 20552
+    },
+    {
+      "date": "2020-10-18",
+      "open": 107,
+      "high": 107,
+      "low": 107,
+      "close": 107,
+      "volume": 58924
+    }
+  ]
+}

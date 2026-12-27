@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:04:12.298Z",
+  "fetched_at": "2026-12-27T10:48:04.836Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SMATAP?time=ALL",
   "raw_sha256": "0bf673f535103a5174f790c68fab4e83db6f69b2b36e6ea99876f02118a9d037",
   "bar_count": 12,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:53:14.223Z",
+  "fetched_at": "2026-12-27T10:36:03.305Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SALICO?time=5Y",
   "raw_sha256": "ff03a41602ec9406d41088f7f8638e46f8b1980384db16dfa8479fc4a70eb8bc",
   "bar_count": 823,

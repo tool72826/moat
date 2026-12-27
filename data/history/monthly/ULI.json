@@ -1,0 +1,133 @@
+{
+  "symbol": "ULI",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:49:06.520Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ULI?time=ALL",
+  "raw_sha256": "05e8b10a2ed9bd7fa34884b41f27770e6359a5bb82aa7eb15a7f203a050c4c91",
+  "bar_count": 15,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-08-02",
+      "open": 342,
+      "high": 940.1,
+      "low": 342,
+      "close": 736,
+      "volume": 833229
+    },
+    {
+      "date": "2021-09-01",
+      "open": 730,
+      "high": 769,
+      "low": 549,
+      "close": 571,
+      "volume": 434036
+    },
+    {
+      "date": "2021-10-03",
+      "open": 571,
+      "high": 677.2,
+      "low": 543,
+      "close": 672,
+      "volume": 222092
+    },
+    {
+      "date": "2021-11-01",
+      "open": 665,
+      "high": 723,
+      "low": 607,
+      "close": 645,
+      "volume": 540913
+    },
+    {
+      "date": "2021-12-01",
+      "open": 635,
+      "high": 684,
+      "low": 540,
+      "close": 628,
+      "volume": 442894
+    },
+    {
+      "date": "2022-01-02",
+      "open": 621,
+      "high": 725,
+      "low": 618,
+      "close": 706,
+      "volume": 971788
+    },
+    {
+      "date": "2022-02-01",
+      "open": 706,
+      "high": 738.4,
+      "low": 611,
+      "close": 620,
+      "volume": 518057
+    },
+    {
+      "date": "2022-03-02",
+      "open": 632.4,
+      "high": 746,
+      "low": 588,
+      "close": 709,
+      "volume": 584878
+    },
+    {
+      "date": "2022-04-03",
+      "open": 701,
+      "high": 725,
+      "low": 585,
+      "close": 590.1,
+      "volume": 472880
+    },
+    {
+      "date": "2022-05-02",
+      "open": 590,
+      "high": 590,
+      "low": 506.7,
+      "close": 521,
+      "volume": 168594
+    },
+    {
+      "date": "2023-01-31",
+      "open": 487.6,
+      "high": 525.9,
+      "low": 473,
+      "close": 473,
+      "volume": 98181
+    },
+    {
+      "date": "2023-02-01",
+      "open": 465,
+      "high": 492,
+      "low": 406,
+      "close": 424,
+      "volume": 280784
+    },
+    {
+      "date": "2023-03-01",
+      "open": 430,
+      "high": 432,
+      "low": 385,
+      "close": 392,
+      "volume": 154168
+    },
+    {
+      "date": "2023-04-02",
+      "open": 392,
+      "high": 410,
+      "low": 365,
+      "close": 371,
+      "volume": 103823
+    },
+    {
+      "date": "2023-05-02",
+      "open": 365,
+      "high": 393.8,
+      "low": 351,
+      "close": 393.8,
+      "volume": 18871
+    }
+  ]
+}

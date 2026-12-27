@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:39.596Z",
+  "fetched_at": "2026-12-27T10:46:29.168Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RSDCP?time=ALL",
   "raw_sha256": "57ac07b986d697ade7b4ab59845370cd35ecb24a3a7292e69c3bd3e95c4918b9",
   "bar_count": 7,

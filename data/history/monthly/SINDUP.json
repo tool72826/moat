@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:57.427Z",
+  "fetched_at": "2026-12-27T10:47:48.623Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SINDUP?time=ALL",
   "raw_sha256": "d2afb7a7fca4e8e4a7dd48d874485db2657c20683302898fb63ee70b399c10a1",
   "bar_count": 23,

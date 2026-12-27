@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:04:26.373Z",
+  "fetched_at": "2026-12-27T10:48:19.100Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SOHL?time=ALL",
   "raw_sha256": "cc72f681deaa71f6b0cdea86db3afd123b7193352a779a3e5668539d5504b4bf",
   "bar_count": 10,

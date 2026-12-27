@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:37.568Z",
+  "fetched_at": "2026-12-27T10:37:27.686Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SMBPO?time=5Y",
   "raw_sha256": "631ae770719b7c245d20f34ab7b8957f8b46fac1211cfffbb7d967d0c5d9b7e5",
   "bar_count": 14,

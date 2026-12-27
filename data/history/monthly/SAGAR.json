@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:50.918Z",
+  "fetched_at": "2026-12-27T10:46:41.899Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAGAR?time=ALL",
   "raw_sha256": "8da3b83887c8cefdc7d2a4961dddf79b6beaaf47fa48d3d1817f3b564d43db3e",
   "bar_count": 14,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:03:44.498Z",
+  "fetched_at": "2026-12-27T10:47:35.705Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SHINEP?time=ALL",
   "raw_sha256": "a1bf18bd138e78f16fb8cb94b4b385fb92cfc73f0becb432bbc4339c2fce1991",
   "bar_count": 34,

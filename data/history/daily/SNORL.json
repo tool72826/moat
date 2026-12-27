@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:48.295Z",
+  "fetched_at": "2026-12-27T10:37:38.219Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SNORL?time=5Y",
   "raw_sha256": "cf38baa3c6d297071c6acaa3eb85b95fdf7fa26a17709641b86c018e9af3c266",
   "bar_count": 114,

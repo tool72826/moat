@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:54:45.398Z",
+  "fetched_at": "2026-12-27T10:37:35.258Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SMPDAP?time=5Y",
   "raw_sha256": "11cf0aa1ab54d5864f6d7c60a19a48af5f0dd9b02da83455125ba073a4f90d37",
   "bar_count": 4,

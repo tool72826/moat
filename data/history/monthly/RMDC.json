@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T10:02:33.813Z",
+  "fetched_at": "2026-12-27T10:46:23.548Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RMDC?time=ALL",
   "raw_sha256": "01c705441526171b6eeee7a705012ddd0cf0632fec46c3ba628ce2ce706aa8c3",
   "bar_count": 116,
