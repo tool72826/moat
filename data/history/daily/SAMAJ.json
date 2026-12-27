@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:34:04.588Z",
+  "fetched_at": "2026-12-27T09:53:15.721Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAMAJ?time=5Y",
   "raw_sha256": "eb46c5535709e57c8e7ef25c4a6b4bd972d9f0c3f9059beb530d9d6e082cd00c",
   "bar_count": 456,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:37:00.280Z",
+  "fetched_at": "2026-12-27T09:57:17.760Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ICFCPO?time=ALL",
   "raw_sha256": "85009d05a8c4893b114788d743a90b7930f6c6ca28586a60e1465599f425da06",
   "bar_count": 38,

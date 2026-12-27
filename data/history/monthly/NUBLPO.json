@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:41:17.677Z",
+  "fetched_at": "2026-12-27T10:01:23.690Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NUBLPO?time=ALL",
   "raw_sha256": "143e67f5e2246f85d1185ac1850ad6e1ccef86c0426e644db956e3b718fd52ae",
   "bar_count": 1,

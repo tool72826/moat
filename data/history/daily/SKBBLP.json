@@ -1,0 +1,93 @@
+{
+  "symbol": "SKBBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:54:24.897Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SKBBLP?time=5Y",
+  "raw_sha256": "823a1830ca5c8cb8da6b68f26e2c8d0c02448032ad65686140db34f02e30cbe1",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-10-04",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 100,
+      "volume": 2000
+    },
+    {
+      "date": "2024-01-11",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 192
+    },
+    {
+      "date": "2024-02-20",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 356097
+    },
+    {
+      "date": "2024-02-21",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 36560
+    },
+    {
+      "date": "2024-07-03",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 30000
+    },
+    {
+      "date": "2024-07-04",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 201838
+    },
+    {
+      "date": "2024-07-07",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 9400
+    },
+    {
+      "date": "2024-07-08",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 238
+    },
+    {
+      "date": "2024-09-05",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 30000
+    },
+    {
+      "date": "2025-04-07",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 20000
+    }
+  ]
+}

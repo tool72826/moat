@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:35:29.998Z",
+  "fetched_at": "2026-12-27T09:55:51.167Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/EBLEB89?time=ALL",
   "raw_sha256": "ef32c1d2980bf90bcd5c326b544ba3692bd83ae55d51ee3a155e43210b77ea7a",
   "bar_count": 30,

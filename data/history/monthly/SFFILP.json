@@ -1,0 +1,93 @@
+{
+  "symbol": "SFFILP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:34.668Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SFFILP?time=ALL",
+  "raw_sha256": "f9f80d86f62c6fdb906de5e00eeb32061da7115c7eb0e9ab8be288cc18d4606e",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2012-08-05",
+      "open": 100,
+      "high": 101,
+      "low": 101,
+      "close": 101,
+      "volume": 14710
+    },
+    {
+      "date": "2014-08-20",
+      "open": 101,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 5020
+    },
+    {
+      "date": "2014-09-04",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 3330
+    },
+    {
+      "date": "2014-12-18",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 5000
+    },
+    {
+      "date": "2015-10-15",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 7040
+    },
+    {
+      "date": "2016-12-01",
+      "open": 392,
+      "high": 392,
+      "low": 392,
+      "close": 392,
+      "volume": 16800
+    },
+    {
+      "date": "2017-12-11",
+      "open": 250,
+      "high": 250,
+      "low": 250,
+      "close": 250,
+      "volume": 10000
+    },
+    {
+      "date": "2018-09-10",
+      "open": 145,
+      "high": 145,
+      "low": 145,
+      "close": 145,
+      "volume": 47700
+    },
+    {
+      "date": "2018-10-09",
+      "open": 145,
+      "high": 145,
+      "low": 145,
+      "close": 145,
+      "volume": 10000
+    },
+    {
+      "date": "2019-09-11",
+      "open": 138,
+      "high": 138,
+      "low": 138,
+      "close": 138,
+      "volume": 33047
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "symbol": "SKHEL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:04:03.847Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SKHEL?time=ALL",
+  "raw_sha256": "3e20b1c92dc5ab1654c273305e30246014d0ce5e549095d92da95b9e628d1da3",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-03-29",
+      "open": 284.3,
+      "high": 378.2,
+      "low": 284.3,
+      "close": 378.2,
+      "volume": 240
+    },
+    {
+      "date": "2026-04-01",
+      "open": 377.1,
+      "high": 2069.4,
+      "low": 377.1,
+      "close": 1419.9,
+      "volume": 284195
+    },
+    {
+      "date": "2026-05-04",
+      "open": 1450,
+      "high": 1450,
+      "low": 1216,
+      "close": 1270,
+      "volume": 198141
+    },
+    {
+      "date": "2026-06-01",
+      "open": 1290,
+      "high": 1290,
+      "low": 963.3,
+      "close": 974.8,
+      "volume": 121930
+    },
+    {
+      "date": "2026-07-01",
+      "open": 933,
+      "high": 1120,
+      "low": 845,
+      "close": 978,
+      "volume": 132607
+    },
+    {
+      "date": "2026-08-03",
+      "open": 965,
+      "high": 1023,
+      "low": 800,
+      "close": 815,
+      "volume": 58924
+    },
+    {
+      "date": "2026-09-01",
+      "open": 790,
+      "high": 874,
+      "low": 777,
+      "close": 804,
+      "volume": 44043
+    },
+    {
+      "date": "2026-10-01",
+      "open": 804,
+      "high": 813,
+      "low": 678,
+      "close": 779.2,
+      "volume": 58596
+    },
+    {
+      "date": "2026-11-02",
+      "open": 755.9,
+      "high": 799.9,
+      "low": 675,
+      "close": 695,
+      "volume": 32408
+    },
+    {
+      "date": "2026-12-01",
+      "open": 694,
+      "high": 723.9,
+      "low": 652.1,
+      "close": 695.2,
+      "volume": 27861
+    }
+  ]
+}

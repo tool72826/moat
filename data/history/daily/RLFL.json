@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:35.185Z",
+  "fetched_at": "2026-12-27T09:52:48.192Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RLFL?time=5Y",
   "raw_sha256": "a4628b8442bae0774c42d6c7399e6e7427cbcef05c652b641261bc099f10c656",
   "bar_count": 1153,

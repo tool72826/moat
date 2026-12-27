@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:40:10.537Z",
+  "fetched_at": "2026-12-27T10:00:18.421Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NGF?time=ALL",
   "raw_sha256": "874a1744948b17ff47f07093e9e129f6a9b1f3735f5fe8e5fac7991b9c494f98",
   "bar_count": 0,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:27:25.379Z",
+  "fetched_at": "2026-12-27T09:46:55.676Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HATHY?time=5Y",
   "raw_sha256": "7fbf81a2351c7b1e4a24fd07e47876ae661e640bf3a782f3349bcd2dd2cb73f1",
   "bar_count": 724,

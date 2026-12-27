@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:36:33.516Z",
+  "fetched_at": "2026-12-27T09:56:52.162Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HAMROP?time=ALL",
   "raw_sha256": "10eab8b61e2797d85a60c86732f306d818d575e0ba1e11c7bf4d597d9b4d805b",
   "bar_count": 5,

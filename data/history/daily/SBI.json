@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:34:15.690Z",
+  "fetched_at": "2026-12-27T09:53:26.302Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SBI?time=5Y",
   "raw_sha256": "f1278d0c05a7e7350bbba226c43acff957a63fe0169fd0c4c2d40ed213e7196e",
   "bar_count": 1153,

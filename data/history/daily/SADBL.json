@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:53.088Z",
+  "fetched_at": "2026-12-27T09:53:05.313Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SADBL?time=5Y",
   "raw_sha256": "4f254fb1693adae56764609bfb816b3818e90ad251d999e64e487875321fdb7c",
   "bar_count": 1153,

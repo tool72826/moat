@@ -1,0 +1,45 @@
+{
+  "symbol": "SJLICP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:04:00.292Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SJLICP?time=ALL",
+  "raw_sha256": "b23a418446ed4e0c5362f4668abf01fba3aa87570231f31f9f3b58f0f499b8e9",
+  "bar_count": 4,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-05-12",
+      "open": 318.34,
+      "high": 318.34,
+      "low": 318.34,
+      "close": 318.34,
+      "volume": 520
+    },
+    {
+      "date": "2024-10-06",
+      "open": 318.34,
+      "high": 318.34,
+      "low": 318.34,
+      "close": 318.34,
+      "volume": 207651
+    },
+    {
+      "date": "2025-01-06",
+      "open": 245,
+      "high": 245,
+      "low": 245,
+      "close": 245,
+      "volume": 20000
+    },
+    {
+      "date": "2026-06-30",
+      "open": 240.1,
+      "high": 240.1,
+      "low": 240.1,
+      "close": 240.1,
+      "volume": 300000
+    }
+  ]
+}

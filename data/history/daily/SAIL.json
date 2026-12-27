@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:34:00.211Z",
+  "fetched_at": "2026-12-27T09:53:12.023Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAIL?time=5Y",
   "raw_sha256": "0478a6c64a6f7e844debf3f90158f1b632718b5edb31bf55f46849e04e673a04",
   "bar_count": 250,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:28:01.063Z",
+  "fetched_at": "2026-12-27T09:47:26.972Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ILBSP?time=5Y",
   "raw_sha256": "a971a8dcd4881448ac7a12b3071e4fb0ee02e234899c10b852be3b761f92fe6f",
   "bar_count": 35,

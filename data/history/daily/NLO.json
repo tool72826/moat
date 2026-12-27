@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:31:54.413Z",
+  "fetched_at": "2026-12-27T09:51:08.841Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NLO?time=5Y",
   "raw_sha256": "8ab10995f06da6eaff5396c02e395e7e3e581ec9bb0b57a82ab0e84662d95e8c",
   "bar_count": 53,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:29:25.915Z",
+  "fetched_at": "2026-12-27T09:48:48.090Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MABEL?time=5Y",
   "raw_sha256": "e11c402f7679420d5a5e76261eca59ae2318fcc1d27581c6df2aaf0513d07459",
   "bar_count": 264,

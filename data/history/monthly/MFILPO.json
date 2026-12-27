@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:38:51.597Z",
+  "fetched_at": "2026-12-27T09:59:04.550Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MFILPO?time=ALL",
   "raw_sha256": "cc9f8a88fb3e08ffab7b1eab5819536f6eb7496068cbf83dd9f5ee2b07f5a091",
   "bar_count": 13,

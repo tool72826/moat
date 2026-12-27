@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:40:48.420Z",
+  "fetched_at": "2026-12-27T10:00:56.066Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NLICLP?time=ALL",
   "raw_sha256": "521c1f503c42e1534446cae8cb9a5822cde932bb375d7187973a1687f1279b52",
   "bar_count": 39,

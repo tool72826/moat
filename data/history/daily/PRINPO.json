@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:06.798Z",
+  "fetched_at": "2026-12-27T09:52:21.109Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PRINPO?time=5Y",
   "raw_sha256": "59932c35646e5d1fdf2505002bfe29bcf0fb6899f715c8aacf4ef5f3457207bd",
   "bar_count": 3,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:41:49.017Z",
+  "fetched_at": "2026-12-27T10:01:53.333Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PICLPO?time=ALL",
   "raw_sha256": "440c3126b2b4fff7d8699cf6fdb3c755146cbde169c652d125f67a0b6104da29",
   "bar_count": 18,

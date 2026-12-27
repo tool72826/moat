@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:43:00.044Z",
+  "fetched_at": "2026-12-27T10:03:00.826Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAPDBLP?time=ALL",
   "raw_sha256": "4ea37a7af8ad4481dc2c36adf5acb9341e94d9183621792a9fb816980f2917f2",
   "bar_count": 5,

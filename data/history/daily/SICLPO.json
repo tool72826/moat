@@ -1,0 +1,53 @@
+{
+  "symbol": "SICLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:54:12.645Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SICLPO?time=5Y",
+  "raw_sha256": "49f2a97fb983b85c5d8a2be950043900759319207ec764994de145c8173e58ee",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-30",
+      "open": 1065,
+      "high": 1065,
+      "low": 1065,
+      "close": 1065,
+      "volume": 36890
+    },
+    {
+      "date": "2022-01-31",
+      "open": 1050,
+      "high": 1050,
+      "low": 1050,
+      "close": 1050,
+      "volume": 23504
+    },
+    {
+      "date": "2025-02-02",
+      "open": 470,
+      "high": 470,
+      "low": 470,
+      "close": 470,
+      "volume": 60000
+    },
+    {
+      "date": "2025-02-04",
+      "open": 461,
+      "high": 461,
+      "low": 461,
+      "close": 461,
+      "volume": 60000
+    },
+    {
+      "date": "2025-02-06",
+      "open": 461,
+      "high": 461,
+      "low": 461,
+      "close": 461,
+      "volume": 50000
+    }
+  ]
+}

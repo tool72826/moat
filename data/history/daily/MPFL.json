@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:30:18.393Z",
+  "fetched_at": "2026-12-27T09:49:37.754Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MPFL?time=5Y",
   "raw_sha256": "574f85f190eaf0d458ecee230b7750509efb0f404cc4accb02ebbbe449878314",
   "bar_count": 1151,

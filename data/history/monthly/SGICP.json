@@ -1,0 +1,77 @@
+{
+  "symbol": "SGICP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:39.554Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SGICP?time=ALL",
+  "raw_sha256": "37e3c1be92e85b9fceeb0c8b38909b62d4fbf984081735e9dfbb305fafc01716",
+  "bar_count": 8,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-01-27",
+      "open": 0,
+      "high": 100,
+      "low": 0,
+      "close": 100,
+      "volume": 73730
+    },
+    {
+      "date": "2025-02-05",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 91107
+    },
+    {
+      "date": "2025-03-03",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 87429
+    },
+    {
+      "date": "2025-04-23",
+      "open": 323,
+      "high": 323,
+      "low": 323,
+      "close": 323,
+      "volume": 43814
+    },
+    {
+      "date": "2025-05-04",
+      "open": 323,
+      "high": 323,
+      "low": 323,
+      "close": 250,
+      "volume": 402210
+    },
+    {
+      "date": "2026-04-23",
+      "open": 266,
+      "high": 266,
+      "low": 258,
+      "close": 258,
+      "volume": 274661
+    },
+    {
+      "date": "2026-05-19",
+      "open": 258,
+      "high": 258,
+      "low": 258,
+      "close": 258,
+      "volume": 7732
+    },
+    {
+      "date": "2026-12-17",
+      "open": 203,
+      "high": 203,
+      "low": 203,
+      "close": 203,
+      "volume": 16448
+    }
+  ]
+}

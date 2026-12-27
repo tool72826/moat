@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:40.534Z",
+  "fetched_at": "2026-12-27T09:52:53.322Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RMF1?time=5Y",
   "raw_sha256": "93eefaf598d6773d712a62c066a47cd18d51e495ed29408451667a0a72e9da6e",
   "bar_count": 889,

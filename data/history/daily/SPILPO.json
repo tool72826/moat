@@ -1,0 +1,53 @@
+{
+  "symbol": "SPILPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:54:58.080Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SPILPO?time=5Y",
+  "raw_sha256": "90bae4d7e7024e96cb588f75efb7b6a98938bb5d946defcf1ade5b5abb5dce64",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-02-20",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 55000
+    },
+    {
+      "date": "2024-04-29",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 52500
+    },
+    {
+      "date": "2024-07-01",
+      "open": 426,
+      "high": 426,
+      "low": 426,
+      "close": 426,
+      "volume": 95466
+    },
+    {
+      "date": "2024-07-02",
+      "open": 426,
+      "high": 426,
+      "low": 426,
+      "close": 426,
+      "volume": 366500
+    },
+    {
+      "date": "2024-07-14",
+      "open": 426,
+      "high": 426,
+      "low": 426,
+      "close": 426,
+      "volume": 200000
+    }
+  ]
+}

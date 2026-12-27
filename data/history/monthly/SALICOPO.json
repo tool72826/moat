@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:42:54.827Z",
+  "fetched_at": "2026-12-27T10:02:55.860Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SALICOPO?time=ALL",
   "raw_sha256": "f65e68cab19fdde60b78fcf088b295c21c85d1cf99f898b615f88763d0082b9f",
   "bar_count": 6,

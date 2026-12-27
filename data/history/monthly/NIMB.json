@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:40:41.593Z",
+  "fetched_at": "2026-12-27T10:00:49.555Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NIMB?time=ALL",
   "raw_sha256": "222413fd09a57af726e7c73eae6d3333d42e69f29d26e853c152a448b5d86d77",
   "bar_count": 47,

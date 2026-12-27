@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:49.897Z",
+  "fetched_at": "2026-12-27T09:53:02.281Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RURU?time=5Y",
   "raw_sha256": "1167d61e531348b5176abef7509c5a0d5ccae945b7818c33aed0627ae267424c",
   "bar_count": 880,

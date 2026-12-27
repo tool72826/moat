@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:32:41.665Z",
+  "fetched_at": "2026-12-27T09:51:54.183Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PCIL?time=5Y",
   "raw_sha256": "b92f17499f0c9a25973cf6163b56966adab17622593755608588f8c413a4dbdf",
   "bar_count": 165,

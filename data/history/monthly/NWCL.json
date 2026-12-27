@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:41:20.005Z",
+  "fetched_at": "2026-12-27T10:01:25.789Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NWCL?time=ALL",
   "raw_sha256": "08a77e91df0800ea642fb1a4a8ad8f0be819c65afb94cb0cb2cd72885910a7d1",
   "bar_count": 37,

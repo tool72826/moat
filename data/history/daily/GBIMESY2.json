@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:26:41.964Z",
+  "fetched_at": "2026-12-27T09:46:14.817Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GBIMESY2?time=5Y",
   "raw_sha256": "142163af25a1ad0ad485813ff985cf4ef78d422abafc5eb57bed9dd792b972f7",
   "bar_count": 289,

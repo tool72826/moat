@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:24.052Z",
+  "fetched_at": "2026-12-27T09:52:37.612Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RBCL?time=5Y",
   "raw_sha256": "c1aa198fcb933eaf9247c12b4b91f14d94cd915006632e6f18d4f22dc5c8583f",
   "bar_count": 1151,

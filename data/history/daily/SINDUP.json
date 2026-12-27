@@ -1,0 +1,125 @@
+{
+  "symbol": "SINDUP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:54:20.236Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SINDUP?time=5Y",
+  "raw_sha256": "bf4f82aa73ae4ab71c7db3fe4209ddfab13987316db270de8eb558975d5edeba",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-09-01",
+      "open": 161,
+      "high": 161,
+      "low": 161,
+      "close": 161,
+      "volume": 8096
+    },
+    {
+      "date": "2022-09-06",
+      "open": 161,
+      "high": 161,
+      "low": 161,
+      "close": 161,
+      "volume": 5000
+    },
+    {
+      "date": "2022-09-15",
+      "open": 161,
+      "high": 161,
+      "low": 161,
+      "close": 161,
+      "volume": 5000
+    },
+    {
+      "date": "2022-09-29",
+      "open": 158,
+      "high": 158,
+      "low": 158,
+      "close": 158,
+      "volume": 3097
+    },
+    {
+      "date": "2022-10-10",
+      "open": 155,
+      "high": 155,
+      "low": 155,
+      "close": 155,
+      "volume": 40000
+    },
+    {
+      "date": "2022-11-01",
+      "open": 155,
+      "high": 155,
+      "low": 155,
+      "close": 155,
+      "volume": 9000
+    },
+    {
+      "date": "2022-11-27",
+      "open": 152,
+      "high": 152,
+      "low": 152,
+      "close": 152,
+      "volume": 10000
+    },
+    {
+      "date": "2023-01-05",
+      "open": 152,
+      "high": 152,
+      "low": 152,
+      "close": 152,
+      "volume": 10695
+    },
+    {
+      "date": "2023-02-01",
+      "open": 150,
+      "high": 150,
+      "low": 150,
+      "close": 150,
+      "volume": 10000
+    },
+    {
+      "date": "2023-02-16",
+      "open": 150,
+      "high": 150,
+      "low": 150,
+      "close": 150,
+      "volume": 10000
+    },
+    {
+      "date": "2023-10-09",
+      "open": 143,
+      "high": 143,
+      "low": 143,
+      "close": 143,
+      "volume": 4000
+    },
+    {
+      "date": "2023-11-01",
+      "open": 143,
+      "high": 143,
+      "low": 143,
+      "close": 143,
+      "volume": 8000
+    },
+    {
+      "date": "2024-03-13",
+      "open": 188,
+      "high": 188,
+      "low": 188,
+      "close": 188,
+      "volume": 20000
+    },
+    {
+      "date": "2026-04-05",
+      "open": 418,
+      "high": 418,
+      "low": 418,
+      "close": 418,
+      "volume": 11149
+    }
+  ]
+}

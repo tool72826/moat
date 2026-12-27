@@ -3,7 +3,7 @@
   "instrument_class": "debenture",
   "source_instrument_type": "Non-Convertible Debenture",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:36:29.085Z",
+  "fetched_at": "2026-12-27T09:56:47.940Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GWFD83?time=ALL",
   "raw_sha256": "7cfb8817559dfa0e824d5d81a7bcde65921951daa22e37e6a2c96f41a16b970f",
   "bar_count": 48,

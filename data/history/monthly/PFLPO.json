@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:41:46.023Z",
+  "fetched_at": "2026-12-27T10:01:50.530Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PFLPO?time=ALL",
   "raw_sha256": "b4c09ec2253814eb569e90ee25f1703b3501acc81a2e2f841fa4dbc6b6422f7c",
   "bar_count": 12,

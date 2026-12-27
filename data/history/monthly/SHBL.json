@@ -1,0 +1,181 @@
+{
+  "symbol": "SHBL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:40.965Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SHBL?time=ALL",
+  "raw_sha256": "759331e65b1816cef8afbdf7f0bcb81cddc20ab5c356d7012db0240c510d4ffd",
+  "bar_count": 21,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-11-10",
+      "open": 0,
+      "high": 466,
+      "low": 300,
+      "close": 457,
+      "volume": 3254
+    },
+    {
+      "date": "2014-12-01",
+      "open": 457,
+      "high": 466,
+      "low": 395,
+      "close": 410,
+      "volume": 4661
+    },
+    {
+      "date": "2015-01-01",
+      "open": 410,
+      "high": 790,
+      "low": 418,
+      "close": 730,
+      "volume": 13895
+    },
+    {
+      "date": "2015-02-01",
+      "open": 730,
+      "high": 1271,
+      "low": 716,
+      "close": 1040,
+      "volume": 12408
+    },
+    {
+      "date": "2015-03-01",
+      "open": 1046,
+      "high": 1428,
+      "low": 1050,
+      "close": 1400,
+      "volume": 12587
+    },
+    {
+      "date": "2015-04-13",
+      "open": 1400,
+      "high": 1428,
+      "low": 1200,
+      "close": 1201,
+      "volume": 956
+    },
+    {
+      "date": "2015-05-28",
+      "open": 1201,
+      "high": 1177,
+      "low": 1154,
+      "close": 1154,
+      "volume": 50
+    },
+    {
+      "date": "2015-06-03",
+      "open": 1154,
+      "high": 1349,
+      "low": 1121,
+      "close": 1185,
+      "volume": 5471
+    },
+    {
+      "date": "2015-07-01",
+      "open": 1195,
+      "high": 1249,
+      "low": 1114,
+      "close": 1217,
+      "volume": 2735
+    },
+    {
+      "date": "2015-08-04",
+      "open": 1217,
+      "high": 1193,
+      "low": 1060,
+      "close": 1080,
+      "volume": 1139
+    },
+    {
+      "date": "2015-09-01",
+      "open": 1080,
+      "high": 1111,
+      "low": 1060,
+      "close": 1081,
+      "volume": 625
+    },
+    {
+      "date": "2015-10-05",
+      "open": 1060,
+      "high": 1080,
+      "low": 1060,
+      "close": 1062,
+      "volume": 175
+    },
+    {
+      "date": "2015-12-17",
+      "open": 1065,
+      "high": 1065,
+      "low": 1005,
+      "close": 1005,
+      "volume": 780
+    },
+    {
+      "date": "2016-01-03",
+      "open": 1000,
+      "high": 1000,
+      "low": 888,
+      "close": 888,
+      "volume": 257
+    },
+    {
+      "date": "2016-04-04",
+      "open": 888,
+      "high": 1071,
+      "low": 905,
+      "close": 1040,
+      "volume": 2130
+    },
+    {
+      "date": "2016-05-08",
+      "open": 1040,
+      "high": 1279,
+      "low": 1050,
+      "close": 1279,
+      "volume": 204
+    },
+    {
+      "date": "2017-02-07",
+      "open": 462,
+      "high": 470,
+      "low": 352,
+      "close": 414,
+      "volume": 3694
+    },
+    {
+      "date": "2017-03-01",
+      "open": 407,
+      "high": 501,
+      "low": 390,
+      "close": 501,
+      "volume": 5625
+    },
+    {
+      "date": "2017-04-02",
+      "open": 500,
+      "high": 500,
+      "low": 440,
+      "close": 450,
+      "volume": 8862
+    },
+    {
+      "date": "2017-05-02",
+      "open": 455,
+      "high": 660,
+      "low": 455,
+      "close": 470,
+      "volume": 38042
+    },
+    {
+      "date": "2017-06-01",
+      "open": 478,
+      "high": 510,
+      "low": 454,
+      "close": 460,
+      "volume": 18221
+    }
+  ]
+}

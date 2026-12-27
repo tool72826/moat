@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:38:44.891Z",
+  "fetched_at": "2026-12-27T09:58:56.591Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MEGAPO?time=ALL",
   "raw_sha256": "47ab204f5166c97ec0ab332370bb6812a5e8edd46b3fe8485aa4392d1a733036",
   "bar_count": 52,

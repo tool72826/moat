@@ -1,0 +1,53 @@
+{
+  "symbol": "SEF2",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:25.582Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SEF2?time=ALL",
+  "raw_sha256": "c7096547c83c649e0ee47e919d7f9e0486b1ef91aea1163df500b7267a28702d",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-08-05",
+      "open": 10,
+      "high": 10,
+      "low": 8.72,
+      "close": 9,
+      "volume": 275644
+    },
+    {
+      "date": "2026-09-01",
+      "open": 8.73,
+      "high": 9.3,
+      "low": 8.5,
+      "close": 9.1,
+      "volume": 145210
+    },
+    {
+      "date": "2026-10-01",
+      "open": 8.92,
+      "high": 10.2,
+      "low": 8.92,
+      "close": 9.5,
+      "volume": 181530
+    },
+    {
+      "date": "2026-11-02",
+      "open": 9.25,
+      "high": 10,
+      "low": 9.25,
+      "close": 9.75,
+      "volume": 2087185
+    },
+    {
+      "date": "2026-12-01",
+      "open": 9.68,
+      "high": 10.3,
+      "low": 9.5,
+      "close": 9.63,
+      "volume": 120200
+    }
+  ]
+}

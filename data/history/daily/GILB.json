@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:26:56.048Z",
+  "fetched_at": "2026-12-27T09:46:28.196Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GILB?time=5Y",
   "raw_sha256": "8d7949b7ed55135aa8b67897504b8f6f0461230e057943864384c268a3b5470c",
   "bar_count": 1153,

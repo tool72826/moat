@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:33:35.928Z",
+  "fetched_at": "2026-12-27T09:52:48.901Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RLFLPO?time=5Y",
   "raw_sha256": "ee3a7b3eaf8f014fc71bccd5775539364981b0036aaf0fe5ea00772c354a1c48",
   "bar_count": 19,

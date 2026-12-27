@@ -1,0 +1,69 @@
+{
+  "symbol": "SNMAPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:04:22.871Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SNMAPO?time=ALL",
+  "raw_sha256": "082650aeaca6c362e15be707599d6d91625f17e2597c51d1618ac22d1f8664a6",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-05-29",
+      "open": 145,
+      "high": 145,
+      "low": 145,
+      "close": 145,
+      "volume": 300000
+    },
+    {
+      "date": "2024-10-21",
+      "open": 190,
+      "high": 190,
+      "low": 190,
+      "close": 190,
+      "volume": 153837
+    },
+    {
+      "date": "2025-02-24",
+      "open": 167,
+      "high": 167,
+      "low": 167,
+      "close": 167,
+      "volume": 49050
+    },
+    {
+      "date": "2025-07-10",
+      "open": 167,
+      "high": 167,
+      "low": 167,
+      "close": 167,
+      "volume": 68000
+    },
+    {
+      "date": "2025-10-12",
+      "open": 167,
+      "high": 167,
+      "low": 167,
+      "close": 167,
+      "volume": 6877
+    },
+    {
+      "date": "2026-02-26",
+      "open": 180,
+      "high": 180,
+      "low": 180,
+      "close": 180,
+      "volume": 339484
+    },
+    {
+      "date": "2026-04-09",
+      "open": 180,
+      "high": 180,
+      "low": 180,
+      "close": 180,
+      "volume": 8499
+    }
+  ]
+}

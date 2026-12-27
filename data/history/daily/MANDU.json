@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:29:28.298Z",
+  "fetched_at": "2026-12-27T09:48:50.413Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MANDU?time=5Y",
   "raw_sha256": "061b52b2e4de011388c2896b6bce8da6239ad900ccd21db79cbddfcecedcb9c0",
   "bar_count": 724,

@@ -1,0 +1,109 @@
+{
+  "symbol": "SIFCPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:51.708Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SIFCPO?time=ALL",
+  "raw_sha256": "3dd7ec408ceed40d4dbd64f21a71abf9c3572b173c1d71e89768547ddb12c622",
+  "bar_count": 12,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2012-10-02",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 2000
+    },
+    {
+      "date": "2013-07-15",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 5326
+    },
+    {
+      "date": "2018-06-17",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 44433
+    },
+    {
+      "date": "2019-11-25",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 29296
+    },
+    {
+      "date": "2019-12-03",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 83708
+    },
+    {
+      "date": "2020-10-14",
+      "open": 120,
+      "high": 120,
+      "low": 120,
+      "close": 120,
+      "volume": 25901
+    },
+    {
+      "date": "2023-01-25",
+      "open": 193,
+      "high": 193,
+      "low": 193,
+      "close": 193,
+      "volume": 3000
+    },
+    {
+      "date": "2023-05-21",
+      "open": 172,
+      "high": 172,
+      "low": 172,
+      "close": 172,
+      "volume": 3933
+    },
+    {
+      "date": "2024-05-09",
+      "open": 228,
+      "high": 228,
+      "low": 228,
+      "close": 228,
+      "volume": 23065
+    },
+    {
+      "date": "2025-05-05",
+      "open": 232.5,
+      "high": 232.5,
+      "low": 232.5,
+      "close": 232.5,
+      "volume": 10
+    },
+    {
+      "date": "2025-09-25",
+      "open": 286,
+      "high": 286,
+      "low": 286,
+      "close": 286,
+      "volume": 6000
+    },
+    {
+      "date": "2026-01-05",
+      "open": 286,
+      "high": 286,
+      "low": 286,
+      "close": 286,
+      "volume": 15131
+    }
+  ]
+}

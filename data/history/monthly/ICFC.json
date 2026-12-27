@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:36:57.338Z",
+  "fetched_at": "2026-12-27T09:57:14.953Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/ICFC?time=ALL",
   "raw_sha256": "50d06cb88f17b990d84dfe37104abf118af6d3745b47a80292d53d197ba32e0a",
   "bar_count": 178,

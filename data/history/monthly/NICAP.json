@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:40:25.513Z",
+  "fetched_at": "2026-12-27T10:00:34.302Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NICAP?time=ALL",
   "raw_sha256": "5df47c735ff7b8a0a665b628ce76e06e8d596ab454eabaebdb4b75a404caf0e7",
   "bar_count": 42,

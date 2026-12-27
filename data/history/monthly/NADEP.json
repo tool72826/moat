@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:39:36.044Z",
+  "fetched_at": "2026-12-27T09:59:46.713Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NADEP?time=ALL",
   "raw_sha256": "a094ee32e4c5d8318c8072e2835d816e40c2eb01d626b7788126b91d2c393d68",
   "bar_count": 77,

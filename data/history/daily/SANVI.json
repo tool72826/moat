@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T09:34:07.771Z",
+  "fetched_at": "2026-12-27T09:53:18.779Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SANVI?time=5Y",
   "raw_sha256": "fe34b996e8da3f025a71c71b54846f9b7c1d00f46bdae3c6cb2ab6bd80ad6604",
   "bar_count": 321,

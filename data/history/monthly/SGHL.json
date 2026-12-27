@@ -1,0 +1,61 @@
+{
+  "symbol": "SGHL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T10:03:38.159Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SGHL?time=ALL",
+  "raw_sha256": "2a17b9bd535e22296bd6b578ecb0f28d9320374c2757441c4e94c6159979f812",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-07-02",
+      "open": 299.3,
+      "high": 587,
+      "low": 299.3,
+      "close": 529,
+      "volume": 1645966
+    },
+    {
+      "date": "2026-08-03",
+      "open": 520,
+      "high": 557,
+      "low": 467,
+      "close": 471.2,
+      "volume": 1541659
+    },
+    {
+      "date": "2026-09-01",
+      "open": 470,
+      "high": 523,
+      "low": 460.9,
+      "close": 473.9,
+      "volume": 949773
+    },
+    {
+      "date": "2026-10-01",
+      "open": 471,
+      "high": 487.5,
+      "low": 450,
+      "close": 473,
+      "volume": 554552
+    },
+    {
+      "date": "2026-11-02",
+      "open": 470,
+      "high": 500,
+      "low": 449.9,
+      "close": 464,
+      "volume": 545080
+    },
+    {
+      "date": "2026-12-01",
+      "open": 460,
+      "high": 473,
+      "low": 434,
+      "close": 455,
+      "volume": 489805
+    }
+  ]
+}

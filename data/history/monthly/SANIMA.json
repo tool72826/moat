@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T09:42:57.830Z",
+  "fetched_at": "2026-12-27T10:02:58.727Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SANIMA?time=ALL",
   "raw_sha256": "548bb236ac8987c2a82a23fd59065245f716ff53063b21f82fe388f64eb69e53",
   "bar_count": 178,
