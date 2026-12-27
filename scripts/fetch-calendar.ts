@@ -5,14 +5,24 @@ import path from 'node:path';
 const DIVIDEND_BASE_URL = 'https://sharehubnepal.com/data/api/v1/dividend';
 const DIVIDEND_URL = `${DIVIDEND_BASE_URL}?Page=1&Size=100`;
 const MAX_DIVIDEND_PAGES = 20;
-const PUBLIC_OFFERING_URL = 'https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100';
-const ANNOUNCEMENT_PAGES = [1, 2, 3].map(
-  (page) => `https://sharehubnepal.com/data/api/v1/announcement?Page=${page}&Size=100`,
-);
+const PUBLIC_OFFERING_BASE_URL = 'https://sharehubnepal.com/data/api/v1/public-offering';
+const PUBLIC_OFFERING_URL = `${PUBLIC_OFFERING_BASE_URL}?Page=1&Size=100`;
+const MAX_PUBLIC_OFFERING_PAGES = 20;
+const ANNOUNCEMENT_BASE_URL = 'https://sharehubnepal.com/data/api/v1/announcement';
+const ANNOUNCEMENT_URL = `${ANNOUNCEMENT_BASE_URL}?Page=1&Size=100`;
+const MAX_ANNOUNCEMENT_PAGES = 20;
 const FETCH_TIMEOUT_MS = 20_000;
 
 function dividendPageUrl(page: number): string {
   return `${DIVIDEND_BASE_URL}?Page=${page}&Size=100`;
+}
+
+function publicOfferingPageUrl(page: number): string {
+  return `${PUBLIC_OFFERING_BASE_URL}?Page=${page}&Size=100`;
+}
+
+function announcementPageUrl(page: number): string {
+  return `${ANNOUNCEMENT_BASE_URL}?Page=${page}&Size=100`;
 }
 
 type CalendarEventType =
@@ -69,6 +79,9 @@ interface CalendarFile {
     appended_total: number;
     date_basis_migrated: number;
     dividend_pages_fetched: number;
+    public_offering_pages_fetched: number;
+    announcement_pages_fetched: number;
+    announcement_date_fallback_count: number;
     sources: SourceRunStatus[];
   };
   entries: CalendarEntry[];
@@ -94,7 +107,7 @@ function entryKey(e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date' | 'sou
   return `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}|${e.source_url}`;
 }
 
-function dividendLogicalKey(e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date'>): string {
+function eventLogicalKey(e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date'>): string {
   return `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}`;
 }
 
@@ -185,13 +198,17 @@ function extractContentArray(rawText: string): unknown[] {
   return [];
 }
 
-function loadExistingEntries(filePath: string): CalendarEntry[] {
-  if (!existsSync(filePath)) return [];
+function loadExistingCalendar(filePath: string): { entries: CalendarEntry[]; priorSourceUrls: Set<string> } {
+  if (!existsSync(filePath)) return { entries: [], priorSourceUrls: new Set<string>() };
   try {
     const parsed = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<CalendarFile>;
-    return Array.isArray(parsed.entries) ? parsed.entries : [];
+    const entries = Array.isArray(parsed.entries) ? parsed.entries : [];
+    const priorSourceUrls = new Set<string>(
+      Array.isArray(parsed.source_urls) ? parsed.source_urls.filter((u): u is string => typeof u === 'string') : [],
+    );
+    return { entries, priorSourceUrls };
   } catch {
-    return [];
+    return { entries: [], priorSourceUrls: new Set<string>() };
   }
 }
 
@@ -202,10 +219,11 @@ async function main(): Promise<void> {
   const outPath = path.join(calendarDir, 'corporate-actions.json');
 
   // Append-only: never overwrite or delete any past entry.
-  // Only migrate date_basis by event_type; never alter any date value or other field.
-  const entries = loadExistingEntries(outPath);
+  // Only migrate date_basis by event_type (never overwrite announcement_date fallback rows).
+  const { entries, priorSourceUrls } = loadExistingCalendar(outPath);
   let dateBasisMigrated = 0;
   for (const entry of entries) {
+    if (entry.date_basis === 'announcement_date') continue;
     const targetBasis = canonicalDateBasis(entry.event_type);
     if (entry.date_basis !== targetBasis) {
       entry.date_basis = targetBasis;
@@ -220,11 +238,28 @@ async function main(): Promise<void> {
   const seenDividendLogicalKeys = new Set<string>(
     entries
       .filter((e) => e.event_type === 'dividend_announcement' || e.event_type === 'book_closure')
-      .map(dividendLogicalKey),
+      .map(eventLogicalKey),
+  );
+  const seenOfferingLogicalKeys = new Set<string>(
+    entries
+      .filter(
+        (e) =>
+          e.event_type === 'book_closure' ||
+          e.event_type === 'rights_opening' ||
+          e.event_type === 'rights_closing' ||
+          e.event_type === 'rights_extended_closing',
+      )
+      .map(eventLogicalKey),
+  );
+  const seenAnnouncementLogicalKeys = new Set<string>(
+    entries.map(eventLogicalKey),
   );
   const sourcesRun: SourceRunStatus[] = [];
   const dividendPageUrls: string[] = [];
+  const publicOfferingPageUrls: string[] = [];
+  const announcementPageUrls: string[] = [];
   let appendedTotal = 0;
+  let announcementDateFallbackCount = 0;
 
   const appendIfNew = (candidate: CalendarEntry): boolean => {
     const key = entryKey(candidate);
@@ -262,7 +297,7 @@ async function main(): Promise<void> {
 
           if (annDate) {
             extracted++;
-            const lKey = dividendLogicalKey({ symbol, event_type: 'dividend_announcement', date: annDate });
+            const lKey = eventLogicalKey({ symbol, event_type: 'dividend_announcement', date: annDate });
             if (!seenDividendLogicalKeys.has(lKey)) {
               if (
                 appendIfNew({
@@ -291,7 +326,7 @@ async function main(): Promise<void> {
           const bookCloseDate = extractIsoDate(r.bookClosureDate);
           if (bookCloseDate) {
             extracted++;
-            const lKey = dividendLogicalKey({ symbol, event_type: 'book_closure', date: bookCloseDate });
+            const lKey = eventLogicalKey({ symbol, event_type: 'book_closure', date: bookCloseDate });
             if (!seenDividendLogicalKeys.has(lKey)) {
               if (
                 appendIfNew({
@@ -329,17 +364,25 @@ async function main(): Promise<void> {
     }
   }
 
-  // 2) Rights subscription windows & book-closures from public offerings
-  {
-    const res = await fetchJsonText(PUBLIC_OFFERING_URL);
+  // 2) Rights subscription windows & book-closures from public offerings — paginate Page=1..N, cap 20.
+  let publicOfferingPagesFetched = 0;
+  let prevOfferingHash: string | null = null;
+  for (let page = 1; page <= MAX_PUBLIC_OFFERING_PAGES; page++) {
+    const url = publicOfferingPageUrl(page);
+    publicOfferingPageUrls.push(url);
+    publicOfferingPagesFetched++;
+
+    const res = await fetchJsonText(url);
     const rawHash = res.text ? sha256Hex(res.text) : null;
     let extracted = 0;
     let appended = 0;
+    let itemCount = 0;
     let error = res.error;
 
     if (res.ok && res.text && rawHash) {
       try {
         const items = extractContentArray(res.text);
+        itemCount = items.length;
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
           const r = item as Record<string, unknown>;
@@ -352,22 +395,27 @@ async function main(): Promise<void> {
           const bookCloseDate = extractIsoDate(r.bookClosureDate);
           if (bookCloseDate) {
             extracted++;
-            if (
-              appendIfNew({
-                symbol,
-                event_type: 'book_closure',
-                date: bookCloseDate,
-                source_url: PUBLIC_OFFERING_URL,
-                raw_sha256: rawHash,
-                fetched_at: fetchedAt,
-                date_basis: canonicalDateBasis('book_closure'),
-                announced_at: offeringAnnDate ?? null,
-                right_share_ratio: typeof r.rightShareRatio === 'string' ? r.rightShareRatio : null,
-                status: offeringRawStatus,
-                source_status: offeringRawStatus,
-              })
-            ) {
-              appended++;
+            const lKey = eventLogicalKey({ symbol, event_type: 'book_closure', date: bookCloseDate });
+            if (!seenOfferingLogicalKeys.has(lKey)) {
+              if (
+                appendIfNew({
+                  symbol,
+                  event_type: 'book_closure',
+                  date: bookCloseDate,
+                  source_url: url,
+                  raw_sha256: rawHash,
+                  fetched_at: fetchedAt,
+                  date_basis: canonicalDateBasis('book_closure'),
+                  announced_at: offeringAnnDate ?? null,
+                  right_share_ratio: typeof r.rightShareRatio === 'string' ? r.rightShareRatio : null,
+                  status: offeringRawStatus,
+                  source_status: offeringRawStatus,
+                })
+              ) {
+                seenOfferingLogicalKeys.add(lKey);
+                seenDividendLogicalKeys.add(lKey);
+                appended++;
+              }
             }
           }
 
@@ -379,62 +427,74 @@ async function main(): Promise<void> {
 
             if (openDate) {
               extracted++;
-              if (
-                appendIfNew({
-                  symbol,
-                  event_type: 'rights_opening',
-                  date: openDate,
-                  source_url: PUBLIC_OFFERING_URL,
-                  raw_sha256: rawHash,
-                  fetched_at: fetchedAt,
-                  date_basis: canonicalDateBasis('rights_opening'),
-                  announced_at: offeringAnnDate ?? null,
-                  right_share_ratio: ratio,
-                  status: offeringRawStatus,
-                  source_status: offeringRawStatus,
-                })
-              ) {
-                appended++;
+              const lKey = eventLogicalKey({ symbol, event_type: 'rights_opening', date: openDate });
+              if (!seenOfferingLogicalKeys.has(lKey)) {
+                if (
+                  appendIfNew({
+                    symbol,
+                    event_type: 'rights_opening',
+                    date: openDate,
+                    source_url: url,
+                    raw_sha256: rawHash,
+                    fetched_at: fetchedAt,
+                    date_basis: canonicalDateBasis('rights_opening'),
+                    announced_at: offeringAnnDate ?? null,
+                    right_share_ratio: ratio,
+                    status: offeringRawStatus,
+                    source_status: offeringRawStatus,
+                  })
+                ) {
+                  seenOfferingLogicalKeys.add(lKey);
+                  appended++;
+                }
               }
             }
             if (closeDate) {
               extracted++;
-              if (
-                appendIfNew({
-                  symbol,
-                  event_type: 'rights_closing',
-                  date: closeDate,
-                  source_url: PUBLIC_OFFERING_URL,
-                  raw_sha256: rawHash,
-                  fetched_at: fetchedAt,
-                  date_basis: canonicalDateBasis('rights_closing'),
-                  announced_at: offeringAnnDate ?? null,
-                  right_share_ratio: ratio,
-                  status: offeringRawStatus,
-                  source_status: offeringRawStatus,
-                })
-              ) {
-                appended++;
+              const lKey = eventLogicalKey({ symbol, event_type: 'rights_closing', date: closeDate });
+              if (!seenOfferingLogicalKeys.has(lKey)) {
+                if (
+                  appendIfNew({
+                    symbol,
+                    event_type: 'rights_closing',
+                    date: closeDate,
+                    source_url: url,
+                    raw_sha256: rawHash,
+                    fetched_at: fetchedAt,
+                    date_basis: canonicalDateBasis('rights_closing'),
+                    announced_at: offeringAnnDate ?? null,
+                    right_share_ratio: ratio,
+                    status: offeringRawStatus,
+                    source_status: offeringRawStatus,
+                  })
+                ) {
+                  seenOfferingLogicalKeys.add(lKey);
+                  appended++;
+                }
               }
             }
             if (extCloseDate) {
               extracted++;
-              if (
-                appendIfNew({
-                  symbol,
-                  event_type: 'rights_extended_closing',
-                  date: extCloseDate,
-                  source_url: PUBLIC_OFFERING_URL,
-                  raw_sha256: rawHash,
-                  fetched_at: fetchedAt,
-                  date_basis: canonicalDateBasis('rights_extended_closing'),
-                  announced_at: offeringAnnDate ?? null,
-                  right_share_ratio: ratio,
-                  status: offeringRawStatus,
-                  source_status: offeringRawStatus,
-                })
-              ) {
-                appended++;
+              const lKey = eventLogicalKey({ symbol, event_type: 'rights_extended_closing', date: extCloseDate });
+              if (!seenOfferingLogicalKeys.has(lKey)) {
+                if (
+                  appendIfNew({
+                    symbol,
+                    event_type: 'rights_extended_closing',
+                    date: extCloseDate,
+                    source_url: url,
+                    raw_sha256: rawHash,
+                    fetched_at: fetchedAt,
+                    date_basis: canonicalDateBasis('rights_extended_closing'),
+                    announced_at: offeringAnnDate ?? null,
+                    right_share_ratio: ratio,
+                    status: offeringRawStatus,
+                    source_status: offeringRawStatus,
+                  })
+                ) {
+                  seenOfferingLogicalKeys.add(lKey);
+                  appended++;
+                }
               }
             }
           }
@@ -444,20 +504,35 @@ async function main(): Promise<void> {
       }
     }
 
-    sourcesRun.push({ source_url: PUBLIC_OFFERING_URL, http_status: res.status, raw_sha256: rawHash, extracted, appended, error });
+    sourcesRun.push({ source_url: url, http_status: res.status, raw_sha256: rawHash, extracted, appended, error });
+    const repeatedBody = rawHash !== null && rawHash === prevOfferingHash;
+    prevOfferingHash = rawHash;
+    const hadUnfetchedNextPage =
+      page < MAX_PUBLIC_OFFERING_PAGES && !priorSourceUrls.has(publicOfferingPageUrl(page + 1));
+    if (error || itemCount === 0 || repeatedBody || (appended === 0 && !hadUnfetchedNextPage)) {
+      break;
+    }
   }
 
-  // 3) Corporate announcements (lock-in expiries, book-closures, dividend announcements)
-  for (const annUrl of ANNOUNCEMENT_PAGES) {
+  // 3) Corporate announcements (lock-in expiries, book-closures, dividend announcements) — paginate Page=1..N, cap 20.
+  let announcementPagesFetched = 0;
+  let prevAnnHash: string | null = null;
+  for (let page = 1; page <= MAX_ANNOUNCEMENT_PAGES; page++) {
+    const annUrl = announcementPageUrl(page);
+    announcementPageUrls.push(annUrl);
+    announcementPagesFetched++;
+
     const res = await fetchJsonText(annUrl);
     const rawHash = res.text ? sha256Hex(res.text) : null;
     let extracted = 0;
     let appended = 0;
+    let itemCount = 0;
     let error = res.error;
 
     if (res.ok && res.text && rawHash) {
       try {
         const items = extractContentArray(res.text);
+        itemCount = items.length;
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
           const r = item as Record<string, unknown>;
@@ -479,25 +554,34 @@ async function main(): Promise<void> {
           const annDate = extractIsoDate(r.announcementDate);
           const chosenDate = eventDate ?? annDate;
           if (!chosenDate) continue;
+          const usedAnnFallback = !eventDate && Boolean(annDate);
+          const dateBasis: 'published_date' | 'event_date' | 'announcement_date' = usedAnnFallback
+            ? 'announcement_date'
+            : canonicalDateBasis(eventType);
           const annRawStatus = typeof r.status === 'string' ? r.status : null;
 
           extracted++;
-          if (
-            appendIfNew({
-              symbol,
-              event_type: eventType,
-              date: chosenDate,
-              source_url: annUrl,
-              raw_sha256: rawHash,
-              fetched_at: fetchedAt,
-              date_basis: canonicalDateBasis(eventType),
-              announced_at: annDate ?? null,
-              source_status: annRawStatus,
-              title,
-              attachment_url: typeof r.attachmentUrl === 'string' ? r.attachmentUrl : null,
-            })
-          ) {
-            appended++;
+          const lKey = eventLogicalKey({ symbol, event_type: eventType, date: chosenDate });
+          if (!seenAnnouncementLogicalKeys.has(lKey)) {
+            if (
+              appendIfNew({
+                symbol,
+                event_type: eventType,
+                date: chosenDate,
+                source_url: annUrl,
+                raw_sha256: rawHash,
+                fetched_at: fetchedAt,
+                date_basis: dateBasis,
+                announced_at: annDate ?? null,
+                source_status: annRawStatus,
+                title,
+                attachment_url: typeof r.attachmentUrl === 'string' ? r.attachmentUrl : null,
+              })
+            ) {
+              seenAnnouncementLogicalKeys.add(lKey);
+              if (usedAnnFallback) announcementDateFallbackCount++;
+              appended++;
+            }
           }
         }
       } catch (err) {
@@ -506,9 +590,20 @@ async function main(): Promise<void> {
     }
 
     sourcesRun.push({ source_url: annUrl, http_status: res.status, raw_sha256: rawHash, extracted, appended, error });
+    const repeatedBody = rawHash !== null && rawHash === prevAnnHash;
+    prevAnnHash = rawHash;
+    const hasUnfetchedLaterPage = (() => {
+      for (let next = page + 1; next <= MAX_ANNOUNCEMENT_PAGES; next++) {
+        if (!priorSourceUrls.has(announcementPageUrl(next))) return true;
+      }
+      return false;
+    })();
+    if (error || itemCount === 0 || repeatedBody || (appended === 0 && !hasUnfetchedLaterPage)) {
+      break;
+    }
   }
 
-  const allSourceUrls = [...dividendPageUrls, PUBLIC_OFFERING_URL, ...ANNOUNCEMENT_PAGES];
+  const allSourceUrls = [...dividendPageUrls, ...publicOfferingPageUrls, ...announcementPageUrls];
   const combinedHash = sha256Hex(
     sourcesRun.map((s) => `${s.source_url}:${s.raw_sha256 ?? 'missing'}`).join('\n'),
   );
@@ -524,15 +619,26 @@ async function main(): Promise<void> {
         `${e.symbol} (${e.event_type} ${e.date}: bonus_pct=${e.bonus_pct ?? null}, cash_pct=${e.cash_pct ?? null})`,
     );
 
+  // Suspect existing/new entries where date equals announced_at while date_basis is "event_date".
+  // Do NOT silently rewrite them — surface verbatim in warnings[].
+  const suspectEventDateMatchesAnnounced = entries
+    .filter((e) => Boolean(e.announced_at) && e.date === e.announced_at && e.date_basis === 'event_date')
+    .map((e) => `${e.symbol} (${e.event_type}, ${e.date})`);
+
   const warnings: string[] = [
     'Append-only ledger: existing entries are never overwritten or removed.',
-    'date_basis is assigned per event_type: dividend_announcement -> "published_date"; book_closure, rights windows, and lock_in_expiry -> "event_date". announced_at is recorded only when explicitly stated by the source (otherwise null).',
+    'date_basis is assigned per event_type (dividend_announcement -> "published_date"; book_closure, rights windows, lock_in_expiry -> "event_date"), except announcement rows falling back to announcementDate when eventDate is null use date_basis="announcement_date".',
     'raw_sha256 on calendar entries is the SOURCE PAGE hash, not a per-entry hash.',
     'ShareHub announcement timestamps (time field) are unix MILLISECONDS when present.',
   ];
   if (dateBasisMigrated > 0) {
     warnings.push(
       `Migrated date_basis on ${dateBasisMigrated} existing entries by event_type; no date values were modified.`,
+    );
+  }
+  if (suspectEventDateMatchesAnnounced.length > 0) {
+    warnings.push(
+      `Suspect rows with date === announced_at and date_basis="event_date" (${suspectEventDateMatchesAnnounced.length} entries; NOT rewritten): ${suspectEventDateMatchesAnnounced.join('; ')}`,
     );
   }
   if (notAnnouncedWithDividend.length > 0) {
@@ -554,6 +660,9 @@ async function main(): Promise<void> {
       appended_total: appendedTotal,
       date_basis_migrated: dateBasisMigrated,
       dividend_pages_fetched: dividendPagesFetched,
+      public_offering_pages_fetched: publicOfferingPagesFetched,
+      announcement_pages_fetched: announcementPagesFetched,
+      announcement_date_fallback_count: announcementDateFallbackCount,
       sources: sourcesRun,
     },
     entries,
@@ -584,6 +693,9 @@ async function main(): Promise<void> {
         appended: 0,
         date_basis_migrated: dateBasisMigrated,
         dividend_pages_fetched: dividendPagesFetched,
+        public_offering_pages_fetched: publicOfferingPagesFetched,
+        announcement_pages_fetched: announcementPagesFetched,
+        announcement_date_fallback_count: announcementDateFallbackCount,
         meta_path: `data/meta/calendar-${targetDate}.json`,
         errors: failedSources.length,
       }),
@@ -599,6 +711,10 @@ async function main(): Promise<void> {
       appended: appendedTotal,
       date_basis_migrated: dateBasisMigrated,
       dividend_pages_fetched: dividendPagesFetched,
+      public_offering_pages_fetched: publicOfferingPagesFetched,
+      announcement_pages_fetched: announcementPagesFetched,
+      announcement_date_fallback_count: announcementDateFallbackCount,
+      suspect_event_date_matches_announced_count: suspectEventDateMatchesAnnounced.length,
       not_announced_with_dividend_count: notAnnouncedWithDividend.length,
       path: 'data/calendar/corporate-actions.json',
       errors: failedSources.length,
@@ -616,7 +732,7 @@ main().catch((err) => {
       metaFailurePath,
       targetDate,
       fetchedAt,
-      sourceUrls: [DIVIDEND_URL, PUBLIC_OFFERING_URL, ...ANNOUNCEMENT_PAGES],
+      sourceUrls: [DIVIDEND_URL, PUBLIC_OFFERING_URL, ANNOUNCEMENT_URL],
       rawSha256: null,
       gaps: [`Unexpected calendar collector error on ${targetDate}: ${message}`],
     });
