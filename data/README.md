@@ -27,12 +27,15 @@ No secrets are required; all endpoints are public.
 
 ### 4. `data/calendar/corporate-actions.json` (`scripts/fetch-calendar.ts`)
 - Sources (public ShareHub v1 JSON endpoints):
-  - `https://sharehubnepal.com/data/api/v1/dividend?Page=1&Size=100`
+  - `https://sharehubnepal.com/data/api/v1/dividend?Page=1..N&Size=100` (paginated until a page returns zero new rows, capped at 20 pages; per-page `http_status` and `raw_sha256` recorded in `last_run.sources[]`)
   - `https://sharehubnepal.com/data/api/v1/public-offering?Page=1&Size=100`
   - `https://sharehubnepal.com/data/api/v1/announcement?Page=1..3&Size=100`
 - Captures book-closure dates, rights subscription windows (`rights_opening`, `rights_closing`, `rights_extended_closing`), lock-in expiries, and dividend announcements.
 - **Append-only**: never overwrites or removes a past entry.
-- Each entry includes: `symbol`, `event_type`, `date`, `source_url`, `raw_sha256`, `fetched_at`.
+- `date_basis` is set per `event_type`: `dividend_announcement` → `"published_date"`; `book_closure`, rights windows, and `lock_in_expiry` → `"event_date"`. `announced_at` is recorded only when explicitly stated by the source (otherwise `null`, never inferred).
+- `source_status` preserves the raw source status string verbatim alongside the existing `status` field. Rows where `status === "NotAnnounced"` and (`bonus_pct > 0` or `cash_pct > 0`) are surfaced in `warnings[]` without resolving the ambiguity.
+- Each entry includes: `symbol`, `event_type`, `date`, `date_basis`, `source_url`, `raw_sha256`, `fetched_at` (plus `announced_at` and `source_status` on newly fetched entries).
+- **`raw_sha256` on calendar entries is the SOURCE PAGE hash, not a per-entry hash.**
 - Envelope carries `schema_version`, `updated_at`, `source_url`, `source_urls[]`, `raw_sha256`, `entry_count`, `warnings[]`, `last_run`, `entries[]`.
 
 ## Mandatory Caveats
