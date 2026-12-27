@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T07:00:14.324Z",
+  "fetched_at": "2026-12-27T08:16:41.176Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NILPO?time=5Y",
   "raw_sha256": "f0ae2a81295264e6db9b38caec27c8228ffac3120e15e31953124d7e37cd4970",
   "bar_count": 3,

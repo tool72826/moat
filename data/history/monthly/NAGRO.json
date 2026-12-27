@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:04:58.014Z",
+  "fetched_at": "2026-12-27T08:22:57.158Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NAGRO?time=ALL",
   "raw_sha256": "39a82e6f9e87a0735452c5bf8bab3091db814cb3068fe1ead047cfed8943d3a7",
   "bar_count": 5,

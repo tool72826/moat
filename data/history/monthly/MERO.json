@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:04:13.701Z",
+  "fetched_at": "2026-12-27T08:22:10.923Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MERO?time=ALL",
   "raw_sha256": "67dbe02737ca2fc140795ac14883b8ccd1fb5902f59620ab7b9f7b2d219415ef",
   "bar_count": 121,

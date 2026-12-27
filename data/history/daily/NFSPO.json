@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:59:43.951Z",
+  "fetched_at": "2026-12-27T08:16:08.948Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NFSPO?time=5Y",
   "raw_sha256": "d8d9f698987d12d627430bd8e9298dbff6c7539c444a9bc4688bd00aa5b6c30a",
   "bar_count": 3,

@@ -1,0 +1,109 @@
+{
+  "symbol": "PFLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:25:01.279Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PFLPO?time=ALL",
+  "raw_sha256": "b4c09ec2253814eb569e90ee25f1703b3501acc81a2e2f841fa4dbc6b6422f7c",
+  "bar_count": 12,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2014-02-25",
+      "open": 200,
+      "high": 189,
+      "low": 189,
+      "close": 189,
+      "volume": 198256
+    },
+    {
+      "date": "2014-03-03",
+      "open": 189,
+      "high": 189,
+      "low": 189,
+      "close": 189,
+      "volume": 174248
+    },
+    {
+      "date": "2014-10-30",
+      "open": 189,
+      "high": 192,
+      "low": 192,
+      "close": 192,
+      "volume": 2500
+    },
+    {
+      "date": "2016-07-11",
+      "open": 187,
+      "high": 184,
+      "low": 138,
+      "close": 138,
+      "volume": 445754
+    },
+    {
+      "date": "2016-09-06",
+      "open": 138,
+      "high": 138,
+      "low": 138,
+      "close": 138,
+      "volume": 124038
+    },
+    {
+      "date": "2018-05-23",
+      "open": 150,
+      "high": 150,
+      "low": 126,
+      "close": 126,
+      "volume": 15000
+    },
+    {
+      "date": "2018-06-06",
+      "open": 126,
+      "high": 126,
+      "low": 126,
+      "close": 126,
+      "volume": 5000
+    },
+    {
+      "date": "2018-07-10",
+      "open": 126,
+      "high": 126,
+      "low": 126,
+      "close": 126,
+      "volume": 43335
+    },
+    {
+      "date": "2019-10-14",
+      "open": 126,
+      "high": 126,
+      "low": 126,
+      "close": 126,
+      "volume": 60725
+    },
+    {
+      "date": "2021-08-26",
+      "open": 476,
+      "high": 476,
+      "low": 476,
+      "close": 476,
+      "volume": 48729
+    },
+    {
+      "date": "2022-07-29",
+      "open": 212,
+      "high": 212,
+      "low": 212,
+      "close": 212,
+      "volume": 37610
+    },
+    {
+      "date": "2025-06-25",
+      "open": 221,
+      "high": 221,
+      "low": 221,
+      "close": 221,
+      "volume": 28755
+    }
+  ]
+}

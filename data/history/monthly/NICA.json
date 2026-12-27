@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:05:37.347Z",
+  "fetched_at": "2026-12-27T08:23:40.651Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NICA?time=ALL",
   "raw_sha256": "9f15902377cb34bff5065f58d4aa34061991dbcdb4e780d610f38aeb222372a9",
   "bar_count": 161,

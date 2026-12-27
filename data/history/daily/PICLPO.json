@@ -1,0 +1,29 @@
+{
+  "symbol": "PICLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T08:17:48.877Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PICLPO?time=5Y",
+  "raw_sha256": "8851eb9403a7905aa411cb00aea11045cdd105f545f1e9d54962a61cec7efc9f",
+  "bar_count": 2,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-23",
+      "open": 359.7,
+      "high": 359.7,
+      "low": 359.7,
+      "close": 359.7,
+      "volume": 282679
+    },
+    {
+      "date": "2023-01-25",
+      "open": 257.8,
+      "high": 257.8,
+      "low": 257.8,
+      "close": 257.8,
+      "volume": 7366
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:58:29.908Z",
+  "fetched_at": "2026-12-27T08:14:49.108Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MEROPO?time=5Y",
   "raw_sha256": "ae2000b5352a2ac50a7ce2580462843b479e4ebf88bb2a00f6356c14949d619b",
   "bar_count": 8,

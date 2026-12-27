@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:55:55.528Z",
+  "fetched_at": "2026-12-27T08:12:07.152Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GILBPO?time=5Y",
   "raw_sha256": "67844e80779f2fe338ba9d8cae1244f77f13ca54f530c75258248bbe236f9e77",
   "bar_count": 4,

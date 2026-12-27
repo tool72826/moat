@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:03:30.902Z",
+  "fetched_at": "2026-12-27T08:21:26.111Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KPCL?time=ALL",
   "raw_sha256": "cfccbc5bdc831db95eb68eb6d2225995525f10cff4bd6f5cb46c3e2f826521a3",
   "bar_count": 97,

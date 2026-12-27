@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:58:50.146Z",
+  "fetched_at": "2026-12-27T08:15:10.520Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MLBSP?time=5Y",
   "raw_sha256": "ef2531330ce89c42604a76dac52bdd7e0a000b3c80c034a625e8fd12578abd84",
   "bar_count": 1,

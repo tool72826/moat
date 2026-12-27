@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:04:24.642Z",
+  "fetched_at": "2026-12-27T08:22:22.304Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MKHL?time=ALL",
   "raw_sha256": "9cc31811aacb20593045285270ff1776a43cebaaee26ae1531a830056bd26357",
   "bar_count": 44,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:55:02.214Z",
+  "fetched_at": "2026-12-27T08:11:12.346Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CYCLP?time=5Y",
   "raw_sha256": "c938f6d77fc765f6e7a4ad547fbb195a633cc077ac2c8b266d05320e27c5118a",
   "bar_count": 8,

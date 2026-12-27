@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T07:00:12.140Z",
+  "fetched_at": "2026-12-27T08:16:38.849Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NIFRAP?time=5Y",
   "raw_sha256": "696cc4a3b3cdc6748b06bda42ccfa3e859254185d2074e0b3b9011bff45bc6da",
   "bar_count": 7,

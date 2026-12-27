@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:05:00.343Z",
+  "fetched_at": "2026-12-27T08:22:59.343Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NBB?time=ALL",
   "raw_sha256": "411201a290d77f020e45210d0baa25c20d1ce94713ac895504c7bd647d5c4909",
   "bar_count": 120,

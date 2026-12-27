@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:56:24.521Z",
+  "fetched_at": "2026-12-27T08:12:37.144Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HBLPO?time=5Y",
   "raw_sha256": "9467784568737bd1fac50dd80fe72e12ea9da883df5c5add5a71c9b29d10ba85",
   "bar_count": 46,

@@ -1,0 +1,93 @@
+{
+  "symbol": "NMLBBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T08:17:04.705Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMLBBLP?time=5Y",
+  "raw_sha256": "cd26ac4808d52bad411d4856ea1e90ce7f3cd1e52138f74f47bbe99bef9c77d3",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-12-23",
+      "open": 365,
+      "high": 365,
+      "low": 365,
+      "close": 365,
+      "volume": 5077
+    },
+    {
+      "date": "2025-01-23",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 1000
+    },
+    {
+      "date": "2025-02-02",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 1870
+    },
+    {
+      "date": "2025-02-10",
+      "open": 366.1,
+      "high": 366.1,
+      "low": 366.1,
+      "close": 366.1,
+      "volume": 1869
+    },
+    {
+      "date": "2025-05-19",
+      "open": 340,
+      "high": 340,
+      "low": 340,
+      "close": 340,
+      "volume": 4508
+    },
+    {
+      "date": "2026-04-08",
+      "open": 334,
+      "high": 334,
+      "low": 334,
+      "close": 334,
+      "volume": 4500
+    },
+    {
+      "date": "2026-10-13",
+      "open": 275,
+      "high": 275,
+      "low": 275,
+      "close": 275,
+      "volume": 40000
+    },
+    {
+      "date": "2026-10-16",
+      "open": 275,
+      "high": 275,
+      "low": 275,
+      "close": 275,
+      "volume": 56168
+    },
+    {
+      "date": "2026-11-18",
+      "open": 266.8,
+      "high": 266.8,
+      "low": 266.8,
+      "close": 266.8,
+      "volume": 9348
+    },
+    {
+      "date": "2026-11-24",
+      "open": 266.8,
+      "high": 266.8,
+      "low": 266.8,
+      "close": 266.8,
+      "volume": 4856
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "symbol": "PBD93",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:24:44.481Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PBD93?time=ALL",
+  "raw_sha256": "6fc22c2f6c53fa321d531b283aa5941761eccd38a10e2a1be9bfb5ebc13c5b26",
+  "bar_count": 4,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-09-10",
+      "open": 1000,
+      "high": 1160,
+      "low": 996,
+      "close": 1100,
+      "volume": 241532
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1070,
+      "high": 1160,
+      "low": 1070,
+      "close": 1116,
+      "volume": 73603
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1116,
+      "high": 1174.2,
+      "low": 1077,
+      "close": 1105,
+      "volume": 15467
+    },
+    {
+      "date": "2026-12-01",
+      "open": 1110,
+      "high": 1188,
+      "low": 1100,
+      "close": 1146,
+      "volume": 50095
+    }
+  ]
+}

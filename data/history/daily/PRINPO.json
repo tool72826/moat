@@ -1,0 +1,37 @@
+{
+  "symbol": "PRINPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T08:17:59.380Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PRINPO?time=5Y",
+  "raw_sha256": "59932c35646e5d1fdf2505002bfe29bcf0fb6899f715c8aacf4ef5f3457207bd",
+  "bar_count": 3,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-03-22",
+      "open": 451,
+      "high": 451,
+      "low": 451,
+      "close": 451,
+      "volume": 340000
+    },
+    {
+      "date": "2022-03-27",
+      "open": 451,
+      "high": 451,
+      "low": 451,
+      "close": 451,
+      "volume": 340000
+    },
+    {
+      "date": "2022-03-30",
+      "open": 451,
+      "high": 451,
+      "low": 451,
+      "close": 451,
+      "volume": 242198
+    }
+  ]
+}

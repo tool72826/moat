@@ -1,0 +1,85 @@
+{
+  "symbol": "PCIL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:24:49.466Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PCIL?time=ALL",
+  "raw_sha256": "5e7c381a9e4667d22f3f9c0a928790ce62ac33335366ef2043bc15d09324ceb3",
+  "bar_count": 9,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-04-10",
+      "open": 300,
+      "high": 1280,
+      "low": 300,
+      "close": 948,
+      "volume": 954540
+    },
+    {
+      "date": "2026-05-04",
+      "open": 948,
+      "high": 960,
+      "low": 765,
+      "close": 820,
+      "volume": 1107762
+    },
+    {
+      "date": "2026-06-01",
+      "open": 815,
+      "high": 850,
+      "low": 638,
+      "close": 639,
+      "volume": 923457
+    },
+    {
+      "date": "2026-07-01",
+      "open": 627,
+      "high": 717,
+      "low": 572.1,
+      "close": 654,
+      "volume": 899620
+    },
+    {
+      "date": "2026-08-03",
+      "open": 650,
+      "high": 690,
+      "low": 576.4,
+      "close": 646,
+      "volume": 746811
+    },
+    {
+      "date": "2026-09-01",
+      "open": 646,
+      "high": 656,
+      "low": 584.3,
+      "close": 616.3,
+      "volume": 710871
+    },
+    {
+      "date": "2026-10-01",
+      "open": 600,
+      "high": 648,
+      "low": 568.7,
+      "close": 638.2,
+      "volume": 579398
+    },
+    {
+      "date": "2026-11-02",
+      "open": 638,
+      "high": 645,
+      "low": 499,
+      "close": 517,
+      "volume": 504277
+    },
+    {
+      "date": "2026-12-01",
+      "open": 507,
+      "high": 537,
+      "low": 475,
+      "close": 514.6,
+      "volume": 310604
+    }
+  ]
+}

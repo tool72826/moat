@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:57:41.734Z",
+  "fetched_at": "2026-12-27T08:13:57.033Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KMCDB?time=5Y",
   "raw_sha256": "6728c61ef40c3bf8bd4e3d4fc83e83ad28d9b5e6d30d753363741e425d89e9d6",
   "bar_count": 1153,

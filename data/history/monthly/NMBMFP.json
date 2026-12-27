@@ -1,0 +1,21 @@
+{
+  "symbol": "NMBMFP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:24:14.098Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMBMFP?time=ALL",
+  "raw_sha256": "93f46ee46243242fabde15fb513170b0ea43719c4b0bb70fec6eba1bc55cfe84",
+  "bar_count": 1,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2019-10-23",
+      "open": 592,
+      "high": 592,
+      "low": 592,
+      "close": 592,
+      "volume": 1000
+    }
+  ]
+}

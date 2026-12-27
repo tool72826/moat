@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:00:34.490Z",
+  "fetched_at": "2026-12-27T08:18:16.377Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CEFLPO?time=ALL",
   "raw_sha256": "a71cd6102959badc80ed188c36fb96c74a2ed11ca3400edd460f1c5298c55f66",
   "bar_count": 4,

@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:55:33.100Z",
+  "fetched_at": "2026-12-27T08:11:44.556Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/FOWADP?time=5Y",
   "raw_sha256": "5a95eecbe9c9d13a50b31d90310e2afd5193d55c974d3005dd2332159e322101",
   "bar_count": 7,

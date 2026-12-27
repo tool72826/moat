@@ -1,0 +1,157 @@
+{
+  "symbol": "NMBUR93/94",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:24:16.890Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMBUR93%2F94?time=ALL",
+  "raw_sha256": "c051f14461fa38303f41d09780b882d63a53d66a8399e4bcc20682f29d901440",
+  "bar_count": 18,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-01-29",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-02-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-03-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-04-02",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-05-02",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-06-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-07-02",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-08-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-09-03",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-10-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-11-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2023-12-03",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2024-01-01",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    {
+      "date": "2026-08-24",
+      "open": 1000,
+      "high": 1000,
+      "low": 932,
+      "close": 981,
+      "volume": 895
+    },
+    {
+      "date": "2026-09-01",
+      "open": 951.6,
+      "high": 999,
+      "low": 881,
+      "close": 895,
+      "volume": 1483
+    },
+    {
+      "date": "2026-10-02",
+      "open": 880,
+      "high": 978.5,
+      "low": 880,
+      "close": 926.5,
+      "volume": 864
+    },
+    {
+      "date": "2026-11-02",
+      "open": 926.5,
+      "high": 950,
+      "low": 912,
+      "close": 933,
+      "volume": 369
+    },
+    {
+      "date": "2026-12-01",
+      "open": 960.9,
+      "high": 995,
+      "low": 935.4,
+      "close": 995,
+      "volume": 1058
+    }
+  ]
+}

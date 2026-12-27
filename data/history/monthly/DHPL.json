@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:01:07.071Z",
+  "fetched_at": "2026-12-27T08:18:52.909Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DHPL?time=ALL",
   "raw_sha256": "291e276898023a66641c205cda9c89a8122a768fb30e39810e7dd3e684e35c2f",
   "bar_count": 116,

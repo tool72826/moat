@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:58:15.385Z",
+  "fetched_at": "2026-12-27T08:14:33.884Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MATRIP?time=5Y",
   "raw_sha256": "15dd788950c725c800b3dc3435c71d85ff378c1789346f98e3a3fcc71a189838",
   "bar_count": 20,

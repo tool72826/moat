@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:56:12.375Z",
+  "fetched_at": "2026-12-27T08:12:24.439Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GUFLPO?time=5Y",
   "raw_sha256": "6d5e4585f6e4900601bbaf9c764874f2ffb26a1f5a917dcca11e7a77020ba18a",
   "bar_count": 15,

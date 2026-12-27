@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T07:03:46.335Z",
+  "fetched_at": "2026-12-27T08:21:42.616Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LGILPO?time=ALL",
   "raw_sha256": "ea0283c719472597ae3b012755d7c02f3cab7d8200922db0c35e7bb45e77c914",
   "bar_count": 6,

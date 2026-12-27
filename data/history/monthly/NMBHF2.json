@@ -1,0 +1,181 @@
+{
+  "symbol": "NMBHF2",
+  "instrument_class": "mutual_fund",
+  "source_instrument_type": "Mutual Fund",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T08:24:12.659Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NMBHF2?time=ALL",
+  "raw_sha256": "ddb25b7d2110a2eae32b5fcbfe7fe3552679abe445edf257fe8db41855af0c2c",
+  "bar_count": 21,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-04-21",
+      "open": 10,
+      "high": 10,
+      "low": 8.89,
+      "close": 9.04,
+      "volume": 82397
+    },
+    {
+      "date": "2025-05-04",
+      "open": 8.86,
+      "high": 9.2,
+      "low": 8.16,
+      "close": 8.59,
+      "volume": 710043
+    },
+    {
+      "date": "2025-06-02",
+      "open": 8.43,
+      "high": 9.1,
+      "low": 8.21,
+      "close": 8.8,
+      "volume": 1499513
+    },
+    {
+      "date": "2025-07-01",
+      "open": 8.96,
+      "high": 9.6,
+      "low": 8.5,
+      "close": 9.13,
+      "volume": 1041648
+    },
+    {
+      "date": "2025-08-03",
+      "open": 9.13,
+      "high": 9.31,
+      "low": 8.72,
+      "close": 9,
+      "volume": 275972
+    },
+    {
+      "date": "2025-09-01",
+      "open": 8.9,
+      "high": 9.3,
+      "low": 8.6,
+      "close": 9.09,
+      "volume": 141352
+    },
+    {
+      "date": "2025-10-07",
+      "open": 8.91,
+      "high": 9.16,
+      "low": 8.7,
+      "close": 8.91,
+      "volume": 133204
+    },
+    {
+      "date": "2025-11-02",
+      "open": 8.75,
+      "high": 9.18,
+      "low": 8.57,
+      "close": 8.95,
+      "volume": 163850
+    },
+    {
+      "date": "2025-12-01",
+      "open": 8.79,
+      "high": 9.82,
+      "low": 8.79,
+      "close": 9.29,
+      "volume": 334379
+    },
+    {
+      "date": "2026-01-01",
+      "open": 9.15,
+      "high": 9.79,
+      "low": 9.05,
+      "close": 9.6,
+      "volume": 243417
+    },
+    {
+      "date": "2026-02-01",
+      "open": 9.6,
+      "high": 9.75,
+      "low": 9.26,
+      "close": 9.41,
+      "volume": 161114
+    },
+    {
+      "date": "2026-03-01",
+      "open": 9.4,
+      "high": 10.2,
+      "low": 9.37,
+      "close": 9.91,
+      "volume": 1232762
+    },
+    {
+      "date": "2026-04-01",
+      "open": 9.8,
+      "high": 10.08,
+      "low": 9.17,
+      "close": 9.47,
+      "volume": 1381764
+    },
+    {
+      "date": "2026-05-04",
+      "open": 9.45,
+      "high": 9.93,
+      "low": 9.12,
+      "close": 9.64,
+      "volume": 589999
+    },
+    {
+      "date": "2026-06-01",
+      "open": 9.6,
+      "high": 9.92,
+      "low": 9.5,
+      "close": 9.74,
+      "volume": 534737
+    },
+    {
+      "date": "2026-07-01",
+      "open": 9.53,
+      "high": 10.13,
+      "low": 9.39,
+      "close": 9.59,
+      "volume": 10393699
+    },
+    {
+      "date": "2026-08-03",
+      "open": 9.58,
+      "high": 10,
+      "low": 8.36,
+      "close": 8.5,
+      "volume": 977091
+    },
+    {
+      "date": "2026-09-01",
+      "open": 8.5,
+      "high": 9.51,
+      "low": 8.44,
+      "close": 9.01,
+      "volume": 1003485
+    },
+    {
+      "date": "2026-10-01",
+      "open": 8.75,
+      "high": 9.45,
+      "low": 8.71,
+      "close": 9.39,
+      "volume": 120569
+    },
+    {
+      "date": "2026-11-02",
+      "open": 9.12,
+      "high": 9.5,
+      "low": 8.9,
+      "close": 9.37,
+      "volume": 196270
+    },
+    {
+      "date": "2026-12-01",
+      "open": 9.15,
+      "high": 9.43,
+      "low": 8.93,
+      "close": 9.2,
+      "volume": 132531
+    }
+  ]
+}
