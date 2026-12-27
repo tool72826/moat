@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:11:42.297Z",
+  "fetched_at": "2026-12-27T09:26:30.749Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/FMDBL?time=5Y",
   "raw_sha256": "658ed8f9df421ff4d42781c7b9bdbe6f3006f8e4b3488e3ac161ee6a63bc17a1",
   "bar_count": 1152,

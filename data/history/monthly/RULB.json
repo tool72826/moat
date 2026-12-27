@@ -1,0 +1,157 @@
+{
+  "symbol": "RULB",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:40.738Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RULB?time=ALL",
+  "raw_sha256": "db0c1d8b6feccadad190d0f7dd37a0da0a58ea3454f37abb4e15e60734dfaa97",
+  "bar_count": 18,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-01-02",
+      "open": 880,
+      "high": 931,
+      "low": 880,
+      "close": 905,
+      "volume": 1299
+    },
+    {
+      "date": "2022-03-13",
+      "open": 502,
+      "high": 1319.5,
+      "low": 502,
+      "close": 1319.5,
+      "volume": 1059
+    },
+    {
+      "date": "2022-04-03",
+      "open": 1345.8,
+      "high": 1931.7,
+      "low": 1130,
+      "close": 1165.1,
+      "volume": 160522
+    },
+    {
+      "date": "2022-05-02",
+      "open": 1147.3,
+      "high": 1165.1,
+      "low": 964.1,
+      "close": 966,
+      "volume": 42407
+    },
+    {
+      "date": "2022-06-01",
+      "open": 950,
+      "high": 999,
+      "low": 770,
+      "close": 929,
+      "volume": 54636
+    },
+    {
+      "date": "2022-07-01",
+      "open": 915,
+      "high": 1397,
+      "low": 857.6,
+      "close": 1397,
+      "volume": 112956
+    },
+    {
+      "date": "2022-08-01",
+      "open": 1424.9,
+      "high": 1424.9,
+      "low": 1038.7,
+      "close": 1038.7,
+      "volume": 103405
+    },
+    {
+      "date": "2022-09-01",
+      "open": 1030,
+      "high": 1069,
+      "low": 873,
+      "close": 913.9,
+      "volume": 34944
+    },
+    {
+      "date": "2022-10-09",
+      "open": 913,
+      "high": 980,
+      "low": 877,
+      "close": 899,
+      "volume": 11642
+    },
+    {
+      "date": "2022-11-01",
+      "open": 900,
+      "high": 975.1,
+      "low": 855,
+      "close": 929,
+      "volume": 31623
+    },
+    {
+      "date": "2022-12-01",
+      "open": 918,
+      "high": 928.9,
+      "low": 830.3,
+      "close": 900,
+      "volume": 18468
+    },
+    {
+      "date": "2023-01-01",
+      "open": 918,
+      "high": 1047,
+      "low": 880,
+      "close": 928,
+      "volume": 70280
+    },
+    {
+      "date": "2023-02-01",
+      "open": 946.5,
+      "high": 987,
+      "low": 705.1,
+      "close": 750.3,
+      "volume": 44648
+    },
+    {
+      "date": "2023-03-01",
+      "open": 750.3,
+      "high": 778,
+      "low": 614.2,
+      "close": 669.7,
+      "volume": 38685
+    },
+    {
+      "date": "2023-04-02",
+      "open": 669.7,
+      "high": 688,
+      "low": 615.1,
+      "close": 622.8,
+      "volume": 18725
+    },
+    {
+      "date": "2023-05-02",
+      "open": 611,
+      "high": 727.9,
+      "low": 582.2,
+      "close": 655,
+      "volume": 34328
+    },
+    {
+      "date": "2023-06-01",
+      "open": 650,
+      "high": 863,
+      "low": 634,
+      "close": 795,
+      "volume": 76297
+    },
+    {
+      "date": "2023-07-02",
+      "open": 785,
+      "high": 835,
+      "low": 711,
+      "close": 755,
+      "volume": 20816
+    }
+  ]
+}

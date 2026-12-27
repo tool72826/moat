@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:24:35.996Z",
+  "fetched_at": "2026-12-27T09:41:20.756Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NYADI?time=ALL",
   "raw_sha256": "7812a546bd25ce66e5f06ff2414569b68a847e8f5000394ceef381ad9e1ccce5",
   "bar_count": 62,

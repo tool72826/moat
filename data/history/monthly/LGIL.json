@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:21:41.915Z",
+  "fetched_at": "2026-12-27T09:38:18.587Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LGIL?time=ALL",
   "raw_sha256": "e9158173418627065c331fef024ebfb33a81c1b9c3a4b92ef5a6db10e348d809",
   "bar_count": 129,

@@ -1,0 +1,125 @@
+{
+  "symbol": "SBID2090",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:43:07.474Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SBID2090?time=ALL",
+  "raw_sha256": "3cbfdf5fb359525618d5e476a5bbbe60c68b2501c0dabd0248b3a6c9ddf416bf",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-11-10",
+      "open": 1000,
+      "high": 1098,
+      "low": 1000,
+      "close": 1098,
+      "volume": 4303
+    },
+    {
+      "date": "2025-12-01",
+      "open": 1080,
+      "high": 1107,
+      "low": 1064,
+      "close": 1103,
+      "volume": 2376
+    },
+    {
+      "date": "2026-01-01",
+      "open": 1085,
+      "high": 1106,
+      "low": 1044,
+      "close": 1054,
+      "volume": 794
+    },
+    {
+      "date": "2026-02-01",
+      "open": 1046,
+      "high": 1079.9,
+      "low": 1045,
+      "close": 1062,
+      "volume": 2992
+    },
+    {
+      "date": "2026-03-01",
+      "open": 1079,
+      "high": 1105,
+      "low": 1040,
+      "close": 1050,
+      "volume": 4011
+    },
+    {
+      "date": "2026-04-06",
+      "open": 1038,
+      "high": 1065,
+      "low": 1038,
+      "close": 1042.1,
+      "volume": 826
+    },
+    {
+      "date": "2026-05-04",
+      "open": 1043.1,
+      "high": 1184.5,
+      "low": 1043.1,
+      "close": 1149,
+      "volume": 5980
+    },
+    {
+      "date": "2026-06-02",
+      "open": 1150,
+      "high": 1184,
+      "low": 1049,
+      "close": 1068,
+      "volume": 40094
+    },
+    {
+      "date": "2026-07-01",
+      "open": 1064,
+      "high": 1166,
+      "low": 1053.1,
+      "close": 1067,
+      "volume": 397157
+    },
+    {
+      "date": "2026-08-04",
+      "open": 1050,
+      "high": 1055,
+      "low": 1030,
+      "close": 1041,
+      "volume": 605
+    },
+    {
+      "date": "2026-09-14",
+      "open": 1072.2,
+      "high": 1125,
+      "low": 1055,
+      "close": 1125,
+      "volume": 2325
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1125,
+      "high": 1190,
+      "low": 1105,
+      "close": 1122,
+      "volume": 2444
+    },
+    {
+      "date": "2026-11-04",
+      "open": 1110,
+      "high": 1122.7,
+      "low": 1100,
+      "close": 1122.7,
+      "volume": 132
+    },
+    {
+      "date": "2026-12-08",
+      "open": 1095.1,
+      "high": 1247,
+      "low": 1095.1,
+      "close": 1239,
+      "volume": 142904
+    }
+  ]
+}

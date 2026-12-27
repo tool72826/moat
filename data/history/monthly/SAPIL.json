@@ -1,0 +1,53 @@
+{
+  "symbol": "SAPIL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:43:00.779Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAPIL?time=ALL",
+  "raw_sha256": "02a68388931ea49e554eecba03cf788672247c3fa0fde8f3fc215779a346902c",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-08-13",
+      "open": 300,
+      "high": 1604,
+      "low": 300,
+      "close": 1276,
+      "volume": 125567
+    },
+    {
+      "date": "2026-09-01",
+      "open": 1250,
+      "high": 1516.1,
+      "low": 1175,
+      "close": 1300,
+      "volume": 514498
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1280,
+      "high": 1317,
+      "low": 1076,
+      "close": 1140,
+      "volume": 204998
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1197,
+      "high": 1197,
+      "low": 840.3,
+      "close": 853,
+      "volume": 187332
+    },
+    {
+      "date": "2026-12-01",
+      "open": 831,
+      "high": 977.4,
+      "low": 748.5,
+      "close": 838,
+      "volume": 221779
+    }
+  ]
+}

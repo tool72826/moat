@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:18:03.248Z",
+  "fetched_at": "2026-12-27T09:33:10.831Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PRVUPO?time=5Y",
   "raw_sha256": "371c3d7b3be3181bfba84c673127399a7b397d5379374820d9f675d28f8007f9",
   "bar_count": 112,

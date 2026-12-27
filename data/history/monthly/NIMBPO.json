@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:24:00.460Z",
+  "fetched_at": "2026-12-27T09:40:43.077Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NIMBPO?time=ALL",
   "raw_sha256": "48e6a52e19e9a5ead79ff878baac3bc77f94307f8a83a2d0f8e1e2933d5fa6f2",
   "bar_count": 36,

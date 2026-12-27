@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:15:30.860Z",
+  "fetched_at": "2026-12-27T09:30:28.318Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NABBC?time=5Y",
   "raw_sha256": "7c19dc9854f7da8cba6d173c33f6133a71ddfa86cbc78cb6b99c14eaefb7fb4a",
   "bar_count": 1148,

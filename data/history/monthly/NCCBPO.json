@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:23:12.603Z",
+  "fetched_at": "2026-12-27T09:39:54.272Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NCCBPO?time=ALL",
   "raw_sha256": "8170251f821acbe5164237a51809bc88ab74460c1cdc96a57e09fb08729213c0",
   "bar_count": 54,

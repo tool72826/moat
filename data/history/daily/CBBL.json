@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:10:33.887Z",
+  "fetched_at": "2026-12-27T09:25:19.307Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CBBL?time=5Y",
   "raw_sha256": "a7da2239c8ae2d5b88350dff8801576337333932b456b236d25cd6f8006dfba6",
   "bar_count": 1153,

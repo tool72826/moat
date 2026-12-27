@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:23:30.361Z",
+  "fetched_at": "2026-12-27T09:40:11.320Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NGPL?time=ALL",
   "raw_sha256": "18df0f230669036706376b6e1874f6b28d9dc696a14b7ed3d8b1668660f47bbc",
   "bar_count": 123,

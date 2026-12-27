@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:17:25.527Z",
+  "fetched_at": "2026-12-27T09:32:31.502Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/OMPL?time=5Y",
   "raw_sha256": "b39a2981b87a80269bb10c1449a65c60840d8f5ec1014c11288bc8c13ae323d9",
   "bar_count": 373,

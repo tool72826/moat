@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:25:07.813Z",
+  "fetched_at": "2026-12-27T09:41:52.695Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/PMLIP?time=ALL",
   "raw_sha256": "bd904cf8e447f4a16dc4227a0fcfda5ae0fc5bb31ae6b97dcd45f8f745ab8652",
   "bar_count": 23,

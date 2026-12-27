@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:18:15.676Z",
+  "fetched_at": "2026-12-27T09:34:43.482Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CEFL?time=ALL",
   "raw_sha256": "15f10ad920eadfcd00c003240d95d37c97d27e1ba69b6208e8d872c180496c74",
   "bar_count": 22,

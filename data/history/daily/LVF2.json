@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:14:29.355Z",
+  "fetched_at": "2026-12-27T09:29:25.144Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LVF2?time=5Y",
   "raw_sha256": "b9ea323d2278fd0e1330b2e1aa9c55d309a23a13e63543a989db42c4285af596",
   "bar_count": 726,

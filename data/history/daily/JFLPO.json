@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:13:25.114Z",
+  "fetched_at": "2026-12-27T09:28:20.140Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JFLPO?time=5Y",
   "raw_sha256": "38c77da36996351e3c2b90cd8b4cef664a39fa38fd574a858823fb7f5e12c8bf",
   "bar_count": 7,

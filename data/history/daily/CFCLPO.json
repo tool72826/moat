@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:10:44.224Z",
+  "fetched_at": "2026-12-27T09:25:30.283Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CFCLPO?time=5Y",
   "raw_sha256": "5e85265821e15721dec17eea0b731e919acfe9265306300a7da4fa6750e44e74",
   "bar_count": 1,

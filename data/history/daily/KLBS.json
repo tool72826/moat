@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:13:54.802Z",
+  "fetched_at": "2026-12-27T09:28:51.042Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KLBS?time=5Y",
   "raw_sha256": "4236ff59261a0a64db29fcad517ae4077a46ff67c16db7958025a17d2b459d82",
   "bar_count": 143,

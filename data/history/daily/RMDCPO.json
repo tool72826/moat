@@ -1,0 +1,29 @@
+{
+  "symbol": "RMDCPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:33:39.714Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RMDCPO?time=5Y",
+  "raw_sha256": "e2029d855eba8402433a25d95c99c3cccb8ca810e5c4d6e060c0ee4ccecb529e",
+  "bar_count": 2,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-05-05",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 13100
+    },
+    {
+      "date": "2022-07-26",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 2620
+    }
+  ]
+}

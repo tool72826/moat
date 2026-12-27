@@ -1,0 +1,101 @@
+{
+  "symbol": "RSML",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:38.545Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RSML?time=ALL",
+  "raw_sha256": "82a033dd805139e6c0de1cd29baa79d0479d000f7feed77f86c9553c90c1db75",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-02-16",
+      "open": 300,
+      "high": 567.5,
+      "low": 300,
+      "close": 567.5,
+      "volume": 490
+    },
+    {
+      "date": "2026-03-01",
+      "open": 561.9,
+      "high": 2679.3,
+      "low": 561.9,
+      "close": 2679.3,
+      "volume": 14165
+    },
+    {
+      "date": "2026-04-01",
+      "open": 2678.2,
+      "high": 5049,
+      "low": 2678.2,
+      "close": 3850.2,
+      "volume": 1728458
+    },
+    {
+      "date": "2026-05-04",
+      "open": 3865,
+      "high": 3969,
+      "low": 3619,
+      "close": 3745,
+      "volume": 538924
+    },
+    {
+      "date": "2026-06-01",
+      "open": 3745,
+      "high": 3748.5,
+      "low": 3033,
+      "close": 3189,
+      "volume": 673508
+    },
+    {
+      "date": "2026-07-01",
+      "open": 3195,
+      "high": 3791,
+      "low": 2940,
+      "close": 2999,
+      "volume": 1083236
+    },
+    {
+      "date": "2026-08-03",
+      "open": 3148,
+      "high": 3148,
+      "low": 2290.1,
+      "close": 2724,
+      "volume": 1445693
+    },
+    {
+      "date": "2026-09-01",
+      "open": 2700,
+      "high": 3142,
+      "low": 2650,
+      "close": 2738.9,
+      "volume": 1244343
+    },
+    {
+      "date": "2026-10-01",
+      "open": 2701,
+      "high": 2779,
+      "low": 2610,
+      "close": 2680,
+      "volume": 673457
+    },
+    {
+      "date": "2026-11-02",
+      "open": 2730,
+      "high": 2900,
+      "low": 2600,
+      "close": 2755,
+      "volume": 593524
+    },
+    {
+      "date": "2026-12-01",
+      "open": 2740,
+      "high": 2930,
+      "low": 2615,
+      "close": 2659,
+      "volume": 647120
+    }
+  ]
+}

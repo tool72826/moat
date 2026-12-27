@@ -1,0 +1,109 @@
+{
+  "symbol": "RMDCPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:32.574Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RMDCPO?time=ALL",
+  "raw_sha256": "6d7b2fd550a69020a7f2975512672a9061e602eed3459ea5e089717b925b5dd9",
+  "bar_count": 12,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2017-07-10",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 501,
+      "volume": 1000
+    },
+    {
+      "date": "2017-09-25",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 415,
+      "volume": 25000
+    },
+    {
+      "date": "2017-12-19",
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 350,
+      "volume": 14641
+    },
+    {
+      "date": "2020-07-05",
+      "open": 398.75,
+      "high": 398.75,
+      "low": 398.75,
+      "close": 398.75,
+      "volume": 21061
+    },
+    {
+      "date": "2020-12-27",
+      "open": 477,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 2632
+    },
+    {
+      "date": "2021-04-26",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 14406
+    },
+    {
+      "date": "2021-05-18",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 3344
+    },
+    {
+      "date": "2021-06-01",
+      "open": 327,
+      "high": 490,
+      "low": 327,
+      "close": 327,
+      "volume": 2200
+    },
+    {
+      "date": "2021-09-26",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 43260
+    },
+    {
+      "date": "2021-10-03",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 145390
+    },
+    {
+      "date": "2022-05-05",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 13100
+    },
+    {
+      "date": "2022-07-26",
+      "open": 327,
+      "high": 327,
+      "low": 327,
+      "close": 327,
+      "volume": 2620
+    }
+  ]
+}

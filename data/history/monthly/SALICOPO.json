@@ -1,0 +1,61 @@
+{
+  "symbol": "SALICOPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:54.827Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SALICOPO?time=ALL",
+  "raw_sha256": "f65e68cab19fdde60b78fcf088b295c21c85d1cf99f898b615f88763d0082b9f",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-02-22",
+      "open": 394,
+      "high": 394,
+      "low": 274.6,
+      "close": 274.6,
+      "volume": 190
+    },
+    {
+      "date": "2024-03-05",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 130288
+    },
+    {
+      "date": "2024-06-30",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 50000
+    },
+    {
+      "date": "2024-07-09",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 79801
+    },
+    {
+      "date": "2024-08-22",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 9000
+    },
+    {
+      "date": "2026-08-27",
+      "open": 270,
+      "high": 270,
+      "low": 270,
+      "close": 270,
+      "volume": 33392
+    }
+  ]
+}

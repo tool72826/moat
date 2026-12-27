@@ -1,0 +1,101 @@
+{
+  "symbol": "SABBL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:42.962Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SABBL?time=ALL",
+  "raw_sha256": "63e35f4e6337dc0b2952ebf57e15bd802e569dff8ad040a87c412f060b3b71af",
+  "bar_count": 11,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-02-16",
+      "open": 300,
+      "high": 584.5,
+      "low": 300,
+      "close": 584.5,
+      "volume": 1759
+    },
+    {
+      "date": "2026-03-01",
+      "open": 578.8,
+      "high": 2000,
+      "low": 578.8,
+      "close": 1620,
+      "volume": 779335
+    },
+    {
+      "date": "2026-04-01",
+      "open": 1650,
+      "high": 1699,
+      "low": 1326.2,
+      "close": 1349,
+      "volume": 791569
+    },
+    {
+      "date": "2026-05-04",
+      "open": 1350,
+      "high": 1399,
+      "low": 1150,
+      "close": 1220,
+      "volume": 260443
+    },
+    {
+      "date": "2026-06-01",
+      "open": 1250,
+      "high": 1264,
+      "low": 939,
+      "close": 979,
+      "volume": 196956
+    },
+    {
+      "date": "2026-07-01",
+      "open": 970,
+      "high": 1195,
+      "low": 802.9,
+      "close": 1045,
+      "volume": 464970
+    },
+    {
+      "date": "2026-08-03",
+      "open": 1085,
+      "high": 1085,
+      "low": 830,
+      "close": 860,
+      "volume": 302868
+    },
+    {
+      "date": "2026-09-01",
+      "open": 845,
+      "high": 948.9,
+      "low": 845,
+      "close": 850.2,
+      "volume": 141679
+    },
+    {
+      "date": "2026-10-01",
+      "open": 842,
+      "high": 860,
+      "low": 774.3,
+      "close": 834,
+      "volume": 93184
+    },
+    {
+      "date": "2026-11-02",
+      "open": 792.3,
+      "high": 829,
+      "low": 765,
+      "close": 776,
+      "volume": 105561
+    },
+    {
+      "date": "2026-12-01",
+      "open": 776.1,
+      "high": 813,
+      "low": 695,
+      "close": 707.9,
+      "volume": 85608
+    }
+  ]
+}

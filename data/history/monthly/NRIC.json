@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:24:22.524Z",
+  "fetched_at": "2026-12-27T09:41:06.296Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NRIC?time=ALL",
   "raw_sha256": "4c5c7c7b61e25a1e791b831f6aee7a4eaa2b84fa847f63f5e1f2ec5a1e63e5eb",
   "bar_count": 79,

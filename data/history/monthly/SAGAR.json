@@ -1,0 +1,125 @@
+{
+  "symbol": "SAGAR",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T09:42:49.638Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAGAR?time=ALL",
+  "raw_sha256": "8da3b83887c8cefdc7d2a4961dddf79b6beaaf47fa48d3d1817f3b564d43db3e",
+  "bar_count": 14,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2025-11-09",
+      "open": 319.5,
+      "high": 1466.5,
+      "low": 319.5,
+      "close": 1466.5,
+      "volume": 16150
+    },
+    {
+      "date": "2025-12-01",
+      "open": 1495.8,
+      "high": 2146.9,
+      "low": 1495.8,
+      "close": 1678,
+      "volume": 920562
+    },
+    {
+      "date": "2026-01-01",
+      "open": 1650.5,
+      "high": 2439,
+      "low": 1650.5,
+      "close": 2130,
+      "volume": 1331921
+    },
+    {
+      "date": "2026-02-01",
+      "open": 2172.6,
+      "high": 2293,
+      "low": 1809,
+      "close": 1985,
+      "volume": 428151
+    },
+    {
+      "date": "2026-03-01",
+      "open": 1950,
+      "high": 2180,
+      "low": 1900,
+      "close": 1941.9,
+      "volume": 458367
+    },
+    {
+      "date": "2026-04-01",
+      "open": 1910.3,
+      "high": 1990,
+      "low": 1684,
+      "close": 1770.9,
+      "volume": 377359
+    },
+    {
+      "date": "2026-05-04",
+      "open": 1733,
+      "high": 1763,
+      "low": 1650,
+      "close": 1702.1,
+      "volume": 160280
+    },
+    {
+      "date": "2026-06-01",
+      "open": 1700,
+      "high": 1725,
+      "low": 1479,
+      "close": 1526,
+      "volume": 135893
+    },
+    {
+      "date": "2026-07-01",
+      "open": 1490,
+      "high": 1850,
+      "low": 1490,
+      "close": 1710,
+      "volume": 276892
+    },
+    {
+      "date": "2026-08-03",
+      "open": 1700,
+      "high": 1791,
+      "low": 1454,
+      "close": 1476,
+      "volume": 158917
+    },
+    {
+      "date": "2026-09-01",
+      "open": 1480,
+      "high": 1700,
+      "low": 1451,
+      "close": 1578,
+      "volume": 121795
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1577,
+      "high": 1642.2,
+      "low": 1464.7,
+      "close": 1553,
+      "volume": 50271
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1552,
+      "high": 1555,
+      "low": 1396.5,
+      "close": 1440,
+      "volume": 44320
+    },
+    {
+      "date": "2026-12-01",
+      "open": 1400.1,
+      "high": 1480,
+      "low": 1346,
+      "close": 1400,
+      "volume": 44827
+    }
+  ]
+}

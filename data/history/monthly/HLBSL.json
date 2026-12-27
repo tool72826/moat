@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:20:18.697Z",
+  "fetched_at": "2026-12-27T09:36:49.816Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HLBSL?time=ALL",
   "raw_sha256": "27d36b09b05bce84f420adb561f4b574a9bd6c256bd0eed6f41af81865463783",
   "bar_count": 114,

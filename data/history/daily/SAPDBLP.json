@@ -1,0 +1,61 @@
+{
+  "symbol": "SAPDBLP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:34:09.303Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/SAPDBLP?time=5Y",
+  "raw_sha256": "9aa76ea2c1ef956d834a29d352e7d66990798a7caa7569fa74451683be155a09",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-02-12",
+      "open": 144,
+      "high": 144,
+      "low": 144,
+      "close": 144,
+      "volume": 23000
+    },
+    {
+      "date": "2024-06-23",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 5793
+    },
+    {
+      "date": "2024-07-15",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 4110
+    },
+    {
+      "date": "2025-03-16",
+      "open": 698,
+      "high": 698,
+      "low": 698,
+      "close": 698,
+      "volume": 10560
+    },
+    {
+      "date": "2025-07-02",
+      "open": 698,
+      "high": 698,
+      "low": 698,
+      "close": 698,
+      "volume": 40000
+    },
+    {
+      "date": "2025-07-28",
+      "open": 698,
+      "high": 698,
+      "low": 698,
+      "close": 698,
+      "volume": 2526
+    }
+  ]
+}

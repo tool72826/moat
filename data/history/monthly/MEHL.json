@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:22:08.104Z",
+  "fetched_at": "2026-12-27T09:38:45.633Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MEHL?time=ALL",
   "raw_sha256": "9a1b7fe17deb67afdd35df2001a0f6e0544c822e557a0827dbe24d039b0232b7",
   "bar_count": 40,

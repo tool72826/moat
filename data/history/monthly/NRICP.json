@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:24:23.236Z",
+  "fetched_at": "2026-12-27T09:41:07.031Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NRICP?time=ALL",
   "raw_sha256": "4ed445586202f29497986fdae133fd162d3d8cbc0cb73162cc1c8ea47b837904",
   "bar_count": 4,

@@ -1,0 +1,69 @@
+{
+  "symbol": "RSDCP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T09:33:45.222Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/RSDCP?time=5Y",
+  "raw_sha256": "d952b58a53516429e1acbde014d6446c112416b47e957148772e2fdd33d09c6e",
+  "bar_count": 7,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-09-29",
+      "open": 259,
+      "high": 259,
+      "low": 259,
+      "close": 259,
+      "volume": 33552
+    },
+    {
+      "date": "2022-10-16",
+      "open": 259,
+      "high": 259,
+      "low": 259,
+      "close": 259,
+      "volume": 32852
+    },
+    {
+      "date": "2022-12-12",
+      "open": 259,
+      "high": 259,
+      "low": 259,
+      "close": 259,
+      "volume": 700
+    },
+    {
+      "date": "2023-10-11",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 3968
+    },
+    {
+      "date": "2023-10-30",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 1163
+    },
+    {
+      "date": "2023-12-03",
+      "open": 310,
+      "high": 310,
+      "low": 310,
+      "close": 310,
+      "volume": 303
+    },
+    {
+      "date": "2026-06-02",
+      "open": 366,
+      "high": 366,
+      "low": 366,
+      "close": 366,
+      "volume": 2385
+    }
+  ]
+}

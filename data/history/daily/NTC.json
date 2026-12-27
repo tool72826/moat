@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:17:15.972Z",
+  "fetched_at": "2026-12-27T09:32:21.238Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NTC?time=5Y",
   "raw_sha256": "e5b723cb953b73a82b4db06f8678d5525b6ec53545f882adee39f09d4e663850",
   "bar_count": 1153,

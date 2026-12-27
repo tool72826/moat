@@ -3,7 +3,7 @@
   "instrument_class": "mutual_fund",
   "source_instrument_type": "Mutual Fund",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T08:13:48.991Z",
+  "fetched_at": "2026-12-27T09:28:44.955Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/KEF?time=5Y",
   "raw_sha256": "1e6eca2aa8f027a25ad433a64f54cbf005669d7d5853c75b4a7403a08c1a6849",
   "bar_count": 887,

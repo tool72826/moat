@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T08:20:52.035Z",
+  "fetched_at": "2026-12-27T09:37:24.806Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JFL?time=ALL",
   "raw_sha256": "a9ab2fc6006e6b41f22d3a9e3d1766c7500e9ace6e9de29d8540c9e7e4c325fe",
   "bar_count": 178,
