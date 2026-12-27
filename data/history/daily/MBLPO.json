@@ -1,0 +1,109 @@
+{
+  "symbol": "MBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T06:36:35.040Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MBLPO?time=5Y",
+  "raw_sha256": "3b0b363d35b5010b368116a8382df5574c0e91cff26394df6af0cea9e9762fe7",
+  "bar_count": 12,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2022-04-24",
+      "open": 151,
+      "high": 151,
+      "low": 151,
+      "close": 151,
+      "volume": 5451
+    },
+    {
+      "date": "2022-07-26",
+      "open": 136,
+      "high": 136,
+      "low": 136,
+      "close": 136,
+      "volume": 164131
+    },
+    {
+      "date": "2023-05-10",
+      "open": 136,
+      "high": 136,
+      "low": 136,
+      "close": 136,
+      "volume": 83532
+    },
+    {
+      "date": "2024-02-15",
+      "open": 131,
+      "high": 131,
+      "low": 131,
+      "close": 131,
+      "volume": 61665
+    },
+    {
+      "date": "2024-03-21",
+      "open": 131,
+      "high": 131,
+      "low": 131,
+      "close": 113,
+      "volume": 10737000
+    },
+    {
+      "date": "2024-05-21",
+      "open": 113,
+      "high": 113,
+      "low": 113,
+      "close": 113,
+      "volume": 59656
+    },
+    {
+      "date": "2025-01-12",
+      "open": 113,
+      "high": 113,
+      "low": 113,
+      "close": 102,
+      "volume": 207084
+    },
+    {
+      "date": "2025-01-13",
+      "open": 102,
+      "high": 102,
+      "low": 102,
+      "close": 100,
+      "volume": 849833
+    },
+    {
+      "date": "2025-01-28",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 300258
+    },
+    {
+      "date": "2025-03-12",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 8136521
+    },
+    {
+      "date": "2025-04-13",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 55000
+    },
+    {
+      "date": "2026-07-02",
+      "open": 132,
+      "high": 132,
+      "low": 132,
+      "close": 132,
+      "volume": 2686
+    }
+  ]
+}

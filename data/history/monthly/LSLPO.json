@@ -1,0 +1,149 @@
+{
+  "symbol": "LSLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:40:58.657Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LSLPO?time=ALL",
+  "raw_sha256": "e32bb936abbc6bb9fd622d4f1a9b1ff3179e11a09583ea7d3ba56a727792c6eb",
+  "bar_count": 17,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-04-21",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 7490
+    },
+    {
+      "date": "2024-07-09",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 329940
+    },
+    {
+      "date": "2024-09-15",
+      "open": 100,
+      "high": 145,
+      "low": 100,
+      "close": 145,
+      "volume": 2743568
+    },
+    {
+      "date": "2024-10-08",
+      "open": 142.1,
+      "high": 142.1,
+      "low": 140,
+      "close": 140,
+      "volume": 400000
+    },
+    {
+      "date": "2024-12-23",
+      "open": 126.5,
+      "high": 126.5,
+      "low": 116.9,
+      "close": 116.9,
+      "volume": 70697
+    },
+    {
+      "date": "2025-01-20",
+      "open": 114.6,
+      "high": 114.6,
+      "low": 105.9,
+      "close": 105.9,
+      "volume": 133750
+    },
+    {
+      "date": "2025-02-03",
+      "open": 105.9,
+      "high": 105.9,
+      "low": 100,
+      "close": 100,
+      "volume": 1100000
+    },
+    {
+      "date": "2025-03-11",
+      "open": 102,
+      "high": 121,
+      "low": 102,
+      "close": 107.5,
+      "volume": 308210
+    },
+    {
+      "date": "2025-04-08",
+      "open": 105.4,
+      "high": 115.9,
+      "low": 105.4,
+      "close": 107.1,
+      "volume": 107128
+    },
+    {
+      "date": "2025-05-13",
+      "open": 105,
+      "high": 105,
+      "low": 103,
+      "close": 103,
+      "volume": 100000
+    },
+    {
+      "date": "2025-07-02",
+      "open": 101,
+      "high": 101,
+      "low": 100,
+      "close": 100,
+      "volume": 12963098
+    },
+    {
+      "date": "2025-08-13",
+      "open": 100,
+      "high": 100,
+      "low": 100,
+      "close": 100,
+      "volume": 207902
+    },
+    {
+      "date": "2025-11-09",
+      "open": 120.6,
+      "high": 120.6,
+      "low": 111,
+      "close": 111,
+      "volume": 39859
+    },
+    {
+      "date": "2026-07-23",
+      "open": 123,
+      "high": 123,
+      "low": 123,
+      "close": 123,
+      "volume": 8201
+    },
+    {
+      "date": "2026-10-29",
+      "open": 142.6,
+      "high": 142.6,
+      "low": 142.6,
+      "close": 142.6,
+      "volume": 176588
+    },
+    {
+      "date": "2026-11-27",
+      "open": 138.4,
+      "high": 138.4,
+      "low": 138.4,
+      "close": 138.4,
+      "volume": 195000
+    },
+    {
+      "date": "2026-12-17",
+      "open": 134.3,
+      "high": 134.3,
+      "low": 134.3,
+      "close": 134.3,
+      "volume": 105000
+    }
+  ]
+}

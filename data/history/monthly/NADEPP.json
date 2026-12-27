@@ -1,0 +1,21 @@
+{
+  "symbol": "NADEPP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:42:02.121Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NADEPP?time=ALL",
+  "raw_sha256": "9dc9043e6484cf4ab8eeb0218e04c7b7198b879a1a24eda11793ee5cdf0324d0",
+  "bar_count": 1,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2023-08-28",
+      "open": 291,
+      "high": 291,
+      "low": 291,
+      "close": 291,
+      "volume": 6578
+    }
+  ]
+}

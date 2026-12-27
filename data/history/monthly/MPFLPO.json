@@ -1,0 +1,93 @@
+{
+  "symbol": "MPFLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:41:47.491Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MPFLPO?time=ALL",
+  "raw_sha256": "1b5681dff4279cd41a3de3e474a8323656a6863a2b0410b9002796bb7b172b63",
+  "bar_count": 10,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2017-12-24",
+      "open": 160,
+      "high": 160,
+      "low": 160,
+      "close": 160,
+      "volume": 66000
+    },
+    {
+      "date": "2018-01-01",
+      "open": 160,
+      "high": 160,
+      "low": 160,
+      "close": 160,
+      "volume": 4000
+    },
+    {
+      "date": "2019-06-13",
+      "open": 118,
+      "high": 118,
+      "low": 118,
+      "close": 118,
+      "volume": 8000
+    },
+    {
+      "date": "2021-02-25",
+      "open": 118,
+      "high": 118,
+      "low": 118,
+      "close": 118,
+      "volume": 1400
+    },
+    {
+      "date": "2021-03-01",
+      "open": 118,
+      "high": 118,
+      "low": 118,
+      "close": 118,
+      "volume": 1700
+    },
+    {
+      "date": "2022-06-15",
+      "open": 133,
+      "high": 133,
+      "low": 130.4,
+      "close": 130.4,
+      "volume": 79100
+    },
+    {
+      "date": "2023-02-27",
+      "open": 181,
+      "high": 181,
+      "low": 181,
+      "close": 181,
+      "volume": 10000
+    },
+    {
+      "date": "2023-12-05",
+      "open": 150,
+      "high": 150,
+      "low": 150,
+      "close": 150,
+      "volume": 40113
+    },
+    {
+      "date": "2024-03-14",
+      "open": 202,
+      "high": 202,
+      "low": 202,
+      "close": 202,
+      "volume": 56000
+    },
+    {
+      "date": "2025-06-23",
+      "open": 321,
+      "high": 321,
+      "low": 321,
+      "close": 321,
+      "volume": 5000
+    }
+  ]
+}

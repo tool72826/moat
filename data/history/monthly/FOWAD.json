@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:11:53.602Z",
+  "fetched_at": "2026-12-27T06:38:30.976Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/FOWAD?time=ALL",
   "raw_sha256": "5fe4dc0fc4d554712b7644230291de8a5a7f6ffc4677e3a52af11f1b58d0f2e4",
   "bar_count": 114,

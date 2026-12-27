@@ -1,0 +1,53 @@
+{
+  "symbol": "MEPDL",
+  "instrument_class": "equity",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:41:18.649Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MEPDL?time=ALL",
+  "raw_sha256": "dc9acb8c21cd44535bbaf3176bcfc487e6fbd96544df7b694f06f0397543da3f",
+  "bar_count": 5,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-08-12",
+      "open": 300,
+      "high": 855,
+      "low": 300,
+      "close": 630,
+      "volume": 380779
+    },
+    {
+      "date": "2026-09-01",
+      "open": 616,
+      "high": 715,
+      "low": 581.4,
+      "close": 630,
+      "volume": 479908
+    },
+    {
+      "date": "2026-10-01",
+      "open": 625,
+      "high": 645,
+      "low": 563.2,
+      "close": 590,
+      "volume": 227939
+    },
+    {
+      "date": "2026-11-02",
+      "open": 580.2,
+      "high": 629,
+      "low": 550,
+      "close": 562,
+      "volume": 224826
+    },
+    {
+      "date": "2026-12-01",
+      "open": 553.1,
+      "high": 594.9,
+      "low": 550,
+      "close": 574,
+      "volume": 189981
+    }
+  ]
+}

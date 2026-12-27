@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:13:33.316Z",
+  "fetched_at": "2026-12-27T06:40:10.585Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/JOSHI?time=ALL",
   "raw_sha256": "86c50f026ce760ec0b64acbde79fb57fa623cf23d3616a46d5861681e99eca03",
   "bar_count": 95,

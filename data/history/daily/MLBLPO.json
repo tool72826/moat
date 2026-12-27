@@ -1,0 +1,277 @@
+{
+  "symbol": "MLBLPO",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T06:37:00.874Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MLBLPO?time=5Y",
+  "raw_sha256": "70971cc56f6077eeb2b3d2e6dd5ed82150f045eb1ccd605df5d3e9478fd0d0ed",
+  "bar_count": 33,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2021-12-27",
+      "open": 315,
+      "high": 315,
+      "low": 315,
+      "close": 315,
+      "volume": 14583
+    },
+    {
+      "date": "2022-04-13",
+      "open": 229,
+      "high": 229,
+      "low": 229,
+      "close": 229,
+      "volume": 4703
+    },
+    {
+      "date": "2022-08-16",
+      "open": 211,
+      "high": 211,
+      "low": 211,
+      "close": 211,
+      "volume": 940
+    },
+    {
+      "date": "2023-02-09",
+      "open": 189.2,
+      "high": 189.2,
+      "low": 189.2,
+      "close": 189.2,
+      "volume": 7746
+    },
+    {
+      "date": "2023-04-02",
+      "open": 189.2,
+      "high": 189.2,
+      "low": 189.2,
+      "close": 189.2,
+      "volume": 25000
+    },
+    {
+      "date": "2023-05-17",
+      "open": 185.5,
+      "high": 185.5,
+      "low": 185.5,
+      "close": 185.5,
+      "volume": 2003
+    },
+    {
+      "date": "2023-06-15",
+      "open": 181.8,
+      "high": 181.8,
+      "low": 174.7,
+      "close": 174.7,
+      "volume": 189277
+    },
+    {
+      "date": "2023-07-12",
+      "open": 174.7,
+      "high": 174.7,
+      "low": 174.7,
+      "close": 174.7,
+      "volume": 2461
+    },
+    {
+      "date": "2023-07-16",
+      "open": 174.7,
+      "high": 174.7,
+      "low": 174.7,
+      "close": 174.7,
+      "volume": 2400
+    },
+    {
+      "date": "2023-07-18",
+      "open": 171.3,
+      "high": 171.3,
+      "low": 171.3,
+      "close": 171.3,
+      "volume": 81
+    },
+    {
+      "date": "2023-08-07",
+      "open": 167.9,
+      "high": 167.9,
+      "low": 164.6,
+      "close": 164.6,
+      "volume": 350000
+    },
+    {
+      "date": "2023-10-18",
+      "open": 161.4,
+      "high": 161.4,
+      "low": 161.4,
+      "close": 161.4,
+      "volume": 40000
+    },
+    {
+      "date": "2023-11-30",
+      "open": 161.4,
+      "high": 161.4,
+      "low": 161.4,
+      "close": 161.4,
+      "volume": 150000
+    },
+    {
+      "date": "2023-12-03",
+      "open": 158.2,
+      "high": 158.2,
+      "low": 158.2,
+      "close": 158.2,
+      "volume": 46867
+    },
+    {
+      "date": "2024-06-18",
+      "open": 158.2,
+      "high": 158.2,
+      "low": 158.2,
+      "close": 158.2,
+      "volume": 46508
+    },
+    {
+      "date": "2024-06-30",
+      "open": 155.1,
+      "high": 155.1,
+      "low": 155.1,
+      "close": 155.1,
+      "volume": 97000
+    },
+    {
+      "date": "2024-07-29",
+      "open": 155,
+      "high": 155,
+      "low": 155,
+      "close": 155,
+      "volume": 78000
+    },
+    {
+      "date": "2024-07-30",
+      "open": 155,
+      "high": 155,
+      "low": 155,
+      "close": 155,
+      "volume": 7000
+    },
+    {
+      "date": "2024-09-16",
+      "open": 155,
+      "high": 155,
+      "low": 155,
+      "close": 155,
+      "volume": 75000
+    },
+    {
+      "date": "2025-07-24",
+      "open": 232,
+      "high": 232,
+      "low": 232,
+      "close": 232,
+      "volume": 74736
+    },
+    {
+      "date": "2025-10-15",
+      "open": 206,
+      "high": 206,
+      "low": 206,
+      "close": 206,
+      "volume": 36460
+    },
+    {
+      "date": "2025-10-26",
+      "open": 202,
+      "high": 202,
+      "low": 202,
+      "close": 202,
+      "volume": 149474
+    },
+    {
+      "date": "2026-01-01",
+      "open": 198,
+      "high": 198,
+      "low": 198,
+      "close": 198,
+      "volume": 350000
+    },
+    {
+      "date": "2026-01-04",
+      "open": 198,
+      "high": 198,
+      "low": 198,
+      "close": 198,
+      "volume": 50000
+    },
+    {
+      "date": "2026-01-29",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 100000
+    },
+    {
+      "date": "2026-02-12",
+      "open": 193,
+      "high": 193,
+      "low": 193,
+      "close": 193,
+      "volume": 420000
+    },
+    {
+      "date": "2026-02-23",
+      "open": 193,
+      "high": 193,
+      "low": 193,
+      "close": 193,
+      "volume": 257155
+    },
+    {
+      "date": "2026-05-26",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 59800
+    },
+    {
+      "date": "2026-06-01",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 33138
+    },
+    {
+      "date": "2026-07-10",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 10454
+    },
+    {
+      "date": "2026-09-28",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 10688
+    },
+    {
+      "date": "2026-12-08",
+      "open": 201,
+      "high": 201,
+      "low": 201,
+      "close": 201,
+      "volume": 72488
+    },
+    {
+      "date": "2026-12-11",
+      "open": 195,
+      "high": 195,
+      "low": 195,
+      "close": 195,
+      "volume": 8552
+    }
+  ]
+}

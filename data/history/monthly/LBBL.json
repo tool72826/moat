@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:14:10.715Z",
+  "fetched_at": "2026-12-27T06:40:43.924Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LBBL?time=ALL",
   "raw_sha256": "98c2c13f1cdc55883563233b85e8ba1c2e5190132b28c80602263670fb8adf2d",
   "bar_count": 112,

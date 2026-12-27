@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:11:33.295Z",
+  "fetched_at": "2026-12-27T06:38:12.249Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DORDI?time=ALL",
   "raw_sha256": "6c45f4b2fdf92e24110026508aa30fb0e9d78ee7a88efc2aaa54b7cb914d7f4b",
   "bar_count": 54,

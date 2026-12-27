@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:09:13.165Z",
+  "fetched_at": "2026-12-27T06:34:50.383Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/HIMSTAR?time=5Y",
   "raw_sha256": "d6d8177aa4024e0b72b3c09cda3d96ff528ad0ac526072e8207f7fff22311f3d",
   "bar_count": 291,

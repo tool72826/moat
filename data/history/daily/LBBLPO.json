@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:10:33.987Z",
+  "fetched_at": "2026-12-27T06:36:06.287Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LBBLPO?time=5Y",
   "raw_sha256": "070c5d973ed674c16df862e95781d0dd3d82b3fe84846f6f2040487e20802568",
   "bar_count": 15,

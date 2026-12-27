@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:12:19.597Z",
+  "fetched_at": "2026-12-27T06:38:55.106Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/GLICL?time=ALL",
   "raw_sha256": "7ce3570c7fd68752a5664f05f80e51a61387460bd9fdea7ff5e50d9b6fc19dd8",
   "bar_count": 128,

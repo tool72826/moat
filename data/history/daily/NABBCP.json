@@ -1,0 +1,61 @@
+{
+  "symbol": "NABBCP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "DAILY",
+  "fetched_at": "2026-12-27T06:37:22.233Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/NABBCP?time=5Y",
+  "raw_sha256": "9f7cd39a559456f46254d270a3af2f9a327eb7f9343d7369fc4922de497f2772",
+  "bar_count": 6,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-08-05",
+      "open": 334,
+      "high": 334,
+      "low": 334,
+      "close": 334,
+      "volume": 2000
+    },
+    {
+      "date": "2024-10-09",
+      "open": 327.4,
+      "high": 327.4,
+      "low": 327.4,
+      "close": 327.4,
+      "volume": 300
+    },
+    {
+      "date": "2024-10-16",
+      "open": 320.9,
+      "high": 320.9,
+      "low": 314.5,
+      "close": 314.5,
+      "volume": 20
+    },
+    {
+      "date": "2024-10-22",
+      "open": 308.3,
+      "high": 308.3,
+      "low": 308.3,
+      "close": 308.3,
+      "volume": 10
+    },
+    {
+      "date": "2024-12-17",
+      "open": 308.3,
+      "high": 308.3,
+      "low": 308.3,
+      "close": 308.3,
+      "volume": 40000
+    },
+    {
+      "date": "2024-12-19",
+      "open": 308.3,
+      "high": 308.3,
+      "low": 308.3,
+      "close": 308.3,
+      "volume": 9712
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "symbol": "MATRIP",
+  "instrument_class": "promoter",
+  "source_instrument_type": "Equity",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:41:06.600Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/MATRIP?time=ALL",
+  "raw_sha256": "14dd66cf694dd7e3a7f9891182a956ffdcd766f1f4bc49ddfc812b6b28bad755",
+  "bar_count": 15,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2024-10-07",
+      "open": 798,
+      "high": 798,
+      "low": 798,
+      "close": 798,
+      "volume": 13910
+    },
+    {
+      "date": "2024-11-12",
+      "open": 798,
+      "high": 798,
+      "low": 798,
+      "close": 798,
+      "volume": 1325
+    },
+    {
+      "date": "2024-12-16",
+      "open": 782.1,
+      "high": 782.1,
+      "low": 782.1,
+      "close": 782.1,
+      "volume": 6162
+    },
+    {
+      "date": "2025-01-27",
+      "open": 782.1,
+      "high": 782.1,
+      "low": 782.1,
+      "close": 782.1,
+      "volume": 11376
+    },
+    {
+      "date": "2025-03-06",
+      "open": 766.5,
+      "high": 766.5,
+      "low": 766.5,
+      "close": 766.5,
+      "volume": 22759
+    },
+    {
+      "date": "2025-05-08",
+      "open": 766.5,
+      "high": 766.5,
+      "low": 766.5,
+      "close": 766.5,
+      "volume": 5671
+    },
+    {
+      "date": "2025-07-28",
+      "open": 683,
+      "high": 683,
+      "low": 683,
+      "close": 683,
+      "volume": 5671
+    },
+    {
+      "date": "2025-11-03",
+      "open": 545,
+      "high": 545,
+      "low": 545,
+      "close": 545,
+      "volume": 9452
+    },
+    {
+      "date": "2025-12-11",
+      "open": 545,
+      "high": 545,
+      "low": 545,
+      "close": 545,
+      "volume": 2500
+    },
+    {
+      "date": "2026-01-06",
+      "open": 534.1,
+      "high": 534.1,
+      "low": 534.1,
+      "close": 534.1,
+      "volume": 15691
+    },
+    {
+      "date": "2026-03-24",
+      "open": 523.5,
+      "high": 523.5,
+      "low": 523.5,
+      "close": 523.5,
+      "volume": 5671
+    },
+    {
+      "date": "2026-04-27",
+      "open": 523.5,
+      "high": 523.5,
+      "low": 523.5,
+      "close": 523.5,
+      "volume": 5671
+    },
+    {
+      "date": "2026-05-12",
+      "open": 523.5,
+      "high": 523.5,
+      "low": 523.5,
+      "close": 523.5,
+      "volume": 17485
+    },
+    {
+      "date": "2026-06-12",
+      "open": 523.5,
+      "high": 523.5,
+      "low": 523.5,
+      "close": 523.5,
+      "volume": 6800
+    },
+    {
+      "date": "2026-11-20",
+      "open": 379,
+      "high": 379,
+      "low": 379,
+      "close": 379,
+      "volume": 5671
+    }
+  ]
+}

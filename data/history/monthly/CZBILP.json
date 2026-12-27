@@ -3,7 +3,7 @@
   "instrument_class": "promoter",
   "source_instrument_type": "Equity",
   "granularity": "MONTHLY",
-  "fetched_at": "2026-12-27T06:11:24.698Z",
+  "fetched_at": "2026-12-27T06:38:04.214Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CZBILP?time=ALL",
   "raw_sha256": "f503f66058dc4c357d113a7acc4665db3e0c2f2970574c9692acaed2ba9c0961",
   "bar_count": 90,

@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:07:10.308Z",
+  "fetched_at": "2026-12-27T06:33:01.057Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/CITY?time=5Y",
   "raw_sha256": "9062dfa0567ee3e055cd18471c6bc56f87322df6d5f25990d4a212ac284cd86a",
   "bar_count": 806,

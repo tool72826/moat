@@ -3,7 +3,7 @@
   "instrument_class": "equity",
   "source_instrument_type": "Equity",
   "granularity": "DAILY",
-  "fetched_at": "2026-12-27T06:07:40.048Z",
+  "fetched_at": "2026-12-27T06:33:29.036Z",
   "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/DOLTI?time=5Y",
   "raw_sha256": "2758b7f51b961038b8ef3719b52f2bb7c9616a5da5c902fc0f094f7b67349ada",
   "bar_count": 807,

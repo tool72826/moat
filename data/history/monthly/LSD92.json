@@ -1,0 +1,45 @@
+{
+  "symbol": "LSD92",
+  "instrument_class": "debenture",
+  "source_instrument_type": "Non-Convertible Debenture",
+  "granularity": "MONTHLY",
+  "fetched_at": "2026-12-27T06:40:56.655Z",
+  "source_url": "https://sharehubnepal.com/data/api/v1/price-history/graph/candle/LSD92?time=ALL",
+  "raw_sha256": "9652316362a325034c4f3b7834e68b01966a1147eaa5d1165d85c3724f1ac627",
+  "bar_count": 4,
+  "price_basis": "UNADJUSTED",
+  "bars": [
+    {
+      "date": "2026-09-28",
+      "open": 10.5,
+      "high": 1150,
+      "low": 10.5,
+      "close": 1112,
+      "volume": 163143
+    },
+    {
+      "date": "2026-10-01",
+      "open": 1150,
+      "high": 1190,
+      "low": 1106,
+      "close": 1150,
+      "volume": 335208
+    },
+    {
+      "date": "2026-11-02",
+      "open": 1149.8,
+      "high": 1177,
+      "low": 1125,
+      "close": 1147.1,
+      "volume": 22445
+    },
+    {
+      "date": "2026-12-01",
+      "open": 1138.1,
+      "high": 1235,
+      "low": 1138.1,
+      "close": 1193.1,
+      "volume": 41817
+    }
+  ]
+}
