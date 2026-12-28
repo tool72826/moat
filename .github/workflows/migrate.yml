@@ -1,0 +1,36 @@
+name: Migrate data to nepse-data
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: moat }
+      - uses: actions/checkout@v4
+        with:
+          repository: tool72826/nepse-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: ndata
+      - name: Copy data across
+        run: |
+          mkdir -p ndata/data
+          cp -r moat/data/. ndata/data/
+          cd ndata
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Migrate data archive from moat"
+          git push
+      - name: Remove data from moat
+        run: |
+          cd moat
+          git rm -r --cached data >/dev/null
+          rm -rf data
+          grep -qxF 'data/' .gitignore || echo 'data/' >> .gitignore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Move data archive to tool72826/nepse-data"
+          git push
