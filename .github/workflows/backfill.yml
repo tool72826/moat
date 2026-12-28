@@ -5,15 +5,24 @@ on:
       start_date: { required: true, default: "2026-12-23" }
       end_date:   { required: true, default: "2026-12-23" }
 permissions:
-  contents: write
+  contents: read
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   backfill:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tool72826/nepse-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: _datarepo
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - name: Seed working data from archive
+        run: |
+          mkdir -p data
+          cp -r _datarepo/data/. data/ 2>/dev/null || true
       - env:
           START: ${{ inputs.start_date }}
           END: ${{ inputs.end_date }}
@@ -44,10 +53,13 @@ jobs:
           console.log(JSON.stringify({ok,skip,miss}));
           EOF
           node /tmp/bf.mjs
-      - run: |
+      - name: Push data to archive repo
+        run: |
+          cp -r data/. _datarepo/data/
+          cd _datarepo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add -A
           git commit --allow-empty -m "BACKFILL: ${{ inputs.start_date }}..${{ inputs.end_date }}"
           git pull --rebase --autostash
           git push
