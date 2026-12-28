@@ -43,6 +43,15 @@ No secrets in code, prompts, or commits.
 docs/STRATEGY_FINDINGS.md, docs/EVIDENCE_TIERS.md, data/README.md.
 Docs repo (read-only) — the verified market lock.
 
+## TWO-REPO SPLIT (permanent)
+moat = CODE ONLY. scripts/, src/, server/, docs/, workflows.
+tool72826/nepse-data = DATA ONLY. Written exclusively by GitHub Actions.
+Never commit data/ to moat — it is gitignored.
+Never sync data/ through AI Studio. It has ~2000 files and will fail.
+Every data workflow uses two checkouts: moat for code, _datarepo for data,
+seeds data/ from _datarepo, runs, copies back, pushes to _datarepo.
+Secret DATA_REPO_TOKEN lives in moat.
+
 ## Before finishing
 State what changed, what you did NOT verify, what could break.
 "I could not test this" is correct. A confident guess is not.
