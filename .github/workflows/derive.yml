@@ -28,6 +28,7 @@ jobs:
           npx tsx scripts/analyze-archive.ts
           npx tsx scripts/analyze-correlation.ts
           npx tsx scripts/analyze-capacity.ts
+          npx tsx scripts/analyze-dormancy.ts
       - name: Push derived to archive repo
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
