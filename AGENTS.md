@@ -37,10 +37,11 @@ close stays NULL when the source has no Close — never alias to LTP.
 No order placement. No TMS/MeroShare automation. Ever.
 algorithmicExecutionEngine.ts and tmsTradeSimulator.ts are SIMULATION-ONLY.
 No signal presented as validated edge without a registered trial.
+Every hypothesis must be appended to docs/TRIALS.jsonl BEFORE any test is run (see docs/TRIALS_RULE.md). Results are appended as a second line; never edit the first. Rejected hypotheses stay forever. No strategy may be selected while any tested hypothesis is unregistered.
 No secrets in code, prompts, or commits.
 
 ## Where facts live
-docs/STRATEGY_FINDINGS.md, docs/EVIDENCE_TIERS.md, data/README.md.
+docs/STRATEGY_FINDINGS.md, docs/EVIDENCE_TIERS.md, docs/TRIALS_RULE.md, docs/TRIALS.jsonl, data/README.md.
 Docs repo (read-only) — the verified market lock.
 
 ## TWO-REPO SPLIT (permanent)

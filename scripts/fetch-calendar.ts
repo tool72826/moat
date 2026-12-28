@@ -7,11 +7,16 @@ const DIVIDEND_URL = `${DIVIDEND_BASE_URL}?Page=1&Size=100`;
 const MAX_DIVIDEND_PAGES = 20;
 const PUBLIC_OFFERING_BASE_URL = 'https://sharehubnepal.com/data/api/v1/public-offering';
 const PUBLIC_OFFERING_URL = `${PUBLIC_OFFERING_BASE_URL}?Page=1&Size=100`;
-const MAX_PUBLIC_OFFERING_PAGES = 20;
+const MAX_PUBLIC_OFFERING_PAGES = 120;
 const ANNOUNCEMENT_BASE_URL = 'https://sharehubnepal.com/data/api/v1/announcement';
 const ANNOUNCEMENT_URL = `${ANNOUNCEMENT_BASE_URL}?Page=1&Size=100`;
-const MAX_ANNOUNCEMENT_PAGES = 20;
+const MAX_ANNOUNCEMENT_PAGES = 120;
+const PAGE_SLEEP_MS = 400;
 const FETCH_TIMEOUT_MS = 20_000;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function dividendPageUrl(page: number): string {
   return `${DIVIDEND_BASE_URL}?Page=${page}&Size=100`;
@@ -66,6 +71,30 @@ interface SourceRunStatus {
   error: string | null;
 }
 
+interface LegacyMigrationRecord {
+  symbol: string;
+  event_type: CalendarEventType;
+  date: string;
+  old_date_basis: string | null;
+  new_date_basis: string | null;
+  announced_at: string | null;
+  source_url: string;
+}
+
+interface LegacyMigrationSummary {
+  target_description: string;
+  total_targeted: number;
+  resolved_count: number;
+  unresolved_count: number;
+  resolved_rows: LegacyMigrationRecord[];
+  unresolved_rows: Array<{
+    symbol: string;
+    event_type: CalendarEventType;
+    date: string;
+    source_url: string;
+  }>;
+}
+
 interface CalendarFile {
   schema_version: string;
   updated_at: string;
@@ -74,13 +103,17 @@ interface CalendarFile {
   raw_sha256: string;
   entry_count: number;
   warnings: string[];
+  legacy_migration?: LegacyMigrationSummary;
   last_run: {
     fetched_at: string;
     appended_total: number;
     date_basis_migrated: number;
     dividend_pages_fetched: number;
+    dividend_total_pages_reported_by_api: number | null;
     public_offering_pages_fetched: number;
+    public_offering_total_pages_reported_by_api: number | null;
     announcement_pages_fetched: number;
+    announcement_total_pages_reported_by_api: number | null;
     announcement_date_fallback_count: number;
     sources: SourceRunStatus[];
   };
@@ -189,16 +222,26 @@ async function fetchJsonText(url: string): Promise<{ ok: boolean; status: number
   }
 }
 
-function extractContentArray(rawText: string): unknown[] {
+function extractContentAndTotalPages(rawText: string): { items: unknown[]; totalPages: number | null } {
   const json = JSON.parse(rawText) as Record<string, unknown>;
-  if (json.data && typeof json.data === 'object' && Array.isArray((json.data as Record<string, unknown>).content)) {
-    return (json.data as Record<string, unknown>).content as unknown[];
+  if (json.data && typeof json.data === 'object' && !Array.isArray(json.data)) {
+    const dataObj = json.data as Record<string, unknown>;
+    const totalPages =
+      typeof dataObj.totalPages === 'number' && Number.isFinite(dataObj.totalPages)
+        ? dataObj.totalPages
+        : null;
+    const items = Array.isArray(dataObj.content) ? dataObj.content : [];
+    return { items, totalPages };
   }
-  if (Array.isArray(json.data)) return json.data;
-  return [];
+  if (Array.isArray(json.data)) return { items: json.data, totalPages: null };
+  return { items: [], totalPages: null };
 }
 
-function loadExistingCalendar(filePath: string): { entries: CalendarEntry[]; priorSourceUrls: Set<string> } {
+function loadExistingCalendar(filePath: string): {
+  entries: CalendarEntry[];
+  priorSourceUrls: Set<string>;
+  priorLegacyMigration?: LegacyMigrationSummary;
+} {
   if (!existsSync(filePath)) return { entries: [], priorSourceUrls: new Set<string>() };
   try {
     const parsed = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<CalendarFile>;
@@ -206,7 +249,7 @@ function loadExistingCalendar(filePath: string): { entries: CalendarEntry[]; pri
     const priorSourceUrls = new Set<string>(
       Array.isArray(parsed.source_urls) ? parsed.source_urls.filter((u): u is string => typeof u === 'string') : [],
     );
-    return { entries, priorSourceUrls };
+    return { entries, priorSourceUrls, priorLegacyMigration: parsed.legacy_migration };
   } catch {
     return { entries: [], priorSourceUrls: new Set<string>() };
   }
@@ -220,7 +263,14 @@ async function main(): Promise<void> {
 
   // Append-only: never overwrite or delete any past entry.
   // Only migrate date_basis by event_type (never overwrite announcement_date fallback rows).
-  const { entries, priorSourceUrls } = loadExistingCalendar(outPath);
+  const { entries, priorSourceUrls, priorLegacyMigration } = loadExistingCalendar(outPath);
+  const legacyTargetEntries = entries.filter(
+    (e) =>
+      /\/announcement\?Page=[123]&Size=100$/.test(e.source_url) &&
+      typeof e.fetched_at === 'string' &&
+      e.fetched_at.startsWith('2026-12-24') &&
+      e.announced_at === undefined,
+  );
   let dateBasisMigrated = 0;
   for (const entry of entries) {
     if (entry.date_basis === 'announcement_date') continue;
@@ -272,6 +322,7 @@ async function main(): Promise<void> {
 
   // 1) Dividends & book-closure dates — paginate Page=1..N until zero new rows, cap at 20.
   let dividendPagesFetched = 0;
+  let dividendTotalPagesApi: number | null = null;
   for (let page = 1; page <= MAX_DIVIDEND_PAGES; page++) {
     const url = dividendPageUrl(page);
     dividendPageUrls.push(url);
@@ -285,7 +336,8 @@ async function main(): Promise<void> {
 
     if (res.ok && res.text && rawHash) {
       try {
-        const items = extractContentArray(res.text);
+        const { items, totalPages } = extractContentAndTotalPages(res.text);
+        if (totalPages !== null && dividendTotalPagesApi === null) dividendTotalPagesApi = totalPages;
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
           const r = item as Record<string, unknown>;
@@ -364,8 +416,9 @@ async function main(): Promise<void> {
     }
   }
 
-  // 2) Rights subscription windows & book-closures from public offerings — paginate Page=1..N, cap 20.
+  // 2) Rights subscription windows & book-closures from public offerings — paginate Page=1..N, cap 120.
   let publicOfferingPagesFetched = 0;
+  let publicOfferingTotalPagesApi: number | null = null;
   let prevOfferingHash: string | null = null;
   for (let page = 1; page <= MAX_PUBLIC_OFFERING_PAGES; page++) {
     const url = publicOfferingPageUrl(page);
@@ -381,7 +434,8 @@ async function main(): Promise<void> {
 
     if (res.ok && res.text && rawHash) {
       try {
-        const items = extractContentArray(res.text);
+        const { items, totalPages } = extractContentAndTotalPages(res.text);
+        if (totalPages !== null && publicOfferingTotalPagesApi === null) publicOfferingTotalPagesApi = totalPages;
         itemCount = items.length;
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
@@ -512,10 +566,17 @@ async function main(): Promise<void> {
     if (error || itemCount === 0 || repeatedBody || (appended === 0 && !hadUnfetchedNextPage)) {
       break;
     }
+    await sleep(PAGE_SLEEP_MS);
   }
 
-  // 3) Corporate announcements (lock-in expiries, book-closures, dividend announcements) — paginate Page=1..N, cap 20.
+  // 3) Corporate announcements (lock-in expiries, book-closures, dividend announcements) — paginate Page=1..N, cap 120.
+  // Also collect source rows from Pages 1..3 for targeted migration of the 87 legacy 2026-12-24 rows lacking announced_at.
+  const legacySourceLookup = new Map<
+    string,
+    { eventDate: string | null; annDate: string | null; sourceUrl: string }
+  >();
   let announcementPagesFetched = 0;
+  let announcementTotalPagesApi: number | null = null;
   let prevAnnHash: string | null = null;
   for (let page = 1; page <= MAX_ANNOUNCEMENT_PAGES; page++) {
     const annUrl = announcementPageUrl(page);
@@ -531,7 +592,8 @@ async function main(): Promise<void> {
 
     if (res.ok && res.text && rawHash) {
       try {
-        const items = extractContentArray(res.text);
+        const { items, totalPages } = extractContentAndTotalPages(res.text);
+        if (totalPages !== null && announcementTotalPagesApi === null) announcementTotalPagesApi = totalPages;
         itemCount = items.length;
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
@@ -560,8 +622,12 @@ async function main(): Promise<void> {
             : canonicalDateBasis(eventType);
           const annRawStatus = typeof r.status === 'string' ? r.status : null;
 
-          extracted++;
           const lKey = eventLogicalKey({ symbol, event_type: eventType, date: chosenDate });
+          if (page <= 3 && !legacySourceLookup.has(lKey)) {
+            legacySourceLookup.set(lKey, { eventDate, annDate, sourceUrl: annUrl });
+          }
+
+          extracted++;
           if (!seenAnnouncementLogicalKeys.has(lKey)) {
             if (
               appendIfNew({
@@ -601,9 +667,75 @@ async function main(): Promise<void> {
     if (error || itemCount === 0 || repeatedBody || (appended === 0 && !hasUnfetchedLaterPage)) {
       break;
     }
+    await sleep(PAGE_SLEEP_MS);
   }
 
-  const allSourceUrls = [...dividendPageUrls, ...publicOfferingPageUrls, ...announcementPageUrls];
+  // Targeted migration for the legacy 2026-12-24 announcement?Page=1..3 rows lacking announced_at.
+  // Match strictly by symbol|event_type|date against re-fetched Pages 1..3. NEVER alter entry.date.
+  const legacyResolvedRows: LegacyMigrationRecord[] = [];
+  const legacyUnresolvedRows: Array<{
+    symbol: string;
+    event_type: CalendarEventType;
+    date: string;
+    source_url: string;
+  }> = [];
+
+  for (const entry of legacyTargetEntries) {
+    const key = eventLogicalKey(entry);
+    const match = legacySourceLookup.get(key);
+    if (match) {
+      const oldBasis = entry.date_basis ?? null;
+      const usedFallback = !match.eventDate && Boolean(match.annDate);
+      const newBasis = usedFallback ? 'announcement_date' : canonicalDateBasis(entry.event_type);
+      entry.announced_at = match.annDate ?? null;
+      entry.date_basis = newBasis;
+      legacyResolvedRows.push({
+        symbol: entry.symbol,
+        event_type: entry.event_type,
+        date: entry.date,
+        old_date_basis: oldBasis,
+        new_date_basis: newBasis,
+        announced_at: entry.announced_at,
+        source_url: entry.source_url,
+      });
+    } else {
+      legacyUnresolvedRows.push({
+        symbol: entry.symbol,
+        event_type: entry.event_type,
+        date: entry.date,
+        source_url: entry.source_url,
+      });
+    }
+  }
+
+  const legacyMigrationSummary: LegacyMigrationSummary =
+    legacyTargetEntries.length > 0
+      ? {
+          target_description: 'Legacy 2026-12-24 announcement?Page=1..3 rows lacking announced_at',
+          total_targeted: legacyTargetEntries.length,
+          resolved_count: legacyResolvedRows.length,
+          unresolved_count: legacyUnresolvedRows.length,
+          resolved_rows: legacyResolvedRows,
+          unresolved_rows: legacyUnresolvedRows,
+        }
+      : priorLegacyMigration ?? {
+          target_description: 'Legacy 2026-12-24 announcement?Page=1..3 rows lacking announced_at',
+          total_targeted: 0,
+          resolved_count: 0,
+          unresolved_count: 0,
+          resolved_rows: [],
+          unresolved_rows: [],
+        };
+
+  if (legacyTargetEntries.length > 0) {
+    console.log(
+      `[fetch-calendar] legacy announcement migration: targeted=${legacyTargetEntries.length}, resolved=${legacyResolvedRows.length}, unresolved=${legacyUnresolvedRows.length} (date values untouched).`,
+    );
+  }
+
+  const allSourceUrls = Array.from(
+    new Set([...priorSourceUrls, ...dividendPageUrls, ...publicOfferingPageUrls, ...announcementPageUrls]),
+  );
   const combinedHash = sha256Hex(
     sourcesRun.map((s) => `${s.source_url}:${s.raw_sha256 ?? 'missing'}`).join('\n'),
   );
@@ -636,6 +768,16 @@ async function main(): Promise<void> {
       `Migrated date_basis on ${dateBasisMigrated} existing entries by event_type; no date values were modified.`,
     );
   }
+  if (legacyResolvedRows.length > 0) {
+    warnings.push(
+      `Legacy 2026-12-24 announcement migration resolved ${legacyResolvedRows.length}/${legacyTargetEntries.length} rows (date values untouched).`,
+    );
+  }
+  if (legacyUnresolvedRows.length > 0) {
+    warnings.push(
+      `Legacy 2026-12-24 announcement rows unresolved (${legacyUnresolvedRows.length}; left untouched): ${legacyUnresolvedRows.map((r) => `${r.symbol} (${r.event_type}, ${r.date})`).join('; ')}`,
+    );
+  }
   if (suspectEventDateMatchesAnnounced.length > 0) {
     warnings.push(
       `Suspect rows with date === announced_at and date_basis="event_date" (${suspectEventDateMatchesAnnounced.length} entries; NOT rewritten): ${suspectEventDateMatchesAnnounced.join('; ')}`,
@@ -655,13 +797,17 @@ async function main(): Promise<void> {
     raw_sha256: combinedHash,
     entry_count: entries.length,
     warnings,
+    legacy_migration: legacyMigrationSummary,
     last_run: {
       fetched_at: fetchedAt,
       appended_total: appendedTotal,
       date_basis_migrated: dateBasisMigrated,
       dividend_pages_fetched: dividendPagesFetched,
+      dividend_total_pages_reported_by_api: dividendTotalPagesApi,
       public_offering_pages_fetched: publicOfferingPagesFetched,
+      public_offering_total_pages_reported_by_api: publicOfferingTotalPagesApi,
       announcement_pages_fetched: announcementPagesFetched,
+      announcement_total_pages_reported_by_api: announcementTotalPagesApi,
       announcement_date_fallback_count: announcementDateFallbackCount,
       sources: sourcesRun,
     },
@@ -693,8 +839,11 @@ async function main(): Promise<void> {
         appended: 0,
         date_basis_migrated: dateBasisMigrated,
         dividend_pages_fetched: dividendPagesFetched,
+        dividend_total_pages_reported_by_api: dividendTotalPagesApi,
         public_offering_pages_fetched: publicOfferingPagesFetched,
+        public_offering_total_pages_reported_by_api: publicOfferingTotalPagesApi,
         announcement_pages_fetched: announcementPagesFetched,
+        announcement_total_pages_reported_by_api: announcementTotalPagesApi,
         announcement_date_fallback_count: announcementDateFallbackCount,
         meta_path: `data/meta/calendar-${targetDate}.json`,
         errors: failedSources.length,
@@ -711,9 +860,15 @@ async function main(): Promise<void> {
       appended: appendedTotal,
       date_basis_migrated: dateBasisMigrated,
       dividend_pages_fetched: dividendPagesFetched,
+      dividend_total_pages_reported_by_api: dividendTotalPagesApi,
       public_offering_pages_fetched: publicOfferingPagesFetched,
+      public_offering_total_pages_reported_by_api: publicOfferingTotalPagesApi,
       announcement_pages_fetched: announcementPagesFetched,
+      announcement_total_pages_reported_by_api: announcementTotalPagesApi,
       announcement_date_fallback_count: announcementDateFallbackCount,
+      legacy_targeted: legacyMigrationSummary.total_targeted,
+      legacy_resolved: legacyMigrationSummary.resolved_count,
+      legacy_unresolved: legacyMigrationSummary.unresolved_count,
       suspect_event_date_matches_announced_count: suspectEventDateMatchesAnnounced.length,
       not_announced_with_dividend_count: notAnnouncedWithDividend.length,
       path: 'data/calendar/corporate-actions.json',
