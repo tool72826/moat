@@ -31,3 +31,4 @@ __pycache__/
 *.pyc
 workspace/artifacts/
 sub_agents_debug_*.txt
+data/
