@@ -4,7 +4,7 @@ on:
     - cron: '15 10 * * 1-5'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: collect
   cancel-in-progress: false
@@ -13,21 +13,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: "22"
+          repository: tool72826/nepse-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: _datarepo
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: "npm" }
       - run: npm ci
+      - name: Seed working data from archive
+        run: |
+          mkdir -p data
+          cp -r _datarepo/data/. data/ 2>/dev/null || true
       - run: |
           npx tsx scripts/fetch-prices.ts
           npx tsx scripts/fetch-nav.ts
           npx tsx scripts/fetch-calendar.ts
           npx tsx scripts/fetch-notices.ts
           npx tsx scripts/fetch-securities.ts
-      - run: |
+      - name: Push data to archive repo
+        run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
+          mkdir -p _datarepo/data
+          cp -r data/. _datarepo/data/
+          cd _datarepo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add -A
           git commit --allow-empty -m "DATA: ${DATE}"
           git pull --rebase --autostash
           git push
