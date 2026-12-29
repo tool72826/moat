@@ -168,3 +168,22 @@ All items below are unverified or not yet archived in `data/derived/*.json`:
 6. **OPEN — Corporate-action adjustment:** ShareHub `isAdjust` is non-functional (`UNADJUSTED` prices only; `correlation-matrix.json → warning_corporate_actions`). Unadjusted bonus/rights/dividend events distort close-to-close log returns.
 7. **OPEN — Exact IPO / listing dates for the 27 active-empty equities** (`equity-panel-stats.json → active_empty_equities[]`) and **broker/regulatory margin forced-liquidation rules** referenced in Section 7.
 8. **OPEN — Longer post-`2026-07-23` sample:** current post-break window (`max_n_obs = 95 < 219`; Section 4) is too short for a full-rank correlation matrix; re-evaluate only once `n_obs > universe_size`.
+
+---
+
+## 9. Exchange Price-Adjusted Notices (`TRIAL-0008`)
+
+Source: `data/derived/price-adjusted-notices.json` (generated read-only by `scripts/parse-price-adjusted.ts` from `data/calendar/corporate-actions.json`; registered and recorded as `TRIAL-0008` in `docs/TRIALS.jsonl`). No adjustment formula has been written into any config.
+
+- **Evidence tier:** **`SOURCE_CONFIRMED`** — verbatim NEPSE exchange notice text mirrored via ShareHub (`https://sharehubnepal.com/data/api/v1/announcement`), **NOT** the official `nepalstock.com` host. Do **not** upgrade this tier without official-host verification (`price-adjusted-notices.json → evidence_tier`).
+
+| Finding | Result | Status / Verdict | Source Field (`price-adjusted-notices.json`) |
+|---|---|---|---|
+| **Bonus adjustment formula** | `round(previous_close_rs / (1 + bonus_pct / 100), 2)` matches `adjusted_price_rs` within `Rs 0.01` for **`171 / 171`** (`100.00%`, `0` non-exact) | **CONFIRMED** (`SOURCE_CONFIRMED`, ShareHub mirror — NOT official host) | `bonus_formula_test.n_parsed`, `.n_exact`, `.n_non_exact` |
+| **Rights subscription & ratio direction** | `sub = (adjusted_price_rs * (1 + R) - previous_close_rs) / R`: **FORWARD** (`R = rights_pct / 100`) yields **`16 / 16`** within `Rs 1` of **`Rs 100`** (`min 99.988`, `median 100`, `max 100.01`). **REVERSE** (`R = 100 / rights_pct`) is **refuted** by impossible negative values (`min -113.3635`, `median 141.9625`, `max 369.0547`; only `5/16` within `Rs 1` of `Rs 100`). | **CONFIRMED** (`Rs 100`, FORWARD direction) | `rights_subscription_solve.clustering_direction`, `.forward_R_rights_pct_over_100`, `.reverse_R_100_over_rights_pct` |
+| **Mutual fund cash dividend** | All `17 / 17` `CASH_ONLY` notices are mutual funds (`GIBF1`, `H8020`, `LUK`, `SFMF`, `NICGF`, `NMB50`, `NMBHF1`, `SAEF`, `PSF`, `KEF`, `NICBF`, `SIGS2`): cash **subtracted** (`adjusted_equals_prev: 0`, `adjusted_lower_than_prev: 17`), implied face value **`Rs 10`** (`min = p25 = median = p75 = max = 10`, `17 / 17`). | **CONFIRMED** (`SOURCE_CONFIRMED`, mutual funds only) | `cash_only_reference_test.n_parsed`, `.adjusted_equals_prev_count`, `.adjusted_lower_than_prev_count`, `.implied_face_value_summary` |
+| **Equity cash dividend treatment** | **Zero** `CASH_ONLY` equity notices (`0 / 17`), **zero** combined (`bonus + cash` or `bonus + rights`) parsed notices (`0 / 205`). | **UNRESOLVED** (rests on price-side `COMBINED` evidence only) | `cash_only_reference_test.rows[]`, `notices[]` |
+| **Notice coverage & truncation** | **`205 / 511`** parsed with Rs values (`40.12%`): `BONUS: 171`, `RIGHTS: 16`, `CASH_ONLY: 17`, `UNSPECIFIED_PCT: 1` (`ALICL` `2022-09-18`), `UNPARSED_NO_RS: 306`. Per-year parsed/total: `2022`: `31/80`, `2023`: `77/127`, `2024`: `35/102`, **`2025`: `2/120` (`1.7%`)**, `2026`: `60/82`. | **Upstream truncation** (all `306 / 306` truncated at exactly `1000` chars; `0 / 306` carry `attachment_url`) | `matched_notice_count`, `counts_by_kind`, `date_span_all_matched`, `date_span_parsed_with_rs` |
+
+- **Truncation probe (read-only, 1 announcement page re-fetched fresh):** `https://sharehubnepal.com/data/api/v1/announcement?Page=19&Size=100` for `UAIL` (`2026-02-26`, `Price Adjusted - United Ajod Insurance Limited (UAIL)`) returned HTTP `200`, `details.length === 1000`, byte-for-byte **identical** to the stored truncated copy (`attachmentUrl: null`). All `306 / 306` `UNPARSED_NO_RS` entries sit at exactly `1000` characters with `0 / 306` `attachment_url` values, so neither a re-crawl nor ShareHub `attachment_url` PDFs recover them.
+
