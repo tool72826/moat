@@ -278,12 +278,19 @@ function parseRightShareRatio(raw: string | null | undefined): ParsedRightsRatio
   };
 }
 
+const HIDDEN_BONUS_RATIONALE =
+  '19 is prime, k/19 terminates only at multiples of 19, so tax-cover cash always has 3-4 decimals. Integer cash is NOT evidence of a hidden bonus.';
+const MAX_DROP_WARNING =
+  'max_drop alone cannot distinguish adjustment from volatility, and k=0 is the primary statistic.';
+const NULL_ACTION_BUFFER_SESSIONS = 20;
+
 function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   tax_cover_ratio: number | null;
   is_tax_cover: boolean;
   suspected_hidden_bonus: boolean;
   is_round_declared_cash: boolean;
   is_clean_cash_only: boolean;
+  prev_rule_is_clean_cash_only: boolean;
 } {
   const b = bonusPct ?? 0;
   const c = cashPct ?? 0;
@@ -291,18 +298,127 @@ function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   const isTaxCover = b > 0 && c > 0 && Math.abs(c - b / 19) < 0.002;
   const c19 = c * 19;
   const nearestInt = Math.round(c19);
-  const suspectedHiddenBonus =
+
+  // Previous TRIAL-0002 rule (<= 1 decimal, integer cash flagged as suspected_hidden_bonus) — kept ONLY for before/after reporting.
+  const prevIsRound = c > 0 && Math.abs(c * 10 - Math.round(c * 10)) < 1e-6;
+  const prevSuspectedHidden =
     b === 0 && c > 0 && nearestInt >= 1 && Math.abs(c19 - nearestInt) <= 0.01;
-  const isRoundDeclaredCash = c > 0 && Math.abs(c * 10 - Math.round(c * 10)) < 1e-6;
+  const prevIsCleanCashOnly =
+    b === 0 && c > 0 && !isTaxCover && !prevSuspectedHidden && prevIsRound;
+
+  // Updated TRIAL-0003 rule (<= 2 decimals; only non-round cash can be suspected_hidden_bonus).
+  const isRoundDeclaredCash = c > 0 && Math.abs(c * 100 - Math.round(c * 100)) < 1e-6;
+  const suspectedHiddenBonus =
+    b === 0 && c > 0 && !isRoundDeclaredCash && nearestInt >= 1 && Math.abs(c19 - nearestInt) <= 0.01;
   const isCleanCashOnly =
     b === 0 && c > 0 && !isTaxCover && !suspectedHiddenBonus && isRoundDeclaredCash;
+
   return {
     tax_cover_ratio: taxCoverRatio,
     is_tax_cover: isTaxCover,
     suspected_hidden_bonus: suspectedHiddenBonus,
     is_round_declared_cash: isRoundDeclaredCash,
     is_clean_cash_only: isCleanCashOnly,
+    prev_rule_is_clean_cash_only: prevIsCleanCashOnly,
   };
+}
+
+interface MatchedNullResult {
+  pseudo_event_date: string;
+  pseudo_anchor_idx: number;
+  window_start: string;
+  window_end: string;
+  distance_sessions_from_event: number | null;
+  min_distance_to_any_action: number;
+  valid_ratio_steps: number;
+  max_drop_offset: number | null;
+  max_drop_ratio: number | null;
+  offset_0_ratio: number | null;
+}
+
+function stdDevSample(values: number[]): number | null {
+  if (values.length < 2) return null;
+  const m = mean(values);
+  if (m === null) return null;
+  const sq = values.reduce((acc, v) => acc + (v - m) * (v - m), 0) / (values.length - 1);
+  return Math.sqrt(sq);
+}
+
+function findMatchedNullForEvent(params: {
+  symbol: string;
+  eventAnchorDate: string | null;
+  calendar: string[];
+  symCloseMap: Map<string, number | null> | undefined;
+  symRecDates: Set<string> | undefined;
+  actionIndices: number[];
+  symHalts: HaltRef[];
+}): MatchedNullResult | null {
+  const { calendar, symCloseMap, symRecDates, actionIndices, symHalts } = params;
+  if (!symCloseMap || !symRecDates || calendar.length === 0) return null;
+
+  const eventIdx = params.eventAnchorDate ? findFirstSessionOnOrAfter(calendar, params.eventAnchorDate) : -1;
+
+  // Collect all candidate indices sorted by closeness to eventIdx (deterministic, regime-matched).
+  const candidateIndices: Array<{ idx: number; distFromEvent: number; minActionDist: number }> = [];
+  for (let idx = SCAN_HALF_WIDTH; idx < calendar.length - SCAN_HALF_WIDTH; idx++) {
+    let minActionDist = Infinity;
+    for (const aIdx of actionIndices) {
+      const d = Math.abs(idx - aIdx);
+      if (d < minActionDist) minActionDist = d;
+    }
+    if (minActionDist <= NULL_ACTION_BUFFER_SESSIONS) continue;
+    const distFromEvent = eventIdx >= 0 && eventIdx < calendar.length ? Math.abs(idx - eventIdx) : idx;
+    candidateIndices.push({ idx, distFromEvent, minActionDist });
+  }
+  candidateIndices.sort((a, b) => a.distFromEvent - b.distFromEvent || a.idx - b.idx);
+
+  for (const cand of candidateIndices) {
+    const winStart = calendar[cand.idx - SCAN_HALF_WIDTH];
+    const winEnd = calendar[cand.idx + SCAN_HALF_WIDTH];
+    if (winStart <= VWAP_END && winEnd >= VWAP_START) continue;
+    if (winStart <= SCHEMA_BREAK_DATE && winEnd >= SCHEMA_BREAK_DATE) continue;
+    if (symHalts.some((h) => h.date >= winStart && h.date <= winEnd)) continue;
+
+    let recordedInWin = 0;
+    let validSteps = 0;
+    let maxDropOffset: number | null = null;
+    let maxDropRatio: number | null = null;
+    let offset0Ratio: number | null = null;
+
+    for (let k = -SCAN_HALF_WIDTH; k <= SCAN_HALF_WIDTH; k++) {
+      const i = cand.idx + k;
+      const d = calendar[i];
+      const pd = i > 0 ? calendar[i - 1] : null;
+      if (symRecDates.has(d)) recordedInWin++;
+      const c = symCloseMap.get(d) ?? null;
+      const cp = pd ? (symCloseMap.get(pd) ?? null) : null;
+      if (c !== null && cp !== null && c > 0 && cp > 0) {
+        const ratio = c / cp;
+        validSteps++;
+        if (k === 0) offset0Ratio = round(ratio, 8);
+        if (maxDropRatio === null || ratio < maxDropRatio) {
+          maxDropRatio = ratio;
+          maxDropOffset = k;
+        }
+      }
+    }
+
+    if (recordedInWin < 2 || validSteps === 0) continue;
+    return {
+      pseudo_event_date: calendar[cand.idx],
+      pseudo_anchor_idx: cand.idx,
+      window_start: winStart,
+      window_end: winEnd,
+      distance_sessions_from_event:
+        eventIdx >= 0 && eventIdx < calendar.length ? cand.distFromEvent : null,
+      min_distance_to_any_action: Number.isFinite(cand.minActionDist) ? cand.minActionDist : calendar.length,
+      valid_ratio_steps: validSteps,
+      max_drop_offset: maxDropOffset,
+      max_drop_ratio: maxDropRatio === null ? null : round(maxDropRatio, 8),
+      offset_0_ratio: offset0Ratio,
+    };
+  }
+  return null;
 }
 
 function escapeRegExp(s: string): string {
@@ -1039,7 +1155,181 @@ function main(): void {
   const combGenuineInc = combInc.filter((e) => !e.is_tax_cover);
   const combGenuineWithFv = combGenuineInc.filter((e) => e.face_value !== null);
 
-  // CLEAN_CASH_ONLY & suspected_hidden_bonus audit
+  // Build per-symbol corporate-action date indices (ALL event types except generic other_announcement/exchange_alert)
+  // so matched null controls and empirical daily sigma exclude +/-20 sessions around ANY action.
+  const ACTION_EVENT_TYPES = new Set([
+    'dividend_announcement',
+    'book_closure',
+    'rights_opening',
+    'rights_closing',
+    'rights_extended_closing',
+    'lock_in_expiry',
+    'trading_halt',
+    'trading_resumption',
+  ]);
+  const actionIndicesBySymbol = new Map<string, number[]>();
+  const haltsBySymbol = new Map<string, HaltRef[]>();
+  const addActionIdx = (sym: string, d: string | null) => {
+    if (!d || calendar.length === 0) return;
+    const idx = findFirstSessionOnOrAfter(calendar, d);
+    if (idx < 0 || idx >= calendar.length) return;
+    let list = actionIndicesBySymbol.get(sym);
+    if (!list) {
+      list = [];
+      actionIndicesBySymbol.set(sym, list);
+    }
+    list.push(idx);
+  };
+  for (const e of entries) {
+    if (!e.event_type || !ACTION_EVENT_TYPES.has(e.event_type)) continue;
+    const d = normalizeIsoDate(e.date) ?? normalizeIsoDate(e.announced_at);
+    if (!d) continue;
+    const sym = typeof e.symbol === 'string' ? e.symbol.trim().toUpperCase() : '';
+    if (sym && sym !== 'N/A') {
+      addActionIdx(sym, d);
+    }
+  }
+  for (const ev of evaluated) {
+    const master = masterBySymbol.get(ev.symbol);
+    const nameTerms = buildNameTerms(ev.symbol, master);
+    if (!haltsBySymbol.has(ev.symbol)) {
+      const symHalts = halts.filter((h) => haltMatchesSymbol(h, ev.symbol, nameTerms));
+      haltsBySymbol.set(ev.symbol, symHalts);
+      for (const h of symHalts) addActionIdx(ev.symbol, h.date);
+    }
+    // Also ensure the event's own book_closure / announcement dates are marked.
+    addActionIdx(ev.symbol, ev.book_closure_date);
+    addActionIdx(ev.symbol, ev.announcement_date);
+  }
+
+  // Compute matched null control for every included event.
+  const nullByEventKey = new Map<string, MatchedNullResult | null>();
+  const eventKeyOf = (e: EvaluatedEvent) => `${e.event_class}|${e.symbol}|${e.fiscal_year ?? ''}|${e.book_closure_date}`;
+  for (const ev of evaluated) {
+    if (ev.excluded) continue;
+    const nullRes = findMatchedNullForEvent({
+      symbol: ev.symbol,
+      eventAnchorDate: ev.bc_anchor_date ?? ev.book_closure_date,
+      calendar,
+      symCloseMap: bars.closeBySymbolDate.get(ev.symbol),
+      symRecDates: bars.recordedDatesBySymbol.get(ev.symbol),
+      actionIndices: actionIndicesBySymbol.get(ev.symbol) ?? [],
+      symHalts: haltsBySymbol.get(ev.symbol) ?? [],
+    });
+    nullByEventKey.set(eventKeyOf(ev), nullRes);
+  }
+
+  const computeEmpiricalSigma = (events: EvaluatedEvent[]) => {
+    const syms = [...new Set(events.map((e) => e.symbol))];
+    const simpleRets: number[] = [];
+    const logRets: number[] = [];
+    for (const sym of syms) {
+      const symCloseMap = bars.closeBySymbolDate.get(sym);
+      if (!symCloseMap) continue;
+      const actionIndices = actionIndicesBySymbol.get(sym) ?? [];
+      for (let i = 1; i < calendar.length; i++) {
+        const d = calendar[i];
+        const pd = calendar[i - 1];
+        if (d >= VWAP_START && d <= VWAP_END) continue;
+        if (pd >= VWAP_START && pd <= VWAP_END) continue;
+        if (pd < SCHEMA_BREAK_DATE && d >= SCHEMA_BREAK_DATE) continue;
+        // Skip sessions within +/-20 of any corporate action for that symbol.
+        let nearAction = false;
+        for (const aIdx of actionIndices) {
+          if (Math.abs(i - aIdx) <= NULL_ACTION_BUFFER_SESSIONS) {
+            nearAction = true;
+            break;
+          }
+        }
+        if (nearAction) continue;
+        const c = symCloseMap.get(d) ?? null;
+        const cp = symCloseMap.get(pd) ?? null;
+        if (c !== null && cp !== null && c > 0 && cp > 0) {
+          const r = c / cp - 1;
+          simpleRets.push(r);
+          logRets.push(Math.log(c / cp));
+        }
+      }
+    }
+    return {
+      n_symbols: syms.length,
+      n_returns: simpleRets.length,
+      mean_simple_return: round(mean(simpleRets), 6),
+      sigma_simple_return: round(stdDevSample(simpleRets), 6),
+      sigma_log_return: round(stdDevSample(logRets), 6),
+    };
+  };
+
+  const summarizeDist = (values: number[]) => {
+    if (values.length === 0) {
+      return { n: 0, median: null, p25: null, p75: null, mean: null };
+    }
+    return {
+      n: values.length,
+      median: round(quantile(values, 0.5), 6),
+      p25: round(quantile(values, 0.25), 6),
+      p75: round(quantile(values, 0.75), 6),
+      mean: round(mean(values), 6),
+    };
+  };
+
+  const buildNullComparison = (events: EvaluatedEvent[]) => {
+    const matched = events
+      .map((ev) => ({ ev, nullRes: nullByEventKey.get(eventKeyOf(ev)) ?? null }))
+      .filter((x): x is { ev: EvaluatedEvent; nullRes: MatchedNullResult } => x.nullRes !== null);
+
+    const evMaxDrops = events
+      .map((e) => e.max_drop_ratio)
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const nullMaxDrops = matched
+      .map((x) => x.nullRes.max_drop_ratio)
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const pairedMaxDropDiffs = matched
+      .filter((x) => x.ev.max_drop_ratio !== null && x.nullRes.max_drop_ratio !== null)
+      .map((x) => x.ev.max_drop_ratio! - x.nullRes.max_drop_ratio!);
+
+    const evK0s = events
+      .map((e) => e.offset_0_ratio)
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const nullK0s = matched
+      .map((x) => x.nullRes.offset_0_ratio)
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const pairedK0Diffs = matched
+      .filter((x) => x.ev.offset_0_ratio !== null && x.nullRes.offset_0_ratio !== null)
+      .map((x) => x.ev.offset_0_ratio! - x.nullRes.offset_0_ratio!);
+
+    const evMd = summarizeDist(evMaxDrops);
+    const nullMd = summarizeDist(nullMaxDrops);
+    const evK0 = summarizeDist(evK0s);
+    const nullK0 = summarizeDist(nullK0s);
+
+    return {
+      n_included_events: events.length,
+      n_matched_null: matched.length,
+      n_unmatched_no_clean_date: events.length - matched.length,
+      max_drop_ratio: {
+        event: evMd,
+        null: nullMd,
+        event_minus_null_median_diff:
+          evMd.median !== null && nullMd.median !== null ? round(evMd.median - nullMd.median, 6) : null,
+        event_minus_null_mean_diff:
+          evMd.mean !== null && nullMd.mean !== null ? round(evMd.mean - nullMd.mean, 6) : null,
+        paired_event_minus_null: summarizeDist(pairedMaxDropDiffs),
+      },
+      k0_ratio_primary: {
+        event: evK0,
+        null: nullK0,
+        event_minus_null_median_diff:
+          evK0.median !== null && nullK0.median !== null ? round(evK0.median - nullK0.median, 6) : null,
+        event_minus_null_mean_diff:
+          evK0.mean !== null && nullK0.mean !== null ? round(evK0.mean - nullK0.mean, 6) : null,
+        paired_event_minus_null: summarizeDist(pairedK0Diffs),
+      },
+      empirical_daily_return_sigma: computeEmpiricalSigma(events),
+    };
+  };
+
+  // CLEAN_CASH_ONLY & suspected_hidden_bonus audit (with before/after comparison vs TRIAL-0002 <=1 decimal rule)
   const cashSuspectedHiddenAll = cashAll.filter((e) => e.suspected_hidden_bonus);
   const cashSuspectedHiddenInc = cashInc.filter((e) => e.suspected_hidden_bonus);
   const cashNonRoundAll = cashAll.filter((e) => !e.is_round_declared_cash);
@@ -1048,18 +1338,27 @@ function main(): void {
   const cleanCashInc = cashInc.filter((e) => e.is_clean_cash_only);
   const cleanCashWithFv = cleanCashInc.filter((e) => e.face_value !== null);
 
+  const prevCleanCashAll = cashAll.filter((e) =>
+    classifyTaxCover(e.bonus_pct, e.cash_pct).prev_rule_is_clean_cash_only,
+  );
+  const prevCleanCashInc = cashInc.filter((e) =>
+    classifyTaxCover(e.bonus_pct, e.cash_pct).prev_rule_is_clean_cash_only,
+  );
+
   const allIncluded = evaluated.filter((e) => !e.excluded);
   const confoundingNotice =
     'The earlier Class 4 Form A fit was confounded by tax-cover cash and is NOT evidence about cash adjustment.';
 
   const report = {
-    schema_version: '1.1',
+    schema_version: '1.2',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0002',
+    trial_id: 'TRIAL-0003',
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,
-    note: `${confoundingNotice} Evidence for the Architect only. NO formula written into any config. close stays NULL when source lacks Close (never aliased to LTP). face_value is never assumed to be Rs 100.`,
+    hidden_bonus_rationale: HIDDEN_BONUS_RATIONALE,
+    max_drop_interpretation_warning: MAX_DROP_WARNING,
+    note: `${confoundingNotice} ${MAX_DROP_WARNING} ${HIDDEN_BONUS_RATIONALE} Evidence for the Architect only. NO formula written into any config. close stays NULL when source lacks Close (never aliased to LTP). face_value is never assumed to be Rs 100.`,
     min_sample_size_threshold: MIN_CLASS_SAMPLE_SIZE,
     read_only_sources: {
       daily_history_dir: DAILY_DIR,
@@ -1086,14 +1385,37 @@ function main(): void {
       rights_book_closures_found: rightsBcCount,
     },
     tax_cover_classifier_counts: {
-      formula: 'tax_cover_ratio = cash_pct * 19 / bonus_pct (bonus > 0); is_tax_cover = |cash_pct - bonus_pct/19| < 0.002; suspected_hidden_bonus = (bonus_pct == 0 && cash_pct * 19 within 0.01 of integer >= 1)',
+      rationale: HIDDEN_BONUS_RATIONALE,
+      formula: 'tax_cover_ratio = cash_pct * 19 / bonus_pct (bonus > 0); is_tax_cover = |cash_pct - bonus_pct/19| < 0.002; is_round_declared_cash = <=2 decimals; suspected_hidden_bonus = (bonus_pct == 0 && cash_pct > 0 && !is_round_declared_cash && |cash_pct * 19 - round(cash_pct * 19)| <= 0.01)',
       combined_total: { n_candidates: combAll.length, n_included: combInc.length },
       tax_cover_combined: { n_candidates: combTaxCoverAll.length, n_included: combTaxCoverInc.length },
       genuine_cash_combined: { n_candidates: combGenuineAll.length, n_included: combGenuineInc.length },
       cash_only_total: { n_candidates: cashAll.length, n_included: cashInc.length },
       cash_only_suspected_hidden_bonus: { n_candidates: cashSuspectedHiddenAll.length, n_included: cashSuspectedHiddenInc.length },
-      cash_only_non_round_gt_1_decimal: { n_candidates: cashNonRoundAll.length, n_included: cashNonRoundInc.length },
-      clean_cash_only: { n_candidates: cleanCashAll.length, n_included: cleanCashInc.length, n_with_face_value: cleanCashWithFv.length },
+      cash_only_non_round_gt_2_decimals: { n_candidates: cashNonRoundAll.length, n_included: cashNonRoundInc.length },
+      clean_cash_only_before_trial_0002: {
+        n_candidates: prevCleanCashAll.length,
+        n_included: prevCleanCashInc.length,
+      },
+      clean_cash_only_after_trial_0003: {
+        n_candidates: cleanCashAll.length,
+        n_included: cleanCashInc.length,
+        n_with_face_value: cleanCashWithFv.length,
+      },
+    },
+    matched_null_control: {
+      warning: MAX_DROP_WARNING,
+      pseudo_event_rule: `Same symbol, no corporate action (dividend/book_closure/rights/lock_in/halt/resumption) within +/-${NULL_ACTION_BUFFER_SESSIONS} trading sessions, identical +/-${SCAN_HALF_WIDTH} session scan, deterministic selection closest to event anchor date.`,
+      by_class: {
+        ALL_INCLUDED: buildNullComparison(allIncluded),
+        CASH_ONLY: buildNullComparison(cashInc),
+        CLEAN_CASH_ONLY: buildNullComparison(cleanCashInc),
+        BONUS_ONLY: buildNullComparison(bonusInc),
+        RIGHTS_ONLY: buildNullComparison(rightsInc),
+        COMBINED: buildNullComparison(combInc),
+        TAX_COVER_COMBINED: buildNullComparison(combTaxCoverInc),
+        GENUINE_CASH_COMBINED: buildNullComparison(combGenuineInc),
+      },
     },
     exclusions_overall: countExclusions(evaluated),
     classes: {
@@ -1143,7 +1465,7 @@ function main(): void {
         aggregate_ratio_path: aggregateRatioPath(cashInc),
       },
       class_1b_clean_cash_only: {
-        description: 'CLEAN_CASH_ONLY: bonus_pct == 0, cash_pct > 0, NOT is_tax_cover, NOT suspected_hidden_bonus, and cash_pct has one decimal place or fewer.',
+        description: 'CLEAN_CASH_ONLY: bonus_pct == 0, cash_pct > 0, NOT is_tax_cover, NOT suspected_hidden_bonus, and cash_pct has two decimal places or fewer.',
         n_candidates: cleanCashAll.length,
         n_included: cleanCashInc.length,
         n_with_face_value: cleanCashWithFv.length,
@@ -1303,8 +1625,9 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0002',
+        trial_id: 'TRIAL-0003',
         confounding_notice: confoundingNotice,
+        max_drop_interpretation_warning: MAX_DROP_WARNING,
         daily_history_available: bars.dailyHistoryAvailable,
         prices_file_count: bars.pricesFileCount,
         session_calendar_count: calendar.length,
