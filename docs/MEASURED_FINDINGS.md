@@ -8,6 +8,8 @@ Items not yet verified from archived data are explicitly marked **OPEN**.
 
 ## 1. The Archive
 
+`generated_from_run`: `UNKNOWN locally` (`data/derived/equity-panel-stats.json` and `data/derived/capacity-universe.json` are absent from local `data/derived/`; consolidated from a prior run). **Staleness flag:** this table still reports **`974`** daily history files (`2026-05-27` to `2026-12-23`), while the latest run reports **`981`** daily files.
+
 | Metric | Value | Source File & Field |
 |---|---:|---|
 | Master securities | 981 | `data/derived/equity-panel-stats.json → read_only_sources.master_total_securities` |
@@ -31,6 +33,8 @@ Missing daily files for 6 master equities (`data/derived/equity-panel-stats.json
 
 ## 2. Data Semantics
 
+`generated_from_run`: `UNKNOWN locally` (`data/derived/equity-panel-stats.json`, `correlation-robustness.json`, and `capacity-universe.json` are absent from local `data/derived/`; consolidated from a prior run).
+
 - **`status: "active"` does NOT mean trading.** `27` equities carry `status: "active"` in `master.json` while having `bar_count === 0` (`data/derived/equity-panel-stats.json → aggregates.active_empty_equity_count`, `active_empty_equities[]`).
   - Recorded symbols (`equity-panel-stats.json → active_empty_equities[].symbol`): `CEL`, `CPPL`, `DAFL`, `DMNL`, `GSL`, `HABITAT`, `HAMS`, `HHEL`, `HIMRPL`, `HPHL`, `IME`, `JAGDAMBA`, `KPL`, `LEHCL`, `LTPL`, `MADAME`, `NATIL`, `NKHCL`, `PENL`, `PMIL`, `PUWA`, `RJCL`, `SEEL`, `SHAURYA`, `SHP`, `SNPL`, `TPHSL`.
   - These represent recent/pending IPOs (not yet trading in the history endpoint). **Operational rule:** derive tradability from recorded price bars, never from `master.json` `status`. Note: exact IPO/listing dates confirming each of the 27 are **OPEN** (not stored in `data/derived/*.json`).
@@ -44,6 +48,8 @@ Missing daily files for 6 master equities (`data/derived/equity-panel-stats.json
 ---
 
 ## 3. Correlation (Balanced Panel Only)
+
+`generated_from_run`: `UNKNOWN locally` (`data/derived/correlation-robustness.json` and `data/derived/correlation-matrix.json` are absent from local `data/derived/`; consolidated from a prior run).
 
 Cite **only** the balanced-panel result (`variant_b_balanced_panel`) as the valid correlation matrix and ENB estimate. Unlike pairwise-intersection matrices, it uses one shared date set across all 219 equities and is strictly positive-definite (PSD).
 
@@ -73,6 +79,8 @@ Cite **only** the balanced-panel result (`variant_b_balanced_panel`) as the vali
 
 ## 4. Invalid Results — UNUSABLE
 
+`generated_from_run`: `UNKNOWN locally` (`data/derived/correlation-robustness.json` is absent from local `data/derived/`; consolidated from a prior run).
+
 ### Post-`2026-07-23` Schema-Break Split — **UNUSABLE**
 Do **not** cite the post-`2026-07-23` split as a regime-shift or decorrelation finding. It is severely rank-deficient by construction.
 
@@ -88,6 +96,8 @@ Do **not** cite the post-`2026-07-23` split as a regime-shift or decorrelation f
 ---
 
 ## 5. Liquidity
+
+`generated_from_run`: `UNKNOWN locally` (`data/derived/capacity-universe.json`, `correlation-matrix.json`, and `correlation-robustness.json` are absent from local `data/derived/`; consolidated from a prior run).
 
 Turnover is sourced exclusively from `data/prices/*.json` (143 files, `2026-05-27` to `2026-12-23`, deduplicated by `symbol|trading_date`, `capacity-universe.json → read_only_sources`). All 219 equities in the `bar_count >= 750` universe have positive median daily turnover (`0` excluded, `capacity-universe.json → universe_summary.eligible_with_positive_turnover`, `.excluded_count`).
 
@@ -120,6 +130,8 @@ Pairs ranked with `n_obs >= 500` (`correlation-matrix.json → universe.pairs_wi
 
 ## 6. Capacity
 
+`generated_from_run`: `UNKNOWN locally` (`data/derived/capacity-universe.json` is absent from local `data/derived/`; consolidated from a prior run).
+
 Equal-weight portfolio sizing rule: largest integer `k` such that every included name satisfies `max_position_at_5pct_adv >= target_portfolio_size_rs / k` (`data/derived/capacity-universe.json → portfolios[].sizing_rule`). ENB is recomputed on the balanced-panel common date intersection of **only** each liquid subset.
 
 | Tier | Names kept | Equal-weight slot (Rs) | Binding name (`5% ADV`) | `n_obs` common (`range`) | Achievable ENB | ENB retained vs 47.6264 | Eigenvalue validity | p10 stress pass / fail (fail %) | Sector HHI |
@@ -146,6 +158,8 @@ Source fields (all in `data/derived/capacity-universe.json → portfolios[]`): `
 
 ## 7. The Margin Interaction *(Measured Inference — NOT a Verified Rule)*
 
+`generated_from_run`: `UNKNOWN locally` (`data/derived/capacity-universe.json` is absent from local `data/derived/`; consolidated from a prior run).
+
 **Measured inference (not a verified broker/SEBON rule):** forced liquidation of leveraged positions into thin names is self-adverse.
 
 Measured inputs supporting this inference:
@@ -157,6 +171,8 @@ Measured inputs supporting this inference:
 ---
 
 ## 8. OPEN
+
+`generated_from_run`: `2026-12-29T13:52:10.945Z` (status reviewed against local `data/derived/price-adjusted-notices.json` `TRIAL-0010` and `data/derived/adjustment-determination.json` `2026-12-29T11:01:25.256Z`; prior panel/correlation/capacity JSONs absent locally).
 
 All items below are unverified or not yet archived in `data/derived/*.json`:
 
@@ -171,9 +187,11 @@ All items below are unverified or not yet archived in `data/derived/*.json`:
 
 ---
 
-## 9. Exchange Price-Adjusted Notices (`TRIAL-0008`)
+## 9. Exchange Price-Adjusted Notices (`TRIAL-0008`, `TRIAL-0009`, `TRIAL-0010`)
 
-Source: `data/derived/price-adjusted-notices.json` (generated read-only by `scripts/parse-price-adjusted.ts` from `data/calendar/corporate-actions.json`; registered and recorded as `TRIAL-0008` in `docs/TRIALS.jsonl`). No adjustment formula has been written into any config.
+`generated_from_run`: `2026-12-29T13:52:10.945Z` (`data/derived/price-adjusted-notices.json`, `schema_version: "1.2"`, `TRIAL-0010`; `MARGINAL` cross-reference from `data/derived/adjustment-determination.json`, `generated_at: "2026-12-29T11:01:25.256Z"`, `schema_version: "1.6"`, `TRIAL-0007`).
+
+Source: `data/derived/price-adjusted-notices.json` (generated read-only by `scripts/parse-price-adjusted.ts` from `data/calendar/corporate-actions.json`; registered and recorded as `TRIAL-0008`, `TRIAL-0009`, and `TRIAL-0010` in `docs/TRIALS.jsonl`). No adjustment formula has been written into any config, and no ledger row has been rewritten.
 
 - **Evidence tier:** **`SOURCE_CONFIRMED`** — verbatim NEPSE exchange notice text mirrored via ShareHub (`https://sharehubnepal.com/data/api/v1/announcement`), **NOT** the official `nepalstock.com` host. Do **not** upgrade this tier without official-host verification (`price-adjusted-notices.json → evidence_tier`).
 
@@ -182,8 +200,32 @@ Source: `data/derived/price-adjusted-notices.json` (generated read-only by `scri
 | **Bonus adjustment formula** | `round(previous_close_rs / (1 + bonus_pct / 100), 2)` matches `adjusted_price_rs` within `Rs 0.01` for **`171 / 171`** (`100.00%`, `0` non-exact) | **CONFIRMED** (`SOURCE_CONFIRMED`, ShareHub mirror — NOT official host) | `bonus_formula_test.n_parsed`, `.n_exact`, `.n_non_exact` |
 | **Rights subscription & ratio direction** | `sub = (adjusted_price_rs * (1 + R) - previous_close_rs) / R`: **FORWARD** (`R = rights_pct / 100`) yields **`16 / 16`** within `Rs 1` of **`Rs 100`** (`min 99.988`, `median 100`, `max 100.01`). **REVERSE** (`R = 100 / rights_pct`) is **refuted** by impossible negative values (`min -113.3635`, `median 141.9625`, `max 369.0547`; only `5/16` within `Rs 1` of `Rs 100`). | **CONFIRMED** (`Rs 100`, FORWARD direction) | `rights_subscription_solve.clustering_direction`, `.forward_R_rights_pct_over_100`, `.reverse_R_100_over_rights_pct` |
 | **Mutual fund cash dividend** | All `17 / 17` `CASH_ONLY` notices are mutual funds (`GIBF1`, `H8020`, `LUK`, `SFMF`, `NICGF`, `NMB50`, `NMBHF1`, `SAEF`, `PSF`, `KEF`, `NICBF`, `SIGS2`): cash **subtracted** (`adjusted_equals_prev: 0`, `adjusted_lower_than_prev: 17`), implied face value **`Rs 10`** (`min = p25 = median = p75 = max = 10`, `17 / 17`). | **CONFIRMED** (`SOURCE_CONFIRMED`, mutual funds only) | `cash_only_reference_test.n_parsed`, `.adjusted_equals_prev_count`, `.adjusted_lower_than_prev_count`, `.implied_face_value_summary` |
-| **Equity cash dividend treatment** | **Zero** `CASH_ONLY` equity notices (`0 / 17`), **zero** combined (`bonus + cash` or `bonus + rights`) parsed notices (`0 / 205`). | **UNRESOLVED** (rests on price-side `COMBINED` evidence only) | `cash_only_reference_test.rows[]`, `notices[]` |
+| **Equity cash dividend treatment (`TRIAL-0009`, `TRIAL-0010`)** | Joining all `171` parsed `BONUS` notices to `corporate-actions.json` `dividend_announcement` (`147` `nearest_120d_prior`, `24` unmatched, `12` missing ledger pct, `4` excluded bonus mismatch): Group A (`cash == 0` control) `n=3` (`3/3` both); Group B (`is_tax_cover`, uninformative) `n=83` (`83/83` bonus-only, `0/83` bonus+cash); **Group C (decisive, `cash > 0 && !is_tax_cover`) `n=45` (`42` with `cash > 1%`): `45 / 45` fit bonus-only, `0 / 45` fit bonus+cash.** Discrimination margin vs `Rs 0.01` tolerance: `bonus_only_abs_diff_rs` is `0.00` on every row (`min=p25=median=p75=max=0`); `bonus_cash_abs_diff_rs` across all `45` has `min Rs 0.03` (`3×`, `NHDL 2022-12-23`, `cash=0.0263%`), `p25 Rs 4.33` (`433×`), `median Rs 6.02` (`602×`), `p75 Rs 9.53` (`953×`), `max Rs 25.32` (`2532×`) — for `cash > 1%` (`n=42`), `min Rs 1.18` (`118×`, `NICA 2023-10-02`), and `SANIMA` (`cash=0.98%`) sits at `Rs 0.89` (`89×`, ~`90×` tolerance). | **CONFIRMED bonus-only** (cash **NOT** subtracted; `SOURCE_CONFIRMED`, ShareHub mirror — NOT official host) | `bonus_ledger_cash_test.groups`, `.group_C_discrimination_margin`, `.verdict` |
 | **Notice coverage & truncation** | **`205 / 511`** parsed with Rs values (`40.12%`): `BONUS: 171`, `RIGHTS: 16`, `CASH_ONLY: 17`, `UNSPECIFIED_PCT: 1` (`ALICL` `2022-09-18`), `UNPARSED_NO_RS: 306`. Per-year parsed/total: `2022`: `31/80`, `2023`: `77/127`, `2024`: `35/102`, **`2025`: `2/120` (`1.7%`)**, `2026`: `60/82`. | **Upstream truncation** (all `306 / 306` truncated at exactly `1000` chars; `0 / 306` carry `attachment_url`) | `matched_notice_count`, `counts_by_kind`, `date_span_all_matched`, `date_span_parsed_with_rs` |
 
 - **Truncation probe (read-only, 1 announcement page re-fetched fresh):** `https://sharehubnepal.com/data/api/v1/announcement?Page=19&Size=100` for `UAIL` (`2026-02-26`, `Price Adjusted - United Ajod Insurance Limited (UAIL)`) returned HTTP `200`, `details.length === 1000`, byte-for-byte **identical** to the stored truncated copy (`attachmentUrl: null`). All `306 / 306` `UNPARSED_NO_RS` entries sit at exactly `1000` characters with `0 / 306` `attachment_url` values, so neither a re-crawl nor ShareHub `attachment_url` PDFs recover them.
+
+### Match-Ambiguity Audit (`TRIAL-0010`)
+
+- **All `147` `nearest_120d_prior` matches** — candidate `dividend_announcement` count inside the `120`-day prior window (`bonus_ledger_cash_test.match_ambiguity.all_nearest_120d_prior`):
+  - Histogram: `1`: **`78`**, `2`: **`62`**, `3`: **`6`**, `5`: **`1`** → **`78` unambiguous**, **`69` with `>= 2` raw entries**.
+  - Crucially, **only `1 / 147`** (`MANDU`, `2026-08-20`, already in `EXCLUDED_BONUS_MISMATCH`) has `>= 2` candidates carrying non-null `bonus_pct`/`cash_pct`; the other `68` contain blank (`null`) secondary announcement rows.
+- **Group C (`n=45`) ambiguity split** (`bonus_ledger_cash_test.match_ambiguity.group_C_genuine_cash_decisive`):
+  - **`n_unambiguous = 21`** (`count === 1`): **`21 / 21` fit bonus-only**, **`0 / 21` fit bonus+cash** → verdict **`CONFIRMED_BONUS_ONLY_INDEPENDENT_OF_MATCH_AMBIGUITY`** (`n >= 10`).
+  - **`n_ambiguous = 24`** (`count >= 2`, **`0 / 24`** have a second non-null `bonus_pct`/`cash_pct` candidate): **`24 / 24` fit bonus-only**, **`0 / 24` fit bonus+cash**.
+
+### Ledger-Defect Taxonomy (`TRIAL-0010`)
+
+Read-only classification; **`data/calendar/corporate-actions.json` is never rewritten** (`ledger_rewritten: false`). Programmatic `SWAPPED_FIELDS` scan across all **`147`** matched rows (`|ledger_bonus + ledger_cash - ledger_total| <= 1e-4` AND `|notice_bonus - ledger_cash| <= 1e-6` AND `|ledger_bonus - ledger_cash| > 1e-6`) detected **`1 / 147`** (`SAMAJ`, `2023-08-04`).
+
+| Defect Class | Symbol | Date (Notice / Book Closure) | Ledger Values | Notice / Price-Side Evidence | Source |
+|---|---|---|---|---|---|
+| **`MISSING_BONUS`** | `MANDU` | `2026-08-20` / `2026-08-21` | `bonus=0%`, `cash=12%`, `total=12%` (`FY 2082/2083`) | Notice states `10%` Bonus shares (`Rs.840 → Rs.763.64`); price-side `HIGH` conf (`ratio=1.09999476`, `implied_k=10`, `diff=0.000005`). | `price-adjusted-notices.json` + `adjustment-determination.json` |
+| **`MARGINAL`** | `GBIME` | `—` / `2026-09-21` | `bonus=4%`, `cash=6%` (`FY 2082/2083`) | Price-side `LOW` conf (`diff=0.000457` vs `0.0005` tol, `implied_k=1`) on duplicate snapshot row (`2026-09-21`); next session matches exact `4%` bonus (`250.87` vs `250.8654`). | `adjustment-determination.json → ledger_defect_detector` |
+| **`SWAPPED_FIELDS`** | `SAMAJ` | `2023-08-04` | `bonus=0.75%`, `cash=14.25%`, `total=15%` (`FY 2078/2079`) | Programmatic hit (`1/147`): `0.75 + 14.25 = 15`, notice states `14.25%` Bonus shares (`Rs.74.9 → Rs.65.56`), matching `ledger_cash_pct`. | `price-adjusted-notices.json → ledger_defect_taxonomy` |
+| **`REVISED_BONUS`** | `ACLBSL` | `2022-03-30` | `bonus=21%`, `cash=0%`, `total=21%` (`FY 2077/2078`) | Notice adjusts on `19.6206318%` Bonus shares (`Rs.1,336 → Rs.1,116.86`). | `price-adjusted-notices.json → ledger_defect_taxonomy` |
+
+- *Separately excluded precision difference (not one of the four named defects):* `SMFDB` (`2023-06-04`, FY `2078/2079`, ledger `bonus=13.5628%` vs notice `13.562753%`, `abs_bonus_diff=0.000047`).
+
+
 
