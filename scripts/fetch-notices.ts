@@ -4,6 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FETCH_TIMEOUT_MS = 20_000;
+const MAX_PAGES = 120;
+const PAGE_SLEEP_MS = 400;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 type NoticeCategory = 'kyc' | 'circular' | 'directive' | 'holiday' | 'other';
 type NoticeSourceName = 'sebon' | 'cdsc' | 'nepalstock';
@@ -14,6 +20,7 @@ interface SourceFetchResult {
   raw_sha256: string | null;
   error?: string | null;
   extracted_count?: number;
+  appended_count?: number;
 }
 
 interface NoticeRecord {
@@ -44,6 +51,7 @@ interface NoticeEndpointSpec {
   url: string;
   defaultCategory: NoticeCategory;
   kind: 'sebon-notices' | 'sebon-circulars' | 'cdsc-news' | 'cdsc-circulars' | 'nepse-home';
+  paginated: boolean;
 }
 
 const ENDPOINTS: NoticeEndpointSpec[] = [
@@ -52,30 +60,35 @@ const ENDPOINTS: NoticeEndpointSpec[] = [
     url: 'https://sebon.gov.np/notices',
     defaultCategory: 'other',
     kind: 'sebon-notices',
+    paginated: true,
   },
   {
     source: 'sebon',
     url: 'https://sebon.gov.np/circulars',
     defaultCategory: 'circular',
     kind: 'sebon-circulars',
+    paginated: true,
   },
   {
     source: 'cdsc',
     url: 'https://cdsc.com.np/Home/news',
     defaultCategory: 'other',
     kind: 'cdsc-news',
+    paginated: false,
   },
   {
     source: 'cdsc',
     url: 'https://cdsc.com.np/circulars',
     defaultCategory: 'circular',
     kind: 'cdsc-circulars',
+    paginated: false,
   },
   {
     source: 'nepalstock',
     url: 'https://www.nepalstock.com/',
     defaultCategory: 'other',
     kind: 'nepse-home',
+    paginated: false,
   },
 ];
 
@@ -297,12 +310,46 @@ function parseCdscTable(html: string, spec: NoticeEndpointSpec): NoticeRecord[] 
   return records;
 }
 
-function noticeKey(n: Pick<NoticeRecord, 'source' | 'url' | 'raw_title_verbatim'>): string {
-  return `${n.source}|${n.url}|${n.raw_title_verbatim}`;
+function normalizeNoticeUrlForKey(url: string): string {
+  try {
+    const parsed = new URL(url);
+    // Strip pagination query if a row ever fell back to a listing page URL.
+    if (/^\/(?:notices|circulars)\/?$/i.test(parsed.pathname) && parsed.searchParams.has('page')) {
+      parsed.searchParams.delete('page');
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
 }
 
-function loadPriorNotices(noticesDir: string, targetDate: string): NoticeRecord[] {
-  if (!existsSync(noticesDir)) return [];
+function noticeKey(n: Pick<NoticeRecord, 'source' | 'url' | 'raw_title_verbatim'>): string {
+  return `${n.source}|${normalizeNoticeUrlForKey(n.url)}|${n.raw_title_verbatim}`;
+}
+
+function paginatedUrl(baseUrl: string, page: number): string {
+  return page === 1 ? baseUrl : `${baseUrl}?page=${page}`;
+}
+
+function discoverMaxPage(html: string, baseUrl: string): number {
+  const escaped = baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`${escaped}\\?page=(\\d+)`, 'gi');
+  let maxPage = 1;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) !== null) {
+    const n = Number.parseInt(m[1], 10);
+    if (Number.isFinite(n) && n > maxPage && n <= MAX_PAGES) {
+      maxPage = n;
+    }
+  }
+  return maxPage;
+}
+
+function loadPriorState(
+  noticesDir: string,
+  targetDate: string,
+): { notices: NoticeRecord[]; priorSourceUrls: Set<string> } {
+  if (!existsSync(noticesDir)) return { notices: [], priorSourceUrls: new Set() };
   const priorFiles = readdirSync(noticesDir)
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
     .map((f) => f.replace(/\.json$/, ''))
@@ -311,9 +358,17 @@ function loadPriorNotices(noticesDir: string, targetDate: string): NoticeRecord[
 
   const merged: NoticeRecord[] = [];
   const seen = new Set<string>();
+  const priorSourceUrls = new Set<string>();
   for (const dateStr of priorFiles) {
     try {
       const parsed = JSON.parse(readFileSync(path.join(noticesDir, `${dateStr}.json`), 'utf8')) as Partial<NoticeSnapshotFile>;
+      if (Array.isArray(parsed.sources)) {
+        for (const s of parsed.sources) {
+          if (s && typeof s.url === 'string' && typeof s.http_status === 'number' && s.http_status >= 200 && s.http_status < 300) {
+            priorSourceUrls.add(s.url);
+          }
+        }
+      }
       if (!Array.isArray(parsed.notices)) continue;
       for (const n of parsed.notices) {
         if (!n || typeof n.raw_title_verbatim !== 'string' || typeof n.source !== 'string' || typeof n.url !== 'string') {
@@ -328,7 +383,11 @@ function loadPriorNotices(noticesDir: string, targetDate: string): NoticeRecord[
       // Skip unreadable prior snapshot without fabricating data.
     }
   }
-  return merged;
+  return { notices: merged, priorSourceUrls };
+}
+
+function loadPriorNotices(noticesDir: string, targetDate: string): NoticeRecord[] {
+  return loadPriorState(noticesDir, targetDate).notices;
 }
 
 async function fetchHtml(
@@ -365,94 +424,193 @@ async function main(): Promise<void> {
   const outPath = path.join(noticesDir, `${targetDate}.json`);
 
   // Append-only across days: retain every past notice verbatim.
-  const notices = loadPriorNotices(noticesDir, targetDate);
+  const { notices, priorSourceUrls } = loadPriorState(noticesDir, targetDate);
   const seenKeys = new Set<string>(notices.map(noticeKey));
 
   const sources: SourceFetchResult[] = [];
   const gaps: string[] = [];
+  const endpointStats: Array<{
+    source: NoticeSourceName;
+    base_url: string;
+    paginated: boolean;
+    pages_fetched: number;
+    max_page_discovered: number;
+    extracted_total: number;
+    appended_total: number;
+  }> = [];
   let succeededCount = 0;
   let newlyAdded = 0;
 
   for (const spec of ENDPOINTS) {
-    const res = await fetchHtml(spec.url);
-    const rawSha256 = res.bytes && res.bytes.length > 0 ? sha256HexBytes(res.bytes) : null;
+    const stat = {
+      source: spec.source,
+      base_url: spec.url,
+      paginated: spec.paginated,
+      pages_fetched: 0,
+      max_page_discovered: 1,
+      extracted_total: 0,
+      appended_total: 0,
+    };
+    endpointStats.push(stat);
 
-    if (!res.ok || !res.bytes || res.bytes.length === 0) {
-      const error = res.error ?? 'empty response';
+    let endpointSucceeded = false;
+    let maxPageHint = 1;
+    const pageCap = spec.paginated ? MAX_PAGES : 1;
+
+    for (let page = 1; page <= pageCap; page++) {
+      if (spec.paginated && page > 1) {
+        await sleep(PAGE_SLEEP_MS);
+      }
+      const pageUrl = spec.paginated ? paginatedUrl(spec.url, page) : spec.url;
+      const res = await fetchHtml(pageUrl);
+      const rawSha256 = res.bytes && res.bytes.length > 0 ? sha256HexBytes(res.bytes) : null;
+      stat.pages_fetched++;
+
+      if (!res.ok || !res.bytes || res.bytes.length === 0) {
+        const error = res.error ?? 'empty response';
+        sources.push({
+          url: pageUrl,
+          http_status: res.status,
+          raw_sha256: rawSha256,
+          error,
+          extracted_count: 0,
+          appended_count: 0,
+        });
+        gaps.push(`${pageUrl}: ${error}`);
+        break;
+      }
+
+      const html = res.bytes.toString('utf8');
+      if (spec.kind === 'nepse-home') {
+        // nepalstock.com serves a client-rendered Angular shell without server-rendered notices.
+        const error = 'Client-rendered SPA shell returned; server-rendered notice listings unavailable without headless browser/WASM session.';
+        sources.push({
+          url: pageUrl,
+          http_status: res.status,
+          raw_sha256: rawSha256,
+          error,
+          extracted_count: 0,
+          appended_count: 0,
+        });
+        gaps.push(`${pageUrl}: ${error}`);
+        break;
+      }
+
+      if (spec.paginated) {
+        const discovered = discoverMaxPage(html, spec.url);
+        if (discovered > maxPageHint) maxPageHint = discovered;
+        stat.max_page_discovered = maxPageHint;
+      }
+
+      let extracted: NoticeRecord[] = [];
+      try {
+        extracted =
+          spec.kind === 'sebon-notices' || spec.kind === 'sebon-circulars'
+            ? parseSebonTable(html, spec)
+            : parseCdscTable(html, spec);
+      } catch (err) {
+        const error = `Parse error: ${err instanceof Error ? err.message : String(err)}`;
+        sources.push({
+          url: pageUrl,
+          http_status: res.status,
+          raw_sha256: rawSha256,
+          error,
+          extracted_count: 0,
+          appended_count: 0,
+        });
+        gaps.push(`${pageUrl}: ${error}`);
+        break;
+      }
+
+      if (extracted.length === 0) {
+        if (page === 1) {
+          const error = 'No notice rows matched expected HTML structure.';
+          sources.push({
+            url: pageUrl,
+            http_status: res.status,
+            raw_sha256: rawSha256,
+            error,
+            extracted_count: 0,
+            appended_count: 0,
+          });
+          gaps.push(`${pageUrl}: ${error}`);
+        } else {
+          sources.push({
+            url: pageUrl,
+            http_status: res.status,
+            raw_sha256: rawSha256,
+            error: null,
+            extracted_count: 0,
+            appended_count: 0,
+          });
+        }
+        break;
+      }
+
+      endpointSucceeded = true;
+      let appendedOnPage = 0;
+      for (const record of extracted) {
+        const key = noticeKey(record);
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        notices.push(record);
+        appendedOnPage++;
+        newlyAdded++;
+      }
+
+      stat.extracted_total += extracted.length;
+      stat.appended_total += appendedOnPage;
+
       sources.push({
-        url: spec.url,
+        url: pageUrl,
         http_status: res.status,
         raw_sha256: rawSha256,
-        error,
-        extracted_count: 0,
+        error: null,
+        extracted_count: extracted.length,
+        appended_count: appendedOnPage,
       });
-      gaps.push(`${spec.url}: ${error}`);
-      continue;
+
+      if (!spec.paginated) break;
+
+      // Stop on zero new rows unless a higher discovered page has never been fetched in prior runs.
+      let hasUnfetchedLaterPage = false;
+      for (let p = page + 1; p <= maxPageHint; p++) {
+        if (!priorSourceUrls.has(paginatedUrl(spec.url, p))) {
+          hasUnfetchedLaterPage = true;
+          break;
+        }
+      }
+      if (appendedOnPage === 0 && !hasUnfetchedLaterPage) break;
+      if (page >= maxPageHint) break;
     }
 
-    const html = res.bytes.toString('utf8');
-    if (spec.kind === 'nepse-home') {
-      // nepalstock.com serves a client-rendered Angular shell without server-rendered notices.
-      const error = 'Client-rendered SPA shell returned; server-rendered notice listings unavailable without headless browser/WASM session.';
-      sources.push({
-        url: spec.url,
-        http_status: res.status,
-        raw_sha256: rawSha256,
-        error,
-        extracted_count: 0,
-      });
-      gaps.push(`${spec.url}: ${error}`);
-      continue;
-    }
+    if (endpointSucceeded) succeededCount++;
+  }
 
-    let extracted: NoticeRecord[] = [];
-    try {
-      extracted =
-        spec.kind === 'sebon-notices' || spec.kind === 'sebon-circulars'
-          ? parseSebonTable(html, spec)
-          : parseCdscTable(html, spec);
-    } catch (err) {
-      const error = `Parse error: ${err instanceof Error ? err.message : String(err)}`;
-      sources.push({
-        url: spec.url,
-        http_status: res.status,
-        raw_sha256: rawSha256,
-        error,
-        extracted_count: 0,
-      });
-      gaps.push(`${spec.url}: ${error}`);
-      continue;
+  const bySourceSummary: Record<
+    string,
+    { unique_notices: number; ad_dated_count: number; newest_ad_date: string | null; bs_or_non_ad_count: number }
+  > = {};
+  for (const n of notices) {
+    if (!bySourceSummary[n.source]) {
+      bySourceSummary[n.source] = {
+        unique_notices: 0,
+        ad_dated_count: 0,
+        newest_ad_date: null,
+        bs_or_non_ad_count: 0,
+      };
     }
-
-    if (extracted.length === 0) {
-      const error = 'No notice rows matched expected HTML structure.';
-      sources.push({
-        url: spec.url,
-        http_status: res.status,
-        raw_sha256: rawSha256,
-        error,
-        extracted_count: 0,
-      });
-      gaps.push(`${spec.url}: ${error}`);
-      continue;
+    const bucket = bySourceSummary[n.source];
+    bucket.unique_notices++;
+    const adCandidate = n.ad_date ?? n.published_date ?? null;
+    if (adCandidate && /^\d{4}-\d{2}-\d{2}$/.test(adCandidate) && Number(adCandidate.slice(0, 4)) < 2050) {
+      bucket.ad_dated_count++;
+      if (!bucket.newest_ad_date || adCandidate > bucket.newest_ad_date) {
+        bucket.newest_ad_date = adCandidate;
+      }
+    } else if (n.bs_date_raw || (adCandidate && Number(adCandidate.slice(0, 4)) >= 2050)) {
+      bucket.bs_or_non_ad_count++;
     }
-
-    succeededCount++;
-    for (const record of extracted) {
-      const key = noticeKey(record);
-      if (seenKeys.has(key)) continue;
-      seenKeys.add(key);
-      notices.push(record);
-      newlyAdded++;
-    }
-
-    sources.push({
-      url: spec.url,
-      http_status: res.status,
-      raw_sha256: rawSha256,
-      error: null,
-      extracted_count: extracted.length,
-    });
   }
 
   const complete = gaps.length === 0;
@@ -471,16 +629,22 @@ async function main(): Promise<void> {
 
   writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log(
-    JSON.stringify({
-      status,
-      complete,
-      date: targetDate,
-      sources_ok: succeededCount,
-      sources_total: ENDPOINTS.length,
-      notices_total: notices.length,
-      newly_added: newlyAdded,
-      path: `data/notices/${targetDate}.json`,
-    }),
+    JSON.stringify(
+      {
+        status,
+        complete,
+        date: targetDate,
+        sources_ok: succeededCount,
+        sources_total: ENDPOINTS.length,
+        notices_total: notices.length,
+        newly_added: newlyAdded,
+        by_source: bySourceSummary,
+        endpoints: endpointStats,
+        path: `data/notices/${targetDate}.json`,
+      },
+      null,
+      2,
+    ),
   );
   process.exit(0);
 }
