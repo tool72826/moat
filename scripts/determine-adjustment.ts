@@ -1493,6 +1493,7 @@ function main(): void {
   }
 
   const LEDGER_DEFECT_TOLERANCE = 0.0005;
+  const LEDGER_DEFECT_HIGH_CONF_TOL = 0.00005;
   const BONUS_CONFIRM_TOLERANCE_RS = 0.01;
 
   interface RefPriceCheckRow {
@@ -1506,8 +1507,23 @@ function main(): void {
     book_closure_date: string;
     k0_date: string;
     prev_date: string | null;
+    prev_schema_version: string | null;
+    k0_schema_version: string | null;
+    schema_differs: boolean;
+    calendar_index_distance: number | null;
+    calendar_days_between: number | null;
+    estimated_trading_session_distance: number | null;
+    duplicate_snapshot_row: boolean;
+    next_session_date: string | null;
+    next_session_prev_close: number | null;
+    next_session_matches_bonus_only_0_01: boolean | null;
     bonus_pct: number | null;
     cash_pct: number | null;
+    right_share_ratio_raw: string | null;
+    rights_R_forward: number | null;
+    rights_R_reverse: number | null;
+    rights_sub_forward: number | null;
+    rights_sub_reverse: number | null;
     close_prior: number | null;
     prev_close_recorded: number | null;
     close_k0: number | null;
@@ -1522,6 +1538,7 @@ function main(): void {
     suspected_unrecorded_bonus: boolean;
     implied_bonus_k: number | null;
     implied_bonus_ratio_diff: number | null;
+    ledger_defect_confidence: 'HIGH' | 'LOW' | null;
     recorded_pct_change: number | null;
     pct_change_field: string | null;
     computed_pct_change: number | null;
@@ -1544,18 +1561,54 @@ function main(): void {
       ev.bc_anchor_date > SCHEMA_BREAK_DATE,
   );
 
+  const countMonFriUtcDaysExclusiveStart = (startIso: string, endIso: string): number => {
+    const start = new Date(`${startIso}T00:00:00Z`).getTime();
+    const end = new Date(`${endIso}T00:00:00Z`).getTime();
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return 0;
+    let count = 0;
+    for (let t = start + 86400000; t <= end; t += 86400000) {
+      const dow = new Date(t).getUTCDay();
+      // Matches data/prices/ Mon-Fri UTC file-date convention (Sun:1 Mon:20 Tue:30 Wed:31 Thu:29 Fri:28 Sat:4).
+      if (dow >= 1 && dow <= 5) count++;
+    }
+    return count;
+  };
+
   const refCheckRowsAll: RefPriceCheckRow[] = [];
   for (const ev of windowEligiblePost) {
     const k0Date = ev.bc_anchor_date!;
     const anchorIdx = findFirstSessionOnOrAfter(calendar, k0Date);
-    const prevDate = anchorIdx > 0 ? calendar[anchorIdx - 1] : null;
+    const prevIdx = anchorIdx > 0 ? anchorIdx - 1 : -1;
+    const prevDate = prevIdx >= 0 ? calendar[prevIdx] : null;
+    const nextDate = anchorIdx + 1 < calendar.length ? calendar[anchorIdx + 1] : null;
     const symPriceMap = bars.pricesRowBySymbolDate.get(ev.symbol);
     const k0Row = symPriceMap?.get(k0Date) ?? null;
     const prevRow = prevDate ? (symPriceMap?.get(prevDate) ?? null) : null;
+    const nextRow = nextDate ? (symPriceMap?.get(nextDate) ?? null) : null;
 
     const closePrior = prevRow?.close ?? null;
     const prevCloseRec = k0Row?.prev_close ?? null;
     const closeK0 = k0Row?.close ?? null;
+    const prevSchema = prevRow?.schema_version ?? null;
+    const k0Schema = k0Row?.schema_version ?? null;
+    const schemaDiffers = prevSchema !== null && k0Schema !== null && prevSchema !== k0Schema;
+    const calIndexDistance = prevIdx >= 0 ? anchorIdx - prevIdx : null;
+    const calDaysBetween = prevDate
+      ? Math.round(
+          (new Date(`${k0Date}T00:00:00Z`).getTime() - new Date(`${prevDate}T00:00:00Z`).getTime()) /
+            86400000,
+        )
+      : null;
+    const estTradingDist = prevDate ? countMonFriUtcDaysExclusiveStart(prevDate, k0Date) : null;
+    const duplicateSnapshotRow =
+      prevRow !== null &&
+      k0Row !== null &&
+      prevRow.close !== null &&
+      k0Row.close !== null &&
+      prevRow.prev_close !== null &&
+      k0Row.prev_close !== null &&
+      prevRow.close === k0Row.close &&
+      prevRow.prev_close === k0Row.prev_close;
 
     let adjustment: number | null = null;
     let ratioPriorOverPrev: number | null = null;
@@ -1565,9 +1618,31 @@ function main(): void {
     let expectedPcBonusOnly: number | null = null;
     let pcVsBonusOnlyAbsDiff: number | null = null;
     let matchesBonusOnly001: boolean | null = null;
+    let nextMatchesBonusOnly001: boolean | null = null;
     let suspectedUnrecordedBonus = false;
     let impliedBonusK: number | null = null;
     let impliedBonusRatioDiff: number | null = null;
+    let ledgerDefectConfidence: 'HIGH' | 'LOW' | null = null;
+
+    let rightsRFwd: number | null = null;
+    let rightsRRev: number | null = null;
+    let rightsSubFwd: number | null = null;
+    let rightsSubRev: number | null = null;
+    if (
+      ev.event_class === 'RIGHTS_ONLY' &&
+      ev.rights_parsed?.parse_ok &&
+      ev.rights_parsed.parsed_existing !== null &&
+      ev.rights_parsed.parsed_new !== null &&
+      ev.rights_parsed.parsed_existing > 0 &&
+      ev.rights_parsed.parsed_new > 0
+    ) {
+      rightsRFwd = ev.rights_parsed.parsed_new / ev.rights_parsed.parsed_existing;
+      rightsRRev = ev.rights_parsed.parsed_existing / ev.rights_parsed.parsed_new;
+      if (closePrior !== null && prevCloseRec !== null) {
+        rightsSubFwd = round((prevCloseRec * (1 + rightsRFwd) - closePrior) / rightsRFwd, 4);
+        rightsSubRev = round((prevCloseRec * (1 + rightsRRev) - closePrior) / rightsRRev, 4);
+      }
+    }
 
     if (closePrior !== null && prevCloseRec !== null && prevCloseRec > 0) {
       adjustment = round(closePrior - prevCloseRec, 6)!;
@@ -1588,10 +1663,13 @@ function main(): void {
         expectedPcBonusOnly = round(closePrior / (1 + ev.bonus_pct / 100), 6);
         pcVsBonusOnlyAbsDiff = round(Math.abs(prevCloseRec - expectedPcBonusOnly!), 6);
         matchesBonusOnly001 = pcVsBonusOnlyAbsDiff! <= BONUS_CONFIRM_TOLERANCE_RS;
+        if (nextRow?.prev_close !== null && nextRow?.prev_close !== undefined) {
+          nextMatchesBonusOnly001 = Math.abs(nextRow.prev_close - expectedPcBonusOnly!) <= BONUS_CONFIRM_TOLERANCE_RS;
+        }
       }
 
       // Ledger-defect detector: ratio within 0.0005 of (1 + k/100) for integer k in 1..50, bonus_pct != k.
-      // NEVER rewrites bonus_pct.
+      // Confidence: HIGH if diff <= 0.00005, else LOW. NEVER rewrites bonus_pct.
       let bestK: number | null = null;
       let bestDiff = Infinity;
       const rawRatio = closePrior / prevCloseRec;
@@ -1607,6 +1685,7 @@ function main(): void {
         suspectedUnrecordedBonus = true;
         impliedBonusK = bestK;
         impliedBonusRatioDiff = round(bestDiff, 6);
+        ledgerDefectConfidence = bestDiff <= LEDGER_DEFECT_HIGH_CONF_TOL ? 'HIGH' : 'LOW';
       }
     }
 
@@ -1630,8 +1709,23 @@ function main(): void {
       book_closure_date: ev.book_closure_date,
       k0_date: k0Date,
       prev_date: prevDate,
+      prev_schema_version: prevSchema,
+      k0_schema_version: k0Schema,
+      schema_differs: schemaDiffers,
+      calendar_index_distance: calIndexDistance,
+      calendar_days_between: calDaysBetween,
+      estimated_trading_session_distance: estTradingDist,
+      duplicate_snapshot_row: duplicateSnapshotRow,
+      next_session_date: nextDate,
+      next_session_prev_close: nextRow?.prev_close ?? null,
+      next_session_matches_bonus_only_0_01: nextMatchesBonusOnly001,
       bonus_pct: ev.bonus_pct,
       cash_pct: ev.cash_pct,
+      right_share_ratio_raw: ev.rights_parsed?.raw_string ?? null,
+      rights_R_forward: rightsRFwd !== null ? round(rightsRFwd, 8) : null,
+      rights_R_reverse: rightsRRev !== null ? round(rightsRRev, 8) : null,
+      rights_sub_forward: rightsSubFwd,
+      rights_sub_reverse: rightsSubRev,
       close_prior: closePrior,
       prev_close_recorded: prevCloseRec,
       close_k0: closeK0,
@@ -1646,6 +1740,7 @@ function main(): void {
       suspected_unrecorded_bonus: suspectedUnrecordedBonus,
       implied_bonus_k: impliedBonusK,
       implied_bonus_ratio_diff: impliedBonusRatioDiff,
+      ledger_defect_confidence: ledgerDefectConfidence,
       recorded_pct_change: k0Row?.pct_change ?? null,
       pct_change_field: k0Row?.pct_change_field ?? null,
       computed_pct_change: computedPct,
@@ -1663,6 +1758,44 @@ function main(): void {
   const combinedLowerExactBonus = combinedLowerRows.filter((r) => r.matches_bonus_only_within_0_01 === true);
   const combinedLowerNonExact = combinedLowerRows.filter((r) => r.matches_bonus_only_within_0_01 === false);
   const ledgerDefectRows = refCheckRowsAll.filter((r) => r.suspected_unrecorded_bonus);
+
+  // Split 10 non-exact COMBINED LOWER rows by session_distance between prev_date and k0_date.
+  const nonExactDistGt1 = combinedLowerNonExact.filter(
+    (r) => (r.estimated_trading_session_distance ?? 0) > 1,
+  );
+  const nonExactDistEq1All = combinedLowerNonExact.filter(
+    (r) => (r.estimated_trading_session_distance ?? 0) === 1,
+  );
+  const nonExactDistEq1DupSnap = nonExactDistEq1All.filter((r) => r.duplicate_snapshot_row);
+  const nonExactDistEq1Clean = nonExactDistEq1All.filter((r) => !r.duplicate_snapshot_row);
+
+  // RIGHTS_ONLY post-2026-07-23 reference-based subscription price solve (forward vs reverse).
+  const rightsRefRows = refCheckRows.filter(
+    (r) => r.event_class === 'RIGHTS_ONLY' && r.rights_sub_forward !== null && r.rights_sub_reverse !== null,
+  );
+  const summarizeRightsSubs = (vals: number[]) => {
+    const within1OfMult10 = vals.filter((v) => Math.abs(v - Math.round(v / 10) * 10) <= 1.0).length;
+    return {
+      n: vals.length,
+      median: round(quantile(vals, 0.5), 4),
+      p25: round(quantile(vals, 0.25), 4),
+      p75: round(quantile(vals, 0.75), 4),
+      min: vals.length > 0 ? round(Math.min(...vals), 4) : null,
+      max: vals.length > 0 ? round(Math.max(...vals), 4) : null,
+      within_rs1_of_multiple_of_10: within1OfMult10,
+      verdict: vals.length < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+    };
+  };
+  const rightsForwardDist = summarizeRightsSubs(rightsRefRows.map((r) => r.rights_sub_forward!));
+  const rightsReverseDist = summarizeRightsSubs(rightsRefRows.map((r) => r.rights_sub_reverse!));
+  const rightsClusteringDirection =
+    rightsRefRows.length < MIN_CLASS_SAMPLE_SIZE
+      ? 'INCONCLUSIVE'
+      : rightsForwardDist.within_rs1_of_multiple_of_10 > rightsReverseDist.within_rs1_of_multiple_of_10
+        ? 'FORWARD (R = new/existing)'
+        : rightsReverseDist.within_rs1_of_multiple_of_10 > rightsForwardDist.within_rs1_of_multiple_of_10
+          ? 'REVERSE (R = existing/new)'
+          : 'TIED';
 
   const summarizeRefSubset = (rows: RefPriceCheckRow[]) => {
     const equalRows = rows.filter((x) => x.ref_case === 'EQUAL');
@@ -1721,9 +1854,9 @@ function main(): void {
   }
 
   const report = {
-    schema_version: '1.4',
+    schema_version: '1.5',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0005',
+    trial_id: 'TRIAL-0006',
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,
@@ -1822,11 +1955,14 @@ function main(): void {
       },
     },
     ledger_defect_detector: {
-      rule: 'close_prior / prev_close_recorded within 0.0005 of (1 + k/100) for integer k in 1..50, AND bonus_pct != k. Never rewrites bonus_pct.',
+      rule: 'close_prior / prev_close_recorded within 0.0005 of (1 + k/100) for integer k in 1..50, AND bonus_pct != k. Confidence: HIGH if diff <= 0.00005, else LOW. Never rewrites bonus_pct.',
       tolerance: LEDGER_DEFECT_TOLERANCE,
+      high_confidence_tolerance: LEDGER_DEFECT_HIGH_CONF_TOL,
       bonus_pct_rewritten: false,
       checked_non_missing_events: refCheckRowsAll.filter((r) => r.close_prior_over_prev_close_recorded !== null).length,
       suspected_unrecorded_bonus_count: ledgerDefectRows.length,
+      high_confidence_count: ledgerDefectRows.filter((r) => r.ledger_defect_confidence === 'HIGH').length,
+      low_confidence_count: ledgerDefectRows.filter((r) => r.ledger_defect_confidence === 'LOW').length,
       rows: ledgerDefectRows.map((r) => ({
         symbol: r.symbol,
         instrument_class: r.instrument_class,
@@ -1841,6 +1977,40 @@ function main(): void {
         ratio: r.close_prior_over_prev_close_recorded,
         implied_bonus_k: r.implied_bonus_k,
         ratio_diff_from_1_plus_k_pct: r.implied_bonus_ratio_diff,
+        confidence: r.ledger_defect_confidence,
+        duplicate_snapshot_row: r.duplicate_snapshot_row,
+      })),
+    },
+    reference_field_coverage_constraint: {
+      statement: 'prev_close is available ONLY after 2026-07-23; the 5Y data/history/daily/ candle archive has NO reference field.',
+      daily_history_has_prev_close: false,
+      prices_prev_close_available_after: SCHEMA_BREAK_DATE,
+      max_achievable_n_local: {
+        all_instruments_window_eligible: refCheckRowsAll.length,
+        all_instruments_non_missing_prev_close: refCheckRowsAll.filter((r) => r.ref_case !== 'MISSING_DATA').length,
+        equity_only_window_eligible: refCheckRows.length,
+        equity_only_non_missing_prev_close: refCheckRows.filter((r) => r.ref_case !== 'MISSING_DATA').length,
+        note: 'Upper bound grows only as new post-2026-07-23 daily snapshots are collected (Actions archive had 7 additional events on 2026-12-29 beyond local 2026-12-25).',
+      },
+    },
+    rights_only_reference_solve_post_2026_07_23: {
+      description: 'Post-2026-07-23 reference-based subscription price solve: sub = (prev_close_recorded * (1 + R) - close_prior) / R. Forward uses R = new/existing; reverse uses R = existing/new.',
+      n_candidates_total: rightsAll.length,
+      n_post_2026_07_23_non_missing: rightsRefRows.length,
+      verdict: rightsRefRows.length < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+      clustering_direction: rightsClusteringDirection,
+      forward_new_over_existing: rightsForwardDist,
+      reverse_existing_over_new: rightsReverseDist,
+      rows: rightsRefRows.map((r) => ({
+        symbol: r.symbol,
+        k0_date: r.k0_date,
+        right_share_ratio_raw: r.right_share_ratio_raw,
+        R_forward: r.rights_R_forward,
+        R_reverse: r.rights_R_reverse,
+        close_prior: r.close_prior,
+        prev_close_recorded: r.prev_close_recorded,
+        sub_forward: r.rights_sub_forward,
+        sub_reverse: r.rights_sub_reverse,
       })),
     },
     reference_price_check_post_2026_07_23: {
@@ -1871,17 +2041,40 @@ function main(): void {
         n_combined_lower: combinedLowerRows.length,
         n_exact_match_within_0_01: combinedLowerExactBonus.length,
         n_non_exact: combinedLowerNonExact.length,
+        non_exact_session_distance_split: {
+          note: 'calendar_index_distance is 1 by construction (prev_date = calendar[anchorIdx-1]); estimated_trading_session_distance counts Mon-Fri UTC dates in (prev_date, k0_date] matching data/prices/ file-date convention. Also flags duplicate_snapshot_row.',
+          distance_gt_1_stale_anchor_confirmed_count: nonExactDistGt1.length,
+          distance_eq_1_total_count: nonExactDistEq1All.length,
+          distance_eq_1_duplicate_snapshot_count: nonExactDistEq1DupSnap.length,
+          distance_eq_1_clean_consecutive_formula_refuted_count: nonExactDistEq1Clean.length,
+        },
         non_exact_rows: combinedLowerNonExact.map((r) => ({
           symbol: r.symbol,
           combined_subtype: r.combined_subtype,
           k0_date: r.k0_date,
           prev_date: r.prev_date,
+          prev_schema_version: r.prev_schema_version,
+          k0_schema_version: r.k0_schema_version,
+          schema_differs: r.schema_differs,
+          calendar_index_distance: r.calendar_index_distance,
+          calendar_days_between: r.calendar_days_between,
+          estimated_trading_session_distance: r.estimated_trading_session_distance,
+          duplicate_snapshot_row: r.duplicate_snapshot_row,
+          next_session_date: r.next_session_date,
+          next_session_prev_close: r.next_session_prev_close,
+          next_session_matches_bonus_only_0_01: r.next_session_matches_bonus_only_0_01,
           bonus_pct: r.bonus_pct,
           cash_pct: r.cash_pct,
           close_prior: r.close_prior,
           prev_close_recorded: r.prev_close_recorded,
           expected_prev_close_bonus_only: r.expected_prev_close_bonus_only,
           abs_diff_rs: r.prev_close_vs_bonus_only_abs_diff,
+          classification:
+            (r.estimated_trading_session_distance ?? 0) > 1
+              ? 'STALE_ANCHOR_DISTANCE_GT_1'
+              : r.duplicate_snapshot_row
+                ? 'DUPLICATE_SNAPSHOT_ROW'
+                : 'FORMULA_FAILS_CONSECUTIVE_SESSION',
         })),
       },
       internal_consistency_pct_change: {
@@ -2123,33 +2316,22 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0005',
-        confounding_notice: confoundingNotice,
-        max_drop_interpretation_warning: MAX_DROP_WARNING,
-        daily_history_available: bars.dailyHistoryAvailable,
-        prices_file_count: bars.pricesFileCount,
-        session_calendar_count: calendar.length,
-        source_non_null_close_rows: bars.sourceNonNullCloseCount,
-        source_null_close_rows: bars.sourceNullCloseCount,
-        master_with_face_value_count: report.read_only_sources.master_with_face_value_count,
-        instrument_class_guard_cash_only_lower: {
-          all_instruments: cashOnlyLowerAll.length,
-          non_equity: cashOnlyLowerNonEquity.length,
-          equity_remaining: cashOnlyLowerEquity.length,
+        trial_id: 'TRIAL-0006',
+        reference_field_coverage_constraint: report.reference_field_coverage_constraint,
+        non_exact_session_distance_split:
+          report.reference_price_check_post_2026_07_23.combined_lower_bonus_formula_confirmation
+            .non_exact_session_distance_split,
+        non_exact_rows:
+          report.reference_price_check_post_2026_07_23.combined_lower_bonus_formula_confirmation
+            .non_exact_rows,
+        rights_only_reference_solve_post_2026_07_23: {
+          n_post_2026_07_23_non_missing: report.rights_only_reference_solve_post_2026_07_23.n_post_2026_07_23_non_missing,
+          verdict: report.rights_only_reference_solve_post_2026_07_23.verdict,
+          clustering_direction: report.rights_only_reference_solve_post_2026_07_23.clustering_direction,
+          forward: report.rights_only_reference_solve_post_2026_07_23.forward_new_over_existing,
+          reverse: report.rights_only_reference_solve_post_2026_07_23.reverse_existing_over_new,
         },
-        ledger_defect_suspected_unrecorded_bonus: report.ledger_defect_detector.rows,
-        combined_lower_bonus_formula_within_0_01: {
-          exact_match: combinedLowerExactBonus.length,
-          combined_lower_total: combinedLowerRows.length,
-          non_exact: combinedLowerNonExact.length,
-        },
-        reference_price_check_by_class_equity_only: Object.fromEntries(
-          Object.entries(report.reference_price_check_post_2026_07_23.by_class).map(([k, v]) => [k, v.counts]),
-        ),
-        reference_price_check_by_class_all_instruments: Object.fromEntries(
-          Object.entries(report.reference_price_check_post_2026_07_23.by_class_all_instruments).map(([k, v]) => [k, v.counts]),
-        ),
-        exclusions_overall: report.exclusions_overall,
+        ledger_defect_detector: report.ledger_defect_detector,
       },
       null,
       2,
