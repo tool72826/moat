@@ -28,12 +28,27 @@ interface NoticeRecord {
   published_date: string | null;
   ad_date: string | null;
   bs_date_raw: string | null;
+  bs_date_converted?: string | null;
+  conversion_source?: string | null;
+  conversion_verified?: boolean;
   url: string;
   source: NoticeSourceName;
   body_sha256: string;
   category: NoticeCategory;
   effective_date: string | null;
   raw_title_verbatim: string;
+}
+
+interface BsAdYearEntry {
+  bs_year: number;
+  bs_year_start_ad: string;
+  month_lengths: number[];
+  provisional?: boolean;
+  consensus_status?: string;
+}
+
+interface BsAdMapFile {
+  years?: Record<string, BsAdYearEntry>;
 }
 
 interface NoticeSnapshotFile {
@@ -232,6 +247,83 @@ export function extractNoticeDates(
   return {
     ad_date: fromHref.adDates[0] ?? fromText.adDates[0] ?? null,
     bs_date_raw: fromText.bsDatesRaw[0] ?? fromHref.bsDatesRaw[0] ?? null,
+  };
+}
+
+const BS_AD_MAP_REL_PATH = path.join('data', 'calendar', 'bs-ad-map.json');
+
+function addUtcDaysIso(iso: string, deltaDays: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().slice(0, 10);
+}
+
+function loadBsAdMap(): Record<string, BsAdYearEntry> | null {
+  const mapPath = path.join(process.cwd(), BS_AD_MAP_REL_PATH);
+  if (!existsSync(mapPath)) return null;
+  try {
+    const doc = JSON.parse(readFileSync(mapPath, 'utf8')) as BsAdMapFile;
+    return doc.years && typeof doc.years === 'object' ? doc.years : null;
+  } catch {
+    return null;
+  }
+}
+
+function convertBsToAd(
+  bsCandidate: string | null | undefined,
+  yearsMap: Record<string, BsAdYearEntry> | null,
+): { bs_date_converted: string | null; conversion_source: string | null; conversion_verified: boolean } {
+  if (!bsCandidate || typeof bsCandidate !== 'string' || !yearsMap) {
+    return { bs_date_converted: null, conversion_source: null, conversion_verified: false };
+  }
+  const m = bsCandidate.trim().match(/^(\d{4})[-_](\d{2})[-_](\d{2})$/);
+  if (!m) {
+    return { bs_date_converted: null, conversion_source: null, conversion_verified: false };
+  }
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (year < 2050) {
+    return { bs_date_converted: null, conversion_source: null, conversion_verified: false };
+  }
+  const entry = yearsMap[String(year)];
+  if (!entry || !Array.isArray(entry.month_lengths) || entry.month_lengths.length !== 12) {
+    return {
+      bs_date_converted: null,
+      conversion_source: 'data/calendar/bs-ad-map.json',
+      conversion_verified: false,
+    };
+  }
+  if (month < 1 || month > 12 || day < 1 || day > entry.month_lengths[month - 1]) {
+    return {
+      bs_date_converted: null,
+      conversion_source: 'data/calendar/bs-ad-map.json',
+      conversion_verified: false,
+    };
+  }
+  let offset = day - 1;
+  for (let i = 0; i < month - 1; i++) offset += entry.month_lengths[i];
+  return {
+    bs_date_converted: addUtcDaysIso(entry.bs_year_start_ad, offset),
+    conversion_source: 'data/calendar/bs-ad-map.json',
+    conversion_verified: entry.provisional !== true,
+  };
+}
+
+function attachBsConversion(
+  record: NoticeRecord,
+  yearsMap: Record<string, BsAdYearEntry> | null,
+): NoticeRecord {
+  const pubIsBs =
+    typeof record.published_date === 'string' &&
+    /^\d{4}[-_]\d{2}[-_]\d{2}$/.test(record.published_date.trim()) &&
+    Number(record.published_date.trim().slice(0, 4)) >= 2050;
+  const candidate = record.bs_date_raw ?? (pubIsBs ? record.published_date : null);
+  const conv = convertBsToAd(candidate, yearsMap);
+  return {
+    ...record,
+    bs_date_converted: conv.bs_date_converted,
+    conversion_source: conv.conversion_source,
+    conversion_verified: conv.conversion_verified,
   };
 }
 
@@ -617,6 +709,9 @@ async function main(): Promise<void> {
   const status: NoticeSnapshotFile['status'] =
     succeededCount === 0 ? 'failed' : complete ? 'ok' : 'partial';
 
+  const bsAdYears = loadBsAdMap();
+  const convertedNotices = notices.map((n) => attachBsConversion(n, bsAdYears));
+
   const output: NoticeSnapshotFile = {
     date: targetDate,
     fetched_at: fetchedAt,
@@ -624,7 +719,7 @@ async function main(): Promise<void> {
     complete,
     gaps,
     sources,
-    notices,
+    notices: convertedNotices,
   };
 
   writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');

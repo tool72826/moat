@@ -47,6 +47,11 @@ interface RawNotice {
   title?: string | null;
   raw_title_verbatim?: string | null;
   published_date?: string | null;
+  ad_date?: string | null;
+  bs_date_raw?: string | null;
+  bs_date_converted?: string | null;
+  conversion_source?: string | null;
+  conversion_verified?: boolean;
   effective_date?: string | null;
   source?: string | null;
   category?: string | null;
@@ -88,6 +93,10 @@ interface CalendarFile {
 interface NoticeMatch {
   published_date: string | null;
   effective_date: string | null;
+  bs_date_raw: string | null;
+  bs_date_converted: string | null;
+  conversion_source: string | null;
+  conversion_verified: boolean | null;
   date_classification: 'ad_in_window' | 'ad_outside_window' | 'bs_or_non_ad_date' | 'null_date';
   source: string | null;
   category: string | null;
@@ -270,6 +279,13 @@ function loadDedupedNotices(): {
       const existing = dedup.get(key);
       if (existing) {
         if (!existing.files.includes(file)) existing.files.push(file);
+        if (!existing.bs_date_converted && n.bs_date_converted) {
+          existing.bs_date_converted = n.bs_date_converted;
+          existing.conversion_source = n.conversion_source ?? existing.conversion_source ?? null;
+          existing.conversion_verified =
+            typeof n.conversion_verified === 'boolean' ? n.conversion_verified : existing.conversion_verified;
+        }
+        if (!existing.bs_date_raw && n.bs_date_raw) existing.bs_date_raw = n.bs_date_raw;
         continue;
       }
       dedup.set(key, { ...n, files: [file] });
@@ -290,7 +306,7 @@ function loadDedupedNotices(): {
     const cat = n.category ?? 'unknown';
     countsByCategory[cat] = (countsByCategory[cat] ?? 0) + 1;
 
-    const d = n.published_date ?? n.effective_date ?? null;
+    const d = n.bs_date_converted ?? n.ad_date ?? n.published_date ?? n.effective_date ?? null;
     if (!d) {
       nullDateCount++;
     } else {
@@ -341,13 +357,17 @@ function main(): void {
       if (!hit) continue;
 
       const dateClass = bestDateClassification(
-        [n.published_date, n.effective_date],
+        [n.published_date, n.effective_date, n.ad_date, n.bs_date_converted],
         windowStart,
         windowEnd,
       );
       const record: NoticeMatch = {
         published_date: n.published_date ?? null,
         effective_date: n.effective_date ?? null,
+        bs_date_raw: n.bs_date_raw ?? null,
+        bs_date_converted: n.bs_date_converted ?? null,
+        conversion_source: n.conversion_source ?? null,
+        conversion_verified: typeof n.conversion_verified === 'boolean' ? n.conversion_verified : null,
         date_classification: dateClass,
         source: n.source ?? null,
         category: n.category ?? null,
