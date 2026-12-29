@@ -10,6 +10,12 @@ interface CalendarEntry {
   event_type?: string | null;
   date?: string | null;
   announced_at?: string | null;
+  fiscal_year?: string | null;
+  bonus_pct?: number | null;
+  cash_pct?: number | null;
+  total_pct?: number | null;
+  status?: string | null;
+  source_status?: string | null;
   title?: string | null;
   details?: string | null;
   source_category?: string | null;
@@ -105,6 +111,62 @@ function normalizeIsoDate(raw: string | null | undefined): string | null {
   if (typeof raw !== 'string') return null;
   const m = raw.trim().match(/^(\d{4}-\d{2}-\d{2})/);
   return m ? m[1] : null;
+}
+
+const TAX_COVER_TOLERANCE = 0.005;
+const FALLBACK_WINDOW_DAYS = 120;
+const BONUS_MATCH_TOLERANCE = 1e-6;
+
+function normalizeFiscalYear(raw: string | null | undefined): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const m = trimmed.match(/\b(20\d{2})\s*\/\s*(\d{2,4})\b/);
+  if (!m) return null;
+  const start = m[1];
+  const end = m[2].length === 2 ? `${start.slice(0, 2)}${m[2]}` : m[2];
+  return `${start}/${end}`;
+}
+
+function daysBetweenIso(earlierIso: string, laterIso: string): number {
+  const a = Date.parse(`${earlierIso}T00:00:00Z`);
+  const b = Date.parse(`${laterIso}T00:00:00Z`);
+  return Math.round((b - a) / 86_400_000);
+}
+
+interface BonusCashJoinRow {
+  notice_date: string | null;
+  symbol: string | null;
+  title_raw: string;
+  text_plain: string;
+  match_method: 'symbol_fiscal_year' | 'nearest_120d_prior' | 'unmatched';
+  notice_fiscal_year: string | null;
+  ledger_fiscal_year: string | null;
+  ledger_announcement_date: string | null;
+  days_before_notice: number | null;
+  ledger_status: string | null;
+  ledger_bonus_pct: number | null;
+  ledger_cash_pct: number | null;
+  notice_bonus_pct: number | null;
+  previous_close_rs: number | null;
+  adjusted_price_rs: number | null;
+  bonus_pct_mismatch: boolean | null;
+  tax_cover_ratio: number | null;
+  is_tax_cover: boolean | null;
+  group:
+    | 'A_cash_zero_control'
+    | 'B_tax_cover_uninformative'
+    | 'C_genuine_cash_decisive'
+    | 'EXCLUDED_BONUS_MISMATCH'
+    | 'UNMATCHED'
+    | 'MISSING_LEDGER_PCT'
+    | null;
+  bonus_only_pred: number | null;
+  bonus_cash_pred: number | null;
+  bonus_only_abs_diff_rs: number | null;
+  bonus_cash_abs_diff_rs: number | null;
+  fits_bonus_only: boolean | null;
+  fits_bonus_cash: boolean | null;
 }
 
 // Named regex patterns for NEPSE "Price Adjusted" notice text (details HTML stripped, title fallback).
@@ -345,10 +407,221 @@ function main(): void {
     countByKind[r.notice_kind] = (countByKind[r.notice_kind] ?? 0) + 1;
   }
 
+  // TRIAL-0009: Join the 171 parsed BONUS notices to corporate-actions.json dividend_announcement entries.
+  const divBySymbol = new Map<string, Array<{
+    symbol: string;
+    date: string;
+    fiscal_year: string | null;
+    fy_norm: string | null;
+    bonus_pct: number | null;
+    cash_pct: number | null;
+    status: string | null;
+  }>>();
+  for (const e of entries) {
+    if (e.event_type !== 'dividend_announcement') continue;
+    const sym = typeof e.symbol === 'string' && e.symbol.trim() ? e.symbol.trim().toUpperCase() : null;
+    const dt = normalizeIsoDate(e.date ?? e.announced_at);
+    if (!sym || !dt) continue;
+    const arr = divBySymbol.get(sym) ?? [];
+    arr.push({
+      symbol: sym,
+      date: dt,
+      fiscal_year: typeof e.fiscal_year === 'string' ? e.fiscal_year : null,
+      fy_norm: normalizeFiscalYear(e.fiscal_year),
+      bonus_pct: typeof e.bonus_pct === 'number' && Number.isFinite(e.bonus_pct) ? e.bonus_pct : null,
+      cash_pct: typeof e.cash_pct === 'number' && Number.isFinite(e.cash_pct) ? e.cash_pct : null,
+      status: typeof e.status === 'string' ? e.status : (typeof e.source_status === 'string' ? e.source_status : null),
+    });
+    divBySymbol.set(sym, arr);
+  }
+  for (const arr of divBySymbol.values()) {
+    arr.sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  const joinedBonusRows: BonusCashJoinRow[] = bonusRows.map((n) => {
+    const noticeFy = normalizeFiscalYear(n.text_plain) ?? normalizeFiscalYear(n.title_raw);
+    const candidates = n.symbol ? (divBySymbol.get(n.symbol) ?? []) : [];
+
+    let matchedDiv: (typeof candidates)[number] | null = null;
+    let matchMethod: BonusCashJoinRow['match_method'] = 'unmatched';
+    let daysBefore: number | null = null;
+
+    if (noticeFy) {
+      const fyMatches = candidates.filter((c) => c.fy_norm === noticeFy);
+      if (fyMatches.length > 0) {
+        // Prefer latest announcement on or before notice date if multiple exist for same FY.
+        const priorFy = n.date ? fyMatches.filter((c) => c.date <= n.date!) : fyMatches;
+        matchedDiv = priorFy[0] ?? fyMatches[0];
+        matchMethod = 'symbol_fiscal_year';
+        daysBefore = n.date ? daysBetweenIso(matchedDiv.date, n.date) : null;
+      }
+    }
+
+    if (!matchedDiv && n.date) {
+      const priorWindow = candidates
+        .map((c) => ({ c, days: daysBetweenIso(c.date, n.date!) }))
+        .filter((x) => x.days >= 0 && x.days <= FALLBACK_WINDOW_DAYS)
+        .sort((a, b) => a.days - b.days);
+      if (priorWindow.length > 0) {
+        matchedDiv = priorWindow[0].c;
+        matchMethod = 'nearest_120d_prior';
+        daysBefore = priorWindow[0].days;
+      }
+    }
+
+    if (!matchedDiv) {
+      return {
+        notice_date: n.date,
+        symbol: n.symbol,
+        title_raw: n.title_raw,
+        text_plain: n.text_plain,
+        match_method: 'unmatched',
+        notice_fiscal_year: noticeFy,
+        ledger_fiscal_year: null,
+        ledger_announcement_date: null,
+        days_before_notice: null,
+        ledger_status: null,
+        ledger_bonus_pct: null,
+        ledger_cash_pct: null,
+        notice_bonus_pct: n.bonus_pct,
+        previous_close_rs: n.previous_close_rs,
+        adjusted_price_rs: n.adjusted_price_rs,
+        bonus_pct_mismatch: null,
+        tax_cover_ratio: null,
+        is_tax_cover: null,
+        group: 'UNMATCHED',
+        bonus_only_pred: null,
+        bonus_cash_pred: null,
+        bonus_only_abs_diff_rs: null,
+        bonus_cash_abs_diff_rs: null,
+        fits_bonus_only: null,
+        fits_bonus_cash: null,
+      };
+    }
+
+    const ledgerBonus = matchedDiv.bonus_pct;
+    const ledgerCash = matchedDiv.cash_pct;
+    const noticeBonus = n.bonus_pct;
+    const prev = n.previous_close_rs;
+    const adj = n.adjusted_price_rs;
+
+    const bonusMismatch =
+      ledgerBonus !== null && noticeBonus !== null
+        ? Math.abs(noticeBonus - ledgerBonus) > BONUS_MATCH_TOLERANCE
+        : null;
+
+    const bonusOnlyPred =
+      prev !== null && noticeBonus !== null
+        ? round(prev / (1 + noticeBonus / 100), 2)
+        : null;
+    const bonusCashPred =
+      prev !== null && noticeBonus !== null && ledgerCash !== null
+        ? round((prev - ledgerCash) / (1 + noticeBonus / 100), 2)
+        : null;
+    const bonusOnlyDiff =
+      bonusOnlyPred !== null && adj !== null
+        ? round(Math.abs(bonusOnlyPred - adj), 4)
+        : null;
+    const bonusCashDiff =
+      bonusCashPred !== null && adj !== null
+        ? round(Math.abs(bonusCashPred - adj), 4)
+        : null;
+    const fitsBonusOnly =
+      bonusOnlyDiff !== null ? bonusOnlyDiff <= EXACT_TOLERANCE_RS : null;
+    const fitsBonusCash =
+      bonusCashDiff !== null ? bonusCashDiff <= EXACT_TOLERANCE_RS : null;
+
+    const taxCoverRatio =
+      ledgerBonus !== null && ledgerBonus > 0 && ledgerCash !== null && ledgerCash > 0
+        ? round((ledgerCash * 19) / ledgerBonus, 6)
+        : null;
+    const isTaxCover =
+      ledgerBonus !== null && ledgerBonus > 0 && ledgerCash !== null && ledgerCash > 0
+        ? Math.abs(ledgerCash - ledgerBonus / 19) <= TAX_COVER_TOLERANCE
+        : false;
+
+    let group: BonusCashJoinRow['group'] = null;
+    if (bonusMismatch === true) {
+      group = 'EXCLUDED_BONUS_MISMATCH';
+    } else if (ledgerBonus === null || ledgerCash === null) {
+      group = 'MISSING_LEDGER_PCT';
+    } else if (ledgerCash === 0) {
+      group = 'A_cash_zero_control';
+    } else if (isTaxCover) {
+      group = 'B_tax_cover_uninformative';
+    } else {
+      group = 'C_genuine_cash_decisive';
+    }
+
+    return {
+      notice_date: n.date,
+      symbol: n.symbol,
+      title_raw: n.title_raw,
+      text_plain: n.text_plain,
+      match_method: matchMethod,
+      notice_fiscal_year: noticeFy,
+      ledger_fiscal_year: matchedDiv.fiscal_year,
+      ledger_announcement_date: matchedDiv.date,
+      days_before_notice: daysBefore,
+      ledger_status: matchedDiv.status,
+      ledger_bonus_pct: ledgerBonus,
+      ledger_cash_pct: ledgerCash,
+      notice_bonus_pct: noticeBonus,
+      previous_close_rs: prev,
+      adjusted_price_rs: adj,
+      bonus_pct_mismatch: bonusMismatch,
+      tax_cover_ratio: taxCoverRatio,
+      is_tax_cover: isTaxCover,
+      group,
+      bonus_only_pred: bonusOnlyPred,
+      bonus_cash_pred: bonusCashPred,
+      bonus_only_abs_diff_rs: bonusOnlyDiff,
+      bonus_cash_abs_diff_rs: bonusCashDiff,
+      fits_bonus_only: fitsBonusOnly,
+      fits_bonus_cash: fitsBonusCash,
+    };
+  });
+
+  const summarizeJoinGroup = (rows: BonusCashJoinRow[]) => ({
+    n: rows.length,
+    fits_bonus_only: rows.filter((r) => r.fits_bonus_only === true).length,
+    fits_bonus_cash: rows.filter((r) => r.fits_bonus_cash === true).length,
+    fits_both: rows.filter((r) => r.fits_bonus_only === true && r.fits_bonus_cash === true).length,
+    fits_neither: rows.filter((r) => r.fits_bonus_only === false && r.fits_bonus_cash === false).length,
+  });
+
+  const groupARows = joinedBonusRows.filter((r) => r.group === 'A_cash_zero_control');
+  const groupBRows = joinedBonusRows.filter((r) => r.group === 'B_tax_cover_uninformative');
+  const groupCRows = joinedBonusRows.filter((r) => r.group === 'C_genuine_cash_decisive');
+  const mismatchRows = joinedBonusRows.filter((r) => r.group === 'EXCLUDED_BONUS_MISMATCH');
+  const unmatchedRows = joinedBonusRows.filter((r) => r.group === 'UNMATCHED');
+  const missingPctRows = joinedBonusRows.filter((r) => r.group === 'MISSING_LEDGER_PCT');
+
+  const groupASummary = summarizeJoinGroup(groupARows);
+  const groupBSummary = summarizeJoinGroup(groupBRows);
+  const groupCSummary = summarizeJoinGroup(groupCRows);
+
+  let equityCashVerdict: string;
+  if (groupCSummary.n < 10) {
+    equityCashVerdict = 'INCONCLUSIVE (Group C n < 10)';
+  } else if (groupCSummary.fits_bonus_only === groupCSummary.n && groupCSummary.fits_bonus_cash === 0) {
+    equityCashVerdict = 'CONFIRMED_BONUS_ONLY_CASH_NOT_SUBTRACTED';
+  } else if (groupCSummary.fits_bonus_cash === groupCSummary.n && groupCSummary.fits_bonus_only === 0) {
+    equityCashVerdict = 'CONFIRMED_BONUS_PLUS_CASH_SUBTRACTED';
+  } else {
+    equityCashVerdict = 'MIXED_OR_INCONCLUSIVE';
+  }
+
+  const matchMethodCounts: Record<string, number> = {};
+  for (const r of joinedBonusRows) {
+    matchMethodCounts[r.match_method] = (matchMethodCounts[r.match_method] ?? 0) + 1;
+  }
+
   const report = {
-    schema_version: '1.0',
+    schema_version: '1.1',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0008',
+    trial_id: 'TRIAL-0009',
+    prior_trial_id: 'TRIAL-0008',
     evidence_tier: 'SOURCE_CONFIRMED',
     evidence_tier_note: 'NEPSE notice text accessed via ShareHub API (not official nepalstock.com host).',
     config_modified: false,
@@ -438,6 +711,42 @@ function main(): void {
         previous_close_rs: r.previous_close_rs,
         adjusted_price_rs: r.adjusted_price_rs,
       })),
+    bonus_ledger_cash_test: {
+      trial_id: 'TRIAL-0009',
+      evidence_tier: 'SOURCE_CONFIRMED',
+      evidence_tier_note: 'NEPSE notice text accessed via ShareHub API (not official nepalstock.com host).',
+      join_rule: 'symbol AND fiscal_year when notice states fiscal_year; fallback to nearest dividend_announcement within 120 days on/before notice date.',
+      fallback_window_days: FALLBACK_WINDOW_DAYS,
+      tax_cover_rule: 'is_tax_cover = (ledger_bonus_pct > 0 && ledger_cash_pct > 0 && |ledger_cash_pct - ledger_bonus_pct / 19| <= 0.005)',
+      tax_cover_tolerance: TAX_COVER_TOLERANCE,
+      formulas: {
+        bonus_only_pred: 'round(previous_close_rs / (1 + notice_bonus_pct / 100), 2)',
+        bonus_cash_pred: 'round((previous_close_rs - ledger_cash_pct) / (1 + notice_bonus_pct / 100), 2)',
+        tolerance_rs: EXACT_TOLERANCE_RS,
+        note: 'ledger_cash_pct directly equals Rs per share only under Rs 100 face value (used strictly as the requested hypothesis formula).',
+      },
+      n_bonus_notices_total: bonusRows.length,
+      match_method_counts: matchMethodCounts,
+      n_unmatched: unmatchedRows.length,
+      n_missing_ledger_pct: missingPctRows.length,
+      n_excluded_bonus_pct_mismatch: mismatchRows.length,
+      groups: {
+        A_cash_zero_control: groupASummary,
+        B_tax_cover_uninformative: groupBSummary,
+        C_genuine_cash_decisive: groupCSummary,
+      },
+      verdict: equityCashVerdict,
+      bonus_pct_mismatch_rows: mismatchRows,
+      unmatched_rows: unmatchedRows.map((r) => ({
+        notice_date: r.notice_date,
+        symbol: r.symbol,
+        notice_bonus_pct: r.notice_bonus_pct,
+        text_plain: r.text_plain,
+      })),
+      missing_ledger_pct_rows: missingPctRows,
+      group_C_rows: groupCSummary.n < 10 ? groupCRows : groupCRows,
+      joined_rows: joinedBonusRows,
+    },
     notices: parsed,
   };
 
@@ -448,25 +757,50 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
+        trial_id: report.trial_id,
         evidence_tier: report.evidence_tier,
         matched_notice_count: report.matched_notice_count,
         counts_by_kind: report.counts_by_kind,
-        date_span_all_matched: report.date_span_all_matched,
-        date_span_parsed_with_rs: report.date_span_parsed_with_rs,
-        bonus_formula_test: report.bonus_formula_test,
-        rights_subscription_solve: {
-          n_parsed: report.rights_subscription_solve.n_parsed,
-          clustering_direction: report.rights_subscription_solve.clustering_direction,
-          forward: report.rights_subscription_solve.forward_R_rights_pct_over_100,
-          reverse: report.rights_subscription_solve.reverse_R_100_over_rights_pct,
+        bonus_ledger_cash_test: {
+          n_bonus_notices_total: report.bonus_ledger_cash_test.n_bonus_notices_total,
+          match_method_counts: report.bonus_ledger_cash_test.match_method_counts,
+          n_unmatched: report.bonus_ledger_cash_test.n_unmatched,
+          n_missing_ledger_pct: report.bonus_ledger_cash_test.n_missing_ledger_pct,
+          n_excluded_bonus_pct_mismatch: report.bonus_ledger_cash_test.n_excluded_bonus_pct_mismatch,
+          groups: report.bonus_ledger_cash_test.groups,
+          verdict: report.bonus_ledger_cash_test.verdict,
+          bonus_pct_mismatch_rows: report.bonus_ledger_cash_test.bonus_pct_mismatch_rows.map((r) => ({
+            notice_date: r.notice_date,
+            symbol: r.symbol,
+            match_method: r.match_method,
+            ledger_fiscal_year: r.ledger_fiscal_year,
+            ledger_announcement_date: r.ledger_announcement_date,
+            ledger_bonus_pct: r.ledger_bonus_pct,
+            ledger_cash_pct: r.ledger_cash_pct,
+            notice_bonus_pct: r.notice_bonus_pct,
+            previous_close_rs: r.previous_close_rs,
+            adjusted_price_rs: r.adjusted_price_rs,
+            fits_bonus_only: r.fits_bonus_only,
+            fits_bonus_cash: r.fits_bonus_cash,
+          })),
+          group_C_rows: report.bonus_ledger_cash_test.group_C_rows.map((r) => ({
+            notice_date: r.notice_date,
+            symbol: r.symbol,
+            match_method: r.match_method,
+            ledger_fiscal_year: r.ledger_fiscal_year,
+            ledger_announcement_date: r.ledger_announcement_date,
+            days_before_notice: r.days_before_notice,
+            ledger_bonus_pct: r.ledger_bonus_pct,
+            ledger_cash_pct: r.ledger_cash_pct,
+            notice_bonus_pct: r.notice_bonus_pct,
+            previous_close_rs: r.previous_close_rs,
+            adjusted_price_rs: r.adjusted_price_rs,
+            bonus_only_pred: r.bonus_only_pred,
+            bonus_cash_pred: r.bonus_cash_pred,
+            fits_bonus_only: r.fits_bonus_only,
+            fits_bonus_cash: r.fits_bonus_cash,
+          })),
         },
-        cash_only_reference_test: {
-          n_parsed: report.cash_only_reference_test.n_parsed,
-          adjusted_equals_prev_count: report.cash_only_reference_test.adjusted_equals_prev_count,
-          adjusted_lower_than_prev_count: report.cash_only_reference_test.adjusted_lower_than_prev_count,
-          implied_face_value_summary: report.cash_only_reference_test.implied_face_value_summary,
-        },
-        unspecified_pct_rows: report.unspecified_pct_rows,
       },
       null,
       2,
