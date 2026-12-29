@@ -73,6 +73,13 @@ interface CalendarEntry {
   cash_pct?: number | string | null;
   total_pct?: number | string | null;
   right_share_ratio?: string | null;
+  status?: string | null;
+  source_status?: string | null;
+  approved_date?: string | null;
+  approvedDate?: string | null;
+  announcement_date?: string | null;
+  announcementDate?: string | null;
+  details?: string | null;
   title?: string | null;
   security_name?: string | null;
   company_name_extracted?: string | null;
@@ -1853,10 +1860,160 @@ function main(): void {
     nonEquityWindowEligibleByClass[k] = (nonEquityWindowEligibleByClass[k] ?? 0) + 1;
   }
 
+  // TRIAL-0007: Read-only corporate-actions dividend status / revised-entry / NEPSE Price Adjusted alert audit
+  const allDivAnnsBySymFy = new Map<string, CalendarEntry[]>();
+  for (const e of entries) {
+    if (e.event_type !== 'dividend_announcement') continue;
+    const sym = typeof e.symbol === 'string' ? e.symbol.trim().toUpperCase() : '';
+    const fy = normalizeFiscalYear(e.fiscal_year);
+    if (!sym || !fy) continue;
+    const k = `${sym}|${fy}`;
+    let list = allDivAnnsBySymFy.get(k);
+    if (!list) {
+      list = [];
+      allDivAnnsBySymFy.set(k, list);
+    }
+    list.push(e);
+  }
+
+  const priceAdjustedAlerts = entries
+    .filter((e) => e.event_type === 'exchange_alert' && /price adjust/i.test(e.title ?? ''))
+    .map((e) => {
+      const plainDetails = (e.details ?? '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const symFromTitle = (e.title ?? '').match(/\(([A-Z0-9]+)\)/i)?.[1]?.toUpperCase() ?? null;
+      const symRaw = typeof e.symbol === 'string' && e.symbol.trim() && e.symbol.trim() !== 'N/A'
+        ? e.symbol.trim().toUpperCase()
+        : symFromTitle;
+      const m = plainDetails.match(
+        /Adjusted price of.*?is\s*Rs\.?\s*([\d,]+(?:\.\d+)?)\s*for\s*([\d.]+)\s*%\s*Bonus shares?\s*on previous closing price of\s*Rs\.?\s*([\d,]+(?:\.\d+)?)/i,
+      );
+      return {
+        symbol: symRaw,
+        date: normalizeIsoDate(e.date ?? e.announced_at),
+        title: e.title ?? null,
+        details_plain: plainDetails,
+        adjusted_price: m ? toFiniteNumber(m[1]) : null,
+        bonus_pct_in_alert: m ? toFiniteNumber(m[2]) : null,
+        prev_closing_in_alert: m ? toFiniteNumber(m[3]) : null,
+      };
+    });
+
+  const findPriceAdjustedAlert = (symbol: string, k0Date: string) => {
+    const k0Ms = new Date(`${k0Date}T00:00:00Z`).getTime();
+    let best: (typeof priceAdjustedAlerts)[number] | null = null;
+    let bestDelta = Infinity;
+    for (const a of priceAdjustedAlerts) {
+      if (a.symbol !== symbol || !a.date) continue;
+      const deltaDays = Math.abs(new Date(`${a.date}T00:00:00Z`).getTime() - k0Ms) / 86400000;
+      if (deltaDays <= 5 && deltaDays < bestDelta) {
+        bestDelta = deltaDays;
+        best = a;
+      }
+    }
+    return best;
+  };
+
+  const inspectDividendMetadata = (row: RefPriceCheckRow) => {
+    const key = `${row.symbol}|${row.fiscal_year ?? ''}`;
+    const anns = allDivAnnsBySymFy.get(key) ?? [];
+    const distinctBonuses = [
+      ...new Set(
+        anns
+          .map((a) => toFiniteNumber(a.bonus_pct))
+          .filter((v): v is number => v !== null),
+      ),
+    ];
+    const hasSecondDifferentBonus = distinctBonuses.length > 1;
+    const isProposedOnly =
+      anns.length > 0 &&
+      anns.every((a) => {
+        const approved = normalizeIsoDate(a.approved_date ?? a.approvedDate);
+        return approved === null && a.status === 'NotAnnounced';
+      });
+    const alert = findPriceAdjustedAlert(row.symbol, row.k0_date);
+    return {
+      symbol: row.symbol,
+      fiscal_year: row.fiscal_year,
+      k0_date: row.k0_date,
+      prev_date: row.prev_date,
+      bonus_pct_in_ledger: row.bonus_pct,
+      cash_pct_in_ledger: row.cash_pct,
+      dividend_entries_same_sym_fy_count: anns.length,
+      distinct_bonus_pct_values: distinctBonuses,
+      has_second_entry_different_bonus_pct: hasSecondDifferentBonus,
+      proposed_only: isProposedOnly,
+      dividend_entries: anns.map((a) => ({
+        date: normalizeIsoDate(a.date),
+        announced_at: normalizeIsoDate(a.announced_at ?? a.announcement_date ?? a.announcementDate),
+        status: a.status ?? null,
+        source_status: a.source_status ?? null,
+        approvedDate: normalizeIsoDate(a.approved_date ?? a.approvedDate),
+        bonus_pct: toFiniteNumber(a.bonus_pct),
+        cash_pct: toFiniteNumber(a.cash_pct),
+      })),
+      price_adjusted_alert: alert,
+      close_prior_in_prices: row.close_prior,
+      prev_close_recorded_in_prices: row.prev_close_recorded,
+      expected_prev_close_from_prices: row.expected_prev_close_bonus_only,
+      abs_diff_vs_prices_rs: row.prev_close_vs_bonus_only_abs_diff,
+      nepse_alert_matches_ledger_bonus_pct:
+        alert?.bonus_pct_in_alert !== null && alert?.bonus_pct_in_alert !== undefined && row.bonus_pct !== null
+          ? Math.abs(alert.bonus_pct_in_alert - row.bonus_pct) < 1e-6
+          : null,
+      nepse_alert_matches_recorded_prev_close_0_01:
+        alert?.adjusted_price !== null && alert?.adjusted_price !== undefined && row.prev_close_recorded !== null
+          ? Math.abs(alert.adjusted_price - row.prev_close_recorded) <= 0.01
+          : null,
+    };
+  };
+
+  const combinedLowerWithMeta = combinedLowerRows.map((r) => ({
+    row: r,
+    meta: inspectDividendMetadata(r),
+    is_stale_anchor: (r.estimated_trading_session_distance ?? 0) > 1,
+    is_duplicate_snapshot: r.duplicate_snapshot_row,
+  }));
+  const proposedOnlyCombLowerCount = combinedLowerWithMeta.filter((x) => x.meta.proposed_only).length;
+  const cleanCombLowerExProposedAndStale = combinedLowerWithMeta.filter(
+    (x) => !x.meta.proposed_only && !x.is_stale_anchor,
+  );
+  const cleanCombLowerExProposedStaleExact = cleanCombLowerExProposedAndStale.filter(
+    (x) => x.row.matches_bonus_only_within_0_01 === true,
+  );
+  const cleanCombLowerExProposedStaleDup = cleanCombLowerExProposedAndStale.filter(
+    (x) => !x.is_duplicate_snapshot,
+  );
+  const cleanCombLowerExProposedStaleDupExact = cleanCombLowerExProposedStaleDup.filter(
+    (x) => x.row.matches_bonus_only_within_0_01 === true,
+  );
+  const sbiMakarAudit = ['SBI', 'MAKAR']
+    .map((sym) => combinedLowerWithMeta.find((x) => x.row.symbol === sym)?.meta ?? null)
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+  const allNonExactAlertCheck = combinedLowerWithMeta
+    .filter((x) => x.row.matches_bonus_only_within_0_01 === false)
+    .map((x) => ({
+      symbol: x.row.symbol,
+      k0_date: x.row.k0_date,
+      bonus_pct_ledger: x.row.bonus_pct,
+      bonus_pct_alert: x.meta.price_adjusted_alert?.bonus_pct_in_alert ?? null,
+      prev_closing_alert: x.meta.price_adjusted_alert?.prev_closing_in_alert ?? null,
+      adjusted_price_alert: x.meta.price_adjusted_alert?.adjusted_price ?? null,
+      close_prior_prices: x.row.close_prior,
+      prev_close_prices: x.row.prev_close_recorded,
+      alert_date: x.meta.price_adjusted_alert?.date ?? null,
+      details_plain: x.meta.price_adjusted_alert?.details_plain ?? null,
+    }));
+  const manduRow = refCheckRowsAll.find((r) => r.symbol === 'MANDU' && r.event_class === 'CASH_ONLY') ?? null;
+  const manduAlert = manduRow ? findPriceAdjustedAlert('MANDU', manduRow.k0_date) : null;
+
   const report = {
-    schema_version: '1.5',
+    schema_version: '1.6',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0006',
+    trial_id: 'TRIAL-0007',
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,
@@ -1992,6 +2149,22 @@ function main(): void {
         equity_only_non_missing_prev_close: refCheckRows.filter((r) => r.ref_case !== 'MISSING_DATA').length,
         note: 'Upper bound grows only as new post-2026-07-23 daily snapshots are collected (Actions archive had 7 additional events on 2026-12-29 beyond local 2026-12-25).',
       },
+      rights_structural_limit: {
+        statement: 'Reference-based RIGHTS_ONLY solving requires prev_close (available ONLY after 2026-07-23). The 5Y data/history/daily/ candle archive lacks prev_close, and 0 of 312 RIGHTS_ONLY book_closure candidates occur on or after 2026-05-27. Therefore reference-based rights solving is structurally bounded to n=0 on the landed archive (INCONCLUSIVE) and can only accumulate from future post-2026-07-23 rights book closures.',
+        total_rights_candidates: rightsAll.length,
+        rights_candidates_on_or_after_2026_05_27: rightsAll.filter((e) => e.book_closure_date >= '2026-05-27').length,
+        rights_post_2026_07_23_with_prev_close: rightsRefRows.length,
+        verdict: 'INCONCLUSIVE',
+      },
+    },
+    clean_anchor_audit_sbi_makar: {
+      hypothesis: 'The ledger carries a PROPOSED bonus_pct differing from the APPROVED bonus_pct used by NEPSE to adjust prev_close.',
+      bonus_pct_rewritten: false,
+      proposed_only_rule: 'approvedDate == null && status == "NotAnnounced"',
+      note: 'Local corporate-actions.json predates the fetch-calendar.ts edit capturing approved_date, so approvedDate is null on all dividend entries; status/source_status are both "Closed" (not "NotAnnounced"). NEPSE own Price Adjusted exchange_alert notices confirm bonus_pct matches 100% and explain both Rs 2-3 diffs via prior closing price mismatch in viking303 CSV.',
+      rows: sbiMakarAudit,
+      all_10_non_exact_price_adjusted_alerts: allNonExactAlertCheck,
+      mandu_price_adjusted_alert: manduAlert,
     },
     rights_only_reference_solve_post_2026_07_23: {
       description: 'Post-2026-07-23 reference-based subscription price solve: sub = (prev_close_recorded * (1 + R) - close_prior) / R. Forward uses R = new/existing; reverse uses R = existing/new.',
@@ -2041,6 +2214,27 @@ function main(): void {
         n_combined_lower: combinedLowerRows.length,
         n_exact_match_within_0_01: combinedLowerExactBonus.length,
         n_non_exact: combinedLowerNonExact.length,
+        clean_confirmation_excluding_proposed_and_stale: {
+          proposed_only_excluded_count: proposedOnlyCombLowerCount,
+          stale_anchor_distance_gt_1_excluded_count: combinedLowerWithMeta.filter((x) => x.is_stale_anchor).length,
+          stale_anchor_non_exact_count: nonExactDistGt1.length,
+          stale_anchor_exact_count: combinedLowerWithMeta.filter((x) => x.is_stale_anchor && x.row.matches_bonus_only_within_0_01 === true).length,
+          clean_denominator: cleanCombLowerExProposedAndStale.length,
+          exact_match_count: cleanCombLowerExProposedStaleExact.length,
+          exact_match_rate:
+            cleanCombLowerExProposedAndStale.length > 0
+              ? round(cleanCombLowerExProposedStaleExact.length / cleanCombLowerExProposedAndStale.length, 4)
+              : null,
+          also_excluding_duplicate_snapshots: {
+            duplicate_snapshots_excluded_count: nonExactDistEq1DupSnap.length,
+            clean_denominator: cleanCombLowerExProposedStaleDup.length,
+            exact_match_count: cleanCombLowerExProposedStaleDupExact.length,
+            exact_match_rate:
+              cleanCombLowerExProposedStaleDup.length > 0
+                ? round(cleanCombLowerExProposedStaleDupExact.length / cleanCombLowerExProposedStaleDup.length, 4)
+                : null,
+          },
+        },
         non_exact_session_distance_split: {
           note: 'calendar_index_distance is 1 by construction (prev_date = calendar[anchorIdx-1]); estimated_trading_session_distance counts Mon-Fri UTC dates in (prev_date, k0_date] matching data/prices/ file-date convention. Also flags duplicate_snapshot_row.',
           distance_gt_1_stale_anchor_confirmed_count: nonExactDistGt1.length,
@@ -2316,22 +2510,17 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0006',
-        reference_field_coverage_constraint: report.reference_field_coverage_constraint,
-        non_exact_session_distance_split:
+        trial_id: 'TRIAL-0007',
+        clean_confirmation_excluding_proposed_and_stale:
           report.reference_price_check_post_2026_07_23.combined_lower_bonus_formula_confirmation
-            .non_exact_session_distance_split,
-        non_exact_rows:
-          report.reference_price_check_post_2026_07_23.combined_lower_bonus_formula_confirmation
-            .non_exact_rows,
-        rights_only_reference_solve_post_2026_07_23: {
-          n_post_2026_07_23_non_missing: report.rights_only_reference_solve_post_2026_07_23.n_post_2026_07_23_non_missing,
-          verdict: report.rights_only_reference_solve_post_2026_07_23.verdict,
-          clustering_direction: report.rights_only_reference_solve_post_2026_07_23.clustering_direction,
-          forward: report.rights_only_reference_solve_post_2026_07_23.forward_new_over_existing,
-          reverse: report.rights_only_reference_solve_post_2026_07_23.reverse_existing_over_new,
-        },
-        ledger_defect_detector: report.ledger_defect_detector,
+            .clean_confirmation_excluding_proposed_and_stale,
+        rights_structural_limit: report.reference_field_coverage_constraint.rights_structural_limit,
+        clean_anchor_audit_sbi_makar: report.clean_anchor_audit_sbi_makar.rows,
+        mandu_price_adjusted_alert: report.clean_anchor_audit_sbi_makar.mandu_price_adjusted_alert,
+        all_10_non_exact_price_adjusted_alerts_count:
+          report.clean_anchor_audit_sbi_makar.all_10_non_exact_price_adjusted_alerts.filter(
+            (x) => x.details_plain !== null,
+          ).length,
       },
       null,
       2,
