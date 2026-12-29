@@ -31,6 +31,9 @@ jobs:
           npx tsx scripts/fetch-calendar.ts
           npx tsx scripts/fetch-notices.ts
           npx tsx scripts/fetch-securities.ts
+      - name: Macro (unproven in Actions — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/fetch-macro.ts
       - name: Push data to archive repo
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
