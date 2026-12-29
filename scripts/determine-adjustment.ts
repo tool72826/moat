@@ -14,10 +14,27 @@ const MASTER_PATH = path.join('data', 'securities', 'master.json');
 const OUTPUT_PATH = path.join('data', 'derived', 'adjustment-determination.json');
 
 type EventClass = 'CASH_ONLY' | 'BONUS_ONLY' | 'RIGHTS_ONLY' | 'COMBINED';
+type InstrumentClass =
+  | 'equity'
+  | 'mutual_fund'
+  | 'debenture'
+  | 'preference_share'
+  | 'promoter'
+  | 'unknown';
+
+const EXCLUDED_NON_EQUITY_CLASSES = new Set<InstrumentClass>([
+  'mutual_fund',
+  'debenture',
+  'preference_share',
+  'promoter',
+]);
 
 interface MasterSecurity {
   symbol?: string;
   name?: string | null;
+  sector?: string | null;
+  instrument_type?: string | null;
+  share_class?: string | null;
   face_value?: number | string | null;
   faceValue?: number | string | null;
   par_value?: number | string | null;
@@ -112,6 +129,7 @@ interface CandidateEvent {
 
 interface ExclusionFlags {
   outside_price_calendar: boolean;
+  non_equity_instrument_class: boolean;
   window_spans_vwap: boolean;
   window_spans_schema_break: boolean;
   trading_halt_overlaps_window: boolean;
@@ -122,6 +140,8 @@ interface ExclusionFlags {
 
 interface EvaluatedEvent {
   event_class: EventClass;
+  instrument_class: InstrumentClass;
+  excluded_non_equity: boolean;
   symbol: string;
   fiscal_year: string | null;
   book_closure_date: string;
@@ -471,6 +491,20 @@ function loadMaster(): Map<string, MasterSecurity> {
   return map;
 }
 
+function classifyInstrument(master: MasterSecurity | undefined): InstrumentClass {
+  if (!master) return 'unknown';
+  const it = String(master.instrument_type ?? '').trim().toLowerCase();
+  const sc = String(master.share_class ?? '').trim().toLowerCase();
+  const sec = String(master.sector ?? '').trim().toLowerCase();
+  const nm = String(master.name ?? '').trim().toLowerCase();
+  if (it.includes('mutual fund') || sec === 'mutual fund') return 'mutual_fund';
+  if (it.includes('debenture') || it.includes('bond')) return 'debenture';
+  if (it.includes('preference')) return 'preference_share';
+  if (sc === 'promoter' || /\bpromoter\b/.test(nm)) return 'promoter';
+  if (it === 'equity') return 'equity';
+  return 'unknown';
+}
+
 function extractFaceValue(master: MasterSecurity | undefined): { value: number | null; source: string } {
   if (!master) return { value: null, source: 'missing_master_record' };
   const candidate = master.face_value ?? master.faceValue ?? master.par_value ?? master.parValue;
@@ -727,6 +761,7 @@ function countExclusions(events: EvaluatedEvent[]): {
   const byPrimary: Record<string, number> = {};
   const byFlag: Record<string, number> = {
     outside_price_calendar: 0,
+    non_equity_instrument_class: 0,
     window_spans_vwap_2025_03_20_to_2025_09_23: 0,
     window_spans_schema_break_2026_07_23: 0,
     trading_halt_overlaps_window: 0,
@@ -744,6 +779,7 @@ function countExclusions(events: EvaluatedEvent[]): {
       byPrimary[r] = (byPrimary[r] ?? 0) + 1;
     }
     if (ev.exclusion_flags.outside_price_calendar) byFlag.outside_price_calendar++;
+    if (ev.exclusion_flags.non_equity_instrument_class) byFlag.non_equity_instrument_class++;
     if (ev.exclusion_flags.window_spans_vwap) byFlag.window_spans_vwap_2025_03_20_to_2025_09_23++;
     if (ev.exclusion_flags.window_spans_schema_break) byFlag.window_spans_schema_break_2026_07_23++;
     if (ev.exclusion_flags.trading_halt_overlaps_window) byFlag.trading_halt_overlaps_window++;
@@ -897,6 +933,8 @@ function main(): void {
 
   const evaluated: EvaluatedEvent[] = candidates.map((cand) => {
     const master = masterBySymbol.get(cand.symbol);
+    const instrumentClass = classifyInstrument(master);
+    const isExcludedNonEquity = EXCLUDED_NON_EQUITY_CLASSES.has(instrumentClass);
     const nameTerms = buildNameTerms(cand.symbol, master);
     const symCloseMap = bars.closeBySymbolDate.get(cand.symbol);
     const symRecDates = bars.recordedDatesBySymbol.get(cand.symbol);
@@ -966,6 +1004,7 @@ function main(): void {
 
     const flags: ExclusionFlags = {
       outside_price_calendar: outsideCalendar,
+      non_equity_instrument_class: isExcludedNonEquity,
       window_spans_vwap: windowSpansVwap,
       window_spans_schema_break: windowSpansSchemaBreak,
       trading_halt_overlaps_window: overlappingHalts.length > 0,
@@ -982,6 +1021,7 @@ function main(): void {
     else if (flags.trading_halt_overlaps_window) primaryExclusion = 'trading_halt_overlaps_window';
     else if (flags.fewer_than_2_recorded_sessions) primaryExclusion = 'fewer_than_2_recorded_sessions_in_window';
     else if (flags.all_ratios_null_close) primaryExclusion = 'all_ratios_null_close';
+    else if (flags.non_equity_instrument_class) primaryExclusion = `non_equity_instrument_class:${instrumentClass}`;
 
     const excluded = primaryExclusion !== null;
 
@@ -1082,6 +1122,8 @@ function main(): void {
 
     return {
       event_class: cand.event_class,
+      instrument_class: instrumentClass,
+      excluded_non_equity: isExcludedNonEquity,
       symbol: cand.symbol,
       fiscal_year: cand.fiscal_year,
       book_closure_date: cand.book_closure_date,
@@ -1450,8 +1492,13 @@ function main(): void {
     }
   }
 
+  const LEDGER_DEFECT_TOLERANCE = 0.0005;
+  const BONUS_CONFIRM_TOLERANCE_RS = 0.01;
+
   interface RefPriceCheckRow {
     event_class: EventClass;
+    instrument_class: InstrumentClass;
+    excluded_non_equity: boolean;
     combined_subtype: EvaluatedEvent['combined_subtype'];
     is_clean_cash_only: boolean;
     symbol: string;
@@ -1465,9 +1512,16 @@ function main(): void {
     prev_close_recorded: number | null;
     close_k0: number | null;
     adjustment: number | null;
+    close_prior_over_prev_close_recorded: number | null;
     ref_case: 'EQUAL' | 'LOWER' | 'HIGHER' | 'MISSING_DATA';
     implied_cash_per_share: number | null;
     implied_face_value: number | null;
+    expected_prev_close_bonus_only: number | null;
+    prev_close_vs_bonus_only_abs_diff: number | null;
+    matches_bonus_only_within_0_01: boolean | null;
+    suspected_unrecorded_bonus: boolean;
+    implied_bonus_k: number | null;
+    implied_bonus_ratio_diff: number | null;
     recorded_pct_change: number | null;
     pct_change_field: string | null;
     computed_pct_change: number | null;
@@ -1475,10 +1529,24 @@ function main(): void {
     pct_change_consistent: boolean | null;
   }
 
-  const refCheckRows: RefPriceCheckRow[] = [];
-  for (const ev of allIncluded) {
-    const k0Date = ev.bc_anchor_date;
-    if (!k0Date || k0Date <= SCHEMA_BREAK_DATE) continue;
+  // Evaluate reference-price check across ALL window-eligible post-2026-07-23 events
+  // (both equity-guarded AND non-equity, so we can audit the non-equity CASH_ONLY LOWER rows verbatim).
+  const windowEligiblePost = evaluated.filter(
+    (ev) =>
+      !ev.exclusion_flags.outside_price_calendar &&
+      !ev.exclusion_flags.unparseable_rights_ratio &&
+      !ev.exclusion_flags.window_spans_vwap &&
+      !ev.exclusion_flags.window_spans_schema_break &&
+      !ev.exclusion_flags.trading_halt_overlaps_window &&
+      !ev.exclusion_flags.fewer_than_2_recorded_sessions &&
+      !ev.exclusion_flags.all_ratios_null_close &&
+      ev.bc_anchor_date !== null &&
+      ev.bc_anchor_date > SCHEMA_BREAK_DATE,
+  );
+
+  const refCheckRowsAll: RefPriceCheckRow[] = [];
+  for (const ev of windowEligiblePost) {
+    const k0Date = ev.bc_anchor_date!;
     const anchorIdx = findFirstSessionOnOrAfter(calendar, k0Date);
     const prevDate = anchorIdx > 0 ? calendar[anchorIdx - 1] : null;
     const symPriceMap = bars.pricesRowBySymbolDate.get(ev.symbol);
@@ -1490,12 +1558,20 @@ function main(): void {
     const closeK0 = k0Row?.close ?? null;
 
     let adjustment: number | null = null;
+    let ratioPriorOverPrev: number | null = null;
     let refCase: RefPriceCheckRow['ref_case'] = 'MISSING_DATA';
     let impliedCash: number | null = null;
     let impliedFv: number | null = null;
+    let expectedPcBonusOnly: number | null = null;
+    let pcVsBonusOnlyAbsDiff: number | null = null;
+    let matchesBonusOnly001: boolean | null = null;
+    let suspectedUnrecordedBonus = false;
+    let impliedBonusK: number | null = null;
+    let impliedBonusRatioDiff: number | null = null;
 
-    if (closePrior !== null && prevCloseRec !== null) {
+    if (closePrior !== null && prevCloseRec !== null && prevCloseRec > 0) {
       adjustment = round(closePrior - prevCloseRec, 6)!;
+      ratioPriorOverPrev = round(closePrior / prevCloseRec, 8)!;
       if (Math.abs(adjustment) < 0.01) {
         refCase = 'EQUAL';
       } else if (adjustment > 0) {
@@ -1506,6 +1582,31 @@ function main(): void {
         }
       } else {
         refCase = 'HIGHER';
+      }
+
+      if (ev.event_class === 'COMBINED' && ev.bonus_pct !== null && ev.bonus_pct > 0) {
+        expectedPcBonusOnly = round(closePrior / (1 + ev.bonus_pct / 100), 6);
+        pcVsBonusOnlyAbsDiff = round(Math.abs(prevCloseRec - expectedPcBonusOnly!), 6);
+        matchesBonusOnly001 = pcVsBonusOnlyAbsDiff! <= BONUS_CONFIRM_TOLERANCE_RS;
+      }
+
+      // Ledger-defect detector: ratio within 0.0005 of (1 + k/100) for integer k in 1..50, bonus_pct != k.
+      // NEVER rewrites bonus_pct.
+      let bestK: number | null = null;
+      let bestDiff = Infinity;
+      const rawRatio = closePrior / prevCloseRec;
+      for (let k = 1; k <= 50; k++) {
+        const diff = Math.abs(rawRatio - (1 + k / 100));
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestK = k;
+        }
+      }
+      const recordedBonus = ev.bonus_pct ?? 0;
+      if (bestK !== null && bestDiff <= LEDGER_DEFECT_TOLERANCE && Math.abs(recordedBonus - bestK) > 1e-6) {
+        suspectedUnrecordedBonus = true;
+        impliedBonusK = bestK;
+        impliedBonusRatioDiff = round(bestDiff, 6);
       }
     }
 
@@ -1518,8 +1619,10 @@ function main(): void {
       pctConsistent = pctAbsDiff! <= PCT_TOLERANCE;
     }
 
-    refCheckRows.push({
+    refCheckRowsAll.push({
       event_class: ev.event_class,
+      instrument_class: ev.instrument_class,
+      excluded_non_equity: ev.excluded_non_equity,
       combined_subtype: ev.combined_subtype,
       is_clean_cash_only: ev.is_clean_cash_only,
       symbol: ev.symbol,
@@ -1533,9 +1636,16 @@ function main(): void {
       prev_close_recorded: prevCloseRec,
       close_k0: closeK0,
       adjustment,
+      close_prior_over_prev_close_recorded: ratioPriorOverPrev,
       ref_case: refCase,
       implied_cash_per_share: impliedCash,
       implied_face_value: impliedFv,
+      expected_prev_close_bonus_only: expectedPcBonusOnly,
+      prev_close_vs_bonus_only_abs_diff: pcVsBonusOnlyAbsDiff,
+      matches_bonus_only_within_0_01: matchesBonusOnly001,
+      suspected_unrecorded_bonus: suspectedUnrecordedBonus,
+      implied_bonus_k: impliedBonusK,
+      implied_bonus_ratio_diff: impliedBonusRatioDiff,
       recorded_pct_change: k0Row?.pct_change ?? null,
       pct_change_field: k0Row?.pct_change_field ?? null,
       computed_pct_change: computedPct,
@@ -1543,6 +1653,16 @@ function main(): void {
       pct_change_consistent: pctConsistent,
     });
   }
+
+  const refCheckRows = refCheckRowsAll.filter((r) => !r.excluded_non_equity);
+  const refCheckRowsNonEquity = refCheckRowsAll.filter((r) => r.excluded_non_equity);
+  const cashOnlyLowerAll = refCheckRowsAll.filter((r) => r.event_class === 'CASH_ONLY' && r.ref_case === 'LOWER');
+  const cashOnlyLowerNonEquity = cashOnlyLowerAll.filter((r) => r.excluded_non_equity);
+  const cashOnlyLowerEquity = cashOnlyLowerAll.filter((r) => !r.excluded_non_equity);
+  const combinedLowerRows = refCheckRows.filter((r) => r.event_class === 'COMBINED' && r.ref_case === 'LOWER');
+  const combinedLowerExactBonus = combinedLowerRows.filter((r) => r.matches_bonus_only_within_0_01 === true);
+  const combinedLowerNonExact = combinedLowerRows.filter((r) => r.matches_bonus_only_within_0_01 === false);
+  const ledgerDefectRows = refCheckRowsAll.filter((r) => r.suspected_unrecorded_bonus);
 
   const summarizeRefSubset = (rows: RefPriceCheckRow[]) => {
     const equalRows = rows.filter((x) => x.ref_case === 'EQUAL');
@@ -1589,10 +1709,21 @@ function main(): void {
   const k0PctChecked = refCheckRows.filter((x) => x.pct_change_consistent !== null).length;
   const k0PctMismatches = refCheckRows.filter((x) => x.pct_change_consistent === false);
 
+  const nonEquityByClass: Record<string, number> = {};
+  for (const ev of evaluated.filter((e) => e.excluded_non_equity)) {
+    const k = `${ev.instrument_class}|${ev.event_class}`;
+    nonEquityByClass[k] = (nonEquityByClass[k] ?? 0) + 1;
+  }
+  const nonEquityWindowEligibleByClass: Record<string, number> = {};
+  for (const r of refCheckRowsNonEquity) {
+    const k = `${r.instrument_class}|${r.event_class}`;
+    nonEquityWindowEligibleByClass[k] = (nonEquityWindowEligibleByClass[k] ?? 0) + 1;
+  }
+
   const report = {
-    schema_version: '1.3',
+    schema_version: '1.4',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0004',
+    trial_id: 'TRIAL-0005',
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,
@@ -1656,9 +1787,66 @@ function main(): void {
         n_with_face_value: cleanCashWithFv.length,
       },
     },
+    instrument_class_guard: {
+      excluded_classes: [...EXCLUDED_NON_EQUITY_CLASSES],
+      candidates_excluded_count: evaluated.filter((e) => e.excluded_non_equity).length,
+      candidates_excluded_by_instrument_and_event_class: nonEquityByClass,
+      post_2026_07_23_window_eligible_excluded_count: refCheckRowsNonEquity.length,
+      post_2026_07_23_excluded_by_instrument_and_event_class: nonEquityWindowEligibleByClass,
+      cash_only_lower_non_equity_audit: {
+        all_instruments_cash_only_lower_count: cashOnlyLowerAll.length,
+        non_equity_count: cashOnlyLowerNonEquity.length,
+        equity_remaining_count: cashOnlyLowerEquity.length,
+        non_equity_rows: cashOnlyLowerNonEquity.map((r) => ({
+          symbol: r.symbol,
+          instrument_class: r.instrument_class,
+          k0_date: r.k0_date,
+          cash_pct: r.cash_pct,
+          close_prior: r.close_prior,
+          prev_close_recorded: r.prev_close_recorded,
+          adjustment: r.adjustment,
+          implied_face_value: r.implied_face_value,
+        })),
+        equity_remaining_rows: cashOnlyLowerEquity.map((r) => ({
+          symbol: r.symbol,
+          instrument_class: r.instrument_class,
+          k0_date: r.k0_date,
+          cash_pct: r.cash_pct,
+          close_prior: r.close_prior,
+          prev_close_recorded: r.prev_close_recorded,
+          adjustment: r.adjustment,
+          implied_face_value: r.implied_face_value,
+          suspected_unrecorded_bonus: r.suspected_unrecorded_bonus,
+          implied_bonus_k: r.implied_bonus_k,
+        })),
+      },
+    },
+    ledger_defect_detector: {
+      rule: 'close_prior / prev_close_recorded within 0.0005 of (1 + k/100) for integer k in 1..50, AND bonus_pct != k. Never rewrites bonus_pct.',
+      tolerance: LEDGER_DEFECT_TOLERANCE,
+      bonus_pct_rewritten: false,
+      checked_non_missing_events: refCheckRowsAll.filter((r) => r.close_prior_over_prev_close_recorded !== null).length,
+      suspected_unrecorded_bonus_count: ledgerDefectRows.length,
+      rows: ledgerDefectRows.map((r) => ({
+        symbol: r.symbol,
+        instrument_class: r.instrument_class,
+        event_class: r.event_class,
+        fiscal_year: r.fiscal_year,
+        book_closure_date: r.book_closure_date,
+        k0_date: r.k0_date,
+        bonus_pct_recorded: r.bonus_pct,
+        cash_pct_recorded: r.cash_pct,
+        close_prior: r.close_prior,
+        prev_close_recorded: r.prev_close_recorded,
+        ratio: r.close_prior_over_prev_close_recorded,
+        implied_bonus_k: r.implied_bonus_k,
+        ratio_diff_from_1_plus_k_pct: r.implied_bonus_ratio_diff,
+      })),
+    },
     reference_price_check_post_2026_07_23: {
-      description: 'Same-source data/prices comparison at k=0 (strictly after 2026-07-23): adjustment = close[k-1] - row["Prev. Close"]. EQUAL (|adj|<0.01) => A70 confirmed for reference mechanics; LOWER (adj>=0.01) => reference adjusted, implied_face_value = adj*100/cash_pct for CASH_ONLY (no Rs 100 assumption).',
-      overall: summarizeRefSubset(refCheckRows),
+      description: 'Same-source data/prices comparison at k=0 (strictly after 2026-07-23): adjustment = close[k-1] - row["Prev. Close"]. Equity-guarded by default; all-instruments audit preserved separately.',
+      overall_equity_only: summarizeRefSubset(refCheckRows),
+      overall_all_instruments: summarizeRefSubset(refCheckRowsAll),
       by_class: {
         CASH_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'CASH_ONLY')),
         CLEAN_CASH_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.is_clean_cash_only)),
@@ -1667,6 +1855,34 @@ function main(): void {
         GENUINE_CASH_COMBINED: summarizeRefSubset(refCheckRows.filter((x) => x.combined_subtype === 'genuine_cash_combined')),
         BONUS_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'BONUS_ONLY')),
         RIGHTS_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'RIGHTS_ONLY')),
+      },
+      by_class_all_instruments: {
+        CASH_ONLY: summarizeRefSubset(refCheckRowsAll.filter((x) => x.event_class === 'CASH_ONLY')),
+        CLEAN_CASH_ONLY: summarizeRefSubset(refCheckRowsAll.filter((x) => x.is_clean_cash_only)),
+        COMBINED: summarizeRefSubset(refCheckRowsAll.filter((x) => x.event_class === 'COMBINED')),
+        TAX_COVER_COMBINED: summarizeRefSubset(refCheckRowsAll.filter((x) => x.combined_subtype === 'tax_cover_combined')),
+        GENUINE_CASH_COMBINED: summarizeRefSubset(refCheckRowsAll.filter((x) => x.combined_subtype === 'genuine_cash_combined')),
+        BONUS_ONLY: summarizeRefSubset(refCheckRowsAll.filter((x) => x.event_class === 'BONUS_ONLY')),
+        RIGHTS_ONLY: summarizeRefSubset(refCheckRowsAll.filter((x) => x.event_class === 'RIGHTS_ONLY')),
+      },
+      combined_lower_bonus_formula_confirmation: {
+        rule: '|prev_close_recorded - close_prior / (1 + bonus_pct / 100)| <= Rs 0.01',
+        tolerance_rs: BONUS_CONFIRM_TOLERANCE_RS,
+        n_combined_lower: combinedLowerRows.length,
+        n_exact_match_within_0_01: combinedLowerExactBonus.length,
+        n_non_exact: combinedLowerNonExact.length,
+        non_exact_rows: combinedLowerNonExact.map((r) => ({
+          symbol: r.symbol,
+          combined_subtype: r.combined_subtype,
+          k0_date: r.k0_date,
+          prev_date: r.prev_date,
+          bonus_pct: r.bonus_pct,
+          cash_pct: r.cash_pct,
+          close_prior: r.close_prior,
+          prev_close_recorded: r.prev_close_recorded,
+          expected_prev_close_bonus_only: r.expected_prev_close_bonus_only,
+          abs_diff_rs: r.prev_close_vs_bonus_only_abs_diff,
+        })),
       },
       internal_consistency_pct_change: {
         note: 'Post-2026-07-23 viking303 CSV uses "Diff %" and sharehub-live-v1 uses "pct_change" (no literal "%Change" column). Tolerance: ±0.05 percentage points.',
@@ -1683,7 +1899,7 @@ function main(): void {
           mismatch_rows: k0PctMismatches,
         },
       },
-      rows: refCheckRows,
+      rows: refCheckRowsAll,
     },
     matched_null_control: {
       warning: MAX_DROP_WARNING,
@@ -1907,7 +2123,7 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0004',
+        trial_id: 'TRIAL-0005',
         confounding_notice: confoundingNotice,
         max_drop_interpretation_warning: MAX_DROP_WARNING,
         daily_history_available: bars.dailyHistoryAvailable,
@@ -1916,11 +2132,23 @@ function main(): void {
         source_non_null_close_rows: bars.sourceNonNullCloseCount,
         source_null_close_rows: bars.sourceNullCloseCount,
         master_with_face_value_count: report.read_only_sources.master_with_face_value_count,
-        tax_cover_reclassified_0002_to_0005: {
-          candidates: reclassifiedCombinedAll.length,
-          included: reclassifiedCombinedInc.length,
+        instrument_class_guard_cash_only_lower: {
+          all_instruments: cashOnlyLowerAll.length,
+          non_equity: cashOnlyLowerNonEquity.length,
+          equity_remaining: cashOnlyLowerEquity.length,
         },
-        reference_price_check_overall: report.reference_price_check_post_2026_07_23.overall,
+        ledger_defect_suspected_unrecorded_bonus: report.ledger_defect_detector.rows,
+        combined_lower_bonus_formula_within_0_01: {
+          exact_match: combinedLowerExactBonus.length,
+          combined_lower_total: combinedLowerRows.length,
+          non_exact: combinedLowerNonExact.length,
+        },
+        reference_price_check_by_class_equity_only: Object.fromEntries(
+          Object.entries(report.reference_price_check_post_2026_07_23.by_class).map(([k, v]) => [k, v.counts]),
+        ),
+        reference_price_check_by_class_all_instruments: Object.fromEntries(
+          Object.entries(report.reference_price_check_post_2026_07_23.by_class_all_instruments).map(([k, v]) => [k, v.counts]),
+        ),
         exclusions_overall: report.exclusions_overall,
       },
       null,
