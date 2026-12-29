@@ -1,0 +1,899 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-29T05:11:06.768Z",
+  "range_bs": {
+    "min": 2070,
+    "max": 2090
+  },
+  "month_names": [
+    "Baisakh",
+    "Jestha",
+    "Ashar",
+    "Shrawan",
+    "Bhadra",
+    "Asoj",
+    "Kartik",
+    "Mangsir",
+    "Poush",
+    "Magh",
+    "Falgun",
+    "Chaitra"
+  ],
+  "official_source_note": "Nepal government / Nepal Rastra Bank do not publish a direct machine-readable BS-AD JSON API. This table cross-checks 5 independent open-source Panchanga-derived tables: 5/5 unanimous for BS 2070..2083 (covering the entire 2013-2027 archive), 4/5 consensus for BS 2084..2086 and 2088..2090, and 3/5 consensus for BS 2087 (provisional future years flagged explicitly).",
+  "anchor_verification": {
+    "base_anchor_bs": "1975-01-01",
+    "base_anchor_ad": "1918-04-13",
+    "derived_bs_2000_01_01_ad_amitgaru": "1943-04-14",
+    "derived_bs_2000_01_01_ad_techgaun": "1943-04-14",
+    "matches_standard_1943_04_14": true
+  },
+  "sources": [
+    {
+      "id": "techgaun/ad-bs-converter",
+      "source_url": "https://raw.githubusercontent.com/techgaun/ad-bs-converter/main/src/data.ts",
+      "http_status": 200,
+      "raw_sha256": "cb229f987c77319f3ffef142a7de88b8562de0f0bb001d216498a529d4562c63",
+      "bytes": 15831,
+      "note": "TypeScript lookup table (1975-2199 BS); v0.6.0 corrects BS 2081/2082/2083 and notes years >2090 are provisional."
+    },
+    {
+      "id": "amitgaru/nepali-datetime",
+      "source_url": "https://raw.githubusercontent.com/amitgaru/nepali-datetime/master/nepali_datetime/data/calendar_bs.csv",
+      "http_status": 200,
+      "raw_sha256": "f8dcb109042c06f4e2c30a5051c2ff9166aad05ec81061a3b9b1a8c41b49bfa5",
+      "bytes": 5251,
+      "note": "Python CSV calendar table (1975-2100 BS); anchor BS 1975-01-01 = AD 1918-04-13."
+    },
+    {
+      "id": "sbmdkl/nepali-date-converter",
+      "source_url": "https://raw.githubusercontent.com/sbmdkl/nepali-date-converter/main/src/config.ts",
+      "http_status": 200,
+      "raw_sha256": "d7c55094fc0f4e5ea8c43f5c9ccbb40e09cb4ada4e87c29e2671a3082270246a",
+      "bytes": 8557,
+      "note": "TypeScript lookup table (1978-2099 BS)."
+    },
+    {
+      "id": "ernilambar/nepali-date",
+      "source_url": "https://raw.githubusercontent.com/ernilambar/nepali-date/master/src/NepaliCalendar.php",
+      "http_status": 200,
+      "raw_sha256": "421732d674363b08062e558c13ec72f6c16e99ba6db6ccea817dc324b9801ce4",
+      "bytes": 15130,
+      "note": "PHP lookup table (2000-2090 BS); anchor BS 2000-01-01 = AD 1943-04-14."
+    },
+    {
+      "id": "remotemerge/nepali-date-converter",
+      "source_url": "https://raw.githubusercontent.com/remotemerge/nepali-date-converter/main/src/years.ts",
+      "http_status": 200,
+      "raw_sha256": "6f2bb47aa4754646811744fac6afd4f4089bae904967c8ac993b04cad1d74cad",
+      "bytes": 4167,
+      "note": "TypeScript lookup table (1975-2099 BS); agrees 100% for 2070-2083 BS, diverges on 2084-2090 BS due to cyclic alias arrays."
+    }
+  ],
+  "validation_10_archive_dates": {
+    "all_passed": true,
+    "results": [
+      {
+        "bs_date": "2083-09-03",
+        "expected_archive_ad": "2026-12-18",
+        "converted_ad": "2026-12-18",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2026_12_18_16_42_46_%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%A4%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%BF%20%E0%A4%B6%E0%A4%BF%E0%A4%B2%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%20%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE-2083-09-03.pdf",
+        "notice_title": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-09-03"
+      },
+      {
+        "bs_date": "2083-06-27",
+        "expected_archive_ad": "2026-10-13",
+        "converted_ad": "2026-10-13",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2026_10_13_16_20_31_Notice_CDSC_Special_General_Meeting_2083-06-27.pdf",
+        "notice_title": "Notice CDSC Special General Meeting 2083-06-27"
+      },
+      {
+        "bs_date": "2083-04-01",
+        "expected_archive_ad": "2026-07-17",
+        "converted_ad": "2026-07-17",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2026_07_17_20_34_07_Notice%20regarding%20Cost%20Estimation%20for%20Storage%20Purchase%20-%202083-04-01.pdf",
+        "notice_title": "Notice regarding Cost Estimation for Storage Purchase - 2083-04-01"
+      },
+      {
+        "bs_date": "2082-10-18",
+        "expected_archive_ad": "2026-02-01",
+        "converted_ad": "2026-02-01",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2026_02_01_18_26_11_notice%20regarding%20date%20extension%20of%20BID%202082-10-18.pdf",
+        "notice_title": "Regarding date extension of BID - 2082-10-18"
+      },
+      {
+        "bs_date": "2080-06-12",
+        "expected_archive_ad": "2023-09-29",
+        "converted_ad": "2023-09-29",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2023_09_29_14_07_10_Notice%20for%20storage%20-%202080-06-12.pdf",
+        "notice_title": "Notice for Storage - 2080-06-12"
+      },
+      {
+        "bs_date": "2079-10-18",
+        "expected_archive_ad": "2023-02-01",
+        "converted_ad": "2023-02-01",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2023_02_01_17_21_52_notice_regarding_wacc_for_merger_acquisition_20791018.pdf",
+        "notice_title": "Notice regarding WACC for Merger/Acquisition 2079-10-18"
+      },
+      {
+        "bs_date": "2079-04-18",
+        "expected_archive_ad": "2022-08-03",
+        "converted_ad": "2022-08-03",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2022_08_03_11_17_20_Bid-Notice.pdf",
+        "notice_title": "Notice Regarding BID For Fixed Deposit 2079-04-18"
+      },
+      {
+        "bs_date": "2078-07-14",
+        "expected_archive_ad": "2021-10-31",
+        "converted_ad": "2021-10-31",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2021_10_31_07_01_00_BID%20for%20Fixed%20Deposit%202078-07-14.pdf",
+        "notice_title": "Notice Regarding BID For Fixed Deposit 2078-07-14"
+      },
+      {
+        "bs_date": "2077-12-05",
+        "expected_archive_ad": "2021-03-18",
+        "converted_ad": "2021-03-18",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2021_03_18_06_49_06_Invitation%20for%20Bids.pdf",
+        "notice_title": "Notice Regarding Invitation for Bids for the Supply, Delivery, Installation and Commencement of Servers 2077-12-05"
+      },
+      {
+        "bs_date": "2075-09-10",
+        "expected_archive_ad": "2018-12-25",
+        "converted_ad": "2018-12-25",
+        "delta_days": 0,
+        "pass": true,
+        "archive_source": "data/notices/2026-12-25.json",
+        "notice_url": "https://cdsc.com.np/news_notice_files/2018_12_25_07_22_53_quotation_due_diligence_audit_20750910.PDF",
+        "notice_title": "Quotation for Due Diligence Audit (2075-09-10)"
+      }
+    ]
+  },
+  "years": {
+    "2070": {
+      "bs_year": 2070,
+      "bs_year_start_ad": "2013-04-14",
+      "month_lengths": [
+        31,
+        31,
+        31,
+        32,
+        31,
+        31,
+        29,
+        30,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2071": {
+      "bs_year": 2071,
+      "bs_year_start_ad": "2014-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2072": {
+      "bs_year": 2072,
+      "bs_year_start_ad": "2015-04-14",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2073": {
+      "bs_year": 2073,
+      "bs_year_start_ad": "2016-04-13",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        29,
+        30,
+        31
+      ],
+      "total_days": 366,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2074": {
+      "bs_year": 2074,
+      "bs_year_start_ad": "2017-04-14",
+      "month_lengths": [
+        31,
+        31,
+        31,
+        32,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2075": {
+      "bs_year": 2075,
+      "bs_year_start_ad": "2018-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2076": {
+      "bs_year": 2076,
+      "bs_year_start_ad": "2019-04-14",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2077": {
+      "bs_year": 2077,
+      "bs_year_start_ad": "2020-04-13",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        29,
+        31
+      ],
+      "total_days": 366,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2078": {
+      "bs_year": 2078,
+      "bs_year_start_ad": "2021-04-14",
+      "month_lengths": [
+        31,
+        31,
+        31,
+        32,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2079": {
+      "bs_year": 2079,
+      "bs_year_start_ad": "2022-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2080": {
+      "bs_year": 2080,
+      "bs_year_start_ad": "2023-04-14",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2081": {
+      "bs_year": 2081,
+      "bs_year_start_ad": "2024-04-13",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        29,
+        31
+      ],
+      "total_days": 366,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2082": {
+      "bs_year": 2082,
+      "bs_year_start_ad": "2025-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2083": {
+      "bs_year": 2083,
+      "bs_year_start_ad": "2026-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        29,
+        30,
+        29,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "UNANIMOUS_5_OF_5",
+      "provisional": false,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date",
+        "remotemerge/nepali-date-converter"
+      ],
+      "divergences": {}
+    },
+    "2084": {
+      "bs_year": 2084,
+      "bs_year_start_ad": "2027-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          31,
+          32,
+          31,
+          32,
+          31,
+          30,
+          30,
+          30,
+          29,
+          29,
+          30,
+          31
+        ]
+      }
+    },
+    "2085": {
+      "bs_year": 2085,
+      "bs_year_start_ad": "2028-04-13",
+      "month_lengths": [
+        31,
+        32,
+        31,
+        32,
+        30,
+        31,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 366,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          30,
+          32,
+          31,
+          32,
+          31,
+          30,
+          30,
+          30,
+          29,
+          30,
+          29,
+          31
+        ]
+      }
+    },
+    "2086": {
+      "bs_year": 2086,
+      "bs_year_start_ad": "2029-04-14",
+      "month_lengths": [
+        30,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          30,
+          29,
+          30,
+          29,
+          30,
+          30
+        ]
+      }
+    },
+    "2087": {
+      "bs_year": 2087,
+      "bs_year_start_ad": "2030-04-14",
+      "month_lengths": [
+        31,
+        31,
+        32,
+        31,
+        31,
+        31,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 366,
+      "consensus_status": "MAJORITY_3_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "amitgaru/nepali-datetime": [
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          30,
+          29,
+          30,
+          30,
+          30,
+          30
+        ],
+        "remotemerge/nepali-date-converter": [
+          31,
+          31,
+          32,
+          32,
+          31,
+          30,
+          30,
+          29,
+          30,
+          29,
+          30,
+          30
+        ]
+      }
+    },
+    "2088": {
+      "bs_year": 2088,
+      "bs_year_start_ad": "2031-04-15",
+      "month_lengths": [
+        30,
+        31,
+        32,
+        32,
+        30,
+        31,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          31,
+          32,
+          31,
+          32,
+          31,
+          30,
+          30,
+          30,
+          29,
+          29,
+          30,
+          31
+        ]
+      }
+    },
+    "2089": {
+      "bs_year": 2089,
+      "bs_year_start_ad": "2032-04-14",
+      "month_lengths": [
+        30,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          30,
+          32,
+          31,
+          32,
+          31,
+          30,
+          30,
+          30,
+          29,
+          30,
+          29,
+          31
+        ]
+      }
+    },
+    "2090": {
+      "bs_year": 2090,
+      "bs_year_start_ad": "2033-04-14",
+      "month_lengths": [
+        30,
+        32,
+        31,
+        32,
+        31,
+        30,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30
+      ],
+      "total_days": 365,
+      "consensus_status": "MAJORITY_4_OF_5",
+      "provisional": true,
+      "agreeing_sources": [
+        "techgaun/ad-bs-converter",
+        "amitgaru/nepali-datetime",
+        "sbmdkl/nepali-date-converter",
+        "ernilambar/nepali-date"
+      ],
+      "divergences": {
+        "remotemerge/nepali-date-converter": [
+          31,
+          31,
+          32,
+          31,
+          31,
+          31,
+          30,
+          29,
+          30,
+          29,
+          30,
+          30
+        ]
+      }
+    }
+  }
+}

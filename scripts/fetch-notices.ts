@@ -250,7 +250,7 @@ export function extractNoticeDates(
   };
 }
 
-const BS_AD_MAP_REL_PATH = path.join('data', 'calendar', 'bs-ad-map.json');
+const BS_AD_MAP_REL_PATH = path.join('config', 'bs-ad-map.json');
 
 function addUtcDaysIso(iso: string, deltaDays: number): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -289,14 +289,14 @@ function convertBsToAd(
   if (!entry || !Array.isArray(entry.month_lengths) || entry.month_lengths.length !== 12) {
     return {
       bs_date_converted: null,
-      conversion_source: 'data/calendar/bs-ad-map.json',
+      conversion_source: 'config/bs-ad-map.json',
       conversion_verified: false,
     };
   }
   if (month < 1 || month > 12 || day < 1 || day > entry.month_lengths[month - 1]) {
     return {
       bs_date_converted: null,
-      conversion_source: 'data/calendar/bs-ad-map.json',
+      conversion_source: 'config/bs-ad-map.json',
       conversion_verified: false,
     };
   }
@@ -304,7 +304,7 @@ function convertBsToAd(
   for (let i = 0; i < month - 1; i++) offset += entry.month_lengths[i];
   return {
     bs_date_converted: addUtcDaysIso(entry.bs_year_start_ad, offset),
-    conversion_source: 'data/calendar/bs-ad-map.json',
+    conversion_source: 'config/bs-ad-map.json',
     conversion_verified: entry.provisional !== true,
   };
 }
