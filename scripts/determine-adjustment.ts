@@ -284,9 +284,13 @@ const MAX_DROP_WARNING =
   'max_drop alone cannot distinguish adjustment from volatility, and k=0 is the primary statistic.';
 const NULL_ACTION_BUFFER_SESSIONS = 20;
 
+const TAX_COVER_TOLERANCE = 0.005;
+const PREV_TAX_COVER_TOLERANCE = 0.002;
+
 function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   tax_cover_ratio: number | null;
   is_tax_cover: boolean;
+  prev_is_tax_cover_0002: boolean;
   suspected_hidden_bonus: boolean;
   is_round_declared_cash: boolean;
   is_clean_cash_only: boolean;
@@ -295,7 +299,8 @@ function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   const b = bonusPct ?? 0;
   const c = cashPct ?? 0;
   const taxCoverRatio = b > 0 && c >= 0 ? round((c * 19) / b, 6) : null;
-  const isTaxCover = b > 0 && c > 0 && Math.abs(c - b / 19) < 0.002;
+  const isTaxCover = b > 0 && c > 0 && Math.abs(c - b / 19) <= TAX_COVER_TOLERANCE;
+  const prevIsTaxCover = b > 0 && c > 0 && Math.abs(c - b / 19) < PREV_TAX_COVER_TOLERANCE;
   const c19 = c * 19;
   const nearestInt = Math.round(c19);
 
@@ -304,9 +309,9 @@ function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   const prevSuspectedHidden =
     b === 0 && c > 0 && nearestInt >= 1 && Math.abs(c19 - nearestInt) <= 0.01;
   const prevIsCleanCashOnly =
-    b === 0 && c > 0 && !isTaxCover && !prevSuspectedHidden && prevIsRound;
+    b === 0 && c > 0 && !prevIsTaxCover && !prevSuspectedHidden && prevIsRound;
 
-  // Updated TRIAL-0003 rule (<= 2 decimals; only non-round cash can be suspected_hidden_bonus).
+  // Updated TRIAL-0003/0004 rule (<= 2 decimals; only non-round cash can be suspected_hidden_bonus).
   const isRoundDeclaredCash = c > 0 && Math.abs(c * 100 - Math.round(c * 100)) < 1e-6;
   const suspectedHiddenBonus =
     b === 0 && c > 0 && !isRoundDeclaredCash && nearestInt >= 1 && Math.abs(c19 - nearestInt) <= 0.01;
@@ -316,6 +321,7 @@ function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
   return {
     tax_cover_ratio: taxCoverRatio,
     is_tax_cover: isTaxCover,
+    prev_is_tax_cover_0002: prevIsTaxCover,
     suspected_hidden_bonus: suspectedHiddenBonus,
     is_round_declared_cash: isRoundDeclaredCash,
     is_clean_cash_only: isCleanCashOnly,
@@ -473,10 +479,20 @@ function extractFaceValue(master: MasterSecurity | undefined): { value: number |
   return { value: null, source: 'not_present_in_master_json' };
 }
 
+interface PricesSameSourceRow {
+  close: number | null;
+  prev_close: number | null;
+  pct_change: number | null;
+  pct_change_field: string | null;
+  schema_version: string | null;
+}
+
 interface LoadedBars {
   sessionCalendar: string[];
   // symbol -> date -> close (null if source has no close; NEVER aliased to LTP)
   closeBySymbolDate: Map<string, Map<string, number | null>>;
+  // symbol -> date -> same-source data/prices row (strictly data/prices ONLY, never mixed with data/history)
+  pricesRowBySymbolDate: Map<string, Map<string, PricesSameSourceRow>>;
   // symbol -> set of recorded dates (even if close is null)
   recordedDatesBySymbol: Map<string, Set<string>>;
   dailyHistoryAvailable: boolean;
@@ -491,6 +507,7 @@ interface LoadedBars {
 function loadPriceData(): LoadedBars {
   const sessionSet = new Set<string>();
   const closeBySymbolDate = new Map<string, Map<string, number | null>>();
+  const pricesRowBySymbolDate = new Map<string, Map<string, PricesSameSourceRow>>();
   const recordedDatesBySymbol = new Map<string, Set<string>>();
 
   let dailyHistoryAvailable = false;
@@ -575,9 +592,37 @@ function loadPriceData(): LoadedBars {
         const sym = symRaw.trim().toUpperCase();
         const d = normalizeIsoDate(row.date ?? row.Date ?? doc.date ?? fileDate) ?? fileDate;
         const close = isViking ? null : toPositiveNumber(row.close ?? row.Close);
+        const prevClose = isViking ? null : toPositiveNumber(row['Prev. Close'] ?? row['Prev Close'] ?? row.prev_close);
+        let pctChange: number | null = null;
+        let pctChangeField: string | null = null;
+        for (const [k, v] of [
+          ['Diff %', row['Diff %']],
+          ['% Change', row['% Change']],
+          ['pct_change', row.pct_change],
+          ['diff_pct', row.diff_pct],
+        ] as Array<[string, unknown]>) {
+          const parsedPct = toFiniteNumber(v);
+          if (parsedPct !== null) {
+            pctChange = parsedPct;
+            pctChangeField = k;
+            break;
+          }
+        }
         if (close === null) sourceNullCloseCount++;
         else sourceNonNullCloseCount++;
         record(sym, d, close, false);
+        let symPriceMap = pricesRowBySymbolDate.get(sym);
+        if (!symPriceMap) {
+          symPriceMap = new Map<string, PricesSameSourceRow>();
+          pricesRowBySymbolDate.set(sym, symPriceMap);
+        }
+        symPriceMap.set(d, {
+          close,
+          prev_close: prevClose,
+          pct_change: pctChange,
+          pct_change_field: pctChangeField,
+          schema_version: doc.schema_version ?? null,
+        });
       }
     }
   }
@@ -585,6 +630,7 @@ function loadPriceData(): LoadedBars {
   return {
     sessionCalendar: [...sessionSet].sort(),
     closeBySymbolDate,
+    pricesRowBySymbolDate,
     recordedDatesBySymbol,
     dailyHistoryAvailable,
     dailyHistoryFileCount,
@@ -1349,10 +1395,204 @@ function main(): void {
   const confoundingNotice =
     'The earlier Class 4 Form A fit was confounded by tax-cover cash and is NOT evidence about cash adjustment.';
 
+  // Track tax-cover reclassification under tolerance widening (±0.002 -> ±0.005)
+  const reclassifiedCombinedAll = combAll.filter((e) => {
+    const tc = classifyTaxCover(e.bonus_pct, e.cash_pct);
+    return !tc.prev_is_tax_cover_0002 && tc.is_tax_cover;
+  });
+  const reclassifiedCombinedInc = combInc.filter((e) => {
+    const tc = classifyTaxCover(e.bonus_pct, e.cash_pct);
+    return !tc.prev_is_tax_cover_0002 && tc.is_tax_cover;
+  });
+
+  // TRIAL-0004: Post-2026-07-23 same-source Prev. Close vs close[k-1] reference-price check
+  // Strictly uses data/prices/*.json for BOTH prev_close_recorded and close_prior.
+  const PCT_TOLERANCE = 0.05;
+  let allPostPctChecked = 0;
+  let allPostPctMatches = 0;
+  let allPostPctMismatches = 0;
+  let allPostPctMaxAbsDiff = 0;
+  const allPostPctSampleMismatches: Array<{
+    symbol: string;
+    date: string;
+    close: number;
+    prev_close: number;
+    recorded_pct: number;
+    recorded_field: string | null;
+    computed_pct: number;
+    abs_diff: number;
+  }> = [];
+  for (const [sym, dateMap] of bars.pricesRowBySymbolDate.entries()) {
+    for (const [d, row] of dateMap.entries()) {
+      if (d <= SCHEMA_BREAK_DATE) continue;
+      if (row.close === null || row.prev_close === null || row.pct_change === null) continue;
+      const computed = ((row.close - row.prev_close) / row.prev_close) * 100;
+      const absDiff = Math.abs(row.pct_change - computed);
+      allPostPctChecked++;
+      if (absDiff > allPostPctMaxAbsDiff) allPostPctMaxAbsDiff = absDiff;
+      if (absDiff <= PCT_TOLERANCE) {
+        allPostPctMatches++;
+      } else {
+        allPostPctMismatches++;
+        if (allPostPctSampleMismatches.length < 15) {
+          allPostPctSampleMismatches.push({
+            symbol: sym,
+            date: d,
+            close: row.close,
+            prev_close: row.prev_close,
+            recorded_pct: row.pct_change,
+            recorded_field: row.pct_change_field,
+            computed_pct: round(computed, 4)!,
+            abs_diff: round(absDiff, 4)!,
+          });
+        }
+      }
+    }
+  }
+
+  interface RefPriceCheckRow {
+    event_class: EventClass;
+    combined_subtype: EvaluatedEvent['combined_subtype'];
+    is_clean_cash_only: boolean;
+    symbol: string;
+    fiscal_year: string | null;
+    book_closure_date: string;
+    k0_date: string;
+    prev_date: string | null;
+    bonus_pct: number | null;
+    cash_pct: number | null;
+    close_prior: number | null;
+    prev_close_recorded: number | null;
+    close_k0: number | null;
+    adjustment: number | null;
+    ref_case: 'EQUAL' | 'LOWER' | 'HIGHER' | 'MISSING_DATA';
+    implied_cash_per_share: number | null;
+    implied_face_value: number | null;
+    recorded_pct_change: number | null;
+    pct_change_field: string | null;
+    computed_pct_change: number | null;
+    pct_change_abs_diff: number | null;
+    pct_change_consistent: boolean | null;
+  }
+
+  const refCheckRows: RefPriceCheckRow[] = [];
+  for (const ev of allIncluded) {
+    const k0Date = ev.bc_anchor_date;
+    if (!k0Date || k0Date <= SCHEMA_BREAK_DATE) continue;
+    const anchorIdx = findFirstSessionOnOrAfter(calendar, k0Date);
+    const prevDate = anchorIdx > 0 ? calendar[anchorIdx - 1] : null;
+    const symPriceMap = bars.pricesRowBySymbolDate.get(ev.symbol);
+    const k0Row = symPriceMap?.get(k0Date) ?? null;
+    const prevRow = prevDate ? (symPriceMap?.get(prevDate) ?? null) : null;
+
+    const closePrior = prevRow?.close ?? null;
+    const prevCloseRec = k0Row?.prev_close ?? null;
+    const closeK0 = k0Row?.close ?? null;
+
+    let adjustment: number | null = null;
+    let refCase: RefPriceCheckRow['ref_case'] = 'MISSING_DATA';
+    let impliedCash: number | null = null;
+    let impliedFv: number | null = null;
+
+    if (closePrior !== null && prevCloseRec !== null) {
+      adjustment = round(closePrior - prevCloseRec, 6)!;
+      if (Math.abs(adjustment) < 0.01) {
+        refCase = 'EQUAL';
+      } else if (adjustment > 0) {
+        refCase = 'LOWER';
+        impliedCash = adjustment;
+        if (ev.event_class === 'CASH_ONLY' && ev.cash_pct !== null && ev.cash_pct > 0) {
+          impliedFv = round((adjustment * 100) / ev.cash_pct, 4);
+        }
+      } else {
+        refCase = 'HIGHER';
+      }
+    }
+
+    let computedPct: number | null = null;
+    let pctAbsDiff: number | null = null;
+    let pctConsistent: boolean | null = null;
+    if (closeK0 !== null && prevCloseRec !== null && k0Row?.pct_change !== null && k0Row?.pct_change !== undefined) {
+      computedPct = round(((closeK0 - prevCloseRec) / prevCloseRec) * 100, 4);
+      pctAbsDiff = round(Math.abs(k0Row.pct_change - computedPct!), 4);
+      pctConsistent = pctAbsDiff! <= PCT_TOLERANCE;
+    }
+
+    refCheckRows.push({
+      event_class: ev.event_class,
+      combined_subtype: ev.combined_subtype,
+      is_clean_cash_only: ev.is_clean_cash_only,
+      symbol: ev.symbol,
+      fiscal_year: ev.fiscal_year,
+      book_closure_date: ev.book_closure_date,
+      k0_date: k0Date,
+      prev_date: prevDate,
+      bonus_pct: ev.bonus_pct,
+      cash_pct: ev.cash_pct,
+      close_prior: closePrior,
+      prev_close_recorded: prevCloseRec,
+      close_k0: closeK0,
+      adjustment,
+      ref_case: refCase,
+      implied_cash_per_share: impliedCash,
+      implied_face_value: impliedFv,
+      recorded_pct_change: k0Row?.pct_change ?? null,
+      pct_change_field: k0Row?.pct_change_field ?? null,
+      computed_pct_change: computedPct,
+      pct_change_abs_diff: pctAbsDiff,
+      pct_change_consistent: pctConsistent,
+    });
+  }
+
+  const summarizeRefSubset = (rows: RefPriceCheckRow[]) => {
+    const equalRows = rows.filter((x) => x.ref_case === 'EQUAL');
+    const lowerRows = rows.filter((x) => x.ref_case === 'LOWER');
+    const higherRows = rows.filter((x) => x.ref_case === 'HIGHER');
+    const missingRows = rows.filter((x) => x.ref_case === 'MISSING_DATA');
+    const impliedFvs = lowerRows
+      .map((x) => x.implied_face_value)
+      .filter((v): v is number => v !== null && Number.isFinite(v));
+    const roundBuckets: Record<string, number> = {
+      near_10_plus_minus_2: 0,
+      near_50_plus_minus_5: 0,
+      near_100_plus_minus_10: 0,
+      near_1000_plus_minus_100: 0,
+      other: 0,
+    };
+    for (const fv of impliedFvs) {
+      if (Math.abs(fv - 10) <= 2) roundBuckets.near_10_plus_minus_2++;
+      else if (Math.abs(fv - 50) <= 5) roundBuckets.near_50_plus_minus_5++;
+      else if (Math.abs(fv - 100) <= 10) roundBuckets.near_100_plus_minus_10++;
+      else if (Math.abs(fv - 1000) <= 100) roundBuckets.near_1000_plus_minus_100++;
+      else roundBuckets.other++;
+    }
+    const nonMissing = rows.length - missingRows.length;
+    return {
+      n_total: rows.length,
+      n_non_missing: nonMissing,
+      verdict: nonMissing < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+      counts: {
+        EQUAL: equalRows.length,
+        LOWER: lowerRows.length,
+        HIGHER: higherRows.length,
+        MISSING_DATA: missingRows.length,
+      },
+      adjustment_lower_summary: summarize(
+        lowerRows.map((x) => x.adjustment!).filter((v) => Number.isFinite(v)),
+        4,
+      ),
+      implied_face_value_summary: summarize(impliedFvs, 4),
+      implied_face_value_clusters: roundBuckets,
+    };
+  };
+
+  const k0PctChecked = refCheckRows.filter((x) => x.pct_change_consistent !== null).length;
+  const k0PctMismatches = refCheckRows.filter((x) => x.pct_change_consistent === false);
+
   const report = {
-    schema_version: '1.2',
+    schema_version: '1.3',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0003',
+    trial_id: 'TRIAL-0004',
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,
@@ -1386,7 +1626,20 @@ function main(): void {
     },
     tax_cover_classifier_counts: {
       rationale: HIDDEN_BONUS_RATIONALE,
-      formula: 'tax_cover_ratio = cash_pct * 19 / bonus_pct (bonus > 0); is_tax_cover = |cash_pct - bonus_pct/19| < 0.002; is_round_declared_cash = <=2 decimals; suspected_hidden_bonus = (bonus_pct == 0 && cash_pct > 0 && !is_round_declared_cash && |cash_pct * 19 - round(cash_pct * 19)| <= 0.01)',
+      formula: 'tax_cover_ratio = cash_pct * 19 / bonus_pct (bonus > 0); is_tax_cover = |cash_pct - bonus_pct/19| <= 0.005 (was < 0.002); is_round_declared_cash = <=2 decimals; suspected_hidden_bonus = (bonus_pct == 0 && cash_pct > 0 && !is_round_declared_cash && |cash_pct * 19 - round(cash_pct * 19)| <= 0.01)',
+      tolerance_change_0002_to_0005: {
+        reclassified_candidates_count: reclassifiedCombinedAll.length,
+        reclassified_included_count: reclassifiedCombinedInc.length,
+        reclassified_candidates: reclassifiedCombinedAll.map((e) => ({
+          symbol: e.symbol,
+          fiscal_year: e.fiscal_year,
+          book_closure_date: e.book_closure_date,
+          bonus_pct: e.bonus_pct,
+          cash_pct: e.cash_pct,
+          diff_from_bonus_div_19: round(Math.abs((e.cash_pct ?? 0) - (e.bonus_pct ?? 0) / 19), 6),
+          included: !e.excluded,
+        })),
+      },
       combined_total: { n_candidates: combAll.length, n_included: combInc.length },
       tax_cover_combined: { n_candidates: combTaxCoverAll.length, n_included: combTaxCoverInc.length },
       genuine_cash_combined: { n_candidates: combGenuineAll.length, n_included: combGenuineInc.length },
@@ -1402,6 +1655,35 @@ function main(): void {
         n_included: cleanCashInc.length,
         n_with_face_value: cleanCashWithFv.length,
       },
+    },
+    reference_price_check_post_2026_07_23: {
+      description: 'Same-source data/prices comparison at k=0 (strictly after 2026-07-23): adjustment = close[k-1] - row["Prev. Close"]. EQUAL (|adj|<0.01) => A70 confirmed for reference mechanics; LOWER (adj>=0.01) => reference adjusted, implied_face_value = adj*100/cash_pct for CASH_ONLY (no Rs 100 assumption).',
+      overall: summarizeRefSubset(refCheckRows),
+      by_class: {
+        CASH_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'CASH_ONLY')),
+        CLEAN_CASH_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.is_clean_cash_only)),
+        COMBINED: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'COMBINED')),
+        TAX_COVER_COMBINED: summarizeRefSubset(refCheckRows.filter((x) => x.combined_subtype === 'tax_cover_combined')),
+        GENUINE_CASH_COMBINED: summarizeRefSubset(refCheckRows.filter((x) => x.combined_subtype === 'genuine_cash_combined')),
+        BONUS_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'BONUS_ONLY')),
+        RIGHTS_ONLY: summarizeRefSubset(refCheckRows.filter((x) => x.event_class === 'RIGHTS_ONLY')),
+      },
+      internal_consistency_pct_change: {
+        note: 'Post-2026-07-23 viking303 CSV uses "Diff %" and sharehub-live-v1 uses "pct_change" (no literal "%Change" column). Tolerance: ±0.05 percentage points.',
+        all_post_2026_07_23_rows: {
+          checked: allPostPctChecked,
+          matches: allPostPctMatches,
+          mismatches: allPostPctMismatches,
+          max_abs_diff_pct_pts: round(allPostPctMaxAbsDiff, 4),
+          sample_mismatches: allPostPctSampleMismatches,
+        },
+        k0_event_rows: {
+          checked: k0PctChecked,
+          mismatches: k0PctMismatches.length,
+          mismatch_rows: k0PctMismatches,
+        },
+      },
+      rows: refCheckRows,
     },
     matched_null_control: {
       warning: MAX_DROP_WARNING,
@@ -1625,7 +1907,7 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0003',
+        trial_id: 'TRIAL-0004',
         confounding_notice: confoundingNotice,
         max_drop_interpretation_warning: MAX_DROP_WARNING,
         daily_history_available: bars.dailyHistoryAvailable,
@@ -1634,7 +1916,11 @@ function main(): void {
         source_non_null_close_rows: bars.sourceNonNullCloseCount,
         source_null_close_rows: bars.sourceNullCloseCount,
         master_with_face_value_count: report.read_only_sources.master_with_face_value_count,
-        tax_cover_classifier_counts: report.tax_cover_classifier_counts,
+        tax_cover_reclassified_0002_to_0005: {
+          candidates: reclassifiedCombinedAll.length,
+          included: reclassifiedCombinedInc.length,
+        },
+        reference_price_check_overall: report.reference_price_check_post_2026_07_23.overall,
         exclusions_overall: report.exclusions_overall,
       },
       null,
