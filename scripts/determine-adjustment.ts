@@ -135,6 +135,12 @@ interface EvaluatedEvent {
   null_close_steps_in_window: number;
   bonus_pct: number | null;
   cash_pct: number | null;
+  tax_cover_ratio: number | null;
+  is_tax_cover: boolean;
+  suspected_hidden_bonus: boolean;
+  is_round_declared_cash: boolean;
+  is_clean_cash_only: boolean;
+  combined_subtype: 'tax_cover_combined' | 'genuine_cash_combined' | null;
   face_value: number | null;
   face_value_source: string;
   cash_per_share: number | null;
@@ -161,8 +167,11 @@ interface EvaluatedEvent {
   implied_sub_at_max_drop: number | null;
   implied_sub_at_k0: number | null;
   combined_form_a_bonus_only_err_at_max_drop: number | null;
+  combined_form_a_bonus_only_err_at_k0: number | null;
   combined_form_b_div_then_sub_err_at_max_drop: number | null;
   combined_form_b_sub_then_div_err_at_max_drop: number | null;
+  combined_form_b_div_then_sub_err_at_k0: number | null;
+  combined_form_b_sub_then_div_err_at_k0: number | null;
   ratio_path: RatioStep[];
 }
 
@@ -266,6 +275,33 @@ function parseRightShareRatio(raw: string | null | undefined): ParsedRightsRatio
     parsed_R: round(newShares / existing, 8),
     assumed_direction: assumedDirection,
     parse_ok: true,
+  };
+}
+
+function classifyTaxCover(bonusPct: number | null, cashPct: number | null): {
+  tax_cover_ratio: number | null;
+  is_tax_cover: boolean;
+  suspected_hidden_bonus: boolean;
+  is_round_declared_cash: boolean;
+  is_clean_cash_only: boolean;
+} {
+  const b = bonusPct ?? 0;
+  const c = cashPct ?? 0;
+  const taxCoverRatio = b > 0 && c >= 0 ? round((c * 19) / b, 6) : null;
+  const isTaxCover = b > 0 && c > 0 && Math.abs(c - b / 19) < 0.002;
+  const c19 = c * 19;
+  const nearestInt = Math.round(c19);
+  const suspectedHiddenBonus =
+    b === 0 && c > 0 && nearestInt >= 1 && Math.abs(c19 - nearestInt) <= 0.01;
+  const isRoundDeclaredCash = c > 0 && Math.abs(c * 10 - Math.round(c * 10)) < 1e-6;
+  const isCleanCashOnly =
+    b === 0 && c > 0 && !isTaxCover && !suspectedHiddenBonus && isRoundDeclaredCash;
+  return {
+    tax_cover_ratio: taxCoverRatio,
+    is_tax_cover: isTaxCover,
+    suspected_hidden_bonus: suspectedHiddenBonus,
+    is_round_declared_cash: isRoundDeclaredCash,
+    is_clean_cash_only: isCleanCashOnly,
   };
 }
 
@@ -845,9 +881,20 @@ function main(): void {
     }
 
     // Class 4 metrics
+    const tc = classifyTaxCover(cand.bonus_pct, cand.cash_pct);
+    const combinedSubtype: EvaluatedEvent['combined_subtype'] =
+      cand.event_class === 'COMBINED'
+        ? tc.is_tax_cover
+          ? 'tax_cover_combined'
+          : 'genuine_cash_combined'
+        : null;
+
     let combinedFormA: number | null = null;
+    let combinedFormAK0: number | null = null;
     let combinedFormBDivSub: number | null = null;
     let combinedFormBSubDiv: number | null = null;
+    let combinedFormBDivSubK0: number | null = null;
+    let combinedFormBSubDivK0: number | null = null;
     if (cand.event_class === 'COMBINED' && expectedBonusRatio !== null && maxDropStep?.ratio !== null && maxDropStep?.close_prev) {
       combinedFormA = round(maxDropStep.ratio! - expectedBonusRatio, 6);
       if (cashPerShare !== null) {
@@ -858,6 +905,16 @@ function main(): void {
         const expB2 = ((cp - cashPerShare) / (1 + bonusFrac)) / cp;
         combinedFormBDivSub = round(maxDropStep.ratio! - expB1, 6);
         combinedFormBSubDiv = round(maxDropStep.ratio! - expB2, 6);
+      }
+    }
+    if (cand.event_class === 'COMBINED' && expectedBonusRatio !== null && step0?.ratio !== null && step0?.close_prev) {
+      combinedFormAK0 = round(step0.ratio! - expectedBonusRatio, 6);
+      if (cashPerShare !== null) {
+        const cp0 = step0.close_prev;
+        const expB10 = (cp0 / (1 + bonusFrac) - cashPerShare) / cp0;
+        const expB20 = ((cp0 - cashPerShare) / (1 + bonusFrac)) / cp0;
+        combinedFormBDivSubK0 = round(step0.ratio! - expB10, 6);
+        combinedFormBSubDivK0 = round(step0.ratio! - expB20, 6);
       }
     }
 
@@ -876,6 +933,12 @@ function main(): void {
       null_close_steps_in_window: nullCloseSteps,
       bonus_pct: cand.bonus_pct,
       cash_pct: cand.cash_pct,
+      tax_cover_ratio: tc.tax_cover_ratio,
+      is_tax_cover: tc.is_tax_cover,
+      suspected_hidden_bonus: tc.suspected_hidden_bonus,
+      is_round_declared_cash: tc.is_round_declared_cash,
+      is_clean_cash_only: tc.is_clean_cash_only,
+      combined_subtype: combinedSubtype,
       face_value: cand.face_value,
       face_value_source: cand.face_value_source,
       cash_per_share: cashPerShare,
@@ -901,8 +964,11 @@ function main(): void {
       implied_sub_at_max_drop: impliedSubMax,
       implied_sub_at_k0: impliedSubK0,
       combined_form_a_bonus_only_err_at_max_drop: combinedFormA,
+      combined_form_a_bonus_only_err_at_k0: combinedFormAK0,
       combined_form_b_div_then_sub_err_at_max_drop: combinedFormBDivSub,
       combined_form_b_sub_then_div_err_at_max_drop: combinedFormBSubDiv,
+      combined_form_b_div_then_sub_err_at_k0: combinedFormBDivSubK0,
+      combined_form_b_sub_then_div_err_at_k0: combinedFormBSubDivK0,
       ratio_path: ratioPath,
     };
   });
@@ -951,7 +1017,7 @@ function main(): void {
     .map((e) => e.implied_sub_at_k0)
     .filter((v): v is number => v !== null && Number.isFinite(v));
 
-  // Class 4: COMBINED
+  // Class 4: COMBINED + Tax-Cover vs Genuine-Cash split
   const combAll = byClass('COMBINED');
   const combInc = incClass('COMBINED');
   const combWithFv = combInc.filter((e) => e.face_value !== null);
@@ -965,15 +1031,35 @@ function main(): void {
     .map((e) => e.combined_form_b_sub_then_div_err_at_max_drop)
     .filter((v): v is number => v !== null && Number.isFinite(v));
 
+  const combTaxCoverAll = combAll.filter((e) => e.is_tax_cover);
+  const combTaxCoverInc = combInc.filter((e) => e.is_tax_cover);
+  const combTaxCoverWithFv = combTaxCoverInc.filter((e) => e.face_value !== null);
+
+  const combGenuineAll = combAll.filter((e) => !e.is_tax_cover);
+  const combGenuineInc = combInc.filter((e) => !e.is_tax_cover);
+  const combGenuineWithFv = combGenuineInc.filter((e) => e.face_value !== null);
+
+  // CLEAN_CASH_ONLY & suspected_hidden_bonus audit
+  const cashSuspectedHiddenAll = cashAll.filter((e) => e.suspected_hidden_bonus);
+  const cashSuspectedHiddenInc = cashInc.filter((e) => e.suspected_hidden_bonus);
+  const cashNonRoundAll = cashAll.filter((e) => !e.is_round_declared_cash);
+  const cashNonRoundInc = cashInc.filter((e) => !e.is_round_declared_cash);
+  const cleanCashAll = cashAll.filter((e) => e.is_clean_cash_only);
+  const cleanCashInc = cashInc.filter((e) => e.is_clean_cash_only);
+  const cleanCashWithFv = cleanCashInc.filter((e) => e.face_value !== null);
+
   const allIncluded = evaluated.filter((e) => !e.excluded);
+  const confoundingNotice =
+    'The earlier Class 4 Form A fit was confounded by tax-cover cash and is NOT evidence about cash adjustment.';
 
   const report = {
-    schema_version: '1.0',
+    schema_version: '1.1',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0001',
+    trial_id: 'TRIAL-0002',
     evidence_only: true,
     config_modified: false,
-    note: 'Evidence for the Architect only. NO formula written into any config. close stays NULL when source lacks Close (never aliased to LTP). face_value is never assumed to be Rs 100.',
+    confounding_notice: confoundingNotice,
+    note: `${confoundingNotice} Evidence for the Architect only. NO formula written into any config. close stays NULL when source lacks Close (never aliased to LTP). face_value is never assumed to be Rs 100.`,
     min_sample_size_threshold: MIN_CLASS_SAMPLE_SIZE,
     read_only_sources: {
       daily_history_dir: DAILY_DIR,
@@ -998,6 +1084,16 @@ function main(): void {
       dividend_book_closures_matched_by_symbol_fy: dividendBcMatchedCount,
       dividend_book_closures_unmatched_no_announcement_or_fy: dividendBcUnmatchedNoAnnouncement,
       rights_book_closures_found: rightsBcCount,
+    },
+    tax_cover_classifier_counts: {
+      formula: 'tax_cover_ratio = cash_pct * 19 / bonus_pct (bonus > 0); is_tax_cover = |cash_pct - bonus_pct/19| < 0.002; suspected_hidden_bonus = (bonus_pct == 0 && cash_pct * 19 within 0.01 of integer >= 1)',
+      combined_total: { n_candidates: combAll.length, n_included: combInc.length },
+      tax_cover_combined: { n_candidates: combTaxCoverAll.length, n_included: combTaxCoverInc.length },
+      genuine_cash_combined: { n_candidates: combGenuineAll.length, n_included: combGenuineInc.length },
+      cash_only_total: { n_candidates: cashAll.length, n_included: cashInc.length },
+      cash_only_suspected_hidden_bonus: { n_candidates: cashSuspectedHiddenAll.length, n_included: cashSuspectedHiddenInc.length },
+      cash_only_non_round_gt_1_decimal: { n_candidates: cashNonRoundAll.length, n_included: cashNonRoundInc.length },
+      clean_cash_only: { n_candidates: cleanCashAll.length, n_included: cleanCashInc.length, n_with_face_value: cleanCashWithFv.length },
     },
     exclusions_overall: countExclusions(evaluated),
     classes: {
@@ -1046,6 +1142,37 @@ function main(): void {
         },
         aggregate_ratio_path: aggregateRatioPath(cashInc),
       },
+      class_1b_clean_cash_only: {
+        description: 'CLEAN_CASH_ONLY: bonus_pct == 0, cash_pct > 0, NOT is_tax_cover, NOT suspected_hidden_bonus, and cash_pct has one decimal place or fewer.',
+        n_candidates: cleanCashAll.length,
+        n_included: cleanCashInc.length,
+        n_with_face_value: cleanCashWithFv.length,
+        n_missing_face_value: cleanCashInc.length - cleanCashWithFv.length,
+        verdict: cleanCashWithFv.length < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+        verdict_reason:
+          cleanCashInc.length < MIN_CLASS_SAMPLE_SIZE
+            ? `n_included=${cleanCashInc.length} < 10 threshold.`
+            : cleanCashWithFv.length < MIN_CLASS_SAMPLE_SIZE
+              ? `face_value missing in master.json for ${cleanCashInc.length - cleanCashWithFv.length}/${cleanCashInc.length} included symbols (n_with_face_value=${cleanCashWithFv.length} < 10); Rs 100 NOT assumed.`
+              : `n_with_face_value=${cleanCashWithFv.length} (>= 10 threshold).`,
+        suspected_hidden_bonus_excluded_candidates: cashSuspectedHiddenAll.length,
+        suspected_hidden_bonus_excluded_included: cashSuspectedHiddenInc.length,
+        non_round_cash_excluded_candidates: cashNonRoundAll.length,
+        non_round_cash_excluded_included: cashNonRoundInc.length,
+        form_a_H_none_at_max_drop: summarize(
+          cleanCashInc.map((e) => e.cash_form_a_err_at_max_drop).filter((v): v is number => v !== null),
+        ),
+        form_a_H_none_at_k0: summarize(
+          cleanCashInc.map((e) => e.cash_form_a_err_at_k0).filter((v): v is number => v !== null),
+        ),
+        form_b_H_subtract_at_max_drop: summarize(
+          cleanCashWithFv.map((e) => e.cash_form_b_err_at_max_drop).filter((v): v is number => v !== null),
+        ),
+        form_b_H_subtract_at_k0: summarize(
+          cleanCashWithFv.map((e) => e.cash_form_b_err_at_k0).filter((v): v is number => v !== null),
+        ),
+        aggregate_ratio_path: aggregateRatioPath(cleanCashInc),
+      },
       class_2_bonus_only: {
         description: 'BONUS-ONLY (bonus_pct > 0, cash_pct == 0). Expected ratio = 1 / (1 + bonus_pct / 100).',
         n_candidates: bonusAll.length,
@@ -1071,6 +1198,7 @@ function main(): void {
       },
       class_4_combined: {
         description: 'COMBINED (bonus_pct > 0 AND cash_pct > 0). Reports Form A (bonus-only) and Form B sensitivity (cash+bonus, master.json face_value only).',
+        confounding_warning: confoundingNotice,
         n_candidates: combAll.length,
         n_included: combInc.length,
         n_with_face_value: combWithFv.length,
@@ -1079,6 +1207,58 @@ function main(): void {
         form_a_bonus_only_err_at_max_drop: summarize(combFormAErrs),
         form_b_div_then_sub_err_at_max_drop: summarize(combFormBDivSubErrs),
         form_b_sub_then_div_err_at_max_drop: summarize(combFormBSubDivErrs),
+        tax_cover_combined: {
+          description: 'COMBINED where |cash_pct - bonus_pct/19| < 0.002 (5% bonus dividend tax cover = bonus/19).',
+          n_candidates: combTaxCoverAll.length,
+          n_included: combTaxCoverInc.length,
+          n_with_face_value: combTaxCoverWithFv.length,
+          verdict: combTaxCoverInc.length < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+          form_a_bonus_only_err_at_max_drop: summarize(
+            combTaxCoverInc.map((e) => e.combined_form_a_bonus_only_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_a_bonus_only_err_at_k0: summarize(
+            combTaxCoverInc.map((e) => e.combined_form_a_bonus_only_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          form_b_div_then_sub_err_at_max_drop: summarize(
+            combTaxCoverWithFv.map((e) => e.combined_form_b_div_then_sub_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_b_sub_then_div_err_at_max_drop: summarize(
+            combTaxCoverWithFv.map((e) => e.combined_form_b_sub_then_div_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_b_div_then_sub_err_at_k0: summarize(
+            combTaxCoverWithFv.map((e) => e.combined_form_b_div_then_sub_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          form_b_sub_then_div_err_at_k0: summarize(
+            combTaxCoverWithFv.map((e) => e.combined_form_b_sub_then_div_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          aggregate_ratio_path: aggregateRatioPath(combTaxCoverInc),
+        },
+        genuine_cash_combined: {
+          description: 'COMBINED where |cash_pct - bonus_pct/19| >= 0.002 (cash exceeds or differs from pure 5% bonus tax cover).',
+          n_candidates: combGenuineAll.length,
+          n_included: combGenuineInc.length,
+          n_with_face_value: combGenuineWithFv.length,
+          verdict: combGenuineInc.length < MIN_CLASS_SAMPLE_SIZE ? 'INCONCLUSIVE' : 'EMPIRICAL_EVIDENCE_AVAILABLE',
+          form_a_bonus_only_err_at_max_drop: summarize(
+            combGenuineInc.map((e) => e.combined_form_a_bonus_only_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_a_bonus_only_err_at_k0: summarize(
+            combGenuineInc.map((e) => e.combined_form_a_bonus_only_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          form_b_div_then_sub_err_at_max_drop: summarize(
+            combGenuineWithFv.map((e) => e.combined_form_b_div_then_sub_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_b_sub_then_div_err_at_max_drop: summarize(
+            combGenuineWithFv.map((e) => e.combined_form_b_sub_then_div_err_at_max_drop).filter((v): v is number => v !== null),
+          ),
+          form_b_div_then_sub_err_at_k0: summarize(
+            combGenuineWithFv.map((e) => e.combined_form_b_div_then_sub_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          form_b_sub_then_div_err_at_k0: summarize(
+            combGenuineWithFv.map((e) => e.combined_form_b_sub_then_div_err_at_k0).filter((v): v is number => v !== null),
+          ),
+          aggregate_ratio_path: aggregateRatioPath(combGenuineInc),
+        },
         aggregate_ratio_path: aggregateRatioPath(combInc),
       },
       class_5_timing: {
@@ -1123,42 +1303,16 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0001',
+        trial_id: 'TRIAL-0002',
+        confounding_notice: confoundingNotice,
         daily_history_available: bars.dailyHistoryAvailable,
         prices_file_count: bars.pricesFileCount,
         session_calendar_count: calendar.length,
         source_non_null_close_rows: bars.sourceNonNullCloseCount,
         source_null_close_rows: bars.sourceNullCloseCount,
         master_with_face_value_count: report.read_only_sources.master_with_face_value_count,
+        tax_cover_classifier_counts: report.tax_cover_classifier_counts,
         exclusions_overall: report.exclusions_overall,
-        class_summary: {
-          CASH_ONLY: {
-            n_candidates: report.classes.class_1_cash_only.n_candidates,
-            n_included: report.classes.class_1_cash_only.n_included,
-            n_with_face_value: report.classes.class_1_cash_only.n_with_face_value,
-            verdict: report.classes.class_1_cash_only.verdict,
-          },
-          BONUS_ONLY: {
-            n_candidates: report.classes.class_2_bonus_only.n_candidates,
-            n_included: report.classes.class_2_bonus_only.n_included,
-            verdict: report.classes.class_2_bonus_only.verdict,
-          },
-          RIGHTS_ONLY: {
-            n_candidates: report.classes.class_3_rights_only.n_candidates,
-            n_included: report.classes.class_3_rights_only.n_included,
-            verdict: report.classes.class_3_rights_only.verdict,
-          },
-          COMBINED: {
-            n_candidates: report.classes.class_4_combined.n_candidates,
-            n_included: report.classes.class_4_combined.n_included,
-            verdict: report.classes.class_4_combined.verdict,
-          },
-          TIMING_OVERALL: {
-            n_included: report.classes.class_5_timing.overall.n_included,
-            modal_offset_k: report.classes.class_5_timing.overall.max_drop_offset.modal_offset_k,
-            verdict: report.classes.class_5_timing.overall.verdict,
-          },
-        },
       },
       null,
       2,

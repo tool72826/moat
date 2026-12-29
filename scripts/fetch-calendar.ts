@@ -56,6 +56,9 @@ interface CalendarEntry {
   bonus_pct?: number | null;
   cash_pct?: number | null;
   total_pct?: number | null;
+  agm_date?: string | null;
+  approved_date?: string | null;
+  listing_date?: string | null;
   right_share_ratio?: string | null;
   status?: string | null;
   source_status?: string | null;
@@ -420,6 +423,9 @@ async function main(): Promise<void> {
 
           const annDate = extractIsoDate(r.announcementDate);
           const rawStatus = typeof r.status === 'string' ? r.status : null;
+          const agmDate = typeof r.agmDate === 'string' && r.agmDate.trim() ? r.agmDate.trim() : null;
+          const approvedDate = typeof r.approvedDate === 'string' && r.approvedDate.trim() ? r.approvedDate.trim() : null;
+          const listingDate = typeof r.listingDate === 'string' && r.listingDate.trim() ? r.listingDate.trim() : null;
 
           if (annDate) {
             extracted++;
@@ -439,6 +445,9 @@ async function main(): Promise<void> {
                   bonus_pct: toNullableNumber(r.bonus),
                   cash_pct: toNullableNumber(r.cash),
                   total_pct: toNullableNumber(r.total),
+                  agm_date: agmDate,
+                  approved_date: approvedDate,
+                  listing_date: listingDate,
                   status: rawStatus,
                   source_status: rawStatus,
                 })
@@ -468,6 +477,9 @@ async function main(): Promise<void> {
                   bonus_pct: toNullableNumber(r.bonus),
                   cash_pct: toNullableNumber(r.cash),
                   total_pct: toNullableNumber(r.total),
+                  agm_date: agmDate,
+                  approved_date: approvedDate,
+                  listing_date: listingDate,
                   status: rawStatus,
                   source_status: rawStatus,
                 })
