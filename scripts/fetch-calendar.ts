@@ -36,7 +36,11 @@ type CalendarEventType =
   | 'rights_opening'
   | 'rights_closing'
   | 'rights_extended_closing'
-  | 'lock_in_expiry';
+  | 'lock_in_expiry'
+  | 'trading_halt'
+  | 'trading_resumption'
+  | 'exchange_alert'
+  | 'other_announcement';
 
 interface CalendarEntry {
   symbol: string;
@@ -55,7 +59,63 @@ interface CalendarEntry {
   right_share_ratio?: string | null;
   status?: string | null;
   source_status?: string | null;
+  source_category?: string | null;
+  source_type?: string | null;
+  security_name?: string | null;
+  details?: string | null;
+  company_name_extracted?: string;
+  company_name_extracted_authoritative?: false;
   attachment_url?: string | null;
+}
+
+const ANNOUNCEMENT_EXPANSION_TYPES = new Set<CalendarEventType>([
+  'trading_halt',
+  'trading_resumption',
+  'exchange_alert',
+  'other_announcement',
+]);
+
+function classifyAnnouncement(
+  title: string,
+  sourceCategory: string | null,
+  sourceType: string | null,
+): CalendarEventType {
+  // Check resumption before halt so phrases like "resumption after suspension" classify as resumption.
+  if (/कारोबार\s*फुकुवा|\bresumption\b/i.test(title)) {
+    return 'trading_resumption';
+  }
+  if (/कारोबार\s*रोक्का|कारोबार\s*बन्द|निलम्बन|\bhalt\b|\bsuspension\b|\bsuspended\b|trading\s+closed/i.test(title)) {
+    return 'trading_halt';
+  }
+  if (sourceCategory === 'Nepse News and Alert' || sourceType === 'NewsAndAlert') {
+    return 'exchange_alert';
+  }
+  if (/lock[\s-]*in/i.test(title)) {
+    return 'lock_in_expiry';
+  }
+  if (/book[\s-]*clos/i.test(title)) {
+    return 'book_closure';
+  }
+  if (/dividend|bonus share/i.test(title)) {
+    return 'dividend_announcement';
+  }
+  return 'other_announcement';
+}
+
+function extractParenthesisedCompanyName(title: string, symbol: string): string | null {
+  const matches = [...title.matchAll(/\(([^()]+)\)/g)];
+  const symUpper = symbol.trim().toUpperCase();
+  for (let i = matches.length - 1; i >= 0; i--) {
+    const candidate = matches[i][1].replace(/\s+/g, ' ').trim();
+    if (candidate.length < 4) continue;
+    if (!/[A-Za-z]/.test(candidate)) continue;
+    if (/^FY\b/i.test(candidate)) continue;
+    if (symUpper !== '' && symUpper !== 'N/A' && candidate.toUpperCase() === symUpper) continue;
+    // Skip short ticker-only parens like "(NIL)" unless no full name exists and symbol is N/A.
+    if (symUpper !== 'N/A' && /^[A-Z0-9._-]+$/.test(candidate) && candidate.length <= 8) continue;
+    return candidate;
+  }
+  return null;
 }
 
 function canonicalDateBasis(eventType: CalendarEventType): 'published_date' | 'event_date' {
@@ -136,12 +196,26 @@ function toNullableNumber(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function entryKey(e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date' | 'source_url'>): string {
-  return `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}|${e.source_url}`;
+function entryKey(
+  e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date' | 'source_url' | 'title' | 'attachment_url'>,
+): string {
+  const base = `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}|${e.source_url}`;
+  if (ANNOUNCEMENT_EXPANSION_TYPES.has(e.event_type)) {
+    const normTitle = (e.title ?? '').replace(/\s+/g, ' ').trim();
+    return `${base}|${normTitle}|${e.attachment_url ?? ''}`;
+  }
+  return base;
 }
 
-function eventLogicalKey(e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date'>): string {
-  return `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}`;
+function eventLogicalKey(
+  e: Pick<CalendarEntry, 'symbol' | 'event_type' | 'date' | 'title' | 'attachment_url'>,
+): string {
+  const base = `${e.symbol.toUpperCase()}|${e.event_type}|${e.date}`;
+  if (ANNOUNCEMENT_EXPANSION_TYPES.has(e.event_type)) {
+    const normTitle = (e.title ?? '').replace(/\s+/g, ' ').trim();
+    return `${base}|${normTitle}|${e.attachment_url ?? ''}`;
+  }
+  return base;
 }
 
 function ensureDir(dirPath: string): void {
@@ -598,19 +672,17 @@ async function main(): Promise<void> {
         for (const item of items) {
           if (!item || typeof item !== 'object') continue;
           const r = item as Record<string, unknown>;
-          const symbol = typeof r.symbol === 'string' ? r.symbol.trim().toUpperCase() : '';
+          const rawSymbol = typeof r.symbol === 'string' ? r.symbol.trim() : '';
+          const symbol = rawSymbol ? (rawSymbol.toUpperCase() === 'N/A' ? 'N/A' : rawSymbol.toUpperCase()) : 'N/A';
           const title = typeof r.title === 'string' ? r.title.trim() : '';
-          if (!symbol || !title) continue;
+          if (!title) continue;
 
-          let eventType: CalendarEventType | null = null;
-          if (/lock[\s-]*in/i.test(title)) {
-            eventType = 'lock_in_expiry';
-          } else if (/book[\s-]*clos/i.test(title)) {
-            eventType = 'book_closure';
-          } else if (/dividend|bonus share/i.test(title)) {
-            eventType = 'dividend_announcement';
-          }
-          if (!eventType) continue;
+          const sourceCategory = typeof r.category === 'string' ? r.category : null;
+          const sourceType = typeof r.type === 'string' ? r.type : null;
+          const securityName = typeof r.securityName === 'string' ? r.securityName : null;
+          const details = typeof r.details === 'string' ? r.details : null;
+          const attachmentUrl = typeof r.attachmentUrl === 'string' ? r.attachmentUrl : null;
+          const eventType = classifyAnnouncement(title, sourceCategory, sourceType);
 
           const eventDate = extractIsoDate(r.eventDate);
           const annDate = extractIsoDate(r.announcementDate);
@@ -621,29 +693,45 @@ async function main(): Promise<void> {
             ? 'announcement_date'
             : canonicalDateBasis(eventType);
           const annRawStatus = typeof r.status === 'string' ? r.status : null;
+          const companyNameExtracted = extractParenthesisedCompanyName(title, symbol);
 
-          const lKey = eventLogicalKey({ symbol, event_type: eventType, date: chosenDate });
+          const lKey = eventLogicalKey({
+            symbol,
+            event_type: eventType,
+            date: chosenDate,
+            title,
+            attachment_url: attachmentUrl,
+          });
           if (page <= 3 && !legacySourceLookup.has(lKey)) {
             legacySourceLookup.set(lKey, { eventDate, annDate, sourceUrl: annUrl });
           }
 
           extracted++;
           if (!seenAnnouncementLogicalKeys.has(lKey)) {
-            if (
-              appendIfNew({
-                symbol,
-                event_type: eventType,
-                date: chosenDate,
-                source_url: annUrl,
-                raw_sha256: rawHash,
-                fetched_at: fetchedAt,
-                date_basis: dateBasis,
-                announced_at: annDate ?? null,
-                source_status: annRawStatus,
-                title,
-                attachment_url: typeof r.attachmentUrl === 'string' ? r.attachmentUrl : null,
-              })
-            ) {
+            const candidate: CalendarEntry = {
+              symbol,
+              event_type: eventType,
+              date: chosenDate,
+              source_url: annUrl,
+              raw_sha256: rawHash,
+              fetched_at: fetchedAt,
+              date_basis: dateBasis,
+              announced_at: annDate ?? null,
+              source_status: annRawStatus,
+              source_category: sourceCategory,
+              source_type: sourceType,
+              security_name: securityName,
+              details,
+              title,
+              attachment_url: attachmentUrl,
+              ...(companyNameExtracted
+                ? {
+                    company_name_extracted: companyNameExtracted,
+                    company_name_extracted_authoritative: false as const,
+                  }
+                : {}),
+            };
+            if (appendIfNew(candidate)) {
               seenAnnouncementLogicalKeys.add(lKey);
               if (usedAnnFallback) announcementDateFallbackCount++;
               appended++;

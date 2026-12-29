@@ -76,6 +76,12 @@ interface CalendarEntry {
   fiscal_year?: string | null;
   status?: string | null;
   source_status?: string | null;
+  source_category?: string | null;
+  source_type?: string | null;
+  security_name?: string | null;
+  details?: string | null;
+  company_name_extracted?: string | null;
+  company_name_extracted_authoritative?: boolean | null;
   attachment_url?: string | null;
   bonus_pct?: number | null;
   cash_pct?: number | null;
@@ -121,12 +127,18 @@ interface CalendarMatch {
   fiscal_year: string | null;
   status: string | null;
   source_status: string | null;
+  source_category: string | null;
+  source_type: string | null;
+  security_name: string | null;
+  company_name_extracted: string | null;
+  company_name_extracted_authoritative: boolean | null;
   attachment_url: string | null;
   bonus_pct: number | null;
   cash_pct: number | null;
   total_pct: number | null;
   right_share_ratio: string | null;
-  matched_by: 'symbol' | 'title_symbol_or_name';
+  matched_by: 'symbol' | 'title' | 'security_name' | 'company_name_extracted';
+  matched_term: string;
 }
 
 function addDaysIso(isoDate: string, deltaDays: number): string {
@@ -398,7 +410,31 @@ function main(): void {
         const titleHit = !isSymMatch
           ? matchText(target.symbol, nameTerms, entry.title ?? null, null)
           : null;
-        if (!isSymMatch && !titleHit) continue;
+        const secNameHit =
+          !isSymMatch && !titleHit
+            ? matchText(target.symbol, nameTerms, entry.security_name ?? null, null)
+            : null;
+        const extractedNameHit =
+          !isSymMatch && !titleHit && !secNameHit
+            ? matchText(target.symbol, nameTerms, entry.company_name_extracted ?? null, null)
+            : null;
+        if (!isSymMatch && !titleHit && !secNameHit && !extractedNameHit) continue;
+
+        let matchedBy: CalendarMatch['matched_by'];
+        let matchedTerm: string;
+        if (isSymMatch) {
+          matchedBy = 'symbol';
+          matchedTerm = target.symbol;
+        } else if (titleHit) {
+          matchedBy = 'title';
+          matchedTerm = titleHit.term;
+        } else if (secNameHit) {
+          matchedBy = 'security_name';
+          matchedTerm = secNameHit.term;
+        } else {
+          matchedBy = 'company_name_extracted';
+          matchedTerm = extractedNameHit!.term;
+        }
 
         const dateClass = bestDateClassification([entry.date, entry.announced_at], windowStart, windowEnd);
         const rec: CalendarMatch = {
@@ -413,12 +449,21 @@ function main(): void {
           fiscal_year: entry.fiscal_year ?? null,
           status: entry.status ?? null,
           source_status: entry.source_status ?? null,
+          source_category: entry.source_category ?? null,
+          source_type: entry.source_type ?? null,
+          security_name: entry.security_name ?? null,
+          company_name_extracted: entry.company_name_extracted ?? null,
+          company_name_extracted_authoritative:
+            typeof entry.company_name_extracted_authoritative === 'boolean'
+              ? entry.company_name_extracted_authoritative
+              : null,
           attachment_url: entry.attachment_url ?? null,
           bonus_pct: entry.bonus_pct ?? null,
           cash_pct: entry.cash_pct ?? null,
           total_pct: entry.total_pct ?? null,
           right_share_ratio: entry.right_share_ratio ?? null,
-          matched_by: isSymMatch ? 'symbol' : 'title_symbol_or_name',
+          matched_by: matchedBy,
+          matched_term: matchedTerm,
         };
         if (dateClass === 'ad_in_window') {
           calInWindow.push(rec);
