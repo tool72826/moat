@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   resolveNepseCostSchedule,
+  resolveCgtRatePct,
   computeNepseCostBreakdown,
   inspectCgtBoundaryCrossings,
+  BROKER_TIERS_PRE_2021_VERIFICATION_STATUS,
 } from './nepseCostModel.ts';
 import { computeNepseOrderCharges } from '../services/tmsTradeSimulator.ts';
 import { calculateExecutionCosts } from '../services/algorithmicExecutionEngine.ts';
@@ -23,7 +25,7 @@ describe('nepseCostModel effective-dated schedules (Docs cost_tax_model.md)', ()
     });
     expect(since2024.brokerRatePct).toBe(0.33);
     expect(since2024.sebonFeeRate).toBe(0.00015);
-    expect(since2024.dpFeeNpr).toBe(25);
+    expect(since2024.dpFeeNpr).toBe(0); // Docs B.3: sell side only
 
     // Full post-2024-05-14 5-tier ladder: 0.36 / 0.33 / 0.31 / 0.27 / 0.24%
     const amounts = [20_000, 100_000, 1_000_000, 5_000_000, 20_000_000];
@@ -87,6 +89,36 @@ describe('nepseCostModel effective-dated schedules (Docs cost_tax_model.md)', ()
     const algoCosts = calculateExecutionCosts(20_000_000, '2026-12-15');
     expect(algoCosts.commission).toBe(48_000); // 0.24% slab
     expect(algoCosts.sebonFee).toBe(3_000); // 0.015%
-    expect(algoCosts.dpFee).toBe(25);
+    expect(algoCosts.dpFee).toBe(0); // calculateExecutionCosts uses side: 'BUY'; Docs B.3 sell side only
+  });
+
+  it('treats holdingDays === 365 as short-term CGT (holdingDays > 365 per Docs B.1)', () => {
+    const sched = resolveNepseCostSchedule('2026-12-15');
+    expect(resolveCgtRatePct(sched, 364, 'INDIVIDUAL')).toBe(5.0);
+    expect(resolveCgtRatePct(sched, 365, 'INDIVIDUAL')).toBe(5.0);
+    expect(resolveCgtRatePct(sched, 366, 'INDIVIDUAL')).toBe(3.75);
+    expect(resolveCgtRatePct(sched, 365, 'INSTITUTIONAL')).toBe(10.0);
+
+    const buyDp = computeNepseCostBreakdown({ grossAmountNpr: 100_000, side: 'BUY', tradeDate: '2026-12-15' });
+    const sellDp = computeNepseCostBreakdown({ grossAmountNpr: 100_000, side: 'SELL', tradeDate: '2026-12-15' });
+    expect(buyDp.dpFeeNpr).toBe(0);
+    expect(sellDp.dpFeeNpr).toBe(25);
+  });
+
+  it('exposes SECONDARY dividend tax (5%) and close-out penalty (20%) and marks 2016 broker tiers UNKNOWN', () => {
+    const pre2021 = resolveNepseCostSchedule('2018-01-01');
+    expect(pre2021.brokerTiersVerificationStatus).toBe('UNKNOWN');
+    expect(BROKER_TIERS_PRE_2021_VERIFICATION_STATUS).toBe('UNKNOWN');
+    expect(pre2021.dividendTaxPct).toBe(5.0);
+    expect(pre2021.dividendTaxEvidenceTier).toBe('SECONDARY');
+    expect(pre2021.closeOutPenaltyPct).toBe(20.0);
+    expect(pre2021.closeOutPenaltyEvidenceTier).toBe('SECONDARY');
+
+    const active = resolveNepseCostSchedule('2026-12-15');
+    expect(active.brokerTiersVerificationStatus).toBe('VERIFIED_SECONDARY');
+    expect(active.dividendTaxPct).toBe(5.0);
+    expect(active.dividendTaxEvidenceTier).toBe('SECONDARY');
+    expect(active.closeOutPenaltyPct).toBe(20.0);
+    expect(active.closeOutPenaltyEvidenceTier).toBe('SECONDARY');
   });
 });

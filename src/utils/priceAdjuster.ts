@@ -15,11 +15,15 @@ export interface AdjustmentLedgerEntry {
   stepFactor: number;
   cumulativeMultiplierBeforeEx: number;
   applied: boolean;
+  status?: 'APPLIED' | 'UNAPPLIED';
+  unappliedReason?: string | null;
+  rightsSkippedReason?: string | null;
 }
 
 export interface AdjustmentResult {
   mode: PriceAdjustmentMode;
   ledger: AdjustmentLedgerEntry[];
+  unappliedCount: number;
   cumulativeFactorEarliest: number;
   getMultiplierForDate: (date: string) => number;
 }
@@ -29,8 +33,7 @@ const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 function resolveActionExDate(action: CorporateAction): string | null {
   const bc = (action.bookClosureDate || '').trim();
   if (ISO_DATE_RE.test(bc)) return bc;
-  const agm = (action.agmDate || '').trim();
-  if (ISO_DATE_RE.test(agm)) return agm;
+  // No agmDate fallback: actions lacking bookClosureDate are marked UNAPPLIED.
   return null;
 }
 
@@ -75,32 +78,60 @@ export function computeAdjustmentLedger(
     .filter((p) => p.date && p.close > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  // Normalize & sort corporate actions chronologically ascending by effective date
-  const parsedActions = corporateActions
-    .map((action) => {
-      const exDate = resolveActionExDate(action);
-      return exDate ? { action, exDate } : null;
-    })
-    .filter((item): item is { action: CorporateAction; exDate: string } => item !== null)
-    .sort((a, b) => a.exDate.localeCompare(b.exDate));
+  // Partition actions into those with a valid bookClosureDate and those missing it (UNAPPLIED).
+  const parsedActions: Array<{ action: CorporateAction; exDate: string }> = [];
+  const missingBcEntries: AdjustmentLedgerEntry[] = [];
 
-  if (mode === 'unadjusted' || parsedActions.length === 0) {
-    return {
-      mode,
-      ledger: parsedActions.map(({ action, exDate }) => ({
+  for (const action of corporateActions) {
+    const exDate = resolveActionExDate(action);
+    if (exDate) {
+      parsedActions.push({ action, exDate });
+    } else {
+      const rightPct = Math.max(0, Number(action.rightSharePercent || 0));
+      missingBcEntries.push({
         fiscalYear: action.fiscalYear,
-        bookClosureDate: exDate,
-        bonusSharePercent: action.bonusSharePercent || 0,
-        rightSharePercent: action.rightSharePercent || 0,
-        cashDividendPercent: action.cashDividendPercent || 0,
-        referenceCloseBeforeEx: findReferenceCloseBeforeDate(sortedPrices, exDate),
+        bookClosureDate: '',
+        bonusSharePercent: Math.max(0, Number(action.bonusSharePercent || 0)),
+        rightSharePercent: rightPct,
+        cashDividendPercent: Math.max(0, Number(action.cashDividendPercent || 0)),
+        referenceCloseBeforeEx: 0,
         bonusFactor: 1,
         rightFactor: 1,
         cashFactor: 1,
         stepFactor: 1,
         cumulativeMultiplierBeforeEx: 1,
-        applied: false
-      })),
+        applied: false,
+        status: 'UNAPPLIED',
+        unappliedReason: 'MISSING_BOOK_CLOSURE_DATE',
+        rightsSkippedReason: null,
+      });
+    }
+  }
+  parsedActions.sort((a, b) => a.exDate.localeCompare(b.exDate));
+
+  if (mode === 'unadjusted' || parsedActions.length === 0) {
+    const modeLedger: AdjustmentLedgerEntry[] = parsedActions.map(({ action, exDate }) => ({
+      fiscalYear: action.fiscalYear,
+      bookClosureDate: exDate,
+      bonusSharePercent: action.bonusSharePercent || 0,
+      rightSharePercent: action.rightSharePercent || 0,
+      cashDividendPercent: action.cashDividendPercent || 0,
+      referenceCloseBeforeEx: findReferenceCloseBeforeDate(sortedPrices, exDate),
+      bonusFactor: 1,
+      rightFactor: 1,
+      cashFactor: 1,
+      stepFactor: 1,
+      cumulativeMultiplierBeforeEx: 1,
+      applied: false,
+      status: 'UNAPPLIED',
+      unappliedReason: mode === 'unadjusted' ? 'UNADJUSTED_MODE' : null,
+      rightsSkippedReason: null,
+    }));
+    const fullLedger = [...modeLedger, ...missingBcEntries];
+    return {
+      mode,
+      ledger: fullLedger,
+      unappliedCount: fullLedger.filter((e) => !e.applied).length,
       cumulativeFactorEarliest: 1,
       getMultiplierForDate: () => 1
     };
@@ -119,9 +150,14 @@ export function computeAdjustmentLedger(
     // 2. Right share factor (NEPSE par issue price = NPR 100):
     // P_ex = (P_cum + r * 100) / (1 + r) => factor = P_ex / P_cum
     let rightFactor = 1;
-    if (rightPct > 0 && refClose > 100) {
-      const r = rightPct / 100;
-      rightFactor = (refClose + r * 100) / (refClose * (1 + r));
+    let rightsSkippedReason: string | null = null;
+    if (rightPct > 0) {
+      if (refClose > 100) {
+        const r = rightPct / 100;
+        rightFactor = (refClose + r * 100) / (refClose * (1 + r));
+      } else {
+        rightsSkippedReason = `RIGHTS_SKIPPED_REF_CLOSE_LE_100 (refClose=${roundPrice(refClose)})`;
+      }
     }
 
     // 3. Optional cash dividend factor (NPR per share = cashPct on par 100)
@@ -130,8 +166,8 @@ export function computeAdjustmentLedger(
       cashFactor = Math.max(0.5, (refClose - cashPct) / refClose);
     }
 
-    const stepFactor = bonusFactor * rightFactor * cashFactor;
-    const applied = Math.abs(stepFactor - 1) > 1e-6;
+    const rawStepFactor = bonusFactor * rightFactor * cashFactor;
+    const applied = Math.abs(rawStepFactor - 1) > 1e-6;
 
     return {
       fiscalYear: action.fiscalYear,
@@ -143,24 +179,28 @@ export function computeAdjustmentLedger(
       bonusFactor: roundFactor(bonusFactor),
       rightFactor: roundFactor(rightFactor),
       cashFactor: roundFactor(cashFactor),
-      stepFactor: roundFactor(stepFactor),
-      rawStepFactor: stepFactor,
-      applied
+      stepFactor: roundFactor(rawStepFactor),
+      rawStepFactor,
+      applied,
+      status: (applied ? 'APPLIED' : 'UNAPPLIED') as 'APPLIED' | 'UNAPPLIED',
+      unappliedReason: applied ? null : (rightsSkippedReason ?? 'NO_ADJUSTMENT_APPLIED'),
+      rightsSkippedReason,
     };
   });
 
-  // Compute cumulative multiplier from newest -> oldest so each date < exDate gets product of all later actions
+  // Compute cumulative multiplier from newest -> oldest using unrounded rawStepFactor;
+  // keep roundFactor() strictly for display fields.
   let runningMult = 1;
-  const stepDatesAndCumulative: Array<{ exDate: string; stepFactor: number; cumBeforeEx: number }> = [];
+  const stepDatesAndRawFactors: Array<{ exDate: string; rawStepFactor: number; cumBeforeEx: number }> = [];
   const ledger: AdjustmentLedgerEntry[] = new Array(stepEntries.length);
 
   for (let i = stepEntries.length - 1; i >= 0; i--) {
     const item = stepEntries[i];
     runningMult *= item.rawStepFactor;
     const roundedCum = roundFactor(runningMult);
-    stepDatesAndCumulative.unshift({
+    stepDatesAndRawFactors.unshift({
       exDate: item.bookClosureDate,
-      stepFactor: item.rawStepFactor,
+      rawStepFactor: item.rawStepFactor,
       cumBeforeEx: runningMult
     });
     ledger[i] = {
@@ -175,19 +215,22 @@ export function computeAdjustmentLedger(
       cashFactor: item.cashFactor,
       stepFactor: item.stepFactor,
       cumulativeMultiplierBeforeEx: roundedCum,
-      applied: item.applied
+      applied: item.applied,
+      status: item.status,
+      unappliedReason: item.unappliedReason,
+      rightsSkippedReason: item.rightsSkippedReason,
     };
   }
 
-  // Return newest-first ledger for clean display
-  const ledgerNewestFirst = [...ledger].reverse();
+  // Return newest-first ledger for clean display, appending UNAPPLIED missing-bookClosureDate entries.
+  const ledgerNewestFirst = [...ledger.reverse(), ...missingBcEntries];
 
   const getMultiplierForDate = (date: string): number => {
     if (!date) return 1;
     let mult = 1;
-    for (const s of stepDatesAndCumulative) {
+    for (const s of stepDatesAndRawFactors) {
       if (date < s.exDate) {
-        mult *= s.stepFactor;
+        mult *= s.rawStepFactor;
       }
     }
     return mult;
@@ -196,6 +239,7 @@ export function computeAdjustmentLedger(
   return {
     mode,
     ledger: ledgerNewestFirst,
+    unappliedCount: ledgerNewestFirst.filter((e) => !e.applied).length,
     cumulativeFactorEarliest: roundFactor(runningMult),
     getMultiplierForDate
   };
@@ -230,7 +274,8 @@ export function adjustHistoricalSeries(
       open: roundPrice((pt.open || pt.close) * mult),
       high: roundPrice((pt.high || pt.close) * mult),
       low: roundPrice((pt.low || pt.close) * mult),
-      close: roundPrice(pt.close * mult)
+      close: roundPrice(pt.close * mult),
+      volume: pt.volume / mult,
     };
   });
 

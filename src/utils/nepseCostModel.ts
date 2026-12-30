@@ -12,7 +12,10 @@
  *  - Brokerage 0.36/0.33/0.31/0.27/0.24% effective since 2024-05-14;
  *    0.40/0.37/0.34/0.30/0.27% from 2021-01-04 to 2024-05-13;
  *    0.60/0.55/0.50/0.45/0.40% from 2016-07-16 to 2021-01-03.
- *  - SEBON fee: 0.015% (0.00015), CDSC DP fee: Rs 25/side, min brokerage Rs 10.
+ *  - SEBON fee: 0.015% (0.00015), CDSC DP fee: Rs 25 (sell side only, Docs B.3), min brokerage Rs 10.
+ *  - Dividend withholding tax: 5% (SECONDARY — confirm against Finance Act 2083 schedule).
+ *  - Short-delivery close-out penalty: 20% (SECONDARY — Docs A.8; cost_tax_model.md §1.3 notes A62 rule 21(2)).
+ *  - 2016-07-16..2021-01-03 broker tiers: UNKNOWN pending lock verification.
  *
  * Pure TypeScript, zero Node/browser I/O — safe for client and server.
  */
@@ -33,11 +36,19 @@ export interface NepseCostSchedule {
   dpFeeNpr: number;
   minCommissionNpr: number;
   brokerTiers: NepseBrokerTier[];
+  brokerTiersVerificationStatus: 'VERIFIED_SECONDARY' | 'UNKNOWN';
+  brokerTiersNote?: string;
   cgtIndividualShortPct: number;
   cgtIndividualLongPct: number;
   cgtInstitutionalPct: number;
+  dividendTaxPct: number;
+  dividendTaxEvidenceTier: 'SECONDARY';
+  closeOutPenaltyPct: number;
+  closeOutPenaltyEvidenceTier: 'SECONDARY';
 }
 
+// UNKNOWN — 2016-07-16..2021-01-03 broker tiers are NOT present in Docs/cost_tax_model.md; pending lock verification.
+export const BROKER_TIERS_PRE_2021_VERIFICATION_STATUS = 'UNKNOWN' as const;
 export const BROKER_TIERS_PRE_2021: NepseBrokerTier[] = [
   { maxAmountNpr: 50_000, rate: 0.006 },
   { maxAmountNpr: 500_000, rate: 0.0055 },
@@ -66,14 +77,20 @@ const SHARED_HISTORICAL_PREFIX: NepseCostSchedule[] = [
   {
     effectiveFrom: '2016-07-16',
     effectiveTo: '2021-01-03',
-    label: 'Pre-2021 SEBON Fee & CGT Schedule (0.40%-0.60% + 7.5%/5% CGT)',
+    label: 'Pre-2021 SEBON Fee & CGT Schedule (2016 broker tiers UNKNOWN pending lock verification + 7.5%/5% CGT)',
     sebonFeeRate: 0.00015,
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_PRE_2021,
+    brokerTiersVerificationStatus: BROKER_TIERS_PRE_2021_VERIFICATION_STATUS,
+    brokerTiersNote: 'UNKNOWN — 2016 broker tier rates (0.60/0.55/0.50/0.45/0.40%) pending lock verification.',
     cgtIndividualShortPct: 7.5,
     cgtIndividualLongPct: 5.0,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
   {
     effectiveFrom: '2021-01-04',
@@ -83,9 +100,14 @@ const SHARED_HISTORICAL_PREFIX: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_2021_TO_2024,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 7.5,
     cgtIndividualLongPct: 5.0,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
   {
     effectiveFrom: '2024-05-14',
@@ -95,9 +117,14 @@ const SHARED_HISTORICAL_PREFIX: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_SINCE_2024_05_14,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 7.5,
     cgtIndividualLongPct: 5.0,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
 ];
 
@@ -111,9 +138,14 @@ export const NEPSE_COST_SCHEDULES_DEFAULT: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_SINCE_2024_05_14,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 10.0,
     cgtIndividualLongPct: 7.5,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
   {
     effectiveFrom: '2026-09-16',
@@ -123,9 +155,14 @@ export const NEPSE_COST_SCHEDULES_DEFAULT: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_SINCE_2024_05_14,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 5.0,
     cgtIndividualLongPct: 3.75,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
 ];
 
@@ -139,9 +176,14 @@ export const NEPSE_COST_SCHEDULES_ALT_2026_09_22: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_SINCE_2024_05_14,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 10.0,
     cgtIndividualLongPct: 7.5,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
   {
     effectiveFrom: '2026-09-22',
@@ -151,9 +193,14 @@ export const NEPSE_COST_SCHEDULES_ALT_2026_09_22: NepseCostSchedule[] = [
     dpFeeNpr: 25,
     minCommissionNpr: 10,
     brokerTiers: BROKER_TIERS_SINCE_2024_05_14,
+    brokerTiersVerificationStatus: 'VERIFIED_SECONDARY',
     cgtIndividualShortPct: 5.0,
     cgtIndividualLongPct: 3.75,
     cgtInstitutionalPct: 10.0,
+    dividendTaxPct: 5.0,
+    dividendTaxEvidenceTier: 'SECONDARY',
+    closeOutPenaltyPct: 20.0,
+    closeOutPenaltyEvidenceTier: 'SECONDARY',
   },
 ];
 
@@ -201,7 +248,9 @@ export function resolveCgtRatePct(
   investorType: InvestorType = 'INDIVIDUAL'
 ): number {
   if (investorType === 'INSTITUTIONAL') return schedule.cgtInstitutionalPct;
-  return holdingDays >= 365 ? schedule.cgtIndividualLongPct : schedule.cgtIndividualShortPct;
+  // Docs research/verified_facts.md B.1 verbatim:
+  // "Holding period is counted **in days from the settlement of the buy**; **exactly 365 days is still the short (higher) rate**. [B04]"
+  return holdingDays > 365 ? schedule.cgtIndividualLongPct : schedule.cgtIndividualShortPct;
 }
 
 export interface NepseCostBreakdownResult {
@@ -261,7 +310,9 @@ export function computeNepseCostBreakdown(params: {
 
   const brokerCommissionNpr = round2(Math.max(sched.minCommissionNpr, grossAmountNpr * baseRate));
   const sebonFeeNpr = round2(grossAmountNpr * sched.sebonFeeRate);
-  const dpFeeNpr = sched.dpFeeNpr;
+  // Docs research/verified_facts.md B.3 verbatim:
+  // "**DP transaction charge: Rs 25 per scrip per transfer day** (sell side; collected by the depository participant). [B04, B05, B07]"
+  const dpFeeNpr = side === 'SELL' ? sched.dpFeeNpr : 0;
   const commissionAndFeesNpr = round2(brokerCommissionNpr + sebonFeeNpr + dpFeeNpr);
 
   let cgtNpr = 0;

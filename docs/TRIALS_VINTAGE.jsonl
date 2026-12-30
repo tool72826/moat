@@ -12,3 +12,5 @@
 {"trial_id":"TRIAL-0012","tested_at":"2026-12-30T03:52:08.532Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
 {"trial_id":"TRIAL-0013","tested_at":"2026-12-30T05:55:26.345Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
 {"trial_id":"TRIAL-0014","tested_at":"2026-12-30T06:06:16.326Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
+{"trial_id":"TRIAL-0015","tested_at":"2026-12-30T07:03:33.838Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
+{"trial_id":"TRIAL-0016","tested_at":"2026-12-30T08:37:15.932Z","calendar_entry_count":null,"price_file_count":null,"matched_notice_count":null,"note":"Unit-test trial on nepseCostModel.ts and priceAdjuster.ts; corporate-actions.json (14624 entries, 2728 book_closure, 0 missing ISO date) inspected read-only for missing bookClosureDate count only.","source":"unit-tests + tool72826/nepse-data@e6c2cdd (read-only count check)"}

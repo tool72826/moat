@@ -8,11 +8,12 @@ const SCHEMA_BREAK_DATE = '2026-07-23';
 const SCAN_HALF_WIDTH = 10;
 const MIN_CLASS_SAMPLE_SIZE = 10;
 
-const DAILY_DIR = path.join('data', 'history', 'daily');
-const PRICES_DIR = path.join('data', 'prices');
-const CALENDAR_PATH = path.join('data', 'calendar', 'corporate-actions.json');
-const MASTER_PATH = path.join('data', 'securities', 'master.json');
-const OUTPUT_PATH = path.join('data', 'derived', 'adjustment-determination.json');
+const ROOT_DIR = process.env.ENGINE_DATA_DIR?.trim() || process.cwd();
+const DAILY_DIR = path.join(ROOT_DIR, 'data', 'history', 'daily');
+const PRICES_DIR = path.join(ROOT_DIR, 'data', 'prices');
+const CALENDAR_PATH = path.join(ROOT_DIR, 'data', 'calendar', 'corporate-actions.json');
+const MASTER_PATH = path.join(ROOT_DIR, 'data', 'securities', 'master.json');
+const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'derived', 'adjustment-determination.json');
 
 type EventClass = 'CASH_ONLY' | 'BONUS_ONLY' | 'RIGHTS_ONLY' | 'COMBINED';
 type InstrumentClass =
@@ -1569,6 +1570,8 @@ function main(): void {
       ev.bc_anchor_date > SCHEMA_BREAK_DATE,
   );
 
+  const TRADING_WEEK_REGIME_CHANGE_DATE = '2026-04-06';
+
   const countMonFriUtcDaysExclusiveStart = (startIso: string, endIso: string): number => {
     const start = new Date(`${startIso}T00:00:00Z`).getTime();
     const end = new Date(`${endIso}T00:00:00Z`).getTime();
@@ -1576,8 +1579,27 @@ function main(): void {
     let count = 0;
     for (let t = start + 86400000; t <= end; t += 86400000) {
       const dow = new Date(t).getUTCDay();
-      // Matches data/prices/ Mon-Fri UTC file-date convention (Sun:1 Mon:20 Tue:30 Wed:31 Thu:29 Fri:28 Sat:4).
       if (dow >= 1 && dow <= 5) count++;
+    }
+    return count;
+  };
+
+  // Regime-aware NEPSE trading-week estimator:
+  // Sun-Thu (dow 0..4) before 2026-04-06; Mon-Fri (dow 1..5) on/after 2026-04-06.
+  const countRegimeAwareTradingDaysExclusiveStart = (startIso: string, endIso: string): number => {
+    const start = new Date(`${startIso}T00:00:00Z`).getTime();
+    const end = new Date(`${endIso}T00:00:00Z`).getTime();
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return 0;
+    let count = 0;
+    for (let t = start + 86400000; t <= end; t += 86400000) {
+      const dt = new Date(t);
+      const iso = dt.toISOString().slice(0, 10);
+      const dow = dt.getUTCDay();
+      if (iso < TRADING_WEEK_REGIME_CHANGE_DATE) {
+        if (dow >= 0 && dow <= 4) count++;
+      } else {
+        if (dow >= 1 && dow <= 5) count++;
+      }
     }
     return count;
   };
@@ -1607,7 +1629,7 @@ function main(): void {
             86400000,
         )
       : null;
-    const estTradingDist = prevDate ? countMonFriUtcDaysExclusiveStart(prevDate, k0Date) : null;
+    const estTradingDist = prevDate ? countRegimeAwareTradingDaysExclusiveStart(prevDate, k0Date) : null;
     const duplicateSnapshotRow =
       prevRow !== null &&
       k0Row !== null &&
@@ -2011,11 +2033,85 @@ function main(): void {
   const manduRow = refCheckRowsAll.find((r) => r.symbol === 'MANDU' && r.event_class === 'CASH_ONLY') ?? null;
   const manduAlert = manduRow ? findPriceAdjustedAlert('MANDU', manduRow.k0_date) : null;
 
+  const regimeAuditChangedDistance: Array<Record<string, unknown>> = [];
+  const regimeAuditChangedStale: Array<Record<string, unknown>> = [];
+  let regimeAuditTrueToFalse = 0;
+  let regimeAuditFalseToTrue = 0;
+  let regimeAuditPostBreakChangedStale = 0;
+  let regimeAuditPreCutoffCount = 0;
+  let regimeAuditPostCutoffCount = 0;
+  let regimeAuditSpanningCutoffCount = 0;
+
+  for (const ev of allIncluded) {
+    if (!ev.bc_anchor_date) continue;
+    const k0Date = ev.bc_anchor_date;
+    const anchorIdx = findFirstSessionOnOrAfter(calendar, k0Date);
+    const prevDate = anchorIdx > 0 ? calendar[anchorIdx - 1] : null;
+    if (!prevDate) continue;
+
+    if (k0Date < TRADING_WEEK_REGIME_CHANGE_DATE) regimeAuditPreCutoffCount++;
+    else if (prevDate >= TRADING_WEEK_REGIME_CHANGE_DATE) regimeAuditPostCutoffCount++;
+    else regimeAuditSpanningCutoffCount++;
+
+    const oldMonFriDist = countMonFriUtcDaysExclusiveStart(prevDate, k0Date);
+    const newRegimeDist = countRegimeAwareTradingDaysExclusiveStart(prevDate, k0Date);
+    const oldStale = oldMonFriDist > 1;
+    const newStale = newRegimeDist > 1;
+
+    if (oldMonFriDist !== newRegimeDist) {
+      regimeAuditChangedDistance.push({
+        symbol: ev.symbol,
+        event_class: ev.event_class,
+        book_closure_date: ev.book_closure_date,
+        prev_date: prevDate,
+        k0_date: k0Date,
+        old_mon_fri_dist: oldMonFriDist,
+        new_regime_dist: newRegimeDist,
+        old_stale_anchor: oldStale,
+        new_stale_anchor: newStale,
+      });
+    }
+    if (oldStale !== newStale) {
+      if (oldStale && !newStale) regimeAuditTrueToFalse++;
+      if (!oldStale && newStale) regimeAuditFalseToTrue++;
+      if (k0Date > SCHEMA_BREAK_DATE) regimeAuditPostBreakChangedStale++;
+      regimeAuditChangedStale.push({
+        symbol: ev.symbol,
+        event_class: ev.event_class,
+        book_closure_date: ev.book_closure_date,
+        prev_date: prevDate,
+        k0_date: k0Date,
+        old_mon_fri_dist: oldMonFriDist,
+        new_regime_dist: newRegimeDist,
+        old_stale_anchor: oldStale,
+        new_stale_anchor: newStale,
+        direction: oldStale && !newStale ? 'STALE_TO_NON_STALE' : 'NON_STALE_TO_STALE',
+      });
+    }
+  }
+
   const report = {
-    schema_version: '1.6',
+    schema_version: '1.7',
     generated_at: new Date().toISOString(),
-    trial_id: 'TRIAL-0007',
+    trial_id: 'TRIAL-0015',
+    session_distance_regime_audit: {
+      trial_id: 'TRIAL-0015',
+      regime_change_date: TRADING_WEEK_REGIME_CHANGE_DATE,
+      regime_before: 'Sun-Thu (UTC dow 0..4)',
+      regime_on_or_after: 'Mon-Fri (UTC dow 1..5)',
+      n_included_events_total: allIncluded.length,
+      n_pre_cutoff_events: regimeAuditPreCutoffCount,
+      n_post_cutoff_events: regimeAuditPostCutoffCount,
+      n_spanning_cutoff_events: regimeAuditSpanningCutoffCount,
+      n_events_changed_distance_value: regimeAuditChangedDistance.length,
+      n_events_changed_stale_anchor_status: regimeAuditChangedStale.length,
+      stale_to_non_stale_count: regimeAuditTrueToFalse,
+      non_stale_to_stale_count: regimeAuditFalseToTrue,
+      post_2026_07_23_changed_stale_count: regimeAuditPostBreakChangedStale,
+      changed_stale_anchor_events: regimeAuditChangedStale,
+    },
     input_snapshot: buildInputSnapshot({
+      rootDir: ROOT_DIR,
       inputPaths: [DAILY_DIR, PRICES_DIR, CALENDAR_PATH, MASTER_PATH],
     }),
     evidence_only: true,
@@ -2240,7 +2336,7 @@ function main(): void {
           },
         },
         non_exact_session_distance_split: {
-          note: 'calendar_index_distance is 1 by construction (prev_date = calendar[anchorIdx-1]); estimated_trading_session_distance counts Mon-Fri UTC dates in (prev_date, k0_date] matching data/prices/ file-date convention. Also flags duplicate_snapshot_row.',
+          note: 'calendar_index_distance is 1 by construction (prev_date = calendar[anchorIdx-1]); estimated_trading_session_distance is regime-aware (Sun-Thu before 2026-04-06, Mon-Fri on/after 2026-04-06) over (prev_date, k0_date]. Also flags duplicate_snapshot_row.',
           distance_gt_1_stale_anchor_confirmed_count: nonExactDistGt1.length,
           distance_eq_1_total_count: nonExactDistEq1All.length,
           distance_eq_1_duplicate_snapshot_count: nonExactDistEq1DupSnap.length,
@@ -2514,7 +2610,7 @@ function main(): void {
     JSON.stringify(
       {
         output_file: OUTPUT_PATH,
-        trial_id: 'TRIAL-0007',
+        trial_id: 'TRIAL-0015',
         clean_confirmation_excluding_proposed_and_stale:
           report.reference_price_check_post_2026_07_23.combined_lower_bonus_formula_confirmation
             .clean_confirmation_excluding_proposed_and_stale,
