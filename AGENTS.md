@@ -56,3 +56,22 @@ Secret DATA_REPO_TOKEN lives in moat.
 ## Before finishing
 State what changed, what you did NOT verify, what could break.
 "I could not test this" is correct. A confident guess is not.
+
+## No invented constants
+Every numeric constant in src/ carries source: <file#field> | ASSUMPTION.
+A hardcoded broker list, beta, vol, threshold or centroid without a
+source is a defect, not a default. Never label anything "verified"
+without a fetched citation.
+
+## Preview reality
+server.ts does not run in preview. Every /api/market/* payload is empty
+there. Empty must render as NO_DATA, never as NEUTRAL/WEAK/0.
+
+## Ledger
+Every line of docs/TRIALS.jsonl is immutable. Corrections append.
+docs/ governs; db/engine/trials.jsonl is frozen historical.
+
+## Repos
+moat=code. nepse-data=data (Actions only). Docs=lock (main authoritative).
+Stonk=engine, out of scope. Never cross them.
+
