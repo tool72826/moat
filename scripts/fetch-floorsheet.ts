@@ -10,7 +10,7 @@ const RAW_BASE_URL = `https://raw.githubusercontent.com/${UPSTREAM_REPO}/${UPSTR
 
 const FETCH_DELAY_MS = 400;
 const FETCH_TIMEOUT_MS = 30_000;
-const USER_AGENT = 'nepse-data-collector/1.0 (+floorsheet-agg)';
+const USER_AGENT = 'nepse-data-collector/2.0 (+floorsheet-two-tier)';
 
 const INTER_SOURCE_HOLE = {
   start: '2026-04-22',
@@ -22,8 +22,9 @@ const INTER_SOURCE_HOLE = {
 const KNOWN_UNEXPLAINED_GAPS = new Set<string>(['2026-12-02']);
 
 const ROOT_DIR = process.env.ENGINE_DATA_DIR?.trim() || process.cwd();
-const OUT_DIR = path.join(ROOT_DIR, 'data', 'floorsheet');
-const COVERAGE_PATH = path.join(OUT_DIR, 'coverage.json');
+const OUT_TIER1_DIR = path.join(ROOT_DIR, 'data', 'floorsheet');
+const OUT_TIER2_DIR = path.join(OUT_TIER1_DIR, 'pairs');
+const COVERAGE_PATH = path.join(OUT_TIER1_DIR, 'coverage.json');
 
 interface GitTreeItem {
   path?: string;
@@ -62,39 +63,50 @@ interface SymbolTotal {
   volume: number;
   trades: number;
   vwap_from_trades: number | null;
+  distinct_buyers: number;
+  distinct_sellers: number;
 }
 
-interface BrokerSymbolTotal {
-  broker: number;
-  symbol: string;
-  buy_amt: number;
-  sell_amt: number;
-  buy_qty: number;
-  sell_qty: number;
-  trades: number;
+/** Tuple: [broker, symbol_idx, buy_amt, sell_amt, buy_qty, sell_qty, trades] */
+type BrokerSymbolTuple = [number, number, number, number, number, number, number];
+
+interface FloorsheetMetaBase {
+  source_url: string;
+  raw_sha256: string;
+  raw_bytes: number;
+  upstream_blob_sha: string | null;
+  upstream_commit_sha: string | null;
+  row_count: number;
+  skipped_rows: number;
+  licence: 'UNKNOWN';
+  has_time_column: boolean;
+  aggregation: 'trade-level, NOT order-level';
+  trades_counting: 'leg-level on broker_totals and broker_symbol (buy leg + sell leg); trade-level on symbol_totals';
+  headers: string[];
+  fetched_at: string;
 }
 
-interface FloorsheetDayAggregate {
+interface FloorsheetTier1Doc {
   date: string;
-  meta: {
-    source_url: string;
-    raw_sha256: string;
-    raw_bytes: number;
-    upstream_blob_sha: string | null;
-    upstream_commit_sha: string | null;
-    row_count: number;
-    skipped_rows: number;
-    licence: 'UNKNOWN';
-    has_time_column: boolean;
-    aggregation: 'trade-level, NOT order-level';
-    trades_counting: 'leg-level on broker_totals and broker_symbol (buy leg + sell leg); trade-level on symbol_totals';
-    broker_symbol_encoding: 'sparse_objects_amount_gt_0';
-    headers: string[];
-    fetched_at: string;
+  meta: FloorsheetMetaBase & {
+    tier: 1;
+    tier2_file: string;
   };
   broker_totals: BrokerTotal[];
   symbol_totals: SymbolTotal[];
-  broker_symbol: BrokerSymbolTotal[];
+}
+
+interface FloorsheetTier2Doc {
+  date: string;
+  meta: FloorsheetMetaBase & {
+    tier: 2;
+    encoding: 'tuple:[broker,symbol_idx,buy_amt,sell_amt,buy_qty,sell_qty,trades]';
+    pair_filter: 'amount > 0';
+    symbol_count: number;
+    pair_count: number;
+  };
+  symbols: string[];
+  pairs: BrokerSymbolTuple[];
 }
 
 interface CoverageEntry {
@@ -259,7 +271,7 @@ function aggregateFloorsheetCsv(params: {
   rawBuf: Buffer;
   commitSha: string | null;
   fetchedAt: string;
-}): FloorsheetDayAggregate {
+}): { tier1: FloorsheetTier1Doc; tier2: FloorsheetTier2Doc } {
   const { file, rawBuf, commitSha, fetchedAt } = params;
   const rawSha = sha256Hex(rawBuf);
   const rawText = rawBuf.toString('utf8');
@@ -292,8 +304,29 @@ function aggregateFloorsheetCsv(params: {
   }
 
   const brokerMap = new Map<number, BrokerTotal>();
-  const symbolMap = new Map<string, { symbol: string; turnover: number; volume: number; trades: number }>();
-  const pairMap = new Map<string, BrokerSymbolTotal>();
+  const symbolMap = new Map<
+    string,
+    {
+      symbol: string;
+      turnover: number;
+      volume: number;
+      trades: number;
+      buyers: Set<number>;
+      sellers: Set<number>;
+    }
+  >();
+  const pairMap = new Map<
+    string,
+    {
+      broker: number;
+      symbol: string;
+      buy_amt: number;
+      sell_amt: number;
+      buy_qty: number;
+      sell_qty: number;
+      trades: number;
+    }
+  >();
 
   const getBroker = (broker: number): BrokerTotal => {
     let entry = brokerMap.get(broker);
@@ -342,12 +375,21 @@ function aggregateFloorsheetCsv(params: {
 
     let symObj = symbolMap.get(symbol);
     if (!symObj) {
-      symObj = { symbol, turnover: 0, volume: 0, trades: 0 };
+      symObj = {
+        symbol,
+        turnover: 0,
+        volume: 0,
+        trades: 0,
+        buyers: new Set<number>(),
+        sellers: new Set<number>(),
+      };
       symbolMap.set(symbol, symObj);
     }
     symObj.turnover += amt;
     symObj.volume += qty;
     symObj.trades += 1;
+    if (buyer > 0) symObj.buyers.add(buyer);
+    if (seller > 0) symObj.sellers.add(seller);
 
     if (amt > 0) {
       const kb = `${buyer}|${symbol}`;
@@ -391,42 +433,67 @@ function aggregateFloorsheetCsv(params: {
       volume: o.volume,
       trades: o.trades,
       vwap_from_trades: o.volume > 0 ? round4(o.turnover / o.volume) : null,
+      distinct_buyers: o.buyers.size,
+      distinct_sellers: o.sellers.size,
     }));
 
-  const broker_symbol: BrokerSymbolTotal[] = [...pairMap.values()]
+  const symbols = symbol_totals.map((s) => s.symbol);
+  const symbolIdxMap = new Map<string, number>();
+  symbols.forEach((s, idx) => symbolIdxMap.set(s, idx));
+
+  const pairs: BrokerSymbolTuple[] = [...pairMap.values()]
     .sort((a, b) => a.broker - b.broker || a.symbol.localeCompare(b.symbol))
-    .map((o) => ({
-      broker: o.broker,
-      symbol: o.symbol,
-      buy_amt: round2(o.buy_amt),
-      sell_amt: round2(o.sell_amt),
-      buy_qty: o.buy_qty,
-      sell_qty: o.sell_qty,
-      trades: o.trades,
-    }));
+    .map((o) => [
+      o.broker,
+      symbolIdxMap.get(o.symbol) ?? -1,
+      round2(o.buy_amt),
+      round2(o.sell_amt),
+      o.buy_qty,
+      o.sell_qty,
+      o.trades,
+    ]);
+
+  const metaBase: FloorsheetMetaBase = {
+    source_url: file.source_url,
+    raw_sha256: rawSha,
+    raw_bytes: rawBuf.length,
+    upstream_blob_sha: file.blob_sha,
+    upstream_commit_sha: commitSha,
+    row_count: rowCount,
+    skipped_rows: skippedRows,
+    licence: 'UNKNOWN',
+    has_time_column: hasTimeColumn,
+    aggregation: 'trade-level, NOT order-level',
+    trades_counting:
+      'leg-level on broker_totals and broker_symbol (buy leg + sell leg); trade-level on symbol_totals',
+    headers,
+    fetched_at: fetchedAt,
+  };
 
   return {
-    date: file.date,
-    meta: {
-      source_url: file.source_url,
-      raw_sha256: rawSha,
-      raw_bytes: rawBuf.length,
-      upstream_blob_sha: file.blob_sha,
-      upstream_commit_sha: commitSha,
-      row_count: rowCount,
-      skipped_rows: skippedRows,
-      licence: 'UNKNOWN',
-      has_time_column: hasTimeColumn,
-      aggregation: 'trade-level, NOT order-level',
-      trades_counting:
-        'leg-level on broker_totals and broker_symbol (buy leg + sell leg); trade-level on symbol_totals',
-      broker_symbol_encoding: 'sparse_objects_amount_gt_0',
-      headers,
-      fetched_at: fetchedAt,
+    tier1: {
+      date: file.date,
+      meta: {
+        ...metaBase,
+        tier: 1,
+        tier2_file: `data/floorsheet/pairs/${file.date}.json`,
+      },
+      broker_totals,
+      symbol_totals,
     },
-    broker_totals,
-    symbol_totals,
-    broker_symbol,
+    tier2: {
+      date: file.date,
+      meta: {
+        ...metaBase,
+        tier: 2,
+        encoding: 'tuple:[broker,symbol_idx,buy_amt,sell_amt,buy_qty,sell_qty,trades]',
+        pair_filter: 'amount > 0',
+        symbol_count: symbols.length,
+        pair_count: pairs.length,
+      },
+      symbols,
+      pairs,
+    },
   };
 }
 
@@ -474,7 +541,7 @@ function buildCoverageDoc(params: {
   const totalRawBytes = files.reduce((acc, f) => acc + f.size, 0);
 
   return {
-    schema_version: '1.0',
+    schema_version: '2.0',
     dataset: 'floorsheet_daily_aggregates_coverage',
     source_repo: UPSTREAM_REPO,
     source_branch: UPSTREAM_BRANCH,
@@ -483,6 +550,10 @@ function buildCoverageDoc(params: {
     licence: 'UNKNOWN',
     has_time_column: false,
     aggregation: 'trade-level, NOT order-level',
+    tiers: {
+      tier1: 'data/floorsheet/YYYY-MM-DD.json (broker_totals[], symbol_totals[] w/ distinct_buyers/distinct_sellers)',
+      tier2: 'data/floorsheet/pairs/YYYY-MM-DD.json (symbols[] + tuple [broker,symbol_idx,buy_amt,sell_amt,buy_qty,sell_qty,trades])',
+    },
     fetched_at: fetchedAt,
     date_range: {
       min_present_date: minDate,
@@ -527,7 +598,7 @@ async function main(): Promise<void> {
   const coverageDoc = buildCoverageDoc({ files, commitSha, fetchedAt });
 
   if (opts.coverageOnly) {
-    ensureDir(OUT_DIR);
+    ensureDir(OUT_TIER1_DIR);
     writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverageDoc, null, 2)}\n`, 'utf8');
     console.log(
       JSON.stringify(
@@ -569,14 +640,11 @@ async function main(): Promise<void> {
     }
     const sample = targets[0];
     const rawBuf = await fetchBuffer(sample.source_url);
-    const agg = aggregateFloorsheetCsv({ file: sample, rawBuf, commitSha, fetchedAt });
-    const compactBytes = Buffer.byteLength(JSON.stringify(agg), 'utf8');
-    const prettyBytes = Buffer.byteLength(JSON.stringify(agg, null, 2), 'utf8');
+    const { tier1, tier2 } = aggregateFloorsheetCsv({ file: sample, rawBuf, commitSha, fetchedAt });
+    const t1Bytes = Buffer.byteLength(JSON.stringify(tier1), 'utf8');
+    const t2Bytes = Buffer.byteLength(JSON.stringify(tier2), 'utf8');
     const totalRawBytes = coverageDoc.counts.raw_csv_total_bytes;
-    const estCompactTotal =
-      sample.size > 0 ? Math.round((compactBytes / sample.size) * totalRawBytes) : compactBytes * files.length;
-    const estPrettyTotal =
-      sample.size > 0 ? Math.round((prettyBytes / sample.size) * totalRawBytes) : prettyBytes * files.length;
+    const scale = sample.size > 0 ? totalRawBytes / sample.size : files.length;
     console.log(
       JSON.stringify(
         {
@@ -585,18 +653,25 @@ async function main(): Promise<void> {
           raw_csv_total_bytes: totalRawBytes,
           sample_date: sample.date,
           sample_raw_bytes: rawBuf.length,
-          sample_row_count: agg.meta.row_count,
-          sample_has_time_column: agg.meta.has_time_column,
-          sample_headers: agg.meta.headers,
+          sample_row_count: tier1.meta.row_count,
+          sample_has_time_column: tier1.meta.has_time_column,
           sample_counts: {
-            broker_totals: agg.broker_totals.length,
-            symbol_totals: agg.symbol_totals.length,
-            broker_symbol: agg.broker_symbol.length,
+            broker_totals: tier1.broker_totals.length,
+            symbol_totals: tier1.symbol_totals.length,
+            symbols_index: tier2.symbols.length,
+            pairs_tuple: tier2.pairs.length,
           },
-          one_day_aggregate_bytes_compact: compactBytes,
-          one_day_aggregate_bytes_pretty: prettyBytes,
-          estimated_all_days_bytes_compact: estCompactTotal,
-          estimated_all_days_bytes_pretty: estPrettyTotal,
+          one_day_actual_bytes: {
+            tier1: t1Bytes,
+            tier2: t2Bytes,
+            combined: t1Bytes + t2Bytes,
+          },
+          estimate_scaled_by_raw_bytes: {
+            tier1: Math.round(t1Bytes * scale),
+            tier2: Math.round(t2Bytes * scale),
+            combined: Math.round((t1Bytes + t2Bytes) * scale),
+            prior_single_tier_object_json_note: '121,394,947 B (~121.4 MB) was estimate_scaled_by_raw_bytes from 2026-07-29 single-tier object JSON',
+          },
           gap_count: coverageDoc.counts.gap_count,
           gaps_verbatim: coverageDoc.gaps_verbatim,
           inter_source_hole: coverageDoc.inter_source_hole,
@@ -608,26 +683,32 @@ async function main(): Promise<void> {
     return;
   }
 
-  ensureDir(OUT_DIR);
+  ensureDir(OUT_TIER1_DIR);
+  ensureDir(OUT_TIER2_DIR);
   writeFileSync(COVERAGE_PATH, `${JSON.stringify(coverageDoc, null, 2)}\n`, 'utf8');
 
   let written = 0;
   let skipped = 0;
-  let totalAggBytes = 0;
+  let totalTier1Bytes = 0;
+  let totalTier2Bytes = 0;
   let totalRows = 0;
-  let firstSizeReport: {
+  let totalSkippedRows = 0;
+  let firstDayReport: {
     date: string;
     raw_bytes: number;
-    aggregate_bytes_compact: number;
-    estimated_all_days_bytes_compact: number;
+    tier1_bytes: number;
+    tier2_bytes: number;
+    estimate_scaled_by_raw_bytes: { tier1: number; tier2: number; combined: number };
   } | null = null;
 
   for (let i = 0; i < targets.length; i++) {
     const file = targets[i];
-    const outPath = path.join(OUT_DIR, `${file.date}.json`);
+    const out1 = path.join(OUT_TIER1_DIR, `${file.date}.json`);
+    const out2 = path.join(OUT_TIER2_DIR, `${file.date}.json`);
     if (opts.skipExisting && file.blob_sha) {
-      const existingSha = readExistingUpstreamBlobSha(outPath);
-      if (existingSha === file.blob_sha) {
+      const sha1 = readExistingUpstreamBlobSha(out1);
+      const sha2 = readExistingUpstreamBlobSha(out2);
+      if (sha1 === file.blob_sha && sha2 === file.blob_sha) {
         skipped++;
         continue;
       }
@@ -638,25 +719,34 @@ async function main(): Promise<void> {
     }
 
     const rawBuf = await fetchBuffer(file.source_url);
-    const agg = aggregateFloorsheetCsv({ file, rawBuf, commitSha, fetchedAt });
-    const payload = JSON.stringify(agg);
-    const bytes = Buffer.byteLength(payload, 'utf8');
-    writeFileSync(outPath, payload, 'utf8');
+    const { tier1, tier2 } = aggregateFloorsheetCsv({ file, rawBuf, commitSha, fetchedAt });
+    const payload1 = JSON.stringify(tier1);
+    const payload2 = JSON.stringify(tier2);
+    const b1 = Buffer.byteLength(payload1, 'utf8');
+    const b2 = Buffer.byteLength(payload2, 'utf8');
+    writeFileSync(out1, payload1, 'utf8');
+    writeFileSync(out2, payload2, 'utf8');
 
     written++;
-    totalAggBytes += bytes;
-    totalRows += agg.meta.row_count;
+    totalTier1Bytes += b1;
+    totalTier2Bytes += b2;
+    totalRows += tier1.meta.row_count;
+    totalSkippedRows += tier1.meta.skipped_rows;
 
-    if (!firstSizeReport) {
-      firstSizeReport = {
+    if (!firstDayReport) {
+      const scale = rawBuf.length > 0 ? coverageDoc.counts.raw_csv_total_bytes / rawBuf.length : files.length;
+      firstDayReport = {
         date: file.date,
         raw_bytes: rawBuf.length,
-        aggregate_bytes_compact: bytes,
-        estimated_all_days_bytes_compact: Math.round(
-          (bytes / Math.max(1, rawBuf.length)) * coverageDoc.counts.raw_csv_total_bytes,
-        ),
+        tier1_bytes: b1,
+        tier2_bytes: b2,
+        estimate_scaled_by_raw_bytes: {
+          tier1: Math.round(b1 * scale),
+          tier2: Math.round(b2 * scale),
+          combined: Math.round((b1 + b2) * scale),
+        },
       };
-      console.log(JSON.stringify({ first_day_size_estimate: firstSizeReport }));
+      console.log(JSON.stringify({ first_day_actual_bytes: firstDayReport }));
     }
   }
 
@@ -664,13 +754,17 @@ async function main(): Promise<void> {
     JSON.stringify(
       {
         mode: 'write',
-        output_dir: path.relative(ROOT_DIR, OUT_DIR),
+        output_dir_tier1: path.relative(ROOT_DIR, OUT_TIER1_DIR),
+        output_dir_tier2: path.relative(ROOT_DIR, OUT_TIER2_DIR),
         upstream_files_total: files.length,
         written,
         skipped_unchanged: skipped,
         total_rows_written: totalRows,
-        total_aggregate_bytes_written: totalAggBytes,
-        first_day_size_estimate: firstSizeReport,
+        total_skipped_rows: totalSkippedRows,
+        tier1_total_bytes: totalTier1Bytes,
+        tier2_total_bytes: totalTier2Bytes,
+        combined_total_bytes: totalTier1Bytes + totalTier2Bytes,
+        first_day_actual_bytes: firstDayReport,
         coverage_file: path.relative(ROOT_DIR, COVERAGE_PATH),
         gap_count: coverageDoc.counts.gap_count,
       },

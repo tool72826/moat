@@ -17,6 +17,7 @@ import {
   classifyNepseSecurity,
   normalizeBaseSector
 } from '../../src/utils/securityClassifier.ts';
+import { resolveArchivedVwap } from '../../src/utils/archivedVwap.ts';
 import {
   nepseLiveClient,
   getNepseScheduleNpt,
@@ -1395,6 +1396,7 @@ class NepseRealDataService {
         const mergedStocks = this.reconcileStocks({
           yonepseQuotes: Array.isArray(nepseDataRaw) ? nepseDataRaw : [],
           vikingRows,
+          vikingPriceDate: latestVikingPriceDate,
           recentMonths
         });
 
@@ -1667,6 +1669,7 @@ class NepseRealDataService {
   private reconcileStocks(params: {
     yonepseQuotes: any[];
     vikingRows: Array<Record<string, string>>;
+    vikingPriceDate?: string | null;
     recentMonths: string[];
   }): NepseStock[] {
     const vikingMap = new Map<string, Record<string, string>>();
@@ -1752,6 +1755,8 @@ class NepseRealDataService {
         insights.push(`Latest Declared Dividend (${latestDiv.fiscalYear}): ${latestDiv.totalDividendPercent}% (${latestDiv.bonusSharePercent}% Bonus, ${latestDiv.cashDividendPercent}% Cash)`);
       }
 
+      const vwap = resolveArchivedVwap(vk, params.vikingPriceDate);
+
       stocks.push({
         symbol: sym,
         name,
@@ -1766,6 +1771,7 @@ class NepseRealDataService {
         previousClose: prevClose,
         volume,
         turnover,
+        vwap,
         marketCapCrores,
         peRatio: computedPe,
         eps: fin.eps,
@@ -2208,6 +2214,7 @@ class NepseRealDataService {
     const stocks = this.reconcileStocks({
       yonepseQuotes: [],
       vikingRows,
+      vikingPriceDate: cleanDate,
       recentMonths: months
     });
 
