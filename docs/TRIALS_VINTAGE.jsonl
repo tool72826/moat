@@ -11,3 +11,4 @@
 {"trial_id":"TRIAL-0011","tested_at":"2026-12-30T03:18:06.818Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@0b62cef"}
 {"trial_id":"TRIAL-0012","tested_at":"2026-12-30T03:52:08.532Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
 {"trial_id":"TRIAL-0013","tested_at":"2026-12-30T05:55:26.345Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
+{"trial_id":"TRIAL-0014","tested_at":"2026-12-30T06:06:16.326Z","calendar_entry_count":14624,"price_file_count":144,"matched_notice_count":515,"source":"tool72826/nepse-data@e6c2cdd"}
