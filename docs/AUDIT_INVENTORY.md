@@ -1,26 +1,27 @@
 # Audit Inventory
 
-**Generated:** 2026-12-30 (corrected against live GitHub API tree)  
-**Verified Git repo tree:** `tool72826/moat@46dfb4febafd08ba2bca84570121581ee89bd261` (`truncated: false`, `279` total repo entries)  
-**Scope:** Every file in `src/`, `server/`, `scripts/`, `db/`, and `config/`. Git blob SHA-1 computed locally as `sha1("blob " + bytes + "\0" + content)`.
+**Generated:** 2026-12-30 (includes `.github/` and `marketDataService.ts` read-attempt record)  
+**Verified Git repo tree:** `tool72826/moat@22907d4c99f20db3eed067002022bac0c520708c` (`truncated: false`, `279` total repo entries)  
+**Scope:** Every file in `src/`, `server/`, `scripts/`, `db/`, `config/`, and `.github/`. Git blob SHA-1 computed locally as `sha1("blob " + bytes + "\0" + content)`.
 
 ## Verified Repo Tree vs Local Workspace Tree
 
-| Tree | Files (5 roots) | Bytes | Notes |
+| Tree | Files (6 roots) | Bytes | Notes |
 |---|---:|---:|---|
-| **Verified `IN_GIT` (`tool72826/moat@46dfb4fe`)** | 191 | 4,230,119 | Committed source, scripts, config, and `db/engine/` audits. **0** `server/cache/` files exist in Git (`GET /repos/tool72826/moat/contents/server/cache` returns **HTTP 404**). Missing locally: 0. Local SHA drifts vs HEAD: 0. |
-| **`LOCAL_ONLY` (workspace only, NOT in Git)** | 61 | 114,980,034 | All `server/cache/*` raw JSON files (including `26` `fs_*.json` floorsheet caches). **Zero committed — NOT durable.** |
-| **Combined local workspace total** | 252 | 119,210,153 | Sum of `IN_GIT` + `LOCAL_ONLY`. |
+| **Verified `IN_GIT` (`tool72826/moat@22907d4c`)** | 198 | 4,241,436 | Committed source, scripts, config, `db/engine/` audits, and `.github/` (7 files / 11,317 bytes). **0** `server/cache/` files exist in Git (`HTTP 404`). Missing locally: 0. Local SHA drifts vs HEAD: 0. |
+| **`LOCAL_ONLY` (workspace only, NOT in Git)** | 61 | 114,982,440 | All `server/cache/*` raw JSON/SQLite files. **Zero committed — NOT durable.** |
+| **Combined local workspace total** | 259 | 119,223,876 | Sum of `IN_GIT` + `LOCAL_ONLY`. |
 
 ## Read / Unread Coverage Summary
 
-- **Files marked `READ_BY_ARCHITECT`** (includes files also read by worker): 9
-- **Files marked `READ_BY_WORKER`** (partial line-window reads noted inline): 26
-- **Non-cache `IN_GIT` `UNREAD` files:** **159 files / 3,533,186 bytes (3.37 MB / 3450.4 KB)** — *the prior "~300 KB" estimate was wrong by ~10×.*
-- **`LOCAL_ONLY` `UNREAD` files (`server/cache/*`):** 61 files / 114,980,034 bytes
-- **Total `UNREAD` (workspace):** 220 files / 118,513,220 bytes
+- **Files marked `READ_BY_ARCHITECT`** (includes overlap with worker): 9
+- **Files marked `READ_BY_WORKER`** (partial line-window reads noted inline): 27
+- **Non-cache `IN_GIT` `UNREAD` files:** **165 files / 3,542,835 bytes (3.38 MB / 3459.8 KB)** — *prior "~300 KB" estimate was wrong by ~10×.*
+- **`LOCAL_ONLY` `UNREAD` files (`server/cache/*`):** 61 files / 114,982,440 bytes
+- **Total `UNREAD` (workspace):** 226 files / 118,525,275 bytes
+- **`src/services/marketDataService.ts`:** **`UNREAD`** — *attempt made, extractor returned interfaces only -> UNREAD.*
 
-> **Honesty & durability note:** Nothing is marked read that was not fetched or inspected. `server/cache/` returns **404** on GitHub Contents API — those 61 files (114,980,034 bytes) are `LOCAL_ONLY` and must **never** be read as committed repo history. Meanwhile, **159 committed non-cache files (3,533,186 bytes)** remain `UNREAD`, concentrated in `src/components/`, `server/services/`, and unread `scripts/`.
+> **Honesty & durability note:** Only files actually fetched/inspected are marked READ. `server/cache/` returns **404** on GitHub Contents API — all 61 files (114,982,440 bytes) are `LOCAL_ONLY`. Across committed non-cache files, **165 files (3,542,835 bytes)** remain `UNREAD`.
 
 ## Complete File Table
 
@@ -103,7 +104,7 @@
 | `src/services/broadcastClient.ts` | 774 | `ca07961cf003e1ccba22c4da00706f42415e0dde` | IN_GIT | UNREAD |
 | `src/services/institutionalSmartMoney.ts` | 20,997 | `95244d649414a8ac8666a5ccb0996afa7f4ae4a5` | IN_GIT | READ_BY_WORKER — *lines 1-245 & 355-545 read (rest UNREAD)* |
 | `src/services/intelligenceCoreService.ts` | 14,575 | `a4401964bcd0aa288ba7a23026487af1881b5ca6` | IN_GIT | READ_BY_WORKER — *lines 60-100 read (rest UNREAD)* |
-| `src/services/marketDataService.ts` | 34,768 | `8f069834f145abcf84c6ceb2feb56d827069a9ff` | IN_GIT | UNREAD |
+| `src/services/marketDataService.ts` | 34,768 | `8f069834f145abcf84c6ceb2feb56d827069a9ff` | IN_GIT | UNREAD — *attempt made, extractor returned interfaces only -> UNREAD* |
 | `src/services/portfolioRiskEngine.ts` | 20,312 | `8169362bc185a99443d00d90715690c7d895b4eb` | IN_GIT | READ_BY_WORKER |
 | `src/services/quantMathClient.ts` | 5,629 | `c3d6018e51f69058e8ac23220e01a1b930905031` | IN_GIT | UNREAD |
 | `src/services/regulatoryRadarService.ts` | 2,642 | `72ce9b3b7e24224d7972ae9e284d4c2161fcc957` | IN_GIT | UNREAD |
@@ -119,7 +120,7 @@
 | `src/utils/nepseCostModel.ts` | 12,698 | `64e8d58d9e746364060a5ad64c8852176e53c043` | IN_GIT | READ_BY_WORKER |
 | `src/utils/priceAdjuster.test.ts` | 4,949 | `af4a2f8b6b89f23046923bf1a822b3e9bec98348` | IN_GIT | READ_BY_WORKER |
 | `src/utils/priceAdjuster.ts` | 10,718 | `1f4686db18f3754039798d75db8b460eafb49bc0` | IN_GIT | READ_BY_WORKER |
-| `src/utils/regimeMarkovModel.ts` | 53,820 | `286d6b2aec89c792a244300946cd2a5be844decf` | IN_GIT | READ_BY_WORKER — *lines 225-285 read (rest UNREAD)* |
+| `src/utils/regimeMarkovModel.ts` | 53,820 | `286d6b2aec89c792a244300946cd2a5be844decf` | IN_GIT | READ_BY_WORKER — *lines 225-285, 300-345, 620-710 read (rest UNREAD)* |
 | `src/utils/sectorCorrelation.ts` | 10,046 | `3fcdc3c103e1c6ffcef0fd11aa756f9b64b283a6` | IN_GIT | READ_BY_WORKER |
 | `src/utils/securityClassifier.ts` | 10,524 | `e93d07599e0a3a033808da4997acb3a446f90eb1` | IN_GIT | READ_BY_WORKER |
 | `src/utils/sentimentAnalysis.ts` | 5,820 | `a9c83e9c9534b1b22b707d265ffb5e938218b771` | IN_GIT | UNREAD |
@@ -127,8 +128,8 @@
 | `src/utils/spatialAudio.ts` | 3,522 | `0d4a17e67c16db295df35a4f48f984a2e502b7dd` | IN_GIT | UNREAD |
 | `src/utils/trial0017.test.ts` | 8,382 | `73d53296708e7beeda1e63e297ff3981158861f6` | IN_GIT | READ_BY_WORKER |
 | `src/utils/volatilityCalculator.ts` | 8,901 | `0287929ca860a10c5023eb079939297c8606ca22` | IN_GIT | READ_BY_WORKER |
-| `server/cache/current_snapshot.json` | 383,589 | `fa5997684fec976c6183147e1922d11ccdd7dc20` | LOCAL_ONLY | UNREAD |
-| `server/cache/exogenous_world_context_v1.json` | 16,327 | `a2d31b0254e97f62d92461d7d5162379e6351eb2` | LOCAL_ONLY | UNREAD |
+| `server/cache/current_snapshot.json` | 383,589 | `ff1c430f1ed23d9cac4d88ef1a4b257c18e9b4eb` | LOCAL_ONLY | UNREAD |
+| `server/cache/exogenous_world_context_v1.json` | 16,327 | `2a4e984c63a4c14fff3c23661a868bc114230e45` | LOCAL_ONLY | UNREAD |
 | `server/cache/fs_2026-11-06.json` | 4,618,207 | `4fefb938d25fcde8b8a321cfade41522fdfc8379` | LOCAL_ONLY | UNREAD |
 | `server/cache/fs_2026-11-12.json` | 4,618,207 | `4fefb938d25fcde8b8a321cfade41522fdfc8379` | LOCAL_ONLY | UNREAD |
 | `server/cache/fs_2026-11-13.json` | 4,355,488 | `8bef94667699095628d9e7fb4921c868190c05e9` | LOCAL_ONLY | UNREAD |
@@ -168,8 +169,8 @@
 | `server/cache/indices_2026-10.json` | 17,658 | `6998d25ae11abc4bfc9ef5705391fe83393cce75` | LOCAL_ONLY | UNREAD |
 | `server/cache/indices_2026-11.json` | 16,650 | `890878a8ad7cd16f04dab6fbdc23eacbb84fc2c7` | LOCAL_ONLY | UNREAD |
 | `server/cache/indices_2026-12.json` | 19,681 | `2e2f5e129997dba90838ca3bb00c1c5a69d28184` | LOCAL_ONLY | UNREAD |
-| `server/cache/intelligence_learning_ledger_v1.json` | 32,945 | `13b24201d1ff32f0e2582963ee1d4bcbe3141163` | LOCAL_ONLY | UNREAD |
-| `server/cache/knowledge_ledger_v1.json` | 47,193 | `8560eedc8d740c3a95a8ef62e8c9c7bc56c192a5` | LOCAL_ONLY | UNREAD |
+| `server/cache/intelligence_learning_ledger_v1.json` | 35,351 | `94806f32140d844902a10ae1eb9a6ea689395e09` | LOCAL_ONLY | UNREAD |
+| `server/cache/knowledge_ledger_v1.json` | 47,193 | `56508b57ddabe223a1b3cd5e4f4fefd9322b1d49` | LOCAL_ONLY | UNREAD |
 | `server/cache/latest_floorsheet.json` | 6,322,717 | `a73cda7c749c193d4173ab8d5cc5dee53aa4793c` | LOCAL_ONLY | UNREAD |
 | `server/cache/lookups_bundle.json` | 2,948,954 | `fdbb2f02d69c163bae0939cbced835e44e1447a6` | LOCAL_ONLY | UNREAD |
 | `server/cache/ltp_2026-08.json` | 194,581 | `9fb68175a144028b9382843b01d6bd90942bb862` | LOCAL_ONLY | UNREAD |
@@ -178,15 +179,15 @@
 | `server/cache/ltp_2026-11.json` | 158,300 | `a93b5cfac8d56b058dde809e839b86e35e0ff537` | LOCAL_ONLY | UNREAD |
 | `server/cache/ltp_2026-12.json` | 190,105 | `c53e58a7d87d4a7501def065de94d72850f11789` | LOCAL_ONLY | UNREAD |
 | `server/cache/macro_regulatory.json` | 59,063 | `569a026e307b0b2cab9f6619a00480fa0f137a5f` | LOCAL_ONLY | UNREAD |
-| `server/cache/media_discovery_scheduler_v1.json` | 819 | `5369b9ce8852a058362387b52f970b89a97b6537` | LOCAL_ONLY | UNREAD |
-| `server/cache/multi_engine_state_v1.json` | 2,206 | `a7c2ae972fd534019ca3edfcb959bd9574f20b2f` | LOCAL_ONLY | UNREAD |
+| `server/cache/media_discovery_scheduler_v1.json` | 819 | `f1a8adc1e75ae3a36f3253cbeffc2fed54c0de15` | LOCAL_ONLY | UNREAD |
+| `server/cache/multi_engine_state_v1.json` | 2,206 | `f9c32524fe6c1677882bc4e178021008127cf6c6` | LOCAL_ONLY | UNREAD |
 | `server/cache/nepse_css.wasm` | 750 | `06162abc9206c6a855648ed5c0abb2fd515aa555` | LOCAL_ONLY | UNREAD |
-| `server/cache/nepse_pit_datalake_v1.sqlite` | 1,003,520 | `fa6c9f50c6f293f36b6b2fcdbbca4f357338a215` | LOCAL_ONLY | UNREAD |
-| `server/cache/nepse_pit_datalake_v1.sqlite-shm` | 32,768 | `d596ab4e0d00eb1a7af9985e71183fab29e849b3` | LOCAL_ONLY | UNREAD |
-| `server/cache/nepse_pit_datalake_v1.sqlite-wal` | 4,268,352 | `9899f102ab3137912db451c2302264d77b747afc` | LOCAL_ONLY | UNREAD |
+| `server/cache/nepse_pit_datalake_v1.sqlite` | 1,003,520 | `55401185741b4d7f6d62fa7c0766c0f43783219d` | LOCAL_ONLY | UNREAD |
+| `server/cache/nepse_pit_datalake_v1.sqlite-shm` | 32,768 | `801ba2097888c70b412d69831740a62efec76fa3` | LOCAL_ONLY | UNREAD |
+| `server/cache/nepse_pit_datalake_v1.sqlite-wal` | 4,268,352 | `f6382b0aa411855d511532d847a8604aead52fce` | LOCAL_ONLY | UNREAD |
 | `server/cache/news_broadcasts_v1.json` | 16,705 | `fadb3473d9d56b4111d659bb1ce7a32fef590323` | LOCAL_ONLY | UNREAD |
 | `server/cache/python_qlib_predictions_v1.json` | 153,513 | `e81de08091597fb5b9db463bb5881686efeeac30` | LOCAL_ONLY | UNREAD |
-| `server/cache/sync_meta.json` | 220 | `c7894b863e2a9f424b6fe24865e89da844ff2818` | LOCAL_ONLY | UNREAD |
+| `server/cache/sync_meta.json` | 220 | `c34aab5a17af574ffec23dfaa14cbbcc399546b3` | LOCAL_ONLY | UNREAD |
 | `server/cache/viking_price_2026-12-29.json` | 140,691 | `e69cfb0d9a8a9aa5e5c78306f32a94b516928303` | LOCAL_ONLY | UNREAD |
 | `server/data/nepseHistoricalSeed.ts` | 21,512 | `ca56321d601bb64cb6202f35bdd3360f9ad1e926` | IN_GIT | UNREAD |
 | `server/lib/agentClient.ts` | 12,431 | `25baadcadeee30f95765f315eab756880502d0a6` | IN_GIT | UNREAD |
@@ -278,3 +279,10 @@
 | `db/engine/trials.jsonl` | 4,785 | `32755de61f52b61b115a8dd4fbbb5500dd40d181` | IN_GIT | READ_BY_ARCHITECT |
 | `config/bs-ad-map.json` | 22,556 | `a6d809746ad671d9bd504b67defe8377aa07bec6` | IN_GIT | UNREAD |
 | `config/README.md` | 4,630 | `daad095ea3db5976d51b3aab1a91f504b1a60508` | IN_GIT | UNREAD |
+| `.github/workflows/backfill.yml` | 3,582 | `a63f300ffb956a2bda9fc47733e719d978f32c72` | IN_GIT | UNREAD |
+| `.github/workflows/ci.yml` | 336 | `dd23ab8836929afe9b56373c61138fb7655a7c9b` | IN_GIT | UNREAD |
+| `.github/workflows/collect.yml` | 1,668 | `132f7d27d65060af2d04001f0aa939241b8dff2a` | IN_GIT | READ_BY_WORKER |
+| `.github/workflows/derive.yml` | 2,360 | `be3cca09cae87476bcb00aece56b5344baccc844` | IN_GIT | UNREAD |
+| `.github/workflows/history.yml` | 1,413 | `20f4be562538157a39c8fc4bcd83d58e54fb3d08` | IN_GIT | UNREAD |
+| `.github/workflows/lockfile.yml` | 583 | `d5c8e5b822a4f2d3b3ffbda12880907770773a0d` | IN_GIT | UNREAD |
+| `.github/workflows/migrate.yml` | 1,375 | `e6dfb50cd02fd6e3825cc884c3789574376e6bad` | IN_GIT | UNREAD |
