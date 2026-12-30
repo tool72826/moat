@@ -1003,15 +1003,22 @@ export const PeerComparisonScatterPlot: React.FC<Props> = ({
           </div>
 
           <div className="p-2 bg-stone-900/70 rounded-lg border border-stone-800/70">
-            <span className="text-[9px] text-stone-500 block uppercase">30D Volatility</span>
+            <span className="text-[9px] text-stone-500 block uppercase">
+              {activeVol.isRangeProxy ? '52W Range Proxy' : 'Realized Vol'}
+            </span>
             <span
               className={`font-bold block mt-0.5 ${
-                activeVol.riskTier === 'HIGH' || activeVol.riskTier === 'EXTREME'
+                activeVol.volBasis === 'INSUFFICIENT_DATA'
+                  ? 'text-stone-400'
+                  : activeVol.riskTier === 'HIGH' || activeVol.riskTier === 'EXTREME'
                   ? 'text-rose-400'
                   : 'text-emerald-400'
               }`}
+              title={activeVol.volBasisLabel}
             >
-              {activeVol.stdDev30D.toFixed(1)}% ({activeVol.riskTier})
+              {activeVol.volBasis === 'INSUFFICIENT_DATA'
+                ? 'INSUFFICIENT_DATA'
+                : `${activeVol.stdDev30D.toFixed(1)}% (${activeVol.riskTier}${activeVol.isRangeProxy ? ' · proxy' : ''})`}
             </span>
             <span className="text-[10px] text-stone-400">
               {activeStanding.xDiffText}

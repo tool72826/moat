@@ -50,14 +50,21 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
   const { pulsedStocks: allStocks } = useLiveChartPulse(10_000);
 
   const [activeSymbol, setActiveSymbol] = useState<string>(initialSelectedSymbol);
-  const [hoveredCell, setHoveredCell] = useState<{ row: string; col: string; r: number } | null>(null);
+  const [hoveredCell, setHoveredCell] = useState<{
+    row: string;
+    col: string;
+    r: number | null;
+    nObs: number;
+    ci95Low: number | null;
+    ci95High: number | null;
+  } | null>(null);
   const [selectedPeerComparison, setSelectedPeerComparison] = useState<string | null>(null);
 
   const currentStock = useMemo(() => {
     return allStocks.find((s) => s.symbol === activeSymbol) || allStocks[0];
   }, [allStocks, activeSymbol]);
 
-  // Compute correlation matrix for current stock's sector strictly from real 30-day closing price histories
+  // Compute correlation matrix for current stock's sector over longest common observed history
   const correlationResult: SectorCorrelationMatrixResult = useMemo(() => {
     if (!currentStock) {
       return {
@@ -65,8 +72,11 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
         symbols: [],
         stocks: [],
         matrix: [],
+        sampleSizeMatrix: [],
+        ci95Matrix: [],
+        windowLabel: 'Longest common observed history (INSUFFICIENT_DATA)',
         targetStockCorrelations: [],
-        meanSectorCorrelation: 0,
+        meanSectorCorrelation: null,
         highestCorrelatedPeer: null,
         lowestCorrelatedPeer: null
       };
@@ -79,6 +89,9 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
     symbols,
     stocks: sectorStocks,
     matrix,
+    sampleSizeMatrix,
+    ci95Matrix,
+    windowLabel,
     targetStockCorrelations,
     meanSectorCorrelation,
     highestCorrelatedPeer,
@@ -122,15 +135,26 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
     );
   }
 
-  // Cell color helper
-  const getCellBgColor = (val: number, isSelected: boolean) => {
+  // Cell color helper (null renders neutral INSUFFICIENT_DATA, never Weak/Decorrelated)
+  const getCellBgColor = (val: number | null, isSelected: boolean) => {
     if (isSelected) return 'rgba(56, 189, 248, 0.35)'; // Sky highlight
+    if (val === null) return 'rgba(30, 41, 59, 0.55)'; // INSUFFICIENT_DATA
     if (val >= 0.85) return 'rgba(16, 185, 129, 0.45)'; // Strong emerald
     if (val >= 0.65) return 'rgba(52, 211, 153, 0.35)'; // Green
     if (val >= 0.40) return 'rgba(56, 189, 248, 0.25)'; // Sky
     if (val >= 0.15) return 'rgba(148, 163, 184, 0.20)'; // Slate
     if (val >= 0.0) return 'rgba(148, 163, 184, 0.10)';
     return 'rgba(239, 68, 68, 0.30)'; // Red
+  };
+
+  const formatR = (r: number | null) => {
+    if (r === null) return 'INSUFFICIENT_DATA';
+    return r >= 0 ? `+${r.toFixed(2)}` : r.toFixed(2);
+  };
+
+  const formatCi = (low: number | null, high: number | null) => {
+    if (low === null || high === null) return 'CI N/A';
+    return `95% CI [${low >= 0 ? '+' : ''}${low.toFixed(2)}, ${high >= 0 ? '+' : ''}${high.toFixed(2)}]`;
   };
 
   return (
@@ -164,7 +188,7 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
               </span>
             </div>
             <p className="text-[11px] text-stone-400">
-              Pearson co-movement coefficient ($r$) across 30-day daily return distributions
+              Pearson co-movement coefficient (r) · {windowLabel}
             </p>
           </div>
         </div>
@@ -222,12 +246,12 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
           </span>
           <div className="flex items-baseline justify-between">
             <span className="text-xl font-bold text-sky-400 tabular-nums">
-              +{meanSectorCorrelation.toFixed(2)}
+              {meanSectorCorrelation === null ? 'INSUFFICIENT_DATA' : formatR(meanSectorCorrelation)}
             </span>
             <span className="text-[10px] text-stone-400">Sector Baseline</span>
           </div>
           <span className="text-[11px] text-stone-400">
-            Average pairwise correlation across {symbols.length} peers
+            Average across valid pairs (excludes INSUFFICIENT_DATA)
           </span>
         </div>
 
@@ -245,7 +269,7 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                 Primary Co-Mover
               </span>
               <span className="text-[10px] text-emerald-300 font-bold tabular-nums">
-                r = +{highestCorrelatedPeer.correlation.toFixed(2)}
+                r = {formatR(highestCorrelatedPeer.correlation)} (n={highestCorrelatedPeer.nObs})
               </span>
             </div>
             <div className="flex items-baseline justify-between">
@@ -253,7 +277,7 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                 {highestCorrelatedPeer.peerSymbol}
               </span>
               <span className="text-[10px] text-emerald-300">
-                R²: {(highestCorrelatedPeer.rSquared * 100).toFixed(0)}%
+                {highestCorrelatedPeer.rSquared !== null ? `R²: ${(highestCorrelatedPeer.rSquared * 100).toFixed(0)}%` : 'R²: N/A'}
               </span>
             </div>
             <span className="text-[11px] text-stone-300 line-clamp-1">
@@ -280,7 +304,7 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                 Key Diversifier
               </span>
               <span className="text-[10px] text-purple-300 font-bold tabular-nums">
-                r = {lowestCorrelatedPeer.correlation >= 0 ? '+' : ''}{lowestCorrelatedPeer.correlation.toFixed(2)}
+                r = {formatR(lowestCorrelatedPeer.correlation)} (n={lowestCorrelatedPeer.nObs})
               </span>
             </div>
             <div className="flex items-baseline justify-between">
@@ -355,6 +379,8 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                       </td>
                       {symbols.map((colSym, colIdx) => {
                         const val = matrix[rowIdx][colIdx];
+                        const nObs = sampleSizeMatrix[rowIdx]?.[colIdx] ?? 0;
+                        const [ci95Low, ci95High] = ci95Matrix[rowIdx]?.[colIdx] ?? [null, null];
                         const isSelf = rowIdx === colIdx;
                         const isCellHovered =
                           hoveredCell?.row === rowSym && hoveredCell?.col === colSym;
@@ -362,12 +388,17 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                         return (
                           <td
                             key={colSym}
+                            title={
+                              val === null
+                                ? `${rowSym} ↔ ${colSym}: INSUFFICIENT_DATA (n=${nObs})`
+                                : `${rowSym} ↔ ${colSym}: r=${formatR(val)}, n=${nObs}, ${formatCi(ci95Low, ci95High)}`
+                            }
                             onMouseEnter={() =>
-                              setHoveredCell({ row: rowSym, col: colSym, r: val })
+                              setHoveredCell({ row: rowSym, col: colSym, r: val, nObs, ci95Low, ci95High })
                             }
                             onMouseLeave={() => setHoveredCell(null)}
                             onClick={() => {
-                              if (!isSelf) {
+                              if (!isSelf && val !== null) {
                                 setSelectedPeerComparison(colSym);
                                 spatialAudio.playTick();
                               }
@@ -377,10 +408,19 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                             }`}
                             style={{
                               backgroundColor: getCellBgColor(val, isCellHovered),
-                              color: isSelf ? '#94a3b8' : val >= 0.6 ? '#ffffff' : val >= 0.3 ? '#e2e8f0' : '#fca5a5'
+                              color:
+                                isSelf
+                                  ? '#94a3b8'
+                                  : val === null
+                                  ? '#64748b'
+                                  : val >= 0.6
+                                  ? '#ffffff'
+                                  : val >= 0.3
+                                  ? '#e2e8f0'
+                                  : '#fca5a5'
                             }}
                           >
-                            {isSelf ? '1.00' : (val >= 0 ? `+${val.toFixed(2)}` : val.toFixed(2))}
+                            {isSelf ? '1.00' : val === null ? 'N/A' : formatR(val)}
                           </td>
                         );
                       })}
@@ -423,13 +463,17 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                   {hoveredCell.row} ↔ {hoveredCell.col}
                 </span>
                 <span className="tabular-nums">
-                  Correlation: {hoveredCell.r >= 0 ? `+${hoveredCell.r.toFixed(2)}` : hoveredCell.r.toFixed(2)}
+                  {hoveredCell.r === null
+                    ? `INSUFFICIENT_DATA (n=${hoveredCell.nObs})`
+                    : `r = ${formatR(hoveredCell.r)} · n=${hoveredCell.nObs} · ${formatCi(hoveredCell.ci95Low, hoveredCell.ci95High)}`}
                 </span>
               </div>
               <p className="text-[11px] text-stone-400 font-sans leading-relaxed">
                 {hoveredCell.row === hoveredCell.col
-                  ? `Identity self-correlation for ${hoveredCell.row}. Price movement is 100% matched to itself.`
-                  : `Empirical 30-day co-movement coefficient. Indicates that approx. ${(hoveredCell.r * hoveredCell.r * 100).toFixed(0)}% of price variance between ${hoveredCell.row} and ${hoveredCell.col} moves in tandem.`}
+                  ? `Identity self-correlation for ${hoveredCell.row} (n=${hoveredCell.nObs} return observations).`
+                  : hoveredCell.r === null
+                  ? `INSUFFICIENT_DATA: fewer than 3 common return observations or zero price variance between ${hoveredCell.row} and ${hoveredCell.col}. Never treated as weak or decorrelated.`
+                  : `Longest common observed history coefficient (n=${hoveredCell.nObs}). Approx. ${(hoveredCell.r * hoveredCell.r * 100).toFixed(0)}% shared variance; ${formatCi(hoveredCell.ci95Low, hoveredCell.ci95High)}.`}
               </p>
             </div>
           )}
@@ -508,7 +552,26 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
               </div>
 
               <div className="p-2.5 rounded-lg bg-stone-950/70 border border-stone-800 text-[11px] text-stone-300 font-sans leading-relaxed">
-                Co-movement between <strong>{currentStock.symbol}</strong> and <strong>{activeComparisonPeer.symbol}</strong> exhibits a Pearson correlation of <strong className="text-emerald-400">+{correlationResult.targetStockCorrelations.find((p) => p.peerSymbol === activeComparisonPeer.symbol)?.correlation.toFixed(2)}</strong>.
+                {(() => {
+                  const pairItem = correlationResult.targetStockCorrelations.find(
+                    (p) => p.peerSymbol === activeComparisonPeer.symbol
+                  );
+                  if (!pairItem || pairItem.correlation === null) {
+                    return (
+                      <span>
+                        Co-movement between <strong>{currentStock.symbol}</strong> and{' '}
+                        <strong>{activeComparisonPeer.symbol}</strong>: <strong className="text-stone-400">INSUFFICIENT_DATA</strong> (n={pairItem?.nObs ?? 0}).
+                      </span>
+                    );
+                  }
+                  return (
+                    <span>
+                      Co-movement between <strong>{currentStock.symbol}</strong> and{' '}
+                      <strong>{activeComparisonPeer.symbol}</strong>: <strong className="text-emerald-400">r = {formatR(pairItem.correlation)}</strong>{' '}
+                      (n={pairItem.nObs}, {formatCi(pairItem.ci95Low, pairItem.ci95High)}).
+                    </span>
+                  );
+                })()}
               </div>
             </div>
           )}
@@ -560,10 +623,10 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                           className="font-bold text-xs"
                           style={{ color: p.color }}
                         >
-                          {p.correlation >= 0 ? `+${p.correlation.toFixed(2)}` : p.correlation.toFixed(2)}
+                          {formatR(p.correlation)}
                         </span>
                         <span className="text-[10px] text-stone-500">
-                          R²: {(p.rSquared * 100).toFixed(0)}%
+                          n={p.nObs} · {p.correlation !== null ? formatCi(p.ci95Low, p.ci95High) : 'CI N/A'}
                         </span>
                       </div>
                     </div>
@@ -573,7 +636,7 @@ export const SectorCorrelationMatrix: React.FC<Props> = ({
                       <div
                         className="h-full rounded-full transition-all"
                         style={{
-                          width: `${Math.max(8, Math.abs(p.correlation) * 100)}%`,
+                          width: p.correlation === null ? '0%' : `${Math.max(8, Math.abs(p.correlation) * 100)}%`,
                           backgroundColor: p.color
                         }}
                       />

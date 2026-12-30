@@ -288,7 +288,13 @@ export const FundamentalsExplainerDesk: React.FC<Props> = ({
         ? `Return on Equity (ROE) is ${effectiveRoe.toFixed(1)}%${sectorBenchmarks.medianRoe !== 0 ? ` vs ${stock.sector} median of ${sectorBenchmarks.medianRoe.toFixed(1)}%` : ''}. In practical terms, for every रू 100 of shareholders' capital inside the company, management generated रू ${effectiveRoe.toFixed(1)} in net profit.`
         : `ROE cannot be computed cleanly without positive book value and reported EPS.`;
 
-    const riskSentence = `${stock.symbol} trades at ${rangePct}% inside its 52-week band (रू ${stock.low52w} low to रू ${stock.high52w} high) with ${vol.riskTier.toLowerCase()} 30-day price swings (${vol.stdDev30D.toFixed(1)}%) and a ${stock.dividendYield.toFixed(2)}% trailing dividend yield (Sector avg: ${sectorBenchmarks.avgYield.toFixed(2)}%).`;
+    const volSummary =
+      vol.volBasis === 'INSUFFICIENT_DATA'
+        ? 'volatility INSUFFICIENT_DATA'
+        : vol.isRangeProxy
+        ? `52-week range proxy ${vol.stdDev30D.toFixed(1)}% (NOT annualized daily vol)`
+        : `${vol.riskTier.toLowerCase()} realized daily log-return vol (${vol.stdDev30D.toFixed(1)}% ann., n=${vol.returnCount}${vol.flat_session_pct !== null ? `, flat ${vol.flat_session_pct.toFixed(1)}%` : ''})`;
+    const riskSentence = `${stock.symbol} trades at ${rangePct}% inside its 52-week band (रू ${stock.low52w} low to रू ${stock.high52w} high) with ${volSummary} and a ${stock.dividendYield.toFixed(2)}% trailing dividend yield (Sector avg: ${sectorBenchmarks.avgYield.toFixed(2)}%).`;
 
     return [
       {

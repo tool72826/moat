@@ -6,6 +6,13 @@ export interface ClassificationInput {
   rawSector?: string;
   ltp?: number;
   isin?: string;
+  /** From master.json instrument_type (authoritative over regex heuristics) */
+  instrumentType?: string;
+  instrument_type?: string;
+  /** From ShareHub / master.json (share_class === 'promoter' or isPromoter === true) */
+  isPromoter?: boolean;
+  shareClass?: string;
+  share_class?: string;
 }
 
 export interface ClassifiedSecurity {
@@ -154,17 +161,66 @@ export function normalizeBaseSector(raw: string | undefined): NepseSector {
 }
 
 /**
+ * Resolves normalized equity sector from rawSector with name-based fallback
+ * only when rawSector is absent or mapped to 'Others'.
+ */
+function resolveEquitySector(rawSector: string, name: string): NepseSector {
+  let sector = normalizeBaseSector(rawSector);
+  if (sector === 'Others' && name) {
+    if (/laghubitta|microfinance/i.test(name)) sector = 'Microfinance';
+    else if (/hydropower|hydro\s*power|urja|jalavidhyut|jalvidhyut/i.test(name)) sector = 'Hydropower';
+    else if (/bikash\s*bank|bikas\s*bank|development\s*bank/i.test(name)) sector = 'Development Banks';
+    else if (/life\s*insurance/i.test(name)) sector = 'Life Insurance';
+    else if (/insurance/i.test(name) && !/life/i.test(name)) sector = 'Non-Life Insurance';
+    else if (/finance\s*(?:co|company|ltd|limited)/i.test(name)) sector = 'Finance';
+    else if (/hotel|resort|cable\s*car|tourism|chandragiri/i.test(name)) sector = 'Hotels & Tourism';
+    else if (/cement|bottlers|distillery|sugar|unilever|lubricant|spinning/i.test(name)) sector = 'Manufacturing & Processing';
+    else if (/investment|nifra|hidcl|cit|hathway|emerging/i.test(name)) sector = 'Investment';
+  }
+  return sector === 'Mutual Funds' || sector === 'Debentures' ? 'Others' : sector;
+}
+
+/**
  * Classifies a NEPSE-listed security into its true AssetClass ('Equity' | 'Mutual Fund' | 'Debenture')
- * and normalized NepseSector using ticker/ISIN patterns, instrument naming, and par-value heuristics.
+ * and normalized NepseSector.
+ *
+ * Precedence:
+ * 1. master.json instrument_type and isPromoter / share_class (authoritative).
+ * 2. Debenture & Bond sector/name/symbol/ISIN patterns.
+ * 3. Mutual Fund sector/known-set/name/symbol patterns (no LTP/NAV price heuristic).
+ * 4. Normalized equity sector fallback.
  */
 export function classifyNepseSecurity(input: ClassificationInput): ClassifiedSecurity {
   const symbol = String(input.symbol || '').trim().toUpperCase();
   const name = String(input.name || '').trim();
   const rawSector = String(input.rawSector || '').trim();
   const isin = String(input.isin || '').trim().toUpperCase();
-  const ltp = typeof input.ltp === 'number' && Number.isFinite(input.ltp) ? input.ltp : 0;
+  const instrumentType = String(input.instrumentType ?? input.instrument_type ?? '').trim();
+  const instrumentTypeLower = instrumentType.toLowerCase();
+  const shareClassLower = String(input.shareClass ?? input.share_class ?? '').trim().toLowerCase();
+  const isPromoter = input.isPromoter === true || shareClassLower === 'promoter';
 
-  // 1. Check ISIN prefix / explicit Debenture & Bond identifiers
+  // 1. Read master.json instrument_type and isPromoter / share_class FIRST
+  if (isPromoter) {
+    return {
+      assetClass: 'Equity',
+      sector: resolveEquitySector(rawSector, name)
+    };
+  }
+
+  if (instrumentTypeLower) {
+    if (instrumentTypeLower.includes('debenture') || instrumentTypeLower.includes('bond')) {
+      return { assetClass: 'Debenture', sector: 'Debentures' };
+    }
+    if (instrumentTypeLower.includes('mutual fund') || instrumentTypeLower.includes('sip')) {
+      return { assetClass: 'Mutual Fund', sector: 'Mutual Funds' };
+    }
+    if (instrumentTypeLower === 'equity' || instrumentTypeLower.includes('preference')) {
+      return { assetClass: 'Equity', sector: resolveEquitySector(rawSector, name) };
+    }
+  }
+
+  // 2. Fallback: Check ISIN prefix / explicit Debenture & Bond identifiers
   const isDebentureBySector = /debenture|bond|rinpatra/i.test(rawSector);
   const isDebentureByName = DEBENTURE_NAME_REGEX.test(name);
   const isDebentureBySymbol = DEBENTURE_SYMBOL_REGEX.test(symbol);
@@ -177,36 +233,23 @@ export function classifyNepseSecurity(input: ClassificationInput): ClassifiedSec
     };
   }
 
-  // 2. Check Mutual Fund identifiers (prevent parent banks/insurers from hijacking fund sector)
+  // 3. Fallback: Check Mutual Fund identifiers (isNavPriceFund removed)
   const isFundBySector = /mutual\s*fund/i.test(rawSector);
   const isFundBySet = KNOWN_MUTUAL_FUND_SYMBOLS.has(symbol);
   const isFundByName = MUTUAL_FUND_NAME_REGEX.test(name);
+  const ltp = typeof input.ltp === 'number' && Number.isFinite(input.ltp) ? input.ltp : 0;
   const isFundBySymbolAndNav =
     MUTUAL_FUND_SYMBOL_REGEX.test(symbol) && (ltp === 0 || (ltp > 0 && ltp < 30));
-  const isNavPriceFund = ltp > 0 && ltp < 25 && !/promoter|promotor/i.test(name);
 
-  if (isFundBySector || isFundBySet || isFundByName || isFundBySymbolAndNav || isNavPriceFund) {
+  if (isFundBySector || isFundBySet || isFundByName || isFundBySymbolAndNav) {
     return {
       assetClass: 'Mutual Fund',
       sector: 'Mutual Funds'
     };
   }
 
-  // 3. Regular Equity: determine normalized sector
-  let sector = normalizeBaseSector(rawSector);
-
-  // Guard against equities missing rawSector in historical/lookup tables
-  if (sector === 'Others' && name) {
-    if (/laghubitta|microfinance/i.test(name)) sector = 'Microfinance';
-    else if (/hydropower|hydro\s*power|urja|jalavidhyut|jalvidhyut/i.test(name)) sector = 'Hydropower';
-    else if (/bikash\s*bank|bikas\s*bank|development\s*bank/i.test(name)) sector = 'Development Banks';
-    else if (/life\s*insurance/i.test(name)) sector = 'Life Insurance';
-    else if (/insurance/i.test(name) && !/life/i.test(name)) sector = 'Non-Life Insurance';
-    else if (/finance\s*(?:co|company|ltd|limited)/i.test(name)) sector = 'Finance';
-    else if (/hotel|resort|cable\s*car|tourism|chandragiri/i.test(name)) sector = 'Hotels & Tourism';
-    else if (/cement|bottlers|distillery|sugar|unilever|lubricant|spinning/i.test(name)) sector = 'Manufacturing & Processing';
-    else if (/investment|nifra|hidcl|cit|hathway|emerging/i.test(name)) sector = 'Investment';
-  }
+  // 4. Regular Equity: determine normalized sector
+  const sector = normalizeBaseSector(rawSector);
 
   if (sector === 'Mutual Funds') {
     return { assetClass: 'Mutual Fund', sector: 'Mutual Funds' };
@@ -217,7 +260,7 @@ export function classifyNepseSecurity(input: ClassificationInput): ClassifiedSec
 
   return {
     assetClass: 'Equity',
-    sector
+    sector: resolveEquitySector(rawSector, name)
   };
 }
 

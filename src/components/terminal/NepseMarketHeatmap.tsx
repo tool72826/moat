@@ -253,7 +253,19 @@ export const NepseMarketHeatmap: React.FC<Props> = ({
                 {hoveredStock.changePercent.toFixed(2)}%
               </span>
               <span className="text-stone-400">
-                Vol: <strong style={{ color: hoveredVol.colorHex }}>{hoveredVol.stdDev30D.toFixed(1)}%</strong>
+                {hoveredVol.volBasis === 'INSUFFICIENT_DATA'
+                  ? 'Vol: INSUFFICIENT_DATA'
+                  : hoveredVol.isRangeProxy
+                  ? '52W range proxy: '
+                  : 'Vol: '}
+                {hoveredVol.volBasis !== 'INSUFFICIENT_DATA' && (
+                  <strong style={{ color: hoveredVol.colorHex }}>{hoveredVol.stdDev30D.toFixed(1)}%</strong>
+                )}
+                {hoveredVol.flat_session_pct !== null && (
+                  <span className="ml-1.5 text-[10px] text-stone-500">
+                    (flat {hoveredVol.flat_session_pct.toFixed(1)}%)
+                  </span>
+                )}
               </span>
             </div>
           )}
@@ -388,8 +400,11 @@ export const NepseMarketHeatmap: React.FC<Props> = ({
                               <span
                                 className="text-[11px] font-bold tabular-nums shrink-0"
                                 style={{ color: vol.colorHex }}
+                                title={vol.volBasisLabel}
                               >
-                                {vol.stdDev30D.toFixed(1)}%
+                                {vol.volBasis === 'INSUFFICIENT_DATA'
+                                  ? 'N/A'
+                                  : `${vol.stdDev30D.toFixed(1)}%${vol.isRangeProxy ? ' (52W proxy)' : ''}`}
                               </span>
                             ) : (
                               <span
