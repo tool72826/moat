@@ -25,7 +25,13 @@ Real datasets already collected on disk or in `tool72826/nepse-data@main` that a
 - **128 lock-in expiry events (`data/calendar/corporate-actions.json`)** — `128` `lock_in_expiry` events. Unused in live client analysis.
 - **1,598+ exchange alerts (`data/calendar/corporate-actions.json`)** — current snapshot contains `1,602` `exchange_alert` events (1,598 in prior vintage). Unused in live client analysis.
 - **6,717+ other announcements (`data/calendar/corporate-actions.json`)** — current snapshot contains `6,722` `other_announcement` events (6,717 in prior vintage). Unused in live client analysis.
-- **Local-only cached floorsheet trades (`server/cache/fs_*.json`)** — `db/engine/audit/floorsheet-audit.md` audited `16` days / **`710,757` trades** (`2026-10-16` → `2026-12-14`, 0 `tradeId` collisions; `5,945` non-unique composite-tuple collisions). Current local `server/cache/` directory holds `26` `fs_*.json` files. Local-only — **not** in `tool72826/nepse-data`, and not accessible in client-only preview.
+
+### DURABILITY RISK — HIGHEST-PRIORITY DATA-LOSS EXPOSURE
+- **Floorsheet trades (`server/cache/fs_*.json` — `LOCAL_ONLY`, ZERO COMMITTED):**
+  - `db/engine/audit/floorsheet-audit.md` audited **`16` days / `710,757` trades** (`2026-10-16` → `2026-12-14`, 0 `tradeId` collisions; `5,945` non-unique composite-tuple collisions).
+  - Prior snapshot held `26` `fs_*.json` files (`58` `LOCAL_ONLY` files / `96,086,888` bytes in `server/cache/`); live workspace now holds **`29` `fs_*.json` files** (`61` `LOCAL_ONLY` files / `114,980,034` bytes, incl. `2026-12-30` cache refresh).
+  - `GET /repos/tool72826/moat/contents/server/cache` returns **HTTP 404** — **zero** of these files are committed in `tool72826/moat` or `tool72826/nepse-data`.
+  - **Risk:** Loss of this workspace destroys the raw floorsheet dataset permanently. Durable aggregates must be written to `tool72826/nepse-data` (via Actions) or the asset is lost.
 
 ---
 
