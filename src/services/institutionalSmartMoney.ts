@@ -13,8 +13,27 @@ export interface BlockTradeAlert {
   quantity: number;
   rate: number;
   amount: number;
-  vwapDeviationPercent: number;
+  vwapDeviationPercent: number | null;
   sentiment: 'BULLISH_BLOCK' | 'BEARISH_BLOCK' | 'NEUTRAL_CROSS';
+}
+
+const VWAP_ARCHIVE_SCHEMA_START = '2026-07-23';
+
+/**
+ * Computes trade-rate deviation vs the archived VWAP column where present
+ * (post-2026-07-23 schema). Elsewhere returns null — never LTP deviation.
+ */
+export function computeVwapDeviationPercent(
+  rate: number,
+  archivedVwap: number | null | undefined,
+  tradeDate?: string | null
+): number | null {
+  if (tradeDate && tradeDate < VWAP_ARCHIVE_SCHEMA_START) return null;
+  if (typeof archivedVwap !== 'number' || !Number.isFinite(archivedVwap) || archivedVwap <= 0) {
+    return null;
+  }
+  if (!Number.isFinite(rate) || rate <= 0) return null;
+  return Number((((rate - archivedVwap) / archivedVwap) * 100).toFixed(2));
 }
 
 export interface BrokerSyndicateSummary {
@@ -53,7 +72,8 @@ export interface StockSmartMoneyProfile {
 export function getInstitutionalSmartMoneyOverview(
   stocks: NepseStock[],
   tradesParam?: NepseFloorSheetTrade[],
-  brokersParam?: Record<number, NepseBroker>
+  brokersParam?: Record<number, NepseBroker>,
+  archivedVwapBySymbol?: Record<string, number | null | undefined>
 ): {
   brokerSummaries: BrokerSyndicateSummary[];
   recentBlockTrades: BlockTradeAlert[];
@@ -84,7 +104,8 @@ export function getInstitutionalSmartMoneyOverview(
   allTrades.forEach((t) => {
     const stock = stockMap.get(t.symbol);
     const ltp = stock ? stock.ltp : t.rate;
-    const vwapDev = ltp > 0 ? Number((((t.rate - ltp) / ltp) * 100).toFixed(2)) : 0;
+    const archivedVwap = archivedVwapBySymbol?.[t.symbol] ?? stock?.vwap ?? null;
+    const vwapDev = computeVwapDeviationPercent(t.rate, archivedVwap, t.date);
 
     if (t.buyerBroker > 0) {
       if (!brokerMap.has(t.buyerBroker)) {
@@ -182,7 +203,7 @@ export function getInstitutionalSmartMoneyOverview(
   const stockSmrList = activeSymbols
     .map((sym) => {
       const s = stockMap.get(sym);
-      const profile = getStockSmartMoneyProfile(sym, stocks, allTrades, brokers);
+      const profile = getStockSmartMoneyProfile(sym, stocks, allTrades, brokers, archivedVwapBySymbol);
       return {
         symbol: sym,
         smr: profile.smartMoneyRatio,
@@ -213,7 +234,8 @@ export function getStockSmartMoneyProfile(
   symbol: string,
   stocks: NepseStock[],
   tradesParam?: NepseFloorSheetTrade[],
-  brokersParam?: Record<number, NepseBroker>
+  brokersParam?: Record<number, NepseBroker>,
+  archivedVwapBySymbol?: Record<string, number | null | undefined>
 ): StockSmartMoneyProfile {
   const sym = symbol.trim().toUpperCase();
   const fs = marketDataService.getFloorsheetPayload();
@@ -237,7 +259,8 @@ export function getStockSmartMoneyProfile(
   trades.forEach((t) => {
     totalVol += t.quantity;
     const ltp = stock ? stock.ltp : t.rate;
-    const vwapDev = ltp > 0 ? Number((((t.rate - ltp) / ltp) * 100).toFixed(2)) : 0;
+    const archivedVwap = archivedVwapBySymbol?.[t.symbol] ?? stock?.vwap ?? null;
+    const vwapDev = computeVwapDeviationPercent(t.rate, archivedVwap, t.date);
 
     if (institutionalBrokers.has(t.buyerBroker)) {
       instBuyAmt += t.amount;

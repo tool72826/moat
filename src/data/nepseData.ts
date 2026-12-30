@@ -124,6 +124,7 @@ export interface NepseStock {
   previousClose: number;
   volume: number;
   turnover: number;
+  vwap?: number | null;
   marketCapCrores: number;
   peRatio: number;
   eps: number;

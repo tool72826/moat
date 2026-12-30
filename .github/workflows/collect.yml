@@ -37,6 +37,11 @@ jobs:
       - name: Mirror index & quarterly fundamentals (unofficial — isolated)
         continue-on-error: true
         run: npx tsx scripts/fetch-mirror.ts
+      - name: Floorsheet daily aggregates (viking303 mirror — isolated)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/fetch-floorsheet.ts
       - name: Push data to archive repo
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
