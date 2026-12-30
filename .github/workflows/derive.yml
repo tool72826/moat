@@ -30,8 +30,8 @@ jobs:
           npx tsx scripts/analyze-capacity.ts
           npx tsx scripts/analyze-dormancy.ts
           npx tsx scripts/analyze-halt-causes.ts
-          npx tsx scripts/determine-adjustment.ts
           npx tsx scripts/parse-price-adjusted.ts
+          npx tsx scripts/determine-adjustment.ts
           npx tsx scripts/determine-ex-date.ts
       - name: Calendar stats (unproven in Actions — isolated)
         continue-on-error: true

@@ -37,7 +37,7 @@ close stays NULL when the source has no Close — never alias to LTP.
 No order placement. No TMS/MeroShare automation. Ever.
 algorithmicExecutionEngine.ts and tmsTradeSimulator.ts are SIMULATION-ONLY.
 No signal presented as validated edge without a registered trial.
-Every hypothesis must be appended to docs/TRIALS.jsonl BEFORE any test is run (see docs/TRIALS_RULE.md). Results are appended as a second line; never edit the first. Rejected hypotheses stay forever. No strategy may be selected while any tested hypothesis is unregistered.
+Every hypothesis must be appended to docs/TRIALS.jsonl BEFORE any test is run (see docs/TRIALS_RULE.md). Every line of TRIALS.jsonl is immutable once written. Never edit any prior line, REGISTERED or result. Corrections append a new line. Vintage metadata lives in docs/TRIALS_VINTAGE.jsonl. Rejected hypotheses stay forever. No strategy may be selected while any tested hypothesis is unregistered.
 No secrets in code, prompts, or commits.
 
 ## Where facts live

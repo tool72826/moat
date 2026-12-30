@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
-const TRIAL_ID = 'TRIAL-0011';
-const SCHEMA_VERSION = '1.0';
+const TRIAL_ID = 'TRIAL-0012';
+const PRIOR_TRIAL_ID = 'TRIAL-0011';
+const SCHEMA_VERSION = '1.1';
 const MAX_AFTER_DAYS = 30;
 const SCHEMA_BREAK_DATE = '2026-07-23';
 const PREV_CLOSE_DIFF_TOL_RS = 0.01;
@@ -87,6 +88,15 @@ interface PricesRow {
   close: number | null;
   prev_close: number | null;
   schema_version: string | null;
+  file_date: string;
+  row_date: string | null;
+}
+
+interface StaleSnapshotFileInfo {
+  file_date: string;
+  doc_date: string | null;
+  schema_version: string | null;
+  row_date_counts: Record<string, number>;
 }
 
 interface HaltRef {
@@ -100,6 +110,11 @@ interface HaltRef {
 interface SessionCheckDetail {
   session_date: string | null;
   prev_session_date: string | null;
+  original_file_date: string | null;
+  original_row_date: string | null;
+  anchor_file_date: string | null;
+  anchor_row_date: string | null;
+  stale_snapshot_rule_triggered: boolean;
   estimated_trading_session_distance: number | null;
   stale_anchor: boolean;
   has_halt_overlap: boolean;
@@ -318,8 +333,10 @@ function main(): void {
     }
   }
 
-  // Same-source post-2026-07-23 data/prices rows (never mixed with data/history/daily/).
-  const pricesRowBySymbolDate = new Map<string, Map<string, PricesRow>>();
+  // Same-source post-2026-07-23 data/prices rows keyed by fileDate (never mixed with data/history/daily/).
+  const pricesRowBySymbolFileDate = new Map<string, Map<string, PricesRow>>();
+  const priceFileDates: string[] = [];
+  const staleSnapshotFiles: StaleSnapshotFileInfo[] = [];
   let priceFileCount = 0;
   let priceFilesPostBreak = 0;
   if (existsSync(PRICES_DIR)) {
@@ -329,6 +346,7 @@ function main(): void {
     priceFileCount = files.length;
     for (const file of files) {
       const fileDate = file.slice(0, 10);
+      priceFileDates.push(fileDate);
       let doc: PriceFile;
       try {
         doc = JSON.parse(readFileSync(path.join(PRICES_DIR, file), 'utf8')) as PriceFile;
@@ -337,25 +355,49 @@ function main(): void {
       }
       const isViking = doc.schema_version === 'viking303-csv-pre-2026-07-23';
       if (fileDate > SCHEMA_BREAK_DATE) priceFilesPostBreak++;
+      const rowDateCounts: Record<string, number> = {};
       for (const row of Array.isArray(doc.rows) ? doc.rows : []) {
         const symRaw = row.symbol ?? row.Symbol;
         if (typeof symRaw !== 'string' || !symRaw.trim()) continue;
         const sym = symRaw.trim().toUpperCase();
-        const d = normalizeIsoDate(row.date ?? row.Date ?? doc.date ?? fileDate) ?? fileDate;
+        const rawRowDate = normalizeIsoDate(row.date ?? row.Date);
+        const dateKey = rawRowDate ?? 'null';
+        rowDateCounts[dateKey] = (rowDateCounts[dateKey] ?? 0) + 1;
+        const d = rawRowDate ?? normalizeIsoDate(doc.date) ?? fileDate;
         sessionSet.add(d);
         const close = isViking ? null : toPositiveNumber(row.close ?? row.Close);
         const prevClose = isViking
           ? null
           : toPositiveNumber(row['Prev. Close'] ?? row['Prev Close'] ?? row.prev_close);
-        let symMap = pricesRowBySymbolDate.get(sym);
+        let symMap = pricesRowBySymbolFileDate.get(sym);
         if (!symMap) {
           symMap = new Map<string, PricesRow>();
-          pricesRowBySymbolDate.set(sym, symMap);
+          pricesRowBySymbolFileDate.set(sym, symMap);
         }
-        symMap.set(d, { close, prev_close: prevClose, schema_version: doc.schema_version ?? null });
+        symMap.set(fileDate, {
+          close,
+          prev_close: prevClose,
+          schema_version: doc.schema_version ?? null,
+          file_date: fileDate,
+          row_date: rawRowDate,
+        });
+      }
+      if (fileDate > SCHEMA_BREAK_DATE) {
+        const dateKeys = Object.keys(rowDateCounts);
+        if (dateKeys.length > 0 && (dateKeys.length !== 1 || dateKeys[0] !== fileDate)) {
+          staleSnapshotFiles.push({
+            file_date: fileDate,
+            doc_date: normalizeIsoDate(doc.date),
+            schema_version: doc.schema_version ?? null,
+            row_date_counts: rowDateCounts,
+          });
+        }
       }
     }
   }
+
+  const priceFileDateIndexMap = new Map<string, number>();
+  priceFileDates.forEach((d, idx) => priceFileDateIndexMap.set(d, idx));
 
   const sessionCalendar = [...sessionSet].sort();
   const sessionIndexMap = new Map<string, number>();
@@ -420,6 +462,11 @@ function main(): void {
       return {
         session_date: anchorDate,
         prev_session_date: null,
+        original_file_date: null,
+        original_row_date: null,
+        anchor_file_date: null,
+        anchor_row_date: null,
+        stale_snapshot_rule_triggered: false,
         estimated_trading_session_distance: null,
         stale_anchor: false,
         has_halt_overlap: false,
@@ -436,6 +483,11 @@ function main(): void {
       return {
         session_date: anchorDate,
         prev_session_date: null,
+        original_file_date: null,
+        original_row_date: null,
+        anchor_file_date: null,
+        anchor_row_date: null,
+        stale_snapshot_rule_triggered: false,
         estimated_trading_session_distance: null,
         stale_anchor: false,
         has_halt_overlap: false,
@@ -447,16 +499,42 @@ function main(): void {
       };
     }
 
-    const sessDate = sessionCalendar[idx];
+    const origFileDate = sessionCalendar[idx];
     const prevDate = sessionCalendar[idx - 1];
-    const estDist = countMonFriUtcDaysExclusiveStart(prevDate, sessDate);
+    const symPriceMap = pricesRowBySymbolFileDate.get(symbol);
+    const origRow = symPriceMap?.get(origFileDate) ?? null;
+    const origRowDate = origRow?.row_date ?? null;
+
+    // Pre-specified TRIAL-0012 stale-snapshot rule:
+    // If a prices file's row date does not match its file date, treat the next prices file as the anchor (once).
+    let staleRuleTriggered = false;
+    let anchorFileDate = origFileDate;
+    let sessRow = origRow;
+    if (origRowDate !== null && origRowDate !== origFileDate) {
+      staleRuleTriggered = true;
+      const pfIdx = priceFileDateIndexMap.get(origFileDate);
+      if (pfIdx !== undefined && pfIdx + 1 < priceFileDates.length) {
+        anchorFileDate = priceFileDates[pfIdx + 1];
+        sessRow = symPriceMap?.get(anchorFileDate) ?? null;
+      } else {
+        sessRow = null;
+      }
+    }
+
+    const anchorRowDate = sessRow?.row_date ?? null;
+    const estDist = countMonFriUtcDaysExclusiveStart(prevDate, anchorFileDate);
     const staleAnchor = estDist > 1;
-    const hasHalt = symHalts.some((h) => h.date >= prevDate && h.date <= sessDate);
+    const hasHalt = symHalts.some((h) => h.date >= prevDate && h.date <= anchorFileDate);
 
     if (hasHalt) {
       return {
-        session_date: sessDate,
+        session_date: anchorFileDate,
         prev_session_date: prevDate,
+        original_file_date: origFileDate,
+        original_row_date: origRowDate,
+        anchor_file_date: anchorFileDate,
+        anchor_row_date: anchorRowDate,
+        stale_snapshot_rule_triggered: staleRuleTriggered,
         estimated_trading_session_distance: estDist,
         stale_anchor: staleAnchor,
         has_halt_overlap: true,
@@ -468,16 +546,19 @@ function main(): void {
       };
     }
 
-    const symPriceMap = pricesRowBySymbolDate.get(symbol);
-    const sessRow = symPriceMap?.get(sessDate) ?? null;
     const prevRow = symPriceMap?.get(prevDate) ?? null;
     const closePrior = prevRow?.close ?? null;
     const prevCloseRec = sessRow?.prev_close ?? null;
 
     if (staleAnchor) {
       return {
-        session_date: sessDate,
+        session_date: anchorFileDate,
         prev_session_date: prevDate,
+        original_file_date: origFileDate,
+        original_row_date: origRowDate,
+        anchor_file_date: anchorFileDate,
+        anchor_row_date: anchorRowDate,
+        stale_snapshot_rule_triggered: staleRuleTriggered,
         estimated_trading_session_distance: estDist,
         stale_anchor: true,
         has_halt_overlap: false,
@@ -494,8 +575,13 @@ function main(): void {
 
     if (closePrior === null || prevCloseRec === null) {
       return {
-        session_date: sessDate,
+        session_date: anchorFileDate,
         prev_session_date: prevDate,
+        original_file_date: origFileDate,
+        original_row_date: origRowDate,
+        anchor_file_date: anchorFileDate,
+        anchor_row_date: anchorRowDate,
+        stale_snapshot_rule_triggered: staleRuleTriggered,
         estimated_trading_session_distance: estDist,
         stale_anchor: false,
         has_halt_overlap: false,
@@ -510,8 +596,13 @@ function main(): void {
     const absDiff = round(Math.abs(prevCloseRec - closePrior), 4)!;
     const differs = absDiff >= PREV_CLOSE_DIFF_TOL_RS;
     return {
-      session_date: sessDate,
+      session_date: anchorFileDate,
       prev_session_date: prevDate,
+      original_file_date: origFileDate,
+      original_row_date: origRowDate,
+      anchor_file_date: anchorFileDate,
+      anchor_row_date: anchorRowDate,
+      stale_snapshot_rule_triggered: staleRuleTriggered,
       estimated_trading_session_distance: estDist,
       stale_anchor: false,
       has_halt_overlap: false,
@@ -717,11 +808,19 @@ function main(): void {
     schema_version: SCHEMA_VERSION,
     generated_at: new Date().toISOString(),
     trial_id: TRIAL_ID,
+    prior_trial_id: PRIOR_TRIAL_ID,
     evidence_only: true,
     evidence_tier: 'SOURCE_CONFIRMED',
     evidence_tier_note: 'NEPSE notice text accessed via ShareHub API (not official nepalstock.com host).',
     config_modified: false,
     ex_date_rule_written_to_config: false,
+    stale_snapshot_rule: {
+      description: 'When a post-2026-07-23 data/prices/<file_date>.json row date (Date field) does not match its file date, advance once to the next prices file as the check anchor.',
+      stale_snapshot_file_count: staleSnapshotFiles.length,
+      stale_snapshot_files: staleSnapshotFiles,
+      rows_triggered_on_book_closure: matchedRows.filter((r) => r.price_check_on_book_closure.stale_snapshot_rule_triggered).length,
+      rows_triggered_on_notice: matchedRows.filter((r) => r.price_check_on_notice.stale_snapshot_rule_triggered).length,
+    },
     input_snapshot: inputSnapshot,
     read_only_sources: {
       notices_path: NOTICES_REL,
@@ -823,6 +922,7 @@ function main(): void {
           counts_on_eligible_clean:
             report.price_timing_check_post_2026_07_23.counts_on_eligible_clean,
         },
+        stale_snapshot_rule: report.stale_snapshot_rule,
         input_snapshot_counts: inputSnapshot.counts,
       },
       null,

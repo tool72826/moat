@@ -21,8 +21,10 @@ All strategy hypotheses and empirical tests in this workspace are governed by th
    }
    ```
 
-2. **Append results as a SECOND line — never edit the first.**
-   After testing, append a **second** JSON line to `docs/TRIALS.jsonl` (never modify, delete, or overwrite the registration line) with the exact fields:
+2. **Append results as a SECOND line — every line is immutable once written.**
+   Every line of `TRIALS.jsonl` is immutable once written. Never edit any prior line, `REGISTERED` or result. Corrections append a new line.
+   Vintage metadata (`calendar_entry_count`, `price_file_count`, `matched_notice_count`) lives separately in `docs/TRIALS_VINTAGE.jsonl`, keyed by `trial_id`.
+   After testing, append a **second** JSON line to `docs/TRIALS.jsonl` with the exact fields:
 
    ```json
    {
