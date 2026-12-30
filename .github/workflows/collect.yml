@@ -34,6 +34,9 @@ jobs:
       - name: Macro (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/fetch-macro.ts
+      - name: Mirror index & quarterly fundamentals (unofficial — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/fetch-mirror.ts
       - name: Push data to archive repo
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
