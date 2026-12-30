@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const MIN_BAR_COUNT = 750;
 const PRICE_PANEL_WINDOW_START = '2021-12-26';
@@ -258,6 +259,12 @@ function main(): void {
 
   const output = {
     generated_at: new Date().toISOString(),
+    input_snapshot: buildInputSnapshot({
+      inputPaths: ['data/calendar/corporate-actions.json', 'data/derived/equity-panel-stats.json'],
+      countsOverride: {
+        calendar_entry_count: entries.length,
+      },
+    }),
     read_only_sources: {
       calendar_file: 'data/calendar/corporate-actions.json',
       calendar_updated_at: cal.updated_at ?? null,

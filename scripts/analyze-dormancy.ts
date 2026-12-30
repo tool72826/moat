@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const MIN_BAR_COUNT = 750;
 const DORMANCY_THRESHOLD_SESSIONS = 15;
@@ -446,6 +447,9 @@ function main(): void {
   const output = {
     schema_version: '1.0',
     generated_at: new Date().toISOString(),
+    input_snapshot: buildInputSnapshot({
+      inputPaths: [universe.universe_source, MASTER_PATH, PRICES_DIR],
+    }),
     read_only_sources: {
       universe_source: universe.universe_source,
       prices_dir: PRICES_DIR,

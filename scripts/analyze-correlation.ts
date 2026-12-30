@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const MIN_BAR_COUNT = 750;
 const MIN_PAIR_OBS = 250;
@@ -694,6 +695,9 @@ function main(): void {
   const output = {
     generated_at: new Date().toISOString(),
     price_basis: 'UNADJUSTED',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: ['data/derived/equity-panel-stats.json', 'data/history/daily'],
+    }),
     method: 'Daily close-to-close log returns; pairwise Pearson correlation on common observed dates (no forward-fill).',
     warning_corporate_actions:
       'Prices are UNADJUSTED (ShareHub isAdjust is non-functional). Corporate actions (bonus shares, rights issues, cash dividends, splits) will distort close-to-close log returns and resulting correlations.',
@@ -987,6 +991,9 @@ function main(): void {
   const robustnessOutput = {
     generated_at: new Date().toISOString(),
     price_basis: 'UNADJUSTED',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: ['data/derived/equity-panel-stats.json', 'data/history/daily'],
+    }),
     universe_symbol_count: n,
     warning_corporate_actions:
       'Prices are UNADJUSTED (ShareHub isAdjust is non-functional). Corporate actions will distort close-to-close log returns.',

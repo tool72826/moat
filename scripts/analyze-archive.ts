@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 interface MasterSecurityRecord {
   symbol: string;
@@ -349,6 +350,9 @@ function main(): void {
   const output = {
     generated_at: new Date().toISOString(),
     price_basis: 'UNADJUSTED',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: ['data/history/daily', 'data/securities/master.json', 'data/prices'],
+    }),
     read_only_sources: {
       daily_history_dir: 'data/history/daily/',
       daily_history_files: dailyFiles.length,

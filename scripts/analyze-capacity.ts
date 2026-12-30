@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const MIN_BAR_COUNT = 750;
 const VWAP_WINDOW_START = '2025-03-20';
@@ -789,6 +790,14 @@ function main(): void {
   const output = {
     generated_at: new Date().toISOString(),
     price_basis: 'UNADJUSTED',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: [
+        'data/derived/equity-panel-stats.json',
+        'data/securities/master.json',
+        'data/history/daily',
+        'data/prices',
+      ],
+    }),
     read_only_sources: {
       panel_stats: 'data/derived/equity-panel-stats.json',
       securities_master: 'data/securities/master.json',

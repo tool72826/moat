@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '30 11 * * 1-5'
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   derive:
@@ -32,10 +32,12 @@ jobs:
           npx tsx scripts/analyze-halt-causes.ts
           npx tsx scripts/determine-adjustment.ts
           npx tsx scripts/parse-price-adjusted.ts
+          npx tsx scripts/determine-ex-date.ts
       - name: Calendar stats (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/analyze-calendar.ts          
       - name: Push derived to archive repo
+        id: push_data
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
           cp -r data/. _datarepo/data/
@@ -46,3 +48,14 @@ jobs:
           git commit --allow-empty -m "DERIVED: ${DATE}"
           git pull --rebase --autostash
           git push
+          echo "data_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Append derive refresh log (not a trial)
+        run: |
+          npx tsx scripts/append-derive-refresh-log.ts --commit "${{ steps.push_data.outputs.data_commit }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/DERIVE_REFRESH_LOG.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(log): record derive refresh (${{ steps.push_data.outputs.data_commit }}) [skip ci]"
+            git push
+          fi

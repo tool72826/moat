@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const CALENDAR_PATH = path.join('data', 'calendar', 'corporate-actions.json');
 const ADJUSTMENT_DETERMINATION_PATH = path.join('data', 'derived', 'adjustment-determination.json');
@@ -742,6 +743,13 @@ function main(): void {
     schema_version: '1.2',
     generated_at: new Date().toISOString(),
     trial_id: 'TRIAL-0010',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: [CALENDAR_PATH, ADJUSTMENT_DETERMINATION_PATH],
+      countsOverride: {
+        calendar_entry_count: entries.length,
+        matched_notice_count: matched.length,
+      },
+    }),
     prior_trial_id: 'TRIAL-0009',
     evidence_tier: 'SOURCE_CONFIRMED',
     evidence_tier_note: 'NEPSE notice text accessed via ShareHub API (not official nepalstock.com host).',

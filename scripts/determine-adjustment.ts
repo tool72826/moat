@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const VWAP_START = '2025-03-20';
 const VWAP_END = '2025-09-23';
@@ -2014,6 +2015,9 @@ function main(): void {
     schema_version: '1.6',
     generated_at: new Date().toISOString(),
     trial_id: 'TRIAL-0007',
+    input_snapshot: buildInputSnapshot({
+      inputPaths: [DAILY_DIR, PRICES_DIR, CALENDAR_PATH, MASTER_PATH],
+    }),
     evidence_only: true,
     config_modified: false,
     confounding_notice: confoundingNotice,

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const WINDOW_DAYS = 30;
 const MASTER_PATH = path.join('data', 'securities', 'master.json');
@@ -524,6 +525,9 @@ function main(): void {
   const output = {
     schema_version: '1.0',
     generated_at: new Date().toISOString(),
+    input_snapshot: buildInputSnapshot({
+      inputPaths: [MASTER_PATH, NOTICES_DIR, CALENDAR_PATH],
+    }),
     description_only: true,
     registered_in_trials_jsonl: false,
     note: 'Descriptive lookup only (not a hypothesis test). Do NOT infer a cause when no matching notice or corporate-action entry is found.',
