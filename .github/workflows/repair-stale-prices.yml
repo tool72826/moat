@@ -25,14 +25,74 @@ jobs:
           cp -r _datarepo/data/prices/. data/prices/
       - name: Tombstone and remove stale price snapshots (2026-12-24, 2026-12-25, 2026-12-30)
         run: npx tsx scripts/repair-stale-price-files.ts
-      - name: Mirror repaired data/prices (incl. deletions & _stale/) to archive repo
+      - name: Guard and apply surgical stale-file removal to archive repo
         run: |
-          rm -rf _datarepo/data/prices
-          cp -r data/prices _datarepo/data/prices
+          set -euo pipefail
+
+          TARGET_DATES=("2026-12-24" "2026-12-25" "2026-12-30")
+
+          # Assert local data/prices exists and has >= 140 session files.
+          if [ ! -d "data/prices" ]; then
+            echo "ABORT: data/prices directory does not exist." >&2
+            exit 1
+          fi
+          LOCAL_COUNT=$(find data/prices -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json' | wc -l | tr -d ' ')
+          if [ "$LOCAL_COUNT" -lt 140 ]; then
+            echo "ABORT: expected >= 140 local session files in data/prices, found ${LOCAL_COUNT}." >&2
+            exit 1
+          fi
+
+          # Assert _datarepo/data/prices file count <= local count + 3.
+          if [ ! -d "_datarepo/data/prices" ]; then
+            echo "ABORT: _datarepo/data/prices directory does not exist." >&2
+            exit 1
+          fi
+          ARCHIVE_COUNT=$(find _datarepo/data/prices -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json' | wc -l | tr -d ' ')
+          MAX_ARCHIVE_COUNT=$((LOCAL_COUNT + 3))
+          if [ "$ARCHIVE_COUNT" -gt "$MAX_ARCHIVE_COUNT" ]; then
+            echo "ABORT: _datarepo/data/prices count (${ARCHIVE_COUNT}) > local count (${LOCAL_COUNT}) + 3 (${MAX_ARCHIVE_COUNT})." >&2
+            exit 1
+          fi
+
+          # Assert all 3 target stale tombstones exist locally and are non-empty.
+          for d in "${TARGET_DATES[@]}"; do
+            TOMB="data/prices/_stale/${d}.json"
+            if [ ! -s "$TOMB" ]; then
+              echo "ABORT: missing or empty tombstone ${TOMB}." >&2
+              exit 1
+            fi
+          done
+
+          echo "Guards passed: local=${LOCAL_COUNT}, archive_before=${ARCHIVE_COUNT}, tombstones=3/3."
+
+          # Copy tombstones only (never wipe/replace the whole archive directory).
+          mkdir -p _datarepo/data/prices/_stale
+          for d in "${TARGET_DATES[@]}"; do
+            cp "data/prices/_stale/${d}.json" "_datarepo/data/prices/_stale/${d}.json"
+          done
+
+          # Copy any true-date file only if repair appended a previously absent symbol.
+          for td in "2026-12-23" "2026-12-29"; do
+            if [ -f "data/prices/${td}.json" ] && [ -f "_datarepo/data/prices/${td}.json" ]; then
+              if ! cmp -s "data/prices/${td}.json" "_datarepo/data/prices/${td}.json"; then
+                cp "data/prices/${td}.json" "_datarepo/data/prices/${td}.json"
+                echo "Updated true-date file ${td}.json (missing symbol appended with source tag)."
+              fi
+            fi
+          done
+
+          # Delete ONLY the 3 named stale session files.
+          for d in "${TARGET_DATES[@]}"; do
+            rm -f "_datarepo/data/prices/${d}.json"
+          done
+
+          ARCHIVE_AFTER=$(find _datarepo/data/prices -maxdepth 1 -type f -regextype posix-extended -regex '.*/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json' | wc -l | tr -d ' ')
+          echo "Archive session file count: ${ARCHIVE_COUNT} -> ${ARCHIVE_AFTER}"
+
           cd _datarepo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/prices
+          git add -A -- data/prices/_stale data/prices/2026-12-23.json data/prices/2026-12-24.json data/prices/2026-12-25.json data/prices/2026-12-29.json data/prices/2026-12-30.json
           if ! git diff --cached --quiet; then
             git commit -m "REPAIR: tombstone & remove stale price snapshots (2026-12-24, 2026-12-25, 2026-12-30)"
             git pull --rebase --autostash
