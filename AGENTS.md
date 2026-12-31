@@ -52,6 +52,7 @@ tool72826/nepse-data = DATA ONLY. Written exclusively by GitHub Actions.
 Never commit data/ to moat — it is gitignored.
 Never sync data/ through AI Studio. It has ~2000 files and will fail.
 server/cache/ is LOCAL_ONLY and gitignored-by-absence (returns HTTP 404 on GitHub). The 710,757-trade floorsheet audit is NOT durable. Aggregates must be written to nepse-data or the asset is lost.
+HARD RULE: NEVER write research data or backfills to server/cache/. It is not in Git. Any backfill, repair, or derived artifact must target data/ and run exclusively through GitHub Actions writing to tool72826/nepse-data.
 Every data workflow uses two checkouts: moat for code, _datarepo for data,
 seeds data/ from _datarepo, runs, copies back, pushes to _datarepo.
 Secret DATA_REPO_TOKEN lives in moat.
