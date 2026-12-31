@@ -34,6 +34,7 @@ jobs:
           npx tsx scripts/determine-adjustment.ts
           npx tsx scripts/determine-ex-date.ts
           npx tsx scripts/find-ex-date-first-match.ts
+          npx tsx scripts/analyze-fundamentals-availability.ts
       - name: Calendar stats (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/analyze-calendar.ts          
