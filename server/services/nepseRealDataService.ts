@@ -17,7 +17,7 @@ import {
   classifyNepseSecurity,
   normalizeBaseSector
 } from '../../src/utils/securityClassifier.ts';
-import { resolveArchivedVwap } from '../../src/utils/archivedVwap.ts';
+import { loadArchivedVwapMapForDate } from '../../src/utils/archivedVwap.ts';
 import {
   nepseLiveClient,
   getNepseScheduleNpt,
@@ -1684,6 +1684,7 @@ class NepseRealDataService {
       if (sym) yonepseMap.set(sym, q);
     }
 
+    const { vwapBySymbol: archivedVwapBySymbol } = loadArchivedVwapMapForDate(params.vikingPriceDate);
     const allSymbols = new Set<string>([...vikingMap.keys(), ...yonepseMap.keys()]);
     const stocks: NepseStock[] = [];
 
@@ -1755,7 +1756,7 @@ class NepseRealDataService {
         insights.push(`Latest Declared Dividend (${latestDiv.fiscalYear}): ${latestDiv.totalDividendPercent}% (${latestDiv.bonusSharePercent}% Bonus, ${latestDiv.cashDividendPercent}% Cash)`);
       }
 
-      const vwap = resolveArchivedVwap(vk, params.vikingPriceDate);
+      const vwap = archivedVwapBySymbol.get(sym) ?? null;
 
       stocks.push({
         symbol: sym,
