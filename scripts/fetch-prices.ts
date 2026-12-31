@@ -44,6 +44,10 @@ interface PriceRow {
 
 interface MetaFile {
   date: string;
+  envelope_date?: string;
+  stale_snapshot?: boolean;
+  written_row_dates?: string[];
+  skipped_row_dates?: string[];
   status: 'ok' | 'failed';
   fetched_at: string;
   source_url: string;
@@ -62,6 +66,60 @@ interface MetaFile {
     row_count: number;
     raw_sha256: string | null;
   }>;
+}
+
+interface RowDateWritePlan {
+  rowDate: string;
+  isStale: boolean;
+  action: 'write' | 'skip_existing_stale';
+  rows: PriceRow[];
+  warning: string | null;
+}
+
+function groupRowsByDate(rows: PriceRow[]): Map<string, PriceRow[]> {
+  const grouped = new Map<string, PriceRow[]>();
+  for (const row of rows) {
+    const key = row.date.trim();
+    const bucket = grouped.get(key);
+    if (bucket) {
+      bucket.push(row);
+    } else {
+      grouped.set(key, [row]);
+    }
+  }
+  return new Map([...grouped.entries()].sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function planRowDateWrites(
+  rows: PriceRow[],
+  envelopeDate: string,
+  rowDateExists: (rowDate: string) => boolean,
+): RowDateWritePlan[] {
+  const grouped = groupRowsByDate(rows);
+  const plans: RowDateWritePlan[] = [];
+  for (const [rowDate, dateRows] of grouped.entries()) {
+    const isStale = rowDate !== envelopeDate;
+    if (isStale && rowDateExists(rowDate)) {
+      plans.push({
+        rowDate,
+        isStale: true,
+        action: 'skip_existing_stale',
+        rows: dateRows,
+        warning: `Stale snapshot on envelope_date ${envelopeDate} contained ${dateRows.length} row(s) for ${rowDate}; existing data/prices/${rowDate}.json preserved (never overwritten by stale snapshot).`,
+      });
+      continue;
+    }
+    plans.push({
+      rowDate,
+      isStale,
+      action: 'write',
+      rows: dateRows,
+      warning: isStale
+        ? `Row date ${rowDate} differs from envelope_date ${envelopeDate}; wrote file under row date data/prices/${rowDate}.json (never under ${envelopeDate}.json).`
+        : null,
+    });
+  }
+  return plans;
 }
 
 function getNepalDateIso(): string {
@@ -286,7 +344,6 @@ function parseVikingCsvRows(rawText: string, targetDate: string): { rows: PriceR
     warnings.push(`Expected post-${PRICE_SCHEMA_CHANGE_DATE} CSV schema on ${targetDate}, but extended columns were missing.`);
   }
 
-  const inVwapRegime = isInVwapCloseRegime(targetDate);
   const rows: PriceRow[] = [];
 
   for (let i = 1; i < lines.length; i++) {
@@ -294,6 +351,7 @@ function parseVikingCsvRows(rawText: string, targetDate: string): { rows: PriceR
     const symbol = (getField(cols, ['Symbol']) ?? '').trim().toUpperCase();
     if (!symbol) continue;
     const rowDate = (getField(cols, ['Date']) ?? targetDate).trim() || targetDate;
+    const inVwapRegime = isInVwapCloseRegime(rowDate);
 
     rows.push({
       symbol,
@@ -343,7 +401,6 @@ async function main(): Promise<void> {
   ensureDir(metaDir);
 
   const metaPath = path.join(metaDir, `${targetDate}.json`);
-  const pricesPath = path.join(pricesDir, `${targetDate}.json`);
 
   const gaps: string[] = [];
   if (targetDate === KNOWN_RANSOMWARE_GAP_DATE) {
@@ -351,6 +408,59 @@ async function main(): Promise<void> {
   }
 
   const attempts: NonNullable<MetaFile['attempts']> = [];
+  const writtenRowDates = new Set<string>();
+  const skippedRowDates = new Set<string>();
+  const staleWarnings: string[] = [];
+
+  const executeWritePlans = (
+    rows: PriceRow[],
+    sourceUrl: string,
+    rawSha256: string | null,
+    schemaVersion: string,
+    baseWarnings: string[],
+  ): { written: string[]; skipped: string[]; targetWritten: boolean } => {
+    const plans = planRowDateWrites(rows, targetDate, (rowDate) =>
+      existsSync(path.join(pricesDir, `${rowDate}.json`)),
+    );
+    const written: string[] = [];
+    const skipped: string[] = [];
+
+    for (const plan of plans) {
+      if (plan.warning) staleWarnings.push(plan.warning);
+      if (plan.action === 'skip_existing_stale') {
+        skipped.push(plan.rowDate);
+        skippedRowDates.add(plan.rowDate);
+        continue;
+      }
+
+      const rowWarnings = [...baseWarnings];
+      if (plan.warning) rowWarnings.push(plan.warning);
+      if (plan.rows.length < EXPECTED_SCRIPS_MIN || plan.rows.length > EXPECTED_SCRIPS_MAX) {
+        rowWarnings.push(`Row count ${plan.rows.length} outside typical ~400 range (${EXPECTED_SCRIPS_MIN}-${EXPECTED_SCRIPS_MAX}).`);
+      }
+
+      const pricePayload = {
+        date: plan.rowDate,
+        envelope_date: targetDate,
+        stale_snapshot: plan.isStale,
+        fetched_at: fetchedAt,
+        source_url: sourceUrl,
+        raw_sha256: rawSha256,
+        schema_version: schemaVersion,
+        price_basis: 'UNADJUSTED' as const,
+        row_count: plan.rows.length,
+        warnings: rowWarnings,
+        rows: plan.rows,
+      };
+
+      ensureDir(pricesDir);
+      writeFileSync(path.join(pricesDir, `${plan.rowDate}.json`), JSON.stringify(pricePayload, null, 2) + '\n', 'utf8');
+      written.push(plan.rowDate);
+      writtenRowDates.add(plan.rowDate);
+    }
+
+    return { written, skipped, targetWritten: written.includes(targetDate) };
+  };
 
   // 1) Primary: ShareHub live API v1 (no auth)
   const sharehubRes = await fetchWithTimeout(SHAREHUB_LIVE_URL);
@@ -361,59 +471,49 @@ async function main(): Promise<void> {
       if (rows.length > 0) {
         const schemaVersion = 'sharehub-live-v1-unadjusted';
         const warnings = [...buildBaseWarnings(targetDate, schemaVersion), ...parseWarnings];
-        if (rows.length < EXPECTED_SCRIPS_MIN || rows.length > EXPECTED_SCRIPS_MAX) {
-          warnings.push(`Row count ${rows.length} outside typical ~400 range (${EXPECTED_SCRIPS_MIN}-${EXPECTED_SCRIPS_MAX}).`);
-        }
-
-        const pricePayload = {
-          date: targetDate,
-          fetched_at: fetchedAt,
-          source_url: SHAREHUB_LIVE_URL,
-          raw_sha256: sharehubHash,
-          schema_version: schemaVersion,
-          price_basis: 'UNADJUSTED' as const,
-          row_count: rows.length,
-          warnings,
-          rows,
-        };
-
-        ensureDir(pricesDir);
-        writeFileSync(pricesPath, JSON.stringify(pricePayload, null, 2) + '\n', 'utf8');
+        const result = executeWritePlans(rows, SHAREHUB_LIVE_URL, sharehubHash, schemaVersion, warnings);
 
         attempts.push({
           source_url: SHAREHUB_LIVE_URL,
           http_status: sharehubRes.status,
-          error: null,
+          error: result.targetWritten ? null : `Stale snapshot: no rows matched envelope_date ${targetDate}`,
           row_count: rows.length,
           raw_sha256: sharehubHash,
         });
 
-        const meta: MetaFile = {
-          date: targetDate,
-          status: 'ok',
-          fetched_at: fetchedAt,
+        if (result.targetWritten) {
+          const meta: MetaFile = {
+            date: targetDate,
+            envelope_date: targetDate,
+            stale_snapshot: false,
+            written_row_dates: [...writtenRowDates].sort(),
+            skipped_row_dates: [...skippedRowDates].sort(),
+            status: 'ok',
+            fetched_at: fetchedAt,
+            source_url: SHAREHUB_LIVE_URL,
+            http_status: sharehubRes.status,
+            row_count: rows.filter((r) => r.date === targetDate).length,
+            raw_sha256: sharehubHash,
+            schema_version: schemaVersion,
+            price_basis: 'UNADJUSTED',
+            gaps,
+            warnings: [...warnings, ...staleWarnings],
+            fallback_used: false,
+            attempts,
+          };
+          writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
+          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'sharehub', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
+          return;
+        }
+      } else {
+        attempts.push({
           source_url: SHAREHUB_LIVE_URL,
           http_status: sharehubRes.status,
-          row_count: rows.length,
+          error: 'Empty row list returned',
+          row_count: 0,
           raw_sha256: sharehubHash,
-          schema_version: schemaVersion,
-          price_basis: 'UNADJUSTED',
-          gaps,
-          warnings,
-          fallback_used: false,
-          attempts,
-        };
-        writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
-        console.log(JSON.stringify({ status: 'ok', date: targetDate, source: 'sharehub', row_count: rows.length, meta_path: `data/meta/${targetDate}.json` }));
-        return;
+        });
       }
-      attempts.push({
-        source_url: SHAREHUB_LIVE_URL,
-        http_status: sharehubRes.status,
-        error: 'Empty row list returned',
-        row_count: 0,
-        raw_sha256: sharehubHash,
-      });
     } catch (err) {
       attempts.push({
         source_url: SHAREHUB_LIVE_URL,
@@ -443,62 +543,52 @@ async function main(): Promise<void> {
       if (rows.length > 0) {
         const warnings = [
           ...buildBaseWarnings(targetDate, schemaVersion),
-          'Primary ShareHub live API failed; used viking303/nepse-data fallback (same merolagani upstream).',
+          'Primary ShareHub live API failed or returned stale snapshot; used viking303/nepse-data fallback (same merolagani upstream).',
           ...parseWarnings,
         ];
-        if (rows.length < EXPECTED_SCRIPS_MIN || rows.length > EXPECTED_SCRIPS_MAX) {
-          warnings.push(`Row count ${rows.length} outside typical ~400 range (${EXPECTED_SCRIPS_MIN}-${EXPECTED_SCRIPS_MAX}).`);
-        }
-
-        const pricePayload = {
-          date: targetDate,
-          fetched_at: fetchedAt,
-          source_url: vikingUrl,
-          raw_sha256: vikingHash,
-          schema_version: schemaVersion,
-          price_basis: 'UNADJUSTED' as const,
-          row_count: rows.length,
-          warnings,
-          rows,
-        };
-
-        ensureDir(pricesDir);
-        writeFileSync(pricesPath, JSON.stringify(pricePayload, null, 2) + '\n', 'utf8');
+        const result = executeWritePlans(rows, vikingUrl, vikingHash, schemaVersion, warnings);
 
         attempts.push({
           source_url: vikingUrl,
           http_status: vikingRes.status,
-          error: null,
+          error: result.targetWritten ? null : `Stale snapshot: no rows matched envelope_date ${targetDate}`,
           row_count: rows.length,
           raw_sha256: vikingHash,
         });
 
-        const meta: MetaFile = {
-          date: targetDate,
-          status: 'ok',
-          fetched_at: fetchedAt,
+        if (result.targetWritten) {
+          const meta: MetaFile = {
+            date: targetDate,
+            envelope_date: targetDate,
+            stale_snapshot: false,
+            written_row_dates: [...writtenRowDates].sort(),
+            skipped_row_dates: [...skippedRowDates].sort(),
+            status: 'ok',
+            fetched_at: fetchedAt,
+            source_url: vikingUrl,
+            http_status: vikingRes.status,
+            row_count: rows.filter((r) => r.date === targetDate).length,
+            raw_sha256: vikingHash,
+            schema_version: schemaVersion,
+            price_basis: 'UNADJUSTED',
+            gaps,
+            warnings: [...warnings, ...staleWarnings],
+            fallback_used: true,
+            attempts,
+          };
+          writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
+          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'viking303', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
+          return;
+        }
+      } else {
+        attempts.push({
           source_url: vikingUrl,
           http_status: vikingRes.status,
-          row_count: rows.length,
+          error: 'Empty CSV row list returned',
+          row_count: 0,
           raw_sha256: vikingHash,
-          schema_version: schemaVersion,
-          price_basis: 'UNADJUSTED',
-          gaps,
-          warnings,
-          fallback_used: true,
-          attempts,
-        };
-        writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
-        console.log(JSON.stringify({ status: 'ok', date: targetDate, source: 'viking303', row_count: rows.length, meta_path: `data/meta/${targetDate}.json` }));
-        return;
+        });
       }
-      attempts.push({
-        source_url: vikingUrl,
-        http_status: vikingRes.status,
-        error: 'Empty CSV row list returned',
-        row_count: 0,
-        raw_sha256: vikingHash,
-      });
     } catch (err) {
       attempts.push({
         source_url: vikingUrl,
@@ -518,10 +608,19 @@ async function main(): Promise<void> {
     });
   }
 
-  // Both primary and fallback failed: write meta only, never write a partial/interpolated price file, exit 0.
-  gaps.push(`No price data collected for ${targetDate}: primary and fallback sources both failed or returned empty.`);
+  // Never write a targetDate price file when no rows match targetDate (either fetch failed or all rows were stale).
+  const hadStaleRows = writtenRowDates.size > 0 || skippedRowDates.size > 0;
+  gaps.push(
+    hadStaleRows
+      ? `No rows matching envelope_date ${targetDate}: stale rows were routed to their row date(s) or skipped if already archived; data/prices/${targetDate}.json was NOT written.`
+      : `No price data collected for ${targetDate}: primary and fallback sources both failed or returned empty.`,
+  );
   const failedMeta: MetaFile = {
     date: targetDate,
+    envelope_date: targetDate,
+    stale_snapshot: hadStaleRows,
+    written_row_dates: [...writtenRowDates].sort(),
+    skipped_row_dates: [...skippedRowDates].sort(),
     status: 'failed',
     fetched_at: fetchedAt,
     source_url: SHAREHUB_LIVE_URL,
@@ -532,14 +631,15 @@ async function main(): Promise<void> {
     price_basis: 'UNADJUSTED',
     gaps,
     warnings: [
-      'No price file written. Partial or interpolated files are prohibited.',
+      `No price file written under ${targetDate}.json. Partial, interpolated, or all-stale-envelope files are prohibited.`,
       'Prices are UNADJUSTED. ShareHub isAdjust is NON-FUNCTIONAL; do not label a series "adjusted".',
+      ...staleWarnings,
     ],
     fallback_used: false,
     attempts,
   };
   writeFileSync(metaPath, JSON.stringify(failedMeta, null, 2) + '\n', 'utf8');
-  console.log(JSON.stringify({ status: 'failed', date: targetDate, row_count: 0, meta_path: `data/meta/${targetDate}.json` }));
+  console.log(JSON.stringify({ status: 'failed', date: targetDate, envelope_date: targetDate, stale_snapshot: hadStaleRows, written_row_dates: failedMeta.written_row_dates, skipped_row_dates: failedMeta.skipped_row_dates, row_count: 0, meta_path: `data/meta/${targetDate}.json` }));
   process.exit(0);
 }
 

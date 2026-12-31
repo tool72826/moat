@@ -229,5 +229,54 @@ Read-only classification; **`data/calendar/corporate-actions.json` is never rewr
 
 - *Separately excluded precision difference (not one of the four named defects):* `SMFDB` (`2023-06-04`, FY `2078/2079`, ledger `bonus=13.5628%` vs notice `13.562753%`, `abs_bonus_diff=0.000047`).
 
+---
 
+## 10. `TRIAL-0018` — `T-0003` Broker-Breadth Re-run (`REJECTED`)
 
+`generated_from_run`: `2026-12-31T14:46:30.000Z` (pre-registered in `docs/TRIALS.jsonl` line 37; result appended at line 38; vintage logged in `docs/TRIALS_VINTAGE.jsonl` line 18; executed read-only on `tool72826/nepse-data@1a338f5ddc5c9e6b216a6756b41f3e2349e534ca`).
+
+- **Hypothesis (verbatim from `db/engine/trials.jsonl`, `T-0003`):** *"Floorsheet broker-breadth imbalance predicts next-day returns: symbols in the top quartile by (distinctBuyers - distinctSellers) / (distinctBuyers + distinctSellers) outperform the traded universe next session under CPCV, with corrected DSR >= 0.95."*
+- **Sample & design:** `219`-symbol panel (`equity-panel-stats.json`, `bar_count >= 750`); `99` Tier 1 floorsheet files (`>= 50` required); `82` dates had valid post-`2026-07-23` `viking303` `Close` (`17` excluded: `3` pre-break `07-20..07-22`, `2` ShareHub null-`Close` `12-22`/`12-29`, `12` absent from `data/prices/`); **`n = 81`** next-session pairs (`2026-07-23 -> 2026-07-26` through `2026-12-18 -> 2026-12-23`, `17,507` symbol-days, avg `216.1`/day); `42` bonus `book_closure` events (`30` `BC+0` hits, `27` `BC+1` hits); bonus-only adjustment (`cash` **NOT** subtracted); `Close` never aliased to `LTP`.
+- **Verdict:** **`REJECTED`**. Per-obs `SR = -0.4548` (`foldMeanSr = -0.4364`), `PSR(vs 0) = 0.0000`, `E[max SR | N=18] = 0.1653`, **`DSR = 0.0000`** at both **`N = 18`** and **`N = 22`** (`E[max SR | N=22] = 0.1732`).
+- **Interpretation (critical):** Rejection means **no positive edge survives selection** — it does **NOT** mean the mean is indistinguishable from zero (`t = -0.4548 * sqrt(81) = -4.0932`, **`t = -4.09`**). All four specifications are negative before transaction costs.
+
+| Specification | `n` | Mean excess (bps/session) | Per-obs `SR` | `DSR (N=18)` | `DSR (N=22)` |
+|---|---:|---:|---:|---:|---:|
+| **Primary: `BC+0` bonus-only (`topQ − universe`)** | 81 | −12.60 (topQ −16.86 vs univ −4.26, std 27.70) | **−0.4548** | **0.0000** | **0.0000** |
+| Sensitivity: `BC+1` bonus-only (`topQ − universe`) | 81 | −13.55 | **−0.4652** | **0.0000** | **0.0000** |
+| Sensitivity: Unadjusted (`topQ − universe`) | 81 | −13.70 | **−0.4662** | **0.0000** | **0.0000** |
+| Diagnostic: `BC+0` bonus-only (`topQ − botQ`) | 81 | −25.10 | **−0.5251** | **0.0000** | — |
+
+- Primary distribution: skew `-1.1544`, raw kurtosis `4.1147`; CPCV (`G=6, T=2, purge=5, embargo=5, 15 folds`); un-winsorized max `|single return| = 0.2585`.
+- Note: `2026-10-16..2026-12-14` audited local `fs_*.json` counts were shorter than Viking on `15/15` overlapping dates (Section 11).
+
+---
+
+## 11. Floorsheet `710,757` Correction — **`INCOMPLETE_LOCAL_SCRAPE`**
+
+Cross-source row-count comparison of `db/engine/audit/floorsheet-audit.json` (`16` days, `2026-10-16..2026-12-14`, total **`710,757`** rows) against `viking303/nepse-data` (`data/floorsheet/*.json`, `tool72826/nepse-data@1a338f5ddc5c`).
+
+- **Classification:** **`710,757` is `INCOMPLETE_LOCAL_SCRAPE`**. On **`15 / 15`** overlapping dates the audited local scrape is **short** (`AUDITED_SHORT`), missing **`17,084`** total rows (`min +78`, `median +133`, `max +14,326`). One date (`2026-12-02`, `47,807` audited rows) is absent from Viking (**`MISSING_IN_VIKING`**, marked `UNEXPLAINED` in `coverage.json`).
+- **Note:** Original `db/engine/audit/floorsheet-audit.md` displayed `15` table rows (omitting the `2026-12-14` line item `36,244` present in `floorsheet-audit.json`). All `16` dates are shown below.
+- **Additional local cache hole (`server/cache/fs_2026-12-23.json`):** `2,975` local rows vs `42,322` Viking rows (**`+39,347`** short). Backfilled append-only locally on `2026-12-31` (`source: "server_cache_local"` for `2,975` original rows preserving `time`, `source: "viking303_nepse_data"` for `39,347` appended rows with `time: null`, total `42,322`, `0` duplicate `tradeId`). For `2026-10-30`, raw old rows (`59,706` in historical audit summary) were absent from local `server/cache/`, so local `server/cache/fs_2026-10-30.json` was populated from Viking (`74,032` rows, all `source: "viking303_nepse_data"`, `time: null`).
+
+| Date | Audited `fs_*.json` | Viking `row_count` | Delta (`Viking − Audited`) | Status |
+|---|---:|---:|---:|---|
+| `2026-10-16` | 39,064 | 39,269 | +205 | `AUDITED_SHORT` |
+| `2026-10-26` | 38,618 | 38,751 | +133 | `AUDITED_SHORT` |
+| `2026-10-27` | 52,869 | 53,006 | +137 | `AUDITED_SHORT` |
+| `2026-10-28` | 63,427 | 63,732 | +305 | `AUDITED_SHORT` |
+| `2026-10-29` | 68,681 | 69,587 | +906 | `AUDITED_SHORT` |
+| **`2026-10-30`** | **59,706** | **74,032** | **+14,326** | `AUDITED_SHORT` |
+| `2026-12-01` | 44,690 | 44,818 | +128 | `AUDITED_SHORT` |
+| **`2026-12-02`** | **47,807** | **null** | **null** | **`MISSING_IN_VIKING`** |
+| `2026-12-03` | 35,643 | 35,853 | +210 | `AUDITED_SHORT` |
+| `2026-12-04` | 39,738 | 39,902 | +164 | `AUDITED_SHORT` |
+| `2026-12-07` | 41,141 | 41,240 | +99 | `AUDITED_SHORT` |
+| `2026-12-08` | 40,235 | 40,313 | +78 | `AUDITED_SHORT` |
+| `2026-12-09` | 33,889 | 33,975 | +86 | `AUDITED_SHORT` |
+| `2026-12-10` | 37,056 | 37,147 | +91 | `AUDITED_SHORT` |
+| `2026-12-11` | 31,949 | 32,081 | +132 | `AUDITED_SHORT` |
+| `2026-12-14` | 36,244 | 36,328 | +84 | `AUDITED_SHORT` |
+| **15-date overlap sum** | **662,950** | **680,034** | **+17,084** | **15/15 `AUDITED_SHORT`** |
+| **16-date audited total** | **710,757** | — | — | **`INCOMPLETE_LOCAL_SCRAPE`** |

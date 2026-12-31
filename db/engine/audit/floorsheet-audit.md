@@ -39,3 +39,35 @@
 | `fs_2026-12-09.json` | 2026-12-09 | 33,889 | 33,889 | 0 | 282 | `2026120905010073` | true |
 | `fs_2026-12-10.json` | 2026-12-10 | 37,056 | 37,056 | 0 | 343 | `2026121003010695` | true |
 | `fs_2026-12-11.json` | 2026-12-11 | 31,949 | 31,949 | 0 | 284 | `2026121104007377` | true |
+
+---
+
+## Correction Note (Appended 2026-12-31) — **`710,757` is `INCOMPLETE_LOCAL_SCRAPE`**
+
+Cross-source row-count check against `viking303/nepse-data` (`data/floorsheet/*.json`, `tool72826/nepse-data@1a338f5ddc5c`) shows the audited **`710,757`** total (`16` days, `2026-10-16` → `2026-12-14`, including `2026-12-14 = 36,244` present in `floorsheet-audit.json` though omitted from the markdown table above) is an **`INCOMPLETE_LOCAL_SCRAPE`**:
+
+- On **`15 / 15`** overlapping dates, the local `fs_*.json` scrape is **short** (`AUDITED_SHORT`), missing **`17,084`** total rows (`min +78`, `median +133`, `max +14,326`).
+- On **`2026-12-02`**, Viking has no file (`MISSING_IN_VIKING`, marked `UNEXPLAINED` in `coverage.json`), while the local audit has `47,807` rows.
+- Separately, in local `server/cache/`, `fs_2026-12-23.json` had `2,975` rows vs `42,322` in Viking (`+39,347` short); backfilled append-only locally on `2026-12-31` (`2,975` `server_cache_local` + `39,347` `viking303_nepse_data` = `42,322`, `0` duplicate `tradeId`). For `2026-10-30`, raw old rows (`59,706` in `floorsheet-audit.json`) were absent locally from `server/cache/`, so local `server/cache/fs_2026-10-30.json` was written from Viking (`74,032` rows, all `source: "viking303_nepse_data"`, `time: null`).
+
+| Date | Audited `fs_*.json` | Viking `row_count` | Delta (`Viking − Audited`) | Status |
+|---|---:|---:|---:|---|
+| `2026-10-16` | 39,064 | 39,269 | +205 | `AUDITED_SHORT` |
+| `2026-10-26` | 38,618 | 38,751 | +133 | `AUDITED_SHORT` |
+| `2026-10-27` | 52,869 | 53,006 | +137 | `AUDITED_SHORT` |
+| `2026-10-28` | 63,427 | 63,732 | +305 | `AUDITED_SHORT` |
+| `2026-10-29` | 68,681 | 69,587 | +906 | `AUDITED_SHORT` |
+| **`2026-10-30`** | **59,706** | **74,032** | **+14,326** | `AUDITED_SHORT` |
+| `2026-12-01` | 44,690 | 44,818 | +128 | `AUDITED_SHORT` |
+| **`2026-12-02`** | **47,807** | **null** | **null** | **`MISSING_IN_VIKING`** |
+| `2026-12-03` | 35,643 | 35,853 | +210 | `AUDITED_SHORT` |
+| `2026-12-04` | 39,738 | 39,902 | +164 | `AUDITED_SHORT` |
+| `2026-12-07` | 41,141 | 41,240 | +99 | `AUDITED_SHORT` |
+| `2026-12-08` | 40,235 | 40,313 | +78 | `AUDITED_SHORT` |
+| `2026-12-09` | 33,889 | 33,975 | +86 | `AUDITED_SHORT` |
+| `2026-12-10` | 37,056 | 37,147 | +91 | `AUDITED_SHORT` |
+| `2026-12-11` | 31,949 | 32,081 | +132 | `AUDITED_SHORT` |
+| `2026-12-14` | 36,244 | 36,328 | +84 | `AUDITED_SHORT` |
+| **15-date overlap sum** | **662,950** | **680,034** | **+17,084** | **15/15 `AUDITED_SHORT`** |
+| **16-date audited total** | **710,757** | — | — | **`INCOMPLETE_LOCAL_SCRAPE`** |
+
