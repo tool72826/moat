@@ -309,3 +309,37 @@ Read-only inventory of `tool72826/nepse-data/main/data/fundamentals/quarterly.js
 
 - **BFI-only eligible subset (`219` universe, `bar_count >= 750`, no hypothesis yet):** **`95`** BFIs (`MICROFINANCE`: `46`, `BANKING`: `19`, `FINANCE`: `15`, `DEVBANK`: `15`); **`93 / 95`** have `>= 8` distinct quarters **with** non-blank `published_date` (`BANKING`: `19/19`, `FINANCE`: `15/15`, `MICROFINANCE`: `45/46`, `DEVBANK`: `14/15`; excluded: `JSLBB` `7`, `MLBL` `7`). Median availability lag across those `93` eligible BFIs (`n = 1,114` dated rows): **`20` days** (min `2`, max `56`).
 
+---
+
+## 13. `TRIAL-0019` — BFI Post-Filing YoY `net_profit` Growth Drift: **`UNDERPOWERED`**
+
+Executed read-only via `scripts/run-trial-0019.ts` against `tool72826/nepse-data@4ebe159af3b9` (`data/prices/` = `143` clean files, `_stale/` = `3` tombstones; `1,153` valid-close sessions `2021-12-27..2026-12-23`; post-cutoff `2026-12-29` and `2026-12-31` ShareHub files had `182` `null`-close BFI rows and were skipped — `Close` never aliased to `LTP`). Recorded in `docs/TRIALS.jsonl` lines 39–43.
+
+- **Verdict: `UNDERPOWERED`** (power limit, **NOT** evidence of no effect). Every `(fiscal_year, quarter)`-cluster 95% CI spans zero across all arms, benchmarks, timings (`BC+0`/`BC+1`), winsorization modes, and `NICA`-excluded sensitivity.
+- **Statistical power limit:**
+  - `15` strict-PIT quarter-clusters (`079/080 q2` warmup; `16` retrospective diagnostic), between-cluster sample SD = **`256.9 bps`** (`0.02569`).
+  - Exact two-sided **`α=0.05`, `80%` power** to detect a `100 bps` effect requires **`52` quarters** (normal approx: `ceil(((1.96 + 0.84) × 256.9 / 100)^2) = 52`). Reaching a 95% CI half-width `<= 100 bps` (`~50%` power) requires `~28` quarters (`~30` quarters with small-sample `t` adjustment).
+- **Round-trip fee hurdle reconciliation (`NPR 100,000`, `src/utils/nepseCostModel.ts#computeNepseCostBreakdown`; `dp_charged_on_buy: false` — no D-02 regression):**
+  - Active post-`2024-05-14` schedule (`0.33%` brokerage): **`NPR 715.00` = `71.50 bps`** (`BUY`: `330 + 15 + 0 = 345`; `SELL`: `330 + 15 + 25 = 370`). `136 / 241` trades.
+  - Straddling `2024-05-14`: **`NPR 755.00` = `75.50 bps`** (`BUY`: `370 + 15 + 0 = 385`; `SELL`: `330 + 15 + 25 = 370`). `30 / 241` trades.
+  - Pre-`2024-05-14` schedule (`0.37%` brokerage): **`NPR 795.00` = `79.50 bps`** (`BUY`: `370 + 15 + 0 = 385`; `SELL`: `370 + 15 + 25 = 410`). `75 / 241` trades.
+  - Effective-dated blend: `(136×715 + 30×755 + 75×795) / 241 = NPR 744.88` (**`74.49 bps`**, explaining the `+29.88 NPR` / `+2.99 bps` delta vs `71.50 bps`).
+  - **Every cluster-mean arm fails the `71.5 bps` round-trip hurdle** (and the `74.49 bps` effective-dated blend). Note on **pooled event mean** (which overweights large filing dates): two sub-diagnostics exceed `71.5 bps` (`MF` raw `BC+0` pooled = `+73.53 bps`; `BDF` retro `BC+0` pooled = `+146.13 bps`).
+- **Estimator disclosure:** Line 42 reported the **equal-weighted cluster mean-of-means** (NOT pooled event mean), which explains `-24.31 bps` (`K=15` quarters) vs `+6.12 bps` (`K=114` dates) on the same `241` events. Both are reported below.
+- **Exclusive exclusion reconciliation:**
+  - `prior > 0`: **`959 - 7 = 952`** (`MISSING_ENTRY_CLOSE`: `GBIME 079/080 q2`, `PFL 082/083 q4`, `CYCL 079/080 q3`, `SHLB 082/083 q3`; `MISSING_EXIT_CLOSE`: `FOWAD 080/081 q1`, `CYCL 079/080 q2`; `MID_HOLD_DELISTING`: `WNLB 082/083 q4`).
+  - `prior < 0`: **`126 - 2 = 124`** (`SLBSL 080/081 q2` `MISSING_EXIT_CLOSE`, `SLBSL 080/081 q3` `MISSING_ENTRY_CLOSE`).
+  - `missing_nepse_pair = 5` is **non-excluding** for the primary `EW 93-BFI` benchmark (`4` in `prior > 0`, `1` in `prior < 0`).
+- **`NICA` rights proxy (`ASSUMPTION`, not observed ex-date):** `NICA 2026-11-27` (`notice 2026-11-26 + 1`, `R=0.50`) spans `68` benchmark holds (`1` `NICA` own hold). Excluding `NICA` completely from signal and benchmark leaves the primary result unchanged: `n=239`, `(fy,q)` cluster mean `-26.15 bps` (pooled `-10.16 bps`), 95% CI `[-169.62, +117.33] bps`, `SR=-0.1045`, `DSR(N=19)=0.0105`, verdict **`UNDERPOWERED`**.
+
+| Arm (`BC+0`, Strict PIT, Non-Overlapping = Overlapping) | Cluster (`K`) | `n` | Pooled Mean (bps) | Cluster Mean (bps) | 95% CI (bps) | `SR` | `DSR(19)` | `DSR(23)` |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| **Primary pooled (winsor) vs EW 93-BFI** | **`(fy,q)` (`15`)** | **241** | **`-7.32`** | **`-24.31`** | **`[-166.57, +117.96]`** | **`-0.0979`** | **`0.0113`** | **`0.0091`** |
+| Primary pooled (winsor) vs EW 93-BFI | `pub_date` (`114`) | 241 | `-7.32` | `+6.12` | `[-93.85, +106.09]` | `+0.0114` | `0.0395` | `0.0329` |
+| **`NICA` excluded** (winsor) vs EW 92-BFI | `(fy,q)` (`15`) | 239 | `-10.16` | `-26.15` | `[-169.62, +117.33]` | `-0.1045` | `0.0105` | `0.0084` |
+| `MICROFINANCE` (winsor) vs EW 93-BFI | `(fy,q)` (`15`) | 121 | `+18.83` | `-2.32` | `[-127.06, +122.42]` | `-0.0107` | `0.0276` | `0.0227` |
+| `BANKING+DEVBANK+FINANCE` (winsor) vs EW 93-BFI | `(fy,q)` (`15`) | 120 | `-33.69` | `-44.90` | `[-270.98, +181.18]` | `-0.1138` | `0.0099` | `0.0079` |
+| `BC+1` primary (winsor) vs EW 93-BFI | `(fy,q)` (`15`) | 241 | `-6.79` | `-23.44` | `[-165.50, +118.61]` | `-0.0946` | `0.0118` | `0.0095` |
+| Raw un-winsorized vs EW 93-BFI | `(fy,q)` (`15`) | 241 | `+27.28` | `+9.88` | `[-143.01, +162.77]` | `+0.0370` | `0.0406` | `0.0338` |
+| Winsor vs `NEPSE` price-only index | `(fy,q)` (`15`) | 241 | `+59.44` | `+23.22` | `[-123.03, +169.48]` | `+0.0910` | `0.0639` | `0.0541` |
+| Diagnostic retro same-quarter | `(fy,q)` (`16`) | 245 | `+64.29` | `+35.25` | `[-111.67, +182.16]` | `+0.1320` | `0.0835` | `0.0714` |

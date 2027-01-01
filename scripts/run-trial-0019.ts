@@ -100,7 +100,9 @@ interface EventRecord {
 interface ClusterStats {
   nClusters: number;
   nEvents: number;
-  mean: number;
+  pooledEventMean: number;
+  clusterMeanOfMeans: number;
+  mean: number; // equals clusterMeanOfMeans (disclosed in SPEC_CLARIFICATION line 43)
   stdSample: number;
   se: number;
   tStat: number;
@@ -264,6 +266,7 @@ function round(v: number, dp = 6): number {
 
 function computeClusterStats(pairs: Array<{ cluster: string; excess: number }>): ClusterStats | null {
   if (pairs.length === 0) return null;
+  const pooledEventMean = pairs.reduce((a, p) => a + p.excess, 0) / pairs.length;
   const byCluster = new Map<string, number[]>();
   for (const p of pairs) {
     if (!byCluster.has(p.cluster)) byCluster.set(p.cluster, []);
@@ -272,11 +275,13 @@ function computeClusterStats(pairs: Array<{ cluster: string; excess: number }>):
   const cVals = [...byCluster.values()].map((arr) => arr.reduce((a, b) => a + b, 0) / arr.length);
   const k = cVals.length;
   if (k < 3) {
-    const mean = cVals.reduce((a, b) => a + b, 0) / k;
+    const clusterMeanOfMeans = cVals.reduce((a, b) => a + b, 0) / k;
     return {
       nClusters: k,
       nEvents: pairs.length,
-      mean: round(mean),
+      pooledEventMean: round(pooledEventMean),
+      clusterMeanOfMeans: round(clusterMeanOfMeans),
+      mean: round(clusterMeanOfMeans),
       stdSample: NaN,
       se: NaN,
       tStat: NaN,
@@ -312,6 +317,8 @@ function computeClusterStats(pairs: Array<{ cluster: string; excess: number }>):
   return {
     nClusters: k,
     nEvents: pairs.length,
+    pooledEventMean: round(pooledEventMean),
+    clusterMeanOfMeans: round(m.mean),
     mean: round(m.mean),
     stdSample: round(stdSample),
     se: round(se),
@@ -606,7 +613,7 @@ async function main() {
         anchorDate: proxyDate,
         source: `price-adjusted-notices.json#notice(${notice.date})+1`,
         rightsR: ratio,
-        proxyNote: 'book_closure event_date absent; BC+0 proxy = first session after notice date',
+        proxyNote: 'ASSUMPTION: book_closure event_date absent; BC+0 proxy = first session after notice date',
       });
     }
   }
@@ -738,7 +745,8 @@ async function main() {
   }
 
   // Evaluate for shift = 0 (BC+0 primary) and shift = 1 (BC+1 sensitivity)
-  function runShift(shift: number) {
+  function runShift(shift: number, excludeSymbols: Set<string> = new Set()) {
+    const activeSyms = eligibleSyms.filter((s) => !excludeSymbols.has(s));
     const benchCache = new Map<string, { ret: number; count: number }>();
     function getBfiBench(entryDate: string, exitDate: string): { ret: number; count: number } {
       const key = `${entryDate}|${exitDate}`;
@@ -746,7 +754,7 @@ async function main() {
       if (hit) return hit;
       let sum = 0;
       let cnt = 0;
-      for (const s of eligibleSyms) {
+      for (const s of activeSyms) {
         const res = adjustedReturn(s, entryDate, exitDate, shift);
         if (res !== null && Number.isFinite(res.ret)) {
           sum += res.ret;
@@ -758,22 +766,40 @@ async function main() {
       return out;
     }
 
+    const excludedRows: Array<{
+      symbol: string;
+      fyqKey: string;
+      published_date: string;
+      priorSign: 'POS' | 'NEG';
+      reason: 'OUT_OF_HORIZON' | 'MID_HOLD_DELISTING' | 'MISSING_ENTRY_CLOSE' | 'MISSING_EXIT_CLOSE';
+    }> = [];
+    const missingNepseRows: Array<{ symbol: string; fyqKey: string; priorSign: 'POS' | 'NEG'; entryDate: string; exitDate: string }> = [];
     const exclusions = {
       missing_entry_close: 0,
       missing_exit_close: 0,
       mid_hold_delisting: 0,
       out_of_horizon: 0,
-      missing_nepse_pair: 0,
+      missing_nepse_pair_non_excluding: 0,
     };
     const posEvents: EventRecord[] = [];
     const negEvents: EventRecord[] = [];
+    let posInputCount = 0;
+    let negInputCount = 0;
+    let nicaProxyBenchHits = 0;
+    let nicaProxySignalHits = 0;
+    const nicaCa = rightsList.find((r) => r.symbol === 'NICA');
+    const nicaExDate = nicaCa ? getShiftedExDate(nicaCa, shift) : null;
 
     for (const c of classified) {
       if (c.priorSign === 'ZERO_OR_MISSING') continue;
+      if (excludeSymbols.has(c.row.symbol)) continue;
+      if (c.priorSign === 'POS') posInputCount++;
+      else negInputCount++;
       const entryIdx = findFirstSessionAfter(marketCalendar, c.pubDate);
       const exitIdx = entryIdx + HOLD_SESSIONS;
       if (entryIdx >= marketCalendar.length || exitIdx >= marketCalendar.length) {
         exclusions.out_of_horizon++;
+        excludedRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, published_date: c.pubDate, priorSign: c.priorSign, reason: 'OUT_OF_HORIZON' });
         continue;
       }
       const entryDate = marketCalendar[entryIdx];
@@ -782,20 +808,28 @@ async function main() {
       const symLast = symLastDate.get(c.row.symbol)!;
       if (symLast < exitDate) {
         exclusions.mid_hold_delisting++;
+        excludedRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, published_date: c.pubDate, priorSign: c.priorSign, reason: 'MID_HOLD_DELISTING' });
         continue;
       }
       if (!cmap.has(entryDate)) {
         exclusions.missing_entry_close++;
+        excludedRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, published_date: c.pubDate, priorSign: c.priorSign, reason: 'MISSING_ENTRY_CLOSE' });
         continue;
       }
       if (!cmap.has(exitDate)) {
         exclusions.missing_exit_close++;
+        excludedRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, published_date: c.pubDate, priorSign: c.priorSign, reason: 'MISSING_EXIT_CLOSE' });
         continue;
       }
       const sr = adjustedReturn(c.row.symbol, entryDate, exitDate, shift);
       if (!sr) {
         exclusions.missing_entry_close++;
+        excludedRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, published_date: c.pubDate, priorSign: c.priorSign, reason: 'MISSING_ENTRY_CLOSE' });
         continue;
+      }
+      if (nicaExDate && entryDate < nicaExDate && nicaExDate <= exitDate) {
+        nicaProxyBenchHits++;
+        if (c.row.symbol === 'NICA') nicaProxySignalHits++;
       }
       let midMissing = 0;
       for (let i = entryIdx + 1; i < exitIdx; i++) {
@@ -805,7 +839,10 @@ async function main() {
       const ne = nepseClose.get(entryDate);
       const nx = nepseClose.get(exitDate);
       const nepseRet = ne !== undefined && nx !== undefined ? nx / ne - 1 : null;
-      if (nepseRet === null) exclusions.missing_nepse_pair++;
+      if (nepseRet === null) {
+        exclusions.missing_nepse_pair_non_excluding++;
+        missingNepseRows.push({ symbol: c.row.symbol, fyqKey: c.fyqKey, priorSign: c.priorSign, entryDate, exitDate });
+      }
 
       const pitThr = pitThresholdByFyq.get(c.fyqKey);
       const retroThr = retroCutoffByFyq.get(c.fyqKey);
@@ -854,6 +891,30 @@ async function main() {
     const sigRetroAll = posEvents.filter((e) => e.isTopQ_retro);
     const sigRetroNonOverlap = applyNonOverlappingLockout(sigRetroAll);
 
+    // Fee reconciliation across primary signal trades (exact line items from nepseCostModel.ts)
+    const feeRegimeCounts = new Map<string, { count: number; buyComm: number; buySebon: number; buyDp: number; sellComm: number; sellSebon: number; sellDp: number; totalNpr: number }>();
+    for (const ev of sigPitNonOverlap) {
+      const b = computeNepseCostBreakdown({ grossAmountNpr: REF_NOTIONAL_NPR, side: 'BUY', tradeDate: ev.entryDate, investorType: 'INDIVIDUAL', boundaryMode: 'default_2026_09_16' });
+      const s = computeNepseCostBreakdown({ grossAmountNpr: REF_NOTIONAL_NPR, side: 'SELL', tradeDate: ev.exitDate, holdingDays: 28, grossProfitNpr: 0, investorType: 'INDIVIDUAL', boundaryMode: 'default_2026_09_16' });
+      const tot = round(b.commissionAndFeesNpr + s.commissionAndFeesNpr, 2);
+      const key = `${tot.toFixed(2)}_NPR`;
+      const prev = feeRegimeCounts.get(key) || {
+        count: 0,
+        buyComm: b.brokerCommissionNpr,
+        buySebon: b.sebonFeeNpr,
+        buyDp: b.dpFeeNpr,
+        sellComm: s.brokerCommissionNpr,
+        sellSebon: s.sebonFeeNpr,
+        sellDp: s.dpFeeNpr,
+        totalNpr: tot,
+      };
+      prev.count++;
+      feeRegimeCounts.set(key, prev);
+    }
+
+    const posExcluded = excludedRows.filter((r) => r.priorSign === 'POS');
+    const negExcluded = excludedRows.filter((r) => r.priorSign === 'NEG');
+
     const buildSplit = (evs: EventRecord[], useWinsor: boolean, bench: 'BFI_EW' | 'NEPSE') => ({
       pooled: {
         fyq: summarizeArm(evs, useWinsor, wLo, wHi, bench, 'fyq'),
@@ -897,6 +958,11 @@ async function main() {
 
     const primary = buildSplit(sigPitNonOverlap, true, 'BFI_EW');
     const primaryFyq = primary.pooled.fyq!;
+    // Approximate two-sided alpha=0.05, power=0.80 quarters required to detect 100 bps (0.01):
+    // N = ceil(((z_0.975 + z_0.80) * sd / 0.01)^2)
+    const sd = primaryFyq.stdSample;
+    const quartersFor100bpsNormal = Math.ceil(((1.959964 + 0.841621) * sd / 0.01) ** 2);
+
     let verdict: 'UNDERPOWERED' | 'CONFIRMED' | 'REJECTED' | 'INCONCLUSIVE' = 'INCONCLUSIVE';
     if (primaryFyq.ciSpansZero) verdict = 'UNDERPOWERED';
     else if (primaryFyq.ci95High < 0) verdict = 'REJECTED';
@@ -904,7 +970,32 @@ async function main() {
 
     return {
       shift_label: `BC+${shift}`,
+      excluded_symbols: [...excludeSymbols],
       verdict,
+      nica_proxy_overlap: {
+        proxy_status: 'ASSUMPTION',
+        ex_date_used: nicaExDate,
+        holds_spanning_ex_date: nicaProxyBenchHits,
+        nica_own_holds_spanning_ex_date: nicaProxySignalHits,
+      },
+      power_calc_80pct_alpha05_for_100bps: {
+        observed_between_cluster_sd: round(sd),
+        quarters_needed_normal_approx: quartersFor100bpsNormal,
+      },
+      exclusion_reconciliation: {
+        pos_input: posInputCount,
+        pos_unique_excluded: posExcluded.length,
+        pos_testable: posEvents.length,
+        pos_identity_holds: posInputCount - posExcluded.length === posEvents.length,
+        neg_input: negInputCount,
+        neg_unique_excluded: negExcluded.length,
+        neg_testable: negEvents.length,
+        neg_identity_holds: negInputCount - negExcluded.length === negEvents.length,
+        missing_nepse_pair_non_excluding: missingNepseRows.length,
+        pos_excluded_rows: posExcluded,
+        neg_excluded_rows: negExcluded,
+        missing_nepse_rows: missingNepseRows,
+      },
       exclusions,
       ca_hits_in_holds: { bonus: totalBonusHits, rights: totalRightsHits },
       pos_universe_testable_n: posEvents.length,
@@ -919,9 +1010,12 @@ async function main() {
         retro_overlapping: sigRetroAll.length,
         retro_non_overlapping: sigRetroNonOverlap.length,
       },
-      round_trip_cost_hurdle_pct_at_100k: {
-        default_2026_09_16: round(avgCostDefault),
-        alt_2026_09_22: round(avgCostAlt),
+      fee_hurdle_reconciliation_at_100k: {
+        source: 'src/utils/nepseCostModel.ts#computeNepseCostBreakdown',
+        dp_charged_on_buy: false,
+        default_2026_09_16_avg_pct: round(avgCostDefault),
+        alt_2026_09_22_avg_pct: round(avgCostAlt),
+        by_regime_total: Object.fromEntries([...feeRegimeCounts.entries()].sort()),
       },
       primary_pit_non_overlapping_winsor_vs_bfi_ew: primary,
       sensitivity_pit_non_overlapping_raw_vs_bfi_ew: buildSplit(sigPitNonOverlap, false, 'BFI_EW'),
@@ -952,6 +1046,7 @@ async function main() {
   }
 
   const bc0 = runShift(0);
+  const bc0NoNica = runShift(0, new Set(['NICA']));
   const bc1 = runShift(1);
 
   const output = {
@@ -971,6 +1066,7 @@ async function main() {
     bonus_events_loaded: bonusCount,
     rights_events_loaded: rightsList,
     bc0_primary: bc0,
+    bc0_excluding_nica_sensitivity: bc0NoNica,
     bc1_sensitivity: bc1,
   };
 
