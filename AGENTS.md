@@ -68,3 +68,8 @@ A hardcoded broker list, beta, vol, threshold or centroid without a
 source is a defect, not a default. Never label anything "verified"
 without a fetched citation.
 
+## Worker handoff
+Before editing, read docs/TRIALS.jsonl and report the highest TRIAL id
+and its verdict. If code changed on main without a matching TRIALS entry,
+STOP and report it. A run without prior registration is recorded as
+UNREGISTERED_RUN_DETECTED, never back-dated into a REGISTERED line.
