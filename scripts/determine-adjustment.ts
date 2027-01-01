@@ -3,7 +3,7 @@ import path from 'node:path';
 import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const VWAP_START = '2025-03-20';
-const VWAP_END = '2025-09-23';
+const VWAP_END = '2025-09-22'; // A86: reverted to LTP on 2025-09-23 (last VWAP trading day 2025-09-18; inclusive comparisons <= VWAP_END)
 const SCHEMA_BREAK_DATE = '2026-07-23';
 const SCAN_HALF_WIDTH = 10;
 const MIN_CLASS_SAMPLE_SIZE = 10;

@@ -23,9 +23,13 @@ jobs:
         run: |
           mkdir -p data
           cp -r _datarepo/data/. data/ 2>/dev/null || true
+      - name: Run archive analysis
+        run: npx tsx scripts/analyze-archive.ts
+      - name: Build market state (unproven in Actions — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/build-market-state.ts
       - name: Run analyses
         run: |
-          npx tsx scripts/analyze-archive.ts
           npx tsx scripts/analyze-correlation.ts
           npx tsx scripts/analyze-capacity.ts
           npx tsx scripts/analyze-dormancy.ts

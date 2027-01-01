@@ -343,3 +343,27 @@ Executed read-only via `scripts/run-trial-0019.ts` against `tool72826/nepse-data
 | Raw un-winsorized vs EW 93-BFI | `(fy,q)` (`15`) | 241 | `+27.28` | `+9.88` | `[-143.01, +162.77]` | `+0.0370` | `0.0406` | `0.0338` |
 | Winsor vs `NEPSE` price-only index | `(fy,q)` (`15`) | 241 | `+59.44` | `+23.22` | `[-123.03, +169.48]` | `+0.0910` | `0.0639` | `0.0541` |
 | Diagnostic retro same-quarter | `(fy,q)` (`16`) | 245 | `+64.29` | `+35.25` | `[-111.67, +182.16]` | `+0.1320` | `0.0835` | `0.0714` |
+
+---
+
+## 14. Market State & Coverage Pyramid (`data/index/NEPSE.json`)
+
+Measured read-only via `scripts/build-market-state.ts` (and a full `981`-file scan of `data/history/daily/*.json` via `raw.githubusercontent.com/tool72826/nepse-data/main`, pending GitHub Actions local-disk run in `derive.yml`). Descriptive only — no hypothesis, no strategy returns. **`A58`** (trading week / `±15%` open-anchored band / circuit notice) and **`A66`** (s.18(1) CGT revival gazette) remain **`PRIMARY_PENDING`**.
+
+- **Index coverage pyramid (`6,653` sessions, `1997-07-20..2026-12-29`, `0` duplicates, `0` null OHLC/vol):**
+  - Pre-2020 sessions (`1990s + 2000s + 2010s`): **`5,080` (`76.36%`)**. *(Note: `5,080` is **all pre-2020 sessions**, NOT the flat-OHLC/zero-volume count.)*
+  - `flat_ohlc` (`open == high == low == close`): **`4,240` (`63.73%`)** (`1990s`: `529/529`, `2000s`: `2,243/2,243`, `2010s`: `1,468/2,308`, `2020s`: `0/1,573`).
+  - `volume_zero` (`volume == 0`): **`4,229` (`63.57%`)** (`1990s`: `529/529`, `2000s`: `2,243/2,243`, `2010s`: `1,457/2,308`, `2020s`: `0/1,573`).
+  - Real OHLC + `volume > 0`: **`2,413` (`36.27%`)** (`840` in the 2010s + **`1,573` (`23.64%`)** in the 2020s — every 2020s session carries non-flat OHLC and positive volume).
+  - **Quality boundary:** `volume_zero` ends `2016-05-26`; non-zero volume begins **`2016-05-29`** (`2,424` sessions from `2016-05-29` onward: `2,413` real OHLC + `volume > 0`, `11` flat-OHLC with non-zero volume, `0` zero-volume). First non-flat OHLC: `2016-06-06`; last flat OHLC: `2018-11-06`.
+  - **Sessions per year `< 150`:** only `1997` (`104` sessions, partial start from `1997-07-20`).
+- **2020 calendar gaps (COVID closure, NOT missing data):**
+  - `2020-03-22 -> 2020-05-12` (**`51`** calendar days) and `2020-05-13 -> 2020-06-29` (**`47`** calendar days) are the 2020 COVID-19 market closure, not missing data.
+- **Macro granularity rule (World Bank = ANNUAL):**
+  - `data/macro/worldbank/*.json` observations are **ANNUAL** (`66` years, `1960..2025`, spanning `6,426` session rows by year only). **Never use World Bank series as a daily covariate.** Daily `coverage.macro` counts `data/macro/forex/YYYY-MM-DD.json` only (`1,571 / 6,653` index sessions); `nrb-monthly` index `posted_date` matches `53` index sessions (`65` distinct).
+- **`equity_bars` full `981`-file scan (`data/history/daily/*.json` ∪ `143` clean `data/prices/*.json`):**
+  - Across all `981` files (`314` non-empty equities + `261` non-empty non-equities + `406` empty files), **`equity_bars` covers `1,152 / 6,653` index sessions** (`+0` above the 6-symbol `--remote` sample: `1,151` from `history/daily` `2021-12-27..2026-12-23` + `2026-12-29` from `data/prices/`).
+  - `2024-02-08` exists in `NEPSE.json` but is absent from all `981` `history/daily/` files. `2024-02-14` and `2025-12-02` exist in `history/daily/` but are absent from `NEPSE.json`.
+  - `floorsheet`: `99 / 6,653` (`2026-12-31` is after `NEPSE.json` `max_date` `2026-12-29`); `fundamentals_dated`: `254 / 6,653`; `corporate_actions`: `2,179 / 6,653`; `stale_envelope`: `0` inside index sessions (`_stale/` tombstones `2026-12-24`, `2026-12-25`, `2026-12-30` lie outside `NEPSE.json`).
+- **VWAP boundary (`A86`, `SECONDARY_VERIFIED`):** `2025-03-20..2025-09-22` inclusive (`2025-09-18` last VWAP trading day; `2025-09-21` test; `2025-09-22` Ghatasthapana; **`2025-09-23` reverted to `LTP`**, exclusive). `scripts/determine-adjustment.ts` `VWAP_END` aligned to `'2025-09-22'` to match `scripts/build-market-state.ts`. *(Other scripts still carrying `'2025-09-23'` with `<=`: `analyze-capacity.ts`, `analyze-correlation.ts`, `backfill.ts`, `fetch-prices.ts` — left untouched pending re-run so historical Section 3 audit numbers remain reproducible.)*
+
