@@ -9,6 +9,7 @@ const CALENDAR_PATH = path.join(ROOT_DIR, 'data', 'calendar', 'corporate-actions
 const OUTPUT_PATH = path.join(ROOT_DIR, 'data', 'derived', 'fundamentals-availability.json');
 
 const BFI_SECTORS = new Set(['BANKING', 'DEVBANK', 'FINANCE', 'MICROFINANCE']);
+const LOW_CONFIDENCE_MIN_N = 50;
 const ANNOUNCEMENT_KW_RE = /financial|quarterly|results|वित्तीय|विवरण|प्रतिवेदन/i;
 
 const QUARTER_TITLE_PATTERNS: Array<[RegExp, string]> = [
@@ -63,6 +64,18 @@ export interface NegativeLagRow {
   published_date: string;
   lag_days: number;
   is_revision: boolean;
+}
+
+export interface LagRecord extends NegativeLagRow {
+  flag?: 'SUSPECT_MIN_LAG';
+}
+
+export interface SectorDerivedBound {
+  n: number;
+  observed_max_days: number | null;
+  derived_bound_days: number | null;
+  confidence: 'OBSERVED_SECTOR_MAX' | 'LOW_CONFIDENCE';
+  rule_applied: string;
 }
 
 export function quarterEndAdFromBsMap(
@@ -162,6 +175,7 @@ export function computeFundamentalsAvailability(
   const bfiLags: number[] = [];
   const nonBfiLags: number[] = [];
   const bySectorMap = new Map<string, number[]>();
+  const datedRecords: LagRecord[] = [];
   const negativeLags: NegativeLagRow[] = [];
   const unmappedRows: Array<{ symbol: string; fiscal_year: string; quarter: string }> = [];
 
@@ -184,6 +198,20 @@ export function computeFundamentalsAvailability(
     const sector = String(r.sector ?? 'UNKNOWN').trim().toUpperCase();
     const lag = diffDaysUtc(pub, qEnd);
     allLags.push(lag);
+
+    const isSuspectMinLag = sym === 'KSBBL' && fy === '081/082' && q === 'q4';
+    const record: LagRecord = {
+      symbol: sym,
+      sector,
+      fiscal_year: fy,
+      quarter: q,
+      quarter_end_ad: qEnd,
+      published_date: pub,
+      lag_days: lag,
+      is_revision: Boolean(r.revision_of),
+      ...(isSuspectMinLag ? { flag: 'SUSPECT_MIN_LAG' as const } : {}),
+    };
+    datedRecords.push(record);
 
     if (lag < 0) {
       negativeLags.push({
@@ -208,10 +236,38 @@ export function computeFundamentalsAvailability(
     else bySectorMap.set(sector, [lag]);
   }
 
+  const allSummary = summarizeLags(allLags);
+  const bfiSummary = summarizeLags(bfiLags);
+  const nonBfiSummary = summarizeLags(nonBfiLags);
+  const globalMaxDays = allSummary.max;
+
   const bySector: Record<string, LagSummary> = {};
+  const perSectorDerivedBound: Record<string, SectorDerivedBound> = {};
   for (const [sec, arr] of [...bySectorMap.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    bySector[sec] = summarizeLags(arr);
+    const s = summarizeLags(arr);
+    bySector[sec] = s;
+    const isLowConf = s.n < LOW_CONFIDENCE_MIN_N;
+    perSectorDerivedBound[sec] = {
+      n: s.n,
+      observed_max_days: s.max,
+      derived_bound_days: isLowConf ? globalMaxDays : s.max,
+      confidence: isLowConf ? 'LOW_CONFIDENCE' : 'OBSERVED_SECTOR_MAX',
+      rule_applied: isLowConf
+        ? `n=${s.n} < ${LOW_CONFIDENCE_MIN_N}; fallback to global observed max (${globalMaxDays}d)`
+        : `n=${s.n} >= ${LOW_CONFIDENCE_MIN_N}; sector observed max (${s.max}d)`,
+    };
   }
+
+  const shortest10Lags = [...datedRecords]
+    .sort(
+      (a, b) =>
+        a.lag_days - b.lag_days ||
+        a.published_date.localeCompare(b.published_date) ||
+        a.symbol.localeCompare(b.symbol),
+    )
+    .slice(0, 10);
+
+  const suspectMinLagFlags = datedRecords.filter((r) => r.flag === 'SUSPECT_MIN_LAG');
 
   // Announcement join test (strict explicit match only — no guessing).
   const otherAnnouncements = calendarEntries.filter((e) => e.event_type === 'other_announcement');
@@ -279,20 +335,18 @@ export function computeFundamentalsAvailability(
     };
   }
 
-  const allSummary = summarizeLags(allLags);
-  const bfiSummary = summarizeLags(bfiLags);
-  const nonBfiSummary = summarizeLags(nonBfiLags);
-
   return {
-    schema_version: '1.0',
+    schema_version: '1.1',
     generated_at: generatedAt,
     availability_tag: 'DERIVED_BOUND',
     availability_note:
-      'DERIVED_BOUND — NOT observed filing date for rows with blank published_date. Lag bounds are measured strictly on the observed subset of rows carrying published_date against BS quarter-end dates converted via config/bs-ad-map.json.',
+      'DERIVED_BOUND — NOT observed filing date for rows with blank published_date. Uses per-sector observed MAX (or global observed MAX when sector n < 50, flagged LOW_CONFIDENCE). Plain statement: MAX bounds ONLY the observed sample; unobserved/pre-079/080 rows may exceed it.',
     method: {
       quarter_end_rule: 'q1=Ashwin end (Y1 month 5), q2=Poush end (Y1 month 8), q3=Chaitra end (Y1 month 11), q4=Ashadh end (Y2 month 2)',
       bs_ad_map_source: 'config/bs-ad-map.json',
       lag_formula: 'lag_days = published_date_ad - quarter_end_ad (calendar days, UTC)',
+      bound_rule: `per-sector observed max when sector n >= ${LOW_CONFIDENCE_MIN_N}; otherwise global observed max (${globalMaxDays}d) flagged LOW_CONFIDENCE`,
+      observed_sample_caveat: 'MAX bounds ONLY the observed sample of rows with non-blank published_date.',
       bfi_sectors: [...BFI_SECTORS].sort(),
       fiscal_year_normalization: 'NONE on source rows; regex parses 074/075 and 074/75 symmetrically in-memory only',
     },
@@ -301,15 +355,11 @@ export function computeFundamentalsAvailability(
       all_rows_excluding_negative: summarizeLags(allLagsNonNeg),
       bfi: bfiSummary,
       non_bfi: nonBfiSummary,
-      recommended_conservative_bound_days: {
-        all_p90: allSummary.p90,
-        all_p99: allSummary.p99,
-        bfi_p90: bfiSummary.p90,
-        bfi_p99: bfiSummary.p99,
-        non_bfi_p90: nonBfiSummary.p90,
-        non_bfi_p99: nonBfiSummary.p99,
-      },
+      global_max_days: globalMaxDays,
+      per_sector_derived_bound: perSectorDerivedBound,
       by_sector: bySector,
+      shortest_10_lags: shortest10Lags,
+      suspect_min_lag_flags: suspectMinLagFlags,
       negative_lag_error_count: negativeLags.length,
       negative_lag_errors: negativeLags,
       unmapped_quarter_end_count: unmappedRows.length,

@@ -45,4 +45,39 @@ describe('scripts/analyze-fundamentals-availability', () => {
     expect(out.announcement_join_test.joined_unique_key_count).toBe(1);
     expect(out.announcement_join_test.recovered_078_079_count).toBe(0);
   });
+
+  it('uses per-sector max as DERIVED_BOUND, falls back to global max with LOW_CONFIDENCE for n < 50, and flags KSBBL 081/082 q4', () => {
+    const rows = Array.from({ length: 50 }, (_, i) => ({
+      symbol: `B${i}`,
+      sector: 'BANKING',
+      fiscal_year: '081/082',
+      quarter: 'q1',
+      published_date: i === 49 ? '2024-11-16' : '2024-10-30', // max 31d
+    }));
+    rows.push({
+      symbol: 'KSBBL',
+      sector: 'DEVBANK',
+      fiscal_year: '081/082',
+      quarter: 'q4',
+      published_date: '2025-07-18', // lag 2d, n=1 < 50 -> LOW_CONFIDENCE
+    });
+    rows.push({
+      symbol: 'LATECO',
+      sector: 'HYDRO',
+      fiscal_year: '081/082',
+      quarter: 'q1',
+      published_date: '2025-04-03', // lag 169d -> global max
+    });
+
+    const out = computeFundamentalsAvailability(bsMap, rows, [], '2026-12-31T20:00:00.000Z');
+    expect(out.measured_bounds.global_max_days).toBe(169);
+    expect(out.measured_bounds.per_sector_derived_bound.BANKING.confidence).toBe('OBSERVED_SECTOR_MAX');
+    expect(out.measured_bounds.per_sector_derived_bound.BANKING.derived_bound_days).toBe(31);
+    expect(out.measured_bounds.per_sector_derived_bound.DEVBANK.confidence).toBe('LOW_CONFIDENCE');
+    expect(out.measured_bounds.per_sector_derived_bound.DEVBANK.derived_bound_days).toBe(169);
+    expect(out.measured_bounds.suspect_min_lag_flags).toHaveLength(1);
+    expect(out.measured_bounds.suspect_min_lag_flags[0].symbol).toBe('KSBBL');
+    expect(out.measured_bounds.suspect_min_lag_flags[0].lag_days).toBe(2);
+    expect(out.measured_bounds.suspect_min_lag_flags[0].flag).toBe('SUSPECT_MIN_LAG');
+  });
 });

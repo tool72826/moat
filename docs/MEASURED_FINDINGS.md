@@ -280,3 +280,32 @@ Cross-source row-count comparison of `db/engine/audit/floorsheet-audit.json` (`1
 | `2026-12-14` | 36,244 | 36,328 | +84 | `AUDITED_SHORT` |
 | **15-date overlap sum** | **662,950** | **680,034** | **+17,084** | **15/15 `AUDITED_SHORT`** |
 | **16-date audited total** | **710,757** | — | — | **`INCOMPLETE_LOCAL_SCRAPE`** |
+
+---
+
+## 12. Fundamentals Availability — **MNAR Finding** (`data/fundamentals/quarterly.json`)
+
+Read-only inventory of `tool72826/nepse-data/main/data/fundamentals/quarterly.json` (`7,515` rows = `7,437` unique `(symbol|fiscal_year|quarter)` keys + `78` revisions; `close` and `pe_ratio` flagged `LOOKAHEAD_UNSAFE`). `073/074..078/079` are **`100%` blank** for `published_date`.
+
+- **Finding (MNAR — Missing Not At Random):** Filing-date missingness is strongly non-random across sectors. **Cross-sector fundamentals screens are confounded by filing behaviour.** In `081/082` (`632 / 979` blank = `64.56%`, vs `080/081` `328 / 913` = `35.93%`), `BANKING` is `17.11%` blank while `HYDRO` is `82.60%`, `LIFEINSU` `88.24%`, and `NONLIFEINSU` `95.92%`.
+- **`79` all-blank symbols in `081/082` (out of `253`):** **`HYDRO`: `47`**, `NONLIFEINSU`: `11`, `LIFEINSU`: `10`, `HOTELS`: `3`, `MANUFACTURE`: `2`, `OTHERS`: `2`, `FINANCE`: `1`, `INVESTMENT`: `1`, `MICROFINANCE`: `1`, `TRDIND`: `1` (`155` partially blank, `19` zero blank).
+- **`DERIVED_BOUND` rule (`scripts/analyze-fundamentals-availability.ts`):** per-sector observed **MAX** when `n >= 50`; global observed MAX (**`169`** days) flagged **`LOW_CONFIDENCE`** when `n < 50`. **MAX bounds ONLY the observed sample** of rows with non-blank `published_date`. Note: `HOTELS` (`n=62`) and `LIFEINSU` (`n=54`) have `n >= 50`; only `NONLIFEINSU` (`n=44`), `OTHERS` (`n=48`), and `TRDIND` (`n=6`) have `n < 50`.
+- **`SUSPECT_MIN_LAG`:** `KSBBL 081/082 q4` (`2025-07-16 → 2025-07-18`, **`lag = 2d`**) flagged without alteration. `0` negative lags across all `2,291` dated rows.
+
+| Sector | All-row blank / total (`%`) | `081/082` blank / total (`%`) | Dated `n` | Obs `max` (d) | `DERIVED_BOUND` (d) | Confidence |
+|---|---:|---:|---:|---:|---:|---|
+| `BANKING` | 694 / 953 (72.82%) | 13 / 76 (17.11%) | 259 | 31 | **31** | `OBSERVED_SECTOR_MAX` |
+| `DEVBANK` | 489 / 658 (74.32%) | 35 / 61 (57.38%) | 169 | 31 | **31** | `OBSERVED_SECTOR_MAX` |
+| `FINANCE` | 455 / 613 (74.23%) | 35 / 60 (58.33%) | 158 | 31 | **31** | `OBSERVED_SECTOR_MAX` |
+| `MICROFINANCE` | 1,573 / 2,198 (71.57%) | 87 / 208 (41.83%) | 625 | 56 | **56** | `OBSERVED_SECTOR_MAX` |
+| `HOTELS` | 109 / 171 (63.74%) | 20 / 24 (83.33%) | 62 | 118 | **118** | `OBSERVED_SECTOR_MAX` |
+| `HYDRO` | 1,403 / 2,086 (67.26%) | 299 / 362 (82.60%) | 683 | 169 | **169** | `OBSERVED_SECTOR_MAX` |
+| `INVESTMENT` | 109 / 181 (60.22%) | 17 / 28 (60.71%) | 72 | 35 | **35** | `OBSERVED_SECTOR_MAX` |
+| `LIFEINSU` | 90 / 144 (62.50%) | 45 / 51 (88.24%) | 54 | 36 | **36** | `OBSERVED_SECTOR_MAX` |
+| `MANUFACTURE` | 130 / 241 (53.94%) | 16 / 35 (45.71%) | 111 | 120 | **120** | `OBSERVED_SECTOR_MAX` |
+| `NONLIFEINSU` | 94 / 138 (68.12%) | 47 / 49 (95.92%) | 44 | 34 | **169** | `LOW_CONFIDENCE` (`n<50`) |
+| `OTHERS` | 65 / 113 (57.52%) | 15 / 22 (68.18%) | 48 | 56 | **169** | `LOW_CONFIDENCE` (`n<50`) |
+| `TRDIND` | 13 / 19 (68.42%) | 3 / 3 (100.00%) | 6 | 47 | **169** | `LOW_CONFIDENCE` (`n<50`) |
+
+- **BFI-only eligible subset (`219` universe, `bar_count >= 750`, no hypothesis yet):** **`95`** BFIs (`MICROFINANCE`: `46`, `BANKING`: `19`, `FINANCE`: `15`, `DEVBANK`: `15`); **`93 / 95`** have `>= 8` distinct quarters **with** non-blank `published_date` (`BANKING`: `19/19`, `FINANCE`: `15/15`, `MICROFINANCE`: `45/46`, `DEVBANK`: `14/15`; excluded: `JSLBB` `7`, `MLBL` `7`). Median availability lag across those `93` eligible BFIs (`n = 1,114` dated rows): **`20` days** (min `2`, max `56`).
+
