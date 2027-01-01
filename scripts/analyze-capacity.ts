@@ -4,7 +4,7 @@ import { buildInputSnapshot } from './lib/input-snapshot.ts';
 
 const MIN_BAR_COUNT = 750;
 const VWAP_WINDOW_START = '2025-03-20';
-const VWAP_WINDOW_END = '2025-09-23';
+const VWAP_WINDOW_END = '2025-09-22'; // A86: reverted to LTP on 2025-09-23 (last VWAP trading day 2025-09-18; inclusive <= VWAP_WINDOW_END)
 const SCHEMA_BREAK_DATE = '2026-07-23';
 const LIQUIDATION_POSITION_RS = 500_000;
 const TARGET_PORTFOLIO_SIZES_RS = [1_000_000, 5_000_000, 20_000_000] as const;

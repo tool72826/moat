@@ -5,7 +5,7 @@ import path from 'node:path';
 const VIKING_CSV_BASE = 'https://raw.githubusercontent.com/viking303/nepse-data/main/daily_price_data';
 const PRICE_SCHEMA_CHANGE_DATE = '2026-07-23';
 const VWAP_CLOSE_START = '2025-03-20';
-const VWAP_CLOSE_END = '2025-09-23';
+const VWAP_CLOSE_END = '2025-09-22'; // A86: reverted to LTP on 2025-09-23 (last VWAP trading day 2025-09-18; inclusive <= VWAP_CLOSE_END)
 const KNOWN_RANSOMWARE_GAP_DATE = '2026-09-21';
 const EXPECTED_SCRIPS_MIN = 300;
 const EXPECTED_SCRIPS_MAX = 500;

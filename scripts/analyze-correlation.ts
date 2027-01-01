@@ -6,7 +6,7 @@ const MIN_BAR_COUNT = 750;
 const MIN_PAIR_OBS = 250;
 const LEAST_CORR_MIN_OBS = 500;
 const VWAP_WINDOW_START = '2025-03-20';
-const VWAP_WINDOW_END = '2025-09-23';
+const VWAP_WINDOW_END = '2025-09-22'; // A86: reverted to LTP on 2025-09-23 (last VWAP trading day 2025-09-18; inclusive <= VWAP_WINDOW_END)
 const SCHEMA_BREAK_DATE = '2026-07-23';
 
 interface PanelEquityRow {
@@ -772,7 +772,7 @@ function main(): void {
       'Prices are UNADJUSTED; corporate actions will distort close-to-close log returns.',
       'No forward-filling is performed: pairwise correlations use only the exact intersection of recorded return dates for each pair.',
       'Pairs with n_obs < 250 are skipped; least-correlated rankings require n_obs >= 500.',
-      'Every pair overlapping 2025-03-20..2025-09-23 (VWAP-close window) or spanning 2026-07-23 (price schema break) is flagged.',
+      'Every pair overlapping 2025-03-20..2025-09-22 (VWAP-close window; LTP reverted 2025-09-23 per A86) or spanning 2026-07-23 (price schema break) is flagged.',
       'NRB claim test reports measured numbers only, without asserting confirmation or refutation.',
     ],
     matrix: {
@@ -792,7 +792,7 @@ function main(): void {
     panelBySymbol.set(row.symbol.trim().toUpperCase(), row);
   }
 
-  // Variant A: Exclude VWAP-close window (2025-03-20..2025-09-23) BEFORE computing returns.
+  // Variant A: Exclude VWAP-close window (2025-03-20..2025-09-22; LTP reverted 2025-09-23 per A86) BEFORE computing returns.
   // Also drop the single cross-gap return bridging across the removed window to avoid injecting a ~6-month jump.
   const exVwapDateIdxList: Int32Array[] = [];
   const exVwapValList: Float64Array[] = [];
@@ -1088,7 +1088,7 @@ function main(): void {
       cross_gap_returns_dropped_total: exVwapCrossGapReturnsDropped,
       max_non_vwap_return_calendar_gap_days: exVwapMaxReturnDateGap,
       method_note:
-        'Bars dated 2025-03-20..2025-09-23 were dropped before computing returns, and the single cross-gap return bridging across the removed window was skipped to avoid mixing a 6-month return into daily correlations.',
+        'Bars dated 2025-03-20..2025-09-22 (LTP reverted 2025-09-23 per A86) were dropped before computing returns, and the single cross-gap return bridging across the removed window was skipped to avoid mixing a 6-month return into daily correlations.',
       delta_vs_full_window: {
         overall_mean_r: delta(variantA.overall_mean_pairwise_r, fullMean),
         within_sector_mean_r: delta(variantA.within_sector_mean_r, fullWithin),

@@ -40,6 +40,7 @@ No order placement. No TMS/MeroShare automation. Ever.
 algorithmicExecutionEngine.ts and tmsTradeSimulator.ts are SIMULATION-ONLY.
 No signal presented as validated edge without a registered trial.
 Every hypothesis must be appended to docs/TRIALS.jsonl BEFORE any test is run (see docs/TRIALS_RULE.md). Every line of TRIALS.jsonl is immutable once written. Never edit any prior line, REGISTERED or result. Corrections append a new line. docs/TRIALS.jsonl governs; db/engine/trials.jsonl is frozen historical. Vintage metadata lives in docs/TRIALS_VINTAGE.jsonl. Rejected hypotheses stay forever. No strategy may be selected while any tested hypothesis is unregistered.
+Every trial spec must name the estimator (pooled event mean vs equal-weighted cluster mean) before any return is computed.
 No secrets in code, prompts, or commits.
 
 ## Where facts live
