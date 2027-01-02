@@ -48,6 +48,9 @@ jobs:
       - name: Verify ex-date relabelled (TRIAL-0021, read-only — isolated)
         continue-on-error: true
         run: npx tsx scripts/verify-ex-date-relabelled.ts
+      - name: Pre-break indirect ex-date test (TRIAL-0022, WEAKER_INDIRECT — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/test-pre-break-ex-date-indirect.ts
       - name: Calendar stats (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/analyze-calendar.ts          
