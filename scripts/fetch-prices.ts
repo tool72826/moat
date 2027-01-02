@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const SHAREHUB_LIVE_URL = 'https://sharehubnepal.com/live/api/v1/nepselive/live-nepse';
@@ -7,11 +7,15 @@ const VIKING_CSV_BASE = 'https://raw.githubusercontent.com/viking303/nepse-data/
 
 const KNOWN_RANSOMWARE_GAP_DATE = '2026-09-21';
 const PRICE_SCHEMA_CHANGE_DATE = '2026-07-23';
+const MON_FRI_REGIME_START = '2026-04-06';
 const VWAP_CLOSE_START = '2025-03-20';
 const VWAP_CLOSE_END = '2025-09-22'; // A86: reverted to LTP on 2025-09-23 (last VWAP trading day 2025-09-18; inclusive <= VWAP_CLOSE_END)
 const EXPECTED_SCRIPS_MIN = 300;
 const EXPECTED_SCRIPS_MAX = 500;
 const FETCH_TIMEOUT_MS = 20_000;
+const GUARD_REF_SYMBOLS = ['NABIL', 'NICA', 'SCB', 'EBL', 'API', 'GBIME', 'HBL'] as const;
+const GUARD_MIN_CONSENSUS_VOTES = 3;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 interface PriceRow {
   symbol: string;
@@ -48,6 +52,9 @@ interface MetaFile {
   stale_snapshot?: boolean;
   written_row_dates?: string[];
   skipped_row_dates?: string[];
+  rejected_recontamination?: string[];
+  rejected_weekend_dates?: string[];
+  redirected_dates?: Array<{ from: string; to: string; votes: string }>;
   status: 'ok' | 'failed';
   fetched_at: string;
   source_url: string;
@@ -120,6 +127,95 @@ function planRowDateWrites(
     });
   }
   return plans;
+}
+
+interface RefHistoryBar {
+  close: number;
+  volume: number;
+}
+
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+
+function getRegimeWeekendReason(dateIso: string): string | null {
+  if (!ISO_DATE_RE.test(dateIso)) return null;
+  const day = new Date(`${dateIso}T00:00:00Z`).getUTCDay();
+  if (dateIso >= MON_FRI_REGIME_START) {
+    if (day === 0 || day === 6) {
+      return `${DAY_NAMES[day]} is a non-trading weekend day under MON_FRI regime (>= ${MON_FRI_REGIME_START})`;
+    }
+    return null;
+  }
+  if (day === 5 || day === 6) {
+    return `${DAY_NAMES[day]} is a non-trading weekend day under SUN_THU regime (< ${MON_FRI_REGIME_START})`;
+  }
+  return null;
+}
+
+function getQuarantineDirHit(dateIso: string, pricesDir: string): string | null {
+  for (const subdir of ['_mislabelled', '_holiday_copy'] as const) {
+    if (existsSync(path.join(pricesDir, subdir, `${dateIso}.json`))) {
+      return `data/prices/${subdir}/${dateIso}.json`;
+    }
+  }
+  return null;
+}
+
+function loadRefHistoryMaps(dataDir: string): Map<string, Map<string, RefHistoryBar>> {
+  const refMaps = new Map<string, Map<string, RefHistoryBar>>();
+  const dailyDir = path.join(dataDir, 'history', 'daily');
+  if (!existsSync(dailyDir)) return refMaps;
+  for (const sym of GUARD_REF_SYMBOLS) {
+    const filePath = path.join(dailyDir, `${sym}.json`);
+    if (!existsSync(filePath)) continue;
+    try {
+      const doc = JSON.parse(readFileSync(filePath, 'utf8')) as {
+        bars?: Array<{ date?: string; close?: number | string | null; volume?: number | string | null }>;
+      };
+      const barsMap = new Map<string, RefHistoryBar>();
+      for (const b of doc.bars ?? []) {
+        const d = (b.date ?? '').trim().slice(0, 10);
+        const c = parseNullableNumber(b.close);
+        const v = parseNullableNumber(b.volume);
+        if (ISO_DATE_RE.test(d) && c !== null && v !== null) {
+          barsMap.set(d, { close: c, volume: v });
+        }
+      }
+      if (barsMap.size > 0) refMaps.set(sym, barsMap);
+    } catch {
+      // Ignore unreadable ref file; other symbols still provide consensus.
+    }
+  }
+  return refMaps;
+}
+
+function resolveTrueDateFromHistory(
+  rows: PriceRow[],
+  refMaps: Map<string, Map<string, RefHistoryBar>>,
+): { trueDate: string | null; votes: number; checked: number } {
+  if (refMaps.size === 0) return { trueDate: null, votes: 0, checked: 0 };
+  const votes = new Map<string, number>();
+  let checked = 0;
+  for (const sym of GUARD_REF_SYMBOLS) {
+    const barsMap = refMaps.get(sym);
+    if (!barsMap) continue;
+    const row = rows.find((r) => r.symbol.trim().toUpperCase() === sym);
+    if (!row) continue;
+    // Prefer official Close; fall back to LTP only on schemas without Close (matches repair-prices-date-chain.ts).
+    const p = row.close ?? row.ltp;
+    const v = row.qty;
+    if (p === null || v === null) continue;
+    checked++;
+    const hitDates = new Set<string>();
+    for (const [hd, hb] of barsMap.entries()) {
+      if (Math.abs(hb.close - p) <= 0.01 && Math.abs(hb.volume - v) <= 0.01) hitDates.add(hd);
+    }
+    for (const hd of hitDates) votes.set(hd, (votes.get(hd) ?? 0) + 1);
+  }
+  const best = [...votes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  if (best && best[1] >= GUARD_MIN_CONSENSUS_VOTES) {
+    return { trueDate: best[0], votes: best[1], checked };
+  }
+  return { trueDate: null, votes: best ? best[1] : 0, checked };
 }
 
 function getNepalDateIso(): string {
@@ -410,7 +506,11 @@ async function main(): Promise<void> {
   const attempts: NonNullable<MetaFile['attempts']> = [];
   const writtenRowDates = new Set<string>();
   const skippedRowDates = new Set<string>();
+  const rejectedRecontamination = new Set<string>();
+  const rejectedWeekendDates = new Set<string>();
+  const redirectedDates: Array<{ from: string; to: string; votes: string }> = [];
   const staleWarnings: string[] = [];
+  const refHistoryMaps = loadRefHistoryMaps(dataDir);
 
   const executeWritePlans = (
     rows: PriceRow[],
@@ -433,30 +533,85 @@ async function main(): Promise<void> {
         continue;
       }
 
-      const rowWarnings = [...baseWarnings];
+      // Guard 1: Verify close+volume (or LTP+volume when Close absent) against history/daily.
+      // If payload matches a DIFFERENT date, redirect to the true date (never write under the wrong label).
+      let writeDate = plan.rowDate;
+      let writeRows = plan.rows;
+      let isRedirected = false;
+      const shiftWarnings: string[] = [];
+      const historyMatch = resolveTrueDateFromHistory(plan.rows, refHistoryMaps);
+      if (historyMatch.trueDate && historyMatch.trueDate !== plan.rowDate) {
+        const voteStr = `${historyMatch.votes}/${historyMatch.checked}`;
+        const msg = `SHIFT_REDIRECTED: incoming payload labelled ${plan.rowDate} matched history/daily ${historyMatch.trueDate} (${voteStr} ref syms); redirected write to data/prices/${historyMatch.trueDate}.json (never wrote under ${plan.rowDate}.json).`;
+        staleWarnings.push(msg);
+        shiftWarnings.push(msg);
+        console.warn(`[fetch-prices] ${msg}`);
+        if (!redirectedDates.some((r) => r.from === plan.rowDate && r.to === historyMatch.trueDate)) {
+          redirectedDates.push({ from: plan.rowDate, to: historyMatch.trueDate, votes: voteStr });
+        }
+        writeDate = historyMatch.trueDate;
+        writeRows = plan.rows.map((r) => ({ ...r, date: writeDate }));
+        isRedirected = true;
+      }
+
+      // Guard 2: Reject non-trading weekend filenames outright under the effective week regime.
+      const weekendReason = getRegimeWeekendReason(writeDate);
+      if (weekendReason) {
+        const msg = `REJECTED_WEEKEND_REGIME: ${writeDate} (${weekendReason}); refused to write data/prices/${writeDate}.json.`;
+        staleWarnings.push(msg);
+        console.warn(`[fetch-prices] ${msg}`);
+        rejectedWeekendDates.add(writeDate);
+        skipped.push(writeDate);
+        skippedRowDates.add(writeDate);
+        continue;
+      }
+
+      // Guard 3: Never re-create a filename that exists in _mislabelled/ or _holiday_copy/.
+      const quarantineHit = getQuarantineDirHit(writeDate, pricesDir);
+      if (quarantineHit) {
+        const msg = `REJECTED_RECONTAMINATION: ${writeDate} exists in ${quarantineHit}; refused to write data/prices/${writeDate}.json.`;
+        staleWarnings.push(msg);
+        console.warn(`[fetch-prices] ${msg}`);
+        rejectedRecontamination.add(writeDate);
+        skipped.push(writeDate);
+        skippedRowDates.add(writeDate);
+        continue;
+      }
+
+      // Never overwrite an already-archived file when redirected from a mislabelled envelope.
+      if (isRedirected && existsSync(path.join(pricesDir, `${writeDate}.json`))) {
+        const msg = `SHIFT_SKIP_EXISTING: redirected target data/prices/${writeDate}.json already exists; preserved existing archive (never overwritten by ${plan.rowDate}).`;
+        staleWarnings.push(msg);
+        skipped.push(writeDate);
+        skippedRowDates.add(writeDate);
+        continue;
+      }
+
+      const rowWarnings = [...baseWarnings, ...shiftWarnings];
       if (plan.warning) rowWarnings.push(plan.warning);
-      if (plan.rows.length < EXPECTED_SCRIPS_MIN || plan.rows.length > EXPECTED_SCRIPS_MAX) {
-        rowWarnings.push(`Row count ${plan.rows.length} outside typical ~400 range (${EXPECTED_SCRIPS_MIN}-${EXPECTED_SCRIPS_MAX}).`);
+      if (writeRows.length < EXPECTED_SCRIPS_MIN || writeRows.length > EXPECTED_SCRIPS_MAX) {
+        rowWarnings.push(`Row count ${writeRows.length} outside typical ~400 range (${EXPECTED_SCRIPS_MIN}-${EXPECTED_SCRIPS_MAX}).`);
       }
 
       const pricePayload = {
-        date: plan.rowDate,
+        date: writeDate,
         envelope_date: targetDate,
-        stale_snapshot: plan.isStale,
+        stale_snapshot: plan.isStale || isRedirected,
+        ...(isRedirected ? { shifted_from_date: plan.rowDate } : {}),
         fetched_at: fetchedAt,
         source_url: sourceUrl,
         raw_sha256: rawSha256,
         schema_version: schemaVersion,
         price_basis: 'UNADJUSTED' as const,
-        row_count: plan.rows.length,
+        row_count: writeRows.length,
         warnings: rowWarnings,
-        rows: plan.rows,
+        rows: writeRows,
       };
 
       ensureDir(pricesDir);
-      writeFileSync(path.join(pricesDir, `${plan.rowDate}.json`), JSON.stringify(pricePayload, null, 2) + '\n', 'utf8');
-      written.push(plan.rowDate);
-      writtenRowDates.add(plan.rowDate);
+      writeFileSync(path.join(pricesDir, `${writeDate}.json`), JSON.stringify(pricePayload, null, 2) + '\n', 'utf8');
+      written.push(writeDate);
+      writtenRowDates.add(writeDate);
     }
 
     return { written, skipped, targetWritten: written.includes(targetDate) };
@@ -488,6 +643,9 @@ async function main(): Promise<void> {
             stale_snapshot: false,
             written_row_dates: [...writtenRowDates].sort(),
             skipped_row_dates: [...skippedRowDates].sort(),
+            rejected_recontamination: [...rejectedRecontamination].sort(),
+            rejected_weekend_dates: [...rejectedWeekendDates].sort(),
+            redirected_dates: redirectedDates,
             status: 'ok',
             fetched_at: fetchedAt,
             source_url: SHAREHUB_LIVE_URL,
@@ -502,7 +660,7 @@ async function main(): Promise<void> {
             attempts,
           };
           writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
-          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'sharehub', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
+          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'sharehub', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, rejected_recontamination: meta.rejected_recontamination, rejected_weekend_dates: meta.rejected_weekend_dates, redirected_dates: meta.redirected_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
           return;
         }
       } else {
@@ -563,6 +721,9 @@ async function main(): Promise<void> {
             stale_snapshot: false,
             written_row_dates: [...writtenRowDates].sort(),
             skipped_row_dates: [...skippedRowDates].sort(),
+            rejected_recontamination: [...rejectedRecontamination].sort(),
+            rejected_weekend_dates: [...rejectedWeekendDates].sort(),
+            redirected_dates: redirectedDates,
             status: 'ok',
             fetched_at: fetchedAt,
             source_url: vikingUrl,
@@ -577,7 +738,7 @@ async function main(): Promise<void> {
             attempts,
           };
           writeFileSync(metaPath, JSON.stringify(meta, null, 2) + '\n', 'utf8');
-          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'viking303', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
+          console.log(JSON.stringify({ status: 'ok', date: targetDate, envelope_date: targetDate, source: 'viking303', written_row_dates: meta.written_row_dates, skipped_row_dates: meta.skipped_row_dates, rejected_recontamination: meta.rejected_recontamination, rejected_weekend_dates: meta.rejected_weekend_dates, redirected_dates: meta.redirected_dates, row_count: meta.row_count, meta_path: `data/meta/${targetDate}.json` }));
           return;
         }
       } else {
@@ -621,6 +782,9 @@ async function main(): Promise<void> {
     stale_snapshot: hadStaleRows,
     written_row_dates: [...writtenRowDates].sort(),
     skipped_row_dates: [...skippedRowDates].sort(),
+    rejected_recontamination: [...rejectedRecontamination].sort(),
+    rejected_weekend_dates: [...rejectedWeekendDates].sort(),
+    redirected_dates: redirectedDates,
     status: 'failed',
     fetched_at: fetchedAt,
     source_url: SHAREHUB_LIVE_URL,
@@ -639,7 +803,7 @@ async function main(): Promise<void> {
     attempts,
   };
   writeFileSync(metaPath, JSON.stringify(failedMeta, null, 2) + '\n', 'utf8');
-  console.log(JSON.stringify({ status: 'failed', date: targetDate, envelope_date: targetDate, stale_snapshot: hadStaleRows, written_row_dates: failedMeta.written_row_dates, skipped_row_dates: failedMeta.skipped_row_dates, row_count: 0, meta_path: `data/meta/${targetDate}.json` }));
+  console.log(JSON.stringify({ status: 'failed', date: targetDate, envelope_date: targetDate, stale_snapshot: hadStaleRows, written_row_dates: failedMeta.written_row_dates, skipped_row_dates: failedMeta.skipped_row_dates, rejected_recontamination: failedMeta.rejected_recontamination, rejected_weekend_dates: failedMeta.rejected_weekend_dates, redirected_dates: failedMeta.redirected_dates, row_count: 0, meta_path: `data/meta/${targetDate}.json` }));
   process.exit(0);
 }
 

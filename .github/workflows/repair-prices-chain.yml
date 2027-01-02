@@ -44,7 +44,13 @@ jobs:
         if: inputs.apply == 'true'
         run: |
           DATE=$(TZ=Asia/Kathmandu date +%F)
+          mkdir -p _datarepo/data/prices
+          rsync -a --delete data/prices/ _datarepo/data/prices/
           cp -r data/. _datarepo/data/
+          SRC_COUNT=$(find data/prices -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')
+          DST_COUNT=$(find _datarepo/data/prices -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')
+          echo "prices top-level count: working=${SRC_COUNT} archive=${DST_COUNT}"
+          test "${SRC_COUNT}" -eq "${DST_COUNT}"
           cd _datarepo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

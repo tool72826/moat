@@ -270,6 +270,48 @@ async function main(): Promise<void> {
       sensitivityHist[sensRes.bucket] = (sensitivityHist[sensRes.bucket] ?? 0) + 1;
     }
 
+    const predAdjFromNoticeB =
+      r.notice_prev_close_rs !== null && r.notice_bonus_pct !== null
+        ? round(r.notice_prev_close_rs / (1 + r.notice_bonus_pct / 100), 2)
+        : null;
+    const noticeBVsAdjDiffRs =
+      predAdjFromNoticeB !== null && r.notice_adjusted_price_rs !== null
+        ? round(Math.abs(predAdjFromNoticeB - r.notice_adjusted_price_rs), 4)
+        : null;
+    const paisaRoundingExact = noticeBVsAdjDiffRs !== null && noticeBVsAdjDiffRs <= MATCH_TOL_RS;
+
+    let exceptionClass: string | null = null;
+    let exceptionReason: string | null = null;
+    if (status === 'UNIQUE_MATCH' && primaryRes.bucket !== 'BC+0') {
+      const bcDow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][
+        new Date(`${r.book_closure_date}T00:00:00Z`).getUTCDay()
+      ];
+      if (r.symbol === 'NLG' && r.book_closure_date === '2024-02-08') {
+        exceptionClass = 'EQUITY_HOLE_ARTIFACT';
+        exceptionReason =
+          'Book closure 2024-02-08 is present in NEPSE.json but absent from all 981 data/history/daily/ files (known equity hole); next available bar is 2024-02-11.';
+      } else if (r.symbol === 'NLO' && r.book_closure_date === '2022-09-30') {
+        exceptionClass = 'NON_SESSION_FRIDAY_AND_DORMANCY';
+        exceptionReason = `Book closure 2022-09-30 is a ${bcDow} (non-session under SUN_THU; absent from NEPSE.json, followed by Dashain closure). Zero symbol trades until 2022-11-28 (BC+28).`;
+      } else if (primaryRes.offset !== null && primaryRes.offset >= 100) {
+        const calGapDays =
+          primaryRes.nextDate !== null
+            ? Math.round(
+                (Date.parse(`${primaryRes.nextDate}T00:00:00Z`) -
+                  Date.parse(`${r.book_closure_date}T00:00:00Z`)) /
+                  86_400_000,
+              )
+            : null;
+        exceptionClass = 'GAP_MULTI_YEAR_MISJOIN_OR_HALT';
+        exceptionReason = `BC+${primaryRes.offset} (${calGapDays} calendar days / ${
+          calGapDays !== null ? (calGapDays / 365.25).toFixed(2) : '?'
+        } yr) gap between ${r.book_closure_date} and next history bar ${primaryRes.nextDate}; misjoin or prolonged halt.`;
+      } else {
+        exceptionClass = 'SOLE_OPEN_CASE';
+        exceptionReason = `Unresolved non-BC+0 unique match (bc=${r.book_closure_date} ${bcDow}, next_bar=${primaryRes.nextDate}, bucket=${primaryRes.bucket}, open=${primaryRes.nextOpen}, adj=${r.notice_adjusted_price_rs}).`;
+      }
+    }
+
     const rec = {
       symbol: r.symbol,
       notice_date: r.notice_date,
@@ -278,6 +320,9 @@ async function main(): Promise<void> {
       notice_bonus_pct: r.notice_bonus_pct,
       notice_prev_close_rs: r.notice_prev_close_rs,
       notice_adjusted_price_rs: r.notice_adjusted_price_rs,
+      predicted_adj_from_notice_bonus_rs: predAdjFromNoticeB,
+      notice_bonus_vs_adj_diff_rs: noticeBVsAdjDiffRs,
+      paisa_rounding_exact_within_0_01: paisaRoundingExact,
       implied_bonus_pct: impliedB,
       non_round_implied_b: isNonRoundImpliedB,
       uail_flag: isUailFlagged,
@@ -289,6 +334,8 @@ async function main(): Promise<void> {
       inferred_ex_date: primaryRes.nextDate,
       session_offset_from_bc: primaryRes.offset,
       bucket: primaryRes.bucket,
+      exception_class: exceptionClass,
+      exception_reason: exceptionReason,
       next_session_open: primaryRes.nextOpen,
       next_session_close: primaryRes.nextClose,
       sensitivity_latest_before_bc_date: sensIdx !== null ? bars[sensIdx].date : null,
@@ -303,8 +350,24 @@ async function main(): Promise<void> {
     if (isNonRoundImpliedB || isUailFlagged) nonRoundBonusRows.push(rec);
   }
 
+  const paisaRoundingSummary = {
+    non_round_implied_b_total: nonRoundBonusRows.length,
+    exact_within_0_01_rs: nonRoundBonusRows.filter((x) => x.paisa_rounding_exact_within_0_01 === true).length,
+    failed_over_0_01_rs: nonRoundBonusRows.filter((x) => x.paisa_rounding_exact_within_0_01 !== true).length,
+    all_paisa_rounding_artifacts: nonRoundBonusRows.every((x) => x.paisa_rounding_exact_within_0_01 === true),
+  };
+
+  const exceptionDecomposition = nonBc0UniqueRows.map((x) => ({
+    symbol: x.symbol,
+    book_closure_date: x.book_closure_date,
+    inferred_ex_date: x.inferred_ex_date,
+    bucket: x.bucket,
+    exception_class: x.exception_class,
+    exception_reason: x.exception_reason,
+  }));
+
   const report = {
-    schema_version: '1.0',
+    schema_version: '1.1',
     generated_at: new Date().toISOString(),
     trial_id: TRIAL_ID,
     evidence_tier: 'WEAKER_INDIRECT',
@@ -322,9 +385,12 @@ async function main(): Promise<void> {
       primary_histogram_unambiguous_only: primaryHist,
       sensitivity_histogram_latest_match_before_bc: sensitivityHist,
       non_bc0_unique_count: nonBc0UniqueRows.length,
+      exception_decomposition: exceptionDecomposition,
       non_round_implied_b_count: nonRoundBonusRows.length,
+      paisa_rounding_summary: paisaRoundingSummary,
       uail_summary: nonRoundBonusRows.filter((x) => x.symbol === 'UAIL'),
     },
+    exception_decomposition: exceptionDecomposition,
     non_round_implied_b_rows: nonRoundBonusRows,
     non_bc0_unique_rows: nonBc0UniqueRows,
     ambiguous_flat_close_rows: ambiguousRows,
