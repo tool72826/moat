@@ -1,0 +1,54 @@
+name: Repair Prices Date Chain
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Set to true to execute atomic snapshot-based repair (false = dry-run report only)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+permissions:
+  contents: read
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tool72826/nepse-data
+          token: ${{ secrets.DATA_REPO_TOKEN }}
+          path: _datarepo
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: "npm" }
+      - run: npm ci
+      - name: Seed working data from archive
+        run: |
+          mkdir -p data
+          cp -r _datarepo/data/. data/ 2>/dev/null || true
+      - name: Run dry-run plan (always)
+        run: npx tsx scripts/repair-prices-date-chain.ts --dry-run
+      - name: Execute atomic snapshot repair (only when apply == true)
+        if: inputs.apply == 'true'
+        run: npx tsx scripts/repair-prices-date-chain.ts --apply
+      - name: Verify spine & relabelled report
+        if: inputs.apply == 'true'
+        run: |
+          npx tsx scripts/audit-index-spine.ts
+          npx tsx scripts/classify-prices-date-integrity.ts
+      - name: Push repaired data to archive repo
+        if: inputs.apply == 'true'
+        run: |
+          DATE=$(TZ=Asia/Kathmandu date +%F)
+          cp -r data/. _datarepo/data/
+          cd _datarepo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --allow-empty -m "REPAIR: prices date chain snapshot re-key + quarantine (${DATE})"
+          git pull --rebase --autostash
+          git push
