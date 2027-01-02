@@ -28,6 +28,9 @@ jobs:
       - name: Audit index spine (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/audit-index-spine.ts
+      - name: Classify prices date integrity (read-only, no repairs — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/classify-prices-date-integrity.ts
       - name: Build market state (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/build-market-state.ts
