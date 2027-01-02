@@ -25,6 +25,9 @@ jobs:
           cp -r _datarepo/data/. data/ 2>/dev/null || true
       - name: Run archive analysis
         run: npx tsx scripts/analyze-archive.ts
+      - name: Audit index spine (unproven in Actions — isolated)
+        continue-on-error: true
+        run: npx tsx scripts/audit-index-spine.ts
       - name: Build market state (unproven in Actions — isolated)
         continue-on-error: true
         run: npx tsx scripts/build-market-state.ts

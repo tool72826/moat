@@ -69,6 +69,8 @@ interface MarketStateRow {
   date: string;
   index_close: number | null;
   log_return: number | null;
+  sessions_spanned: number | null;
+  return_is_multi_session: boolean;
   regime: RegimeRow;
   coverage: CoverageRow;
   quality: QualityRow;
@@ -379,8 +381,9 @@ function calendarDaysBetween(prevIso: string, currIso: string): number {
   return Math.round((currMs - prevMs) / 86_400_000);
 }
 
-function parseArgs(argv: string[]): { outPath: string | null; forceRemote: boolean } {
+function parseArgs(argv: string[]): { outPath: string | null; auditPath: string | null; forceRemote: boolean } {
   let outPath: string | null = null;
+  let auditPath: string | null = null;
   let forceRemote = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -390,9 +393,13 @@ function parseArgs(argv: string[]): { outPath: string | null; forceRemote: boole
       outPath = argv[++i];
     } else if (a.startsWith('--out=')) {
       outPath = a.slice('--out='.length);
+    } else if (a === '--audit' && argv[i + 1]) {
+      auditPath = argv[++i];
+    } else if (a.startsWith('--audit=')) {
+      auditPath = a.slice('--audit='.length);
     }
   }
-  return { outPath, forceRemote };
+  return { outPath, auditPath, forceRemote };
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
@@ -401,6 +408,45 @@ async function fetchJson<T>(url: string): Promise<T> {
     throw new Error(`HTTP ${res.status} fetching ${url}`);
   }
   return (await res.json()) as T;
+}
+
+interface SpineAuditPayload {
+  history_daily_dates?: string[];
+  equity_union_dates?: string[];
+  nepse_full_outer_join?: {
+    history_daily_backed_index_hole_count?: number;
+    prices_only_index_hole_count?: number;
+  };
+}
+
+interface LoadedSpineAudit {
+  source: string;
+  historyDailyDates: string[];
+  equityUnionDateCount: number | null;
+  historyDailyBackedHoleCount: number | null;
+  pricesOnlyHoleCount: number | null;
+}
+
+function loadSpineAudit(auditPath: string | null, useRemote: boolean): LoadedSpineAudit | null {
+  const resolved = auditPath ?? (useRemote ? null : path.join('data', 'derived', 'index-spine-audit.json'));
+  if (!resolved || !existsSync(resolved)) return null;
+  const doc = JSON.parse(readFileSync(resolved, 'utf8')) as SpineAuditPayload;
+  const rawDates = Array.isArray(doc.history_daily_dates) ? doc.history_daily_dates : [];
+  const historyDailyDates = [...new Set(rawDates.filter((d) => typeof d === 'string' && ISO_DATE_RE.test(d)))].sort();
+  if (historyDailyDates.length === 0) return null;
+  return {
+    source: resolved,
+    historyDailyDates,
+    equityUnionDateCount: Array.isArray(doc.equity_union_dates) ? doc.equity_union_dates.length : null,
+    historyDailyBackedHoleCount:
+      typeof doc.nepse_full_outer_join?.history_daily_backed_index_hole_count === 'number'
+        ? doc.nepse_full_outer_join.history_daily_backed_index_hole_count
+        : null,
+    pricesOnlyHoleCount:
+      typeof doc.nepse_full_outer_join?.prices_only_index_hole_count === 'number'
+        ? doc.nepse_full_outer_join.prices_only_index_hole_count
+        : null,
+  };
 }
 
 interface LoadedInputs {
@@ -697,7 +743,7 @@ async function loadRemoteInputs(): Promise<LoadedInputs> {
 }
 
 async function main(): Promise<void> {
-  const { outPath: cliOut, forceRemote } = parseArgs(process.argv.slice(2));
+  const { outPath: cliOut, auditPath: cliAudit, forceRemote } = parseArgs(process.argv.slice(2));
   const hasLocalData = existsSync(path.join('data', 'index', 'NEPSE.json'));
   const useRemote = forceRemote || !hasLocalData;
 
@@ -712,6 +758,11 @@ async function main(): Promise<void> {
   }
 
   const inputs = useRemote ? await loadRemoteInputs() : loadLocalInputs();
+  const spineAudit = loadSpineAudit(cliAudit, useRemote);
+  const histDates = spineAudit?.historyDailyDates ?? [];
+  const histMin = histDates.length > 0 ? histDates[0] : null;
+  const histMax = histDates.length > 0 ? histDates[histDates.length - 1] : null;
+
   const sorted = [...inputs.indexRows]
     .map((r) => ({
       date: (r.time ?? r.date ?? '').trim().slice(0, 10),
@@ -727,6 +778,15 @@ async function main(): Promise<void> {
   const seenDates = new Set<string>();
   const rows: MarketStateRow[] = [];
   let duplicateDatesSkipped = 0;
+  let preHistoryDailyRows = 0;
+  let insideHistoryDailyRows = 0;
+  let postHistoryDailyRows = 0;
+  const multiSessionRows: Array<{
+    prev_date: string;
+    date: string;
+    sessions_spanned: number;
+    hidden_dates: string[];
+  }> = [];
 
   for (const r of sorted) {
     if (seenDates.has(r.date)) {
@@ -736,7 +796,34 @@ async function main(): Promise<void> {
     seenDates.add(r.date);
 
     const prev = rows.length > 0 ? rows[rows.length - 1] : null;
+    let sessions_spanned: number | null = null;
+    let return_is_multi_session = false;
+
+    if (histMin && histMax) {
+      if (r.date < histMin) {
+        preHistoryDailyRows++;
+      } else if (r.date > histMax) {
+        postHistoryDailyRows++;
+      } else {
+        insideHistoryDailyRows++;
+        if (prev !== null && prev.date >= histMin) {
+          const hiddenDates = histDates.filter((d) => d > prev.date && d < r.date);
+          sessions_spanned = 1 + hiddenDates.length;
+          return_is_multi_session = sessions_spanned > 1;
+          if (return_is_multi_session) {
+            multiSessionRows.push({
+              prev_date: prev.date,
+              date: r.date,
+              sessions_spanned,
+              hidden_dates: hiddenDates,
+            });
+          }
+        }
+      }
+    }
+
     const log_return =
+      !return_is_multi_session &&
       prev !== null &&
       prev.index_close !== null &&
       prev.index_close > 0 &&
@@ -757,6 +844,8 @@ async function main(): Promise<void> {
       date: r.date,
       index_close: r.close,
       log_return,
+      sessions_spanned,
+      return_is_multi_session,
       regime: resolveRegime(r.date),
       coverage: {
         equity_bars: inputs.equityBarDates.has(r.date),
@@ -830,15 +919,23 @@ async function main(): Promise<void> {
   const volZeroTotal = [...byDecade.values()].reduce((s, d) => s + d.volume_zero, 0);
 
   const output = {
-    schema_version: '1.0',
+    schema_version: '1.1',
     generated_at: new Date().toISOString(),
     descriptive_only: true,
     hypothesis_id: null,
-    log_return_note: 'Index session-to-session ln(close_t / close_{t-1}) only; null on first row. Zero strategy/signal returns computed.',
+    log_return_note: 'Index session-to-session ln(close_t / close_{t-1}) only; null on first row and when sessions_spanned > 1 (using index-spine-audit.json history_daily_dates). Zero strategy/signal returns computed.',
     primary_pending_notice: 'A58 (official NEPSE host confirmation of 2026-04-06 trading week, 2026-04-20 ±15% open-anchored band, and circuit-breaker notice) remains PRIMARY_PENDING. A66 (gazette text for s.18(1) CGT revival) remains PRIMARY_PENDING.',
     inputs: {
       mode: inputs.mode,
       index_source: 'data/index/NEPSE.json',
+      spine_audit_source: spineAudit?.source ?? null,
+      spine_calendar_basis: spineAudit
+        ? 'history_daily_dates from index-spine-audit.json (excludes uncleaned data/prices/ CSVs with +1-day shifted/holiday-copy dates)'
+        : 'absent (sessions_spanned left null; log_return not hole-filtered)',
+      spine_history_daily_span: histMin && histMax ? { min: histMin, max: histMax, distinct_dates: histDates.length } : null,
+      spine_equity_union_distinct_dates: spineAudit?.equityUnionDateCount ?? null,
+      spine_history_daily_backed_index_holes: spineAudit?.historyDailyBackedHoleCount ?? null,
+      spine_prices_only_index_holes: spineAudit?.pricesOnlyHoleCount ?? null,
       equity_bars_source: inputs.equityBarsSource,
       floorsheet_source: 'data/floorsheet/YYYY-MM-DD.json (excluding coverage.json and pairs/)',
       fundamentals_source: 'data/fundamentals/quarterly.json (distinct non-blank published_date)',
@@ -853,6 +950,11 @@ async function main(): Promise<void> {
       row_count: rows.length,
       min_date: rows[0]?.date ?? null,
       max_date: rows[rows.length - 1]?.date ?? null,
+      multi_session_return_rows_nulled: multiSessionRows.length,
+      multi_session_return_rows: multiSessionRows,
+      pre_history_daily_rows: preHistoryDailyRows,
+      inside_history_daily_rows: insideHistoryDailyRows,
+      post_history_daily_rows: postHistoryDailyRows,
       flat_ohlc_total: flatTotal,
       volume_zero_total: volZeroTotal,
       by_decade: [...byDecade.entries()]
